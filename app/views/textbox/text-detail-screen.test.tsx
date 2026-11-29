@@ -154,7 +154,7 @@ describe("TextDetailScreen", () => {
       screen.getByText("Noch keine abgeschlossene Übung"),
     ).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Erneut üben" }));
+    await userEvent.click(screen.getByRole("button", { name: "Üben" }));
     await userEvent.click(
       screen.getByRole("button", { name: "Zur Textauswahl" }),
     );

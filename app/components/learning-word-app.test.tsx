@@ -391,6 +391,32 @@ describe("Startblatt", () => {
     ).toBeInTheDocument();
   });
 
+  it("wählt mit ?stufe= die Stufe der Übungskarte vor (L25-4)", async () => {
+    await setup({ query: "?sammlung=s-ss-sz&stufe=3" });
+    const sheet = await screen.findByRole("dialog", { name: "s, ss und ß" });
+    expect(
+      within(sheet).getByRole("button", { name: /^Stufe 3/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("nimmt ohne Stimme Stufe 5 statt Stufe 6 der Übungskarte", async () => {
+    await setup({ query: "?sammlung=s-ss-sz&stufe=6" });
+    const sheet = await screen.findByRole("dialog", { name: "s, ss und ß" });
+    await waitFor(() =>
+      expect(
+        within(sheet).getByRole("button", { name: /^Stufe 5/ }),
+      ).toHaveAttribute("aria-pressed", "true"),
+    );
+  });
+
+  it("übergeht eine ungültige Stufe", async () => {
+    await setup({ query: "?sammlung=s-ss-sz&stufe=9" });
+    const sheet = await screen.findByRole("dialog", { name: "s, ss und ß" });
+    expect(
+      within(sheet).getByRole("button", { name: /^Stufe 1/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("ignoriert ungültige Adressparameter", async () => {
     await setup({ query: "?woerter=<b>&sammlung=gibt-es-nicht" });
     expect(

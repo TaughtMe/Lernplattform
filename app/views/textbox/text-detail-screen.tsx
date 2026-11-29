@@ -167,7 +167,7 @@ export function TextDetailScreen({
 
       <div className={styles.actions}>
         <Button size="lg" onClick={onPractice}>
-          Erneut üben
+          {summary ? "Erneut üben" : "Üben"}
         </Button>
       </div>
     </section>

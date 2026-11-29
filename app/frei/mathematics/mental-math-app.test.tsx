@@ -115,6 +115,67 @@ describe("MentalMathApp", () => {
     expect(await screen.findByText(/^Runde .+ auf /)).toBeVisible();
   });
 
+  it("stellt die Runde nach der Übungskarte ein, startet aber nicht (L25-4)", async () => {
+    window.history.pushState(
+      null,
+      "",
+      "/frei/mathematics?vorgabe=einmaleins-6-9",
+    );
+    render(<MentalMathApp />);
+    expect(
+      await screen.findByText(
+        /Eingestellt von der Übungskarte: Einmaleins: 6er bis 9er/,
+      ),
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: /Mal/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: /Plus/ })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    const tables = screen.getByRole("group", { name: /Einmaleins-Reihen/ });
+    for (const table of ["6", "7", "8", "9"])
+      expect(
+        within(tables).getByRole("button", { name: table }),
+      ).toHaveAttribute("aria-pressed", "true");
+    expect(within(tables).getByRole("button", { name: "5" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    // Kein Rundenstart ohne das Kind.
+    expect(
+      screen.queryByRole("textbox", { name: "Dein Ergebnis" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("wählt die Aufgabenart einer Übungskarte", async () => {
+    window.history.pushState(null, "", "/frei/mathematics?vorgabe=runden");
+    render(<MentalMathApp />);
+    const group = await screen.findByRole("group", { name: /Aufgabenarten/ });
+    await waitFor(() =>
+      expect(
+        within(group).getByRole("button", { name: /Runden/ }),
+      ).toHaveAttribute("aria-pressed", "true"),
+    );
+  });
+
+  it("übergeht eine unbekannte Vorgabe ohne Hinweis", async () => {
+    window.history.pushState(
+      null,
+      "",
+      "/frei/mathematics?vorgabe=gibt-es-nicht",
+    );
+    render(<MentalMathApp />);
+    await waitFor(() => expect(list).toHaveBeenCalled());
+    expect(screen.queryByText(/Übungskarte/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Plus/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
   it("accepts safe custom expressions and starts a keyboard-first round", async () => {
     const user = userEvent.setup();
     render(<MentalMathApp />);

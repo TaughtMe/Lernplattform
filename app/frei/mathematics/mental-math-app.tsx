@@ -56,6 +56,11 @@ import {
   wantsDailyPlan,
 } from "../../lernen/plan-today";
 import { MathKindPicker } from "./math-kind-picker";
+import { MathReviewCard } from "./math-review-card";
+import {
+  PRACTICE_CARD_PARAMS,
+  parseMathPresetParam,
+} from "../../../src/domain/practice-card";
 import { SolutionHelp } from "./solution-help";
 import { describeRound, operationLabels, todaysReviews } from "./round-text";
 import { Icon } from "../../ui/icons";
@@ -157,6 +162,8 @@ export function MentalMathApp({
     "loading",
   );
   const [notice, setNotice] = useState("");
+  /** Name der Vorgabe einer Übungskarte (L25-4); nur Vorbelegung, kein Start. */
+  const [cardPreset, setCardPreset] = useState("");
   /** Hinweis der Tagesportion: nichts mehr offen (gut) oder nicht ladbar. */
   const [planNotice, setPlanNotice] = useState<{
     text: string;
@@ -219,6 +226,20 @@ export function MentalMathApp({
         setLoadState("ready");
         const params = new URLSearchParams(window.location.search);
         const lesson = params.get("round");
+        // ?vorgabe= (Übungskarte, L25-4): stellt die Runde ein; das Kind startet selbst.
+        const preset = lesson
+          ? undefined
+          : parseMathPresetParam(params.get(PRACTICE_CARD_PARAMS.preset));
+        if (preset) {
+          const { settings } = preset;
+          setManualMode(false);
+          setOperations([...settings.operations]);
+          setMinValue(settings.minValue ?? 0);
+          setMaxValue(settings.maxValue);
+          setTables([...(settings.multiplicationTables ?? [])]);
+          setKinds([...(settings.kinds ?? [])]);
+          setCardPreset(preset.label);
+        }
         if (!lesson) {
           // ?heute=1 (Startseite „Weiterlernen“): die Portion dieses Moduls.
           if (wantsDailyPlan(params)) {
@@ -571,65 +592,14 @@ export function MentalMathApp({
           />
         ) : null}
 
-        <Card
-          look="dark"
-          className="ui-stack ui-on-dark"
-          aria-labelledby="math-review-title"
-        >
-          <h2 id="math-review-title" className="ui-h-section">
-            Heute üben
-          </h2>
-          {loadState === "loading" ? (
-            <p className="ui-small" role="status">
-              Deine Aufgaben werden geladen.
-            </p>
-          ) : null}
-          {loadState === "error" ? (
-            <p className="ui-notice ui-notice--bad" role="alert">
-              Deine gespeicherten Aufgaben konnten nicht geladen werden. Bitte
-              lade die Seite erneut.
-            </p>
-          ) : null}
-          {loadState === "ready" ? (
-            <>
-              {planNotice ? (
-                // Auf der dunklen Karte bleibt der gute Hinweis schlichter Text.
-                <p
-                  className={
-                    planNotice.tone === "bad"
-                      ? "ui-notice ui-notice--bad"
-                      : "ui-small"
-                  }
-                  role="status"
-                >
-                  {planNotice.text}
-                </p>
-              ) : null}
-              <p className="ui-small">
-                {due.length
-                  ? due.length === 1
-                    ? "Eine Aufgabe wartet auf dich."
-                    : `${due.length} Aufgaben warten auf dich.`
-                  : reviews.length
-                    ? "Für heute ist alles geübt. Deine Aufgaben kommen später wieder."
-                    : "Hier erscheinen deine Fehler und Wiederholungen."}
-              </p>
-              {due.length ? (
-                <Button variant="gold" onClick={startErrorPractice}>
-                  Meine Fehler und Wiederholungen üben
-                </Button>
-              ) : null}
-              <p className="ui-tiny ui-muted">
-                Deine Antworten bleiben auf diesem Gerät.
-              </p>
-            </>
-          ) : null}
-          {notice ? (
-            <p className="ui-notice ui-notice--bad" role="alert">
-              {notice}
-            </p>
-          ) : null}
-        </Card>
+        <MathReviewCard
+          loadState={loadState}
+          planNotice={planNotice}
+          due={due.length}
+          reviews={reviews.length}
+          notice={notice}
+          onPractice={startErrorPractice}
+        />
 
         <div className="ui-math__layout">
           <Card
@@ -652,6 +622,12 @@ export function MentalMathApp({
                 {manualMode ? "Zufallsgenerator" : "Eigene Aufgaben"}
               </Button>
             </div>
+            {cardPreset && !manualMode ? (
+              <p className="ui-notice" role="status">
+                Eingestellt von der Übungskarte: {cardPreset}. Du kannst die
+                Einstellung ändern.
+              </p>
+            ) : null}
             {manualMode ? (
               <>
                 <label

@@ -1,6 +1,10 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import {
+  PRACTICE_CARD_PARAMS,
+  parseTextParam,
+} from "../../src/domain/practice-card";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   buildLearningWordsLink,
@@ -99,7 +103,10 @@ export function TextboxApp({ repository }: { repository?: TextboxRepository }) {
   const completing = useRef(false);
   const [pendingId, setPendingId] = useState<string>();
   const [pendingExtra, setPendingExtra] = useState<readonly string[]>();
-  const [detailId, setDetailId] = useState<string>();
+  // `?text=` (Übungskarte, L25-4) öffnet die Beschreibung des Textes; das Kind startet selbst.
+  const [detailId, setDetailId] = useState<string | undefined>(() =>
+    parseTextParam(params.get(PRACTICE_CARD_PARAMS.text)),
+  );
   const [notice, setNotice] = useState<string>();
   const [tick, setTick] = useState(0);
   const { active: mirrored } = useMirrorReading();

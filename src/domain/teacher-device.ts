@@ -19,6 +19,7 @@ export type TeacherDeviceArea =
   | "live"
   | "classes"
   | "material"
+  | "cards"
   | "assignments"
   | "houses"
   | "settings";
@@ -26,7 +27,7 @@ export type TeacherDeviceArea =
 /**
  * Bereiche mit Personendaten: Klassen und Schülerliste (mit Einschreibe- und
  * Gast-QR), Aufgaben und Abgaben, Häuser (Punkte der Kinder). Material,
- * Live-Raum, Start und Einstellungen gehören nicht dazu.
+ * Übungskarten, Live-Raum, Start und Einstellungen gehören nicht dazu.
  */
 export const PERSONAL_DATA_AREAS: readonly TeacherDeviceArea[] = [
   "classes",

@@ -26,6 +26,7 @@ import {
   parseSourceParam,
   parseWordsParam,
 } from "../../src/domain/practice-bridge";
+import { parseCardStage } from "../../src/domain/practice-card";
 import type { WordBoxView } from "../../src/domain/word-box";
 import { missingVoiceMessage } from "../../src/speech/voices";
 import {
@@ -198,11 +199,15 @@ export function LearningWordApp({
       ? parseCollectionParam(searchParams.get("sammlung"))
       : undefined,
   );
-  const [config, setConfig] = useState<Config>({
-    stage: 1,
+  // `?stufe=` (Übungskarte, L25-4) wählt mit `?sammlung=` die Stufe vor.
+  const [config, setConfig] = useState<Config>(() => ({
+    stage: (sheetId && parseCardStage(searchParams)) || 1,
     roundSize: 10,
     blockSize: 3,
-  });
+  }));
+  // Ohne deutsche Stimme gibt es Stufe 6 nicht (auch nicht von einer Karte).
+  if (config.stage === 6 && speech.hasVoice === false)
+    setConfig({ ...config, stage: 5 });
   const [editorId, setEditorId] = useState<string>();
   const [run, setRunState] = useState<Run | null>(null);
   const [completion, setCompletion] = useState<Completion>();

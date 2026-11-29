@@ -119,6 +119,15 @@ export const RELEASE_AREAS = {
     routes: [],
     stage: "aus",
   },
+  uebungskarten: {
+    label: "Übungskarten mit QR (Lehrkraft)",
+    // L25-4, Entscheidung 63: Bogen mit QR-Karten für mitgelieferte Übungen
+    // (Wortbox mit Stufe, Rechenvorgabe, Text). Die Karte trägt nur Kennungen.
+    // Neu seit 29.11.2026, zunächst in der Vorschau; die Adressparameter
+    // `?stufe=`, `?vorgabe=` und `?text=` wirken unabhängig davon.
+    routes: ["/lehrer/uebungskarten"],
+    stage: "vorschau",
+  },
   "lehrer-geraet": {
     label: "Gerätetyp und Sperre im Lehrerbereich",
     // Kein eigener Pfad: schaltet die Wahl „Mein Gerät“ / „Tafel“ beim ersten

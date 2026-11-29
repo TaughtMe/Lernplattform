@@ -6,6 +6,7 @@ export type TeacherArea =
   | "live"
   | "classes"
   | "material"
+  | "cards"
   | "assignments"
   | "houses"
   | "settings";
@@ -47,6 +48,14 @@ export const TEACHER_NAV: readonly TeacherNavEntry[] = [
     label: "Freigabe an Schüler",
     icon: "upload",
     release: "lehrer",
+    group: "manage",
+  },
+  {
+    area: "cards",
+    href: "/lehrer/uebungskarten",
+    label: "Übungskarten",
+    icon: "qr",
+    release: "uebungskarten",
     group: "manage",
   },
   {

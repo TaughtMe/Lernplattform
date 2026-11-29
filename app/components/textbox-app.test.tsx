@@ -512,4 +512,26 @@ describe("TextboxApp", () => {
       VIER_DURCHGAENGE,
     );
   });
+
+  it("öffnet mit ?text= den Text der Übungskarte, ohne die Runde zu starten (L25-4)", async () => {
+    const user = userEvent.setup();
+    await setup(undefined, { query: `?text=${text.id}` });
+    expect(
+      await screen.findByRole("heading", { level: 1, name: text.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Ich bin bereit" }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Üben" }));
+    expect(
+      await screen.findByRole("button", { name: "Ich bin bereit" }),
+    ).toBeInTheDocument();
+  });
+
+  it("übergeht eine unbekannte Text-ID", async () => {
+    await setup(undefined, { query: "?text=TXT-999" });
+    expect(
+      await screen.findByRole("heading", { name: "Textbox" }),
+    ).toBeInTheDocument();
+  });
 });
