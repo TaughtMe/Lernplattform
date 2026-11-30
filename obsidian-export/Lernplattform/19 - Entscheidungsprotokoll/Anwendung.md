@@ -968,3 +968,16 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 4. **E-K8-4, ja:** Ein eigener Reiter „Für die Kinder“ auf der Startseite sammelt, was per QR-Code auf die Geräte geht: Vokabelpakete und Lernwortlisten (K8-3).
 
 **Begründung:** Zwei Formulare für dasselbe Vokabelpaket verwirren (Audit C-010). Lernwortlisten starten keinen Raum und passen nicht in „Vorbereitet“ und „Archiv“.
+
+## 88. Auftrag mit Übung: Rundenziel statt Material und Erledigt-Knopf – 30. November 2026
+
+**Beschlossen:** Umsetzung von Entscheidung 62 und 63 in den Aufträgen (L25-5). Quelle: Antworten des Entwicklers vom 30.11.2026.
+
+1. Die Lehrkraft wählt die Übung wie bei den Übungskarten: Wortbox und Stufe, Rechenart und Zahlenraum oder Mittelschul-Arten. Die Verknüpfung mit Material aus der Ablage entfällt im Auftragsformular; bestehende Verknüpfungen bleiben gespeichert.
+2. Die Lehrkraft wählt 1 bis 10 Runden. Es gibt keine Vorauswahl.
+3. Das Kind öffnet die Übung direkt. Der Auftrag zählt Runden seit der Ausgabe und gilt bei Erreichen des Ziels als erledigt; der Leistungs-QR entsteht wie bisher.
+4. „Als erledigt markieren“ gibt es nur noch bei Aufträgen ohne Übung.
+
+**Begründung:** Entscheidung 62 verlangt einen Bezug zur Übung; ein Knopf daneben würde das Zählen umgehen.
+
+**Nicht wieder einbauen:** einen Erledigt-Knopf bei Aufträgen mit Übung. Keine voreingestellte Rundenzahl.
