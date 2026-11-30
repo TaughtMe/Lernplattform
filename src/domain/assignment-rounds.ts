@@ -47,13 +47,15 @@ export function countAssignmentRounds(input: {
         round.completedAt >= since,
     ).length;
   }
-  // Kopfrechnen: eine Runde zählt, wenn sie so viele Antworten hat, wie ihre
-  // Einstellung Aufgaben vorsah, und alle nach `since` gegeben wurden.
+  // Kopfrechnen: eine Runde zählt, wenn sie so viele richtige Antworten hat,
+  // wie ihre Einstellung Aufgaben vorsah, alle nach `since`. Nur eine richtige
+  // Antwort führt zur nächsten Aufgabe; Fehlversuche zählen deshalb nicht.
   const rounds = new Map<string, { count: number; answers: number }>();
   for (const event of input.events ?? []) {
     const math = event.math;
     if (!math || !event.roundId || event.occurredAt < since) continue;
     if (!mathMatches(exercise, math.options)) continue;
+    if (event.assessment.knowledge !== "correct") continue;
     const entry = rounds.get(event.roundId) ?? {
       count: math.options.count,
       answers: 0,

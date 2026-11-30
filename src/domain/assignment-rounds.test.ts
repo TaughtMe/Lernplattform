@@ -29,6 +29,7 @@ function mathEvents(
   answers: number,
   options: Partial<MathOptions>,
   at = "2026-11-30T09:00:00.000Z",
+  knowledge: "correct" | "incorrect" = "correct",
 ): LearningEventV1[] {
   return Array.from({ length: answers }, (_, index) =>
     learningEventV1Schema.parse({
@@ -47,7 +48,7 @@ function mathEvents(
         answer: "43",
       },
       assessment: {
-        knowledge: "correct",
+        knowledge,
         writing: "not-assessed",
         selfCorrected: false,
       },
@@ -112,5 +113,26 @@ describe("Auftrag: Runden zählen (L25-5)", () => {
         events,
       }),
     ).toBe(1);
+  });
+
+  it("zählt Fehlversuche einer abgebrochenen Runde nicht als Aufgaben", () => {
+    const exercise = {
+      kind: "kopfrechnen",
+      operations: ["add"],
+      max: 100,
+    } as const;
+    const options = { operations: ["add"], maxValue: 100 } as const;
+    const events = [
+      // Eine richtige Antwort, dann drei Fehlversuche an der zweiten Aufgabe.
+      ...mathEvents("abgebrochen", 1, { ...options, operations: ["add"] }),
+      ...mathEvents(
+        "abgebrochen",
+        3,
+        { ...options, operations: ["add"] },
+        undefined,
+        "incorrect",
+      ).map((event, index) => ({ ...event, id: `falsch-${index}` })),
+    ];
+    expect(countAssignmentRounds({ exercise, since: SINCE, events })).toBe(0);
   });
 });
