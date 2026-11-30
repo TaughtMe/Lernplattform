@@ -23,7 +23,11 @@ import type {
   ClassMember,
   TeacherClass,
 } from "../../src/domain/class-enrollment";
-import type { TeacherContentPackage } from "../../src/domain/teacher-content-library";
+import {
+  exerciseCardSchema,
+  exerciseCardTitle,
+  type ExerciseCard,
+} from "../../src/domain/exercise-card";
 import {
   createTeacherAssignmentRepository,
   createTeacherClassRepository,
@@ -35,6 +39,10 @@ import {
 import { Button, Card, Pill } from "../ui/primitives";
 import { QrCodeScanner } from "../ui/qr-scanner";
 import { useIsBoardDevice } from "../ui/use-teacher-device";
+import {
+  ExercisePicker,
+  type ExercisePickerLabels,
+} from "../views/lehrer/exercise-picker";
 import { manageStyles } from "../views/lehrer/manage-parts";
 import {
   DeviceDataCard,
@@ -294,12 +302,24 @@ function emptyAssignmentForm() {
     title: "",
     instructions: "",
     subject: "german" as TeacherAssignmentSubject,
+    /** Bleibt beim Bearbeiten erhalten; neue Aufträge haben keins. */
     materialId: "",
+    exercise: undefined as ExerciseCard | undefined,
+    /** Leer = keine Wahl (Entscheidung 86: keine Vorauswahl). */
+    targetRounds: "",
     classIds: [] as string[],
     memberIds: [] as string[],
     dueDate: "",
   };
 }
+
+const ASSIGNMENT_PICKER_LABELS: ExercisePickerLabels = {
+  wordbox: "Wortbox-Übung wählen",
+  math: "Rechenübung wählen",
+  kinds: "Übung mit Aufgabenarten wählen",
+};
+
+const ROUND_OPTIONS = Array.from({ length: 10 }, (_, index) => index + 1);
 
 export function TeacherAssignmentManager() {
   const assignmentRepository = useMemo(
@@ -307,17 +327,12 @@ export function TeacherAssignmentManager() {
     [],
   );
   const classRepository = useMemo(() => createTeacherClassRepository(), []);
-  const materialRepository = useMemo(
-    () => createTeacherContentLibraryRepository(),
-    [],
-  );
   const submissionRepository = useMemo(
     () => createTeacherSubmissionRepository(),
     [],
   );
   const [classes, setClasses] = useState<TeacherClass[]>([]);
   const [members, setMembers] = useState<ClassMember[]>([]);
-  const [materials, setMaterials] = useState<TeacherContentPackage[]>([]);
   const [assignments, setAssignments] = useState<TeacherAssignment[]>([]);
   const [form, setForm] = useState(emptyAssignmentForm);
   const [editingId, setEditingId] = useState("");
@@ -329,12 +344,10 @@ export function TeacherAssignmentManager() {
   const [scanError, setScanError] = useState("");
 
   const refresh = useCallback(async () => {
-    const [storedClasses, storedMaterials, storedAssignments] =
-      await Promise.all([
-        classRepository.list(),
-        materialRepository.list(),
-        assignmentRepository.list(),
-      ]);
+    const [storedClasses, storedAssignments] = await Promise.all([
+      classRepository.list(),
+      assignmentRepository.list(),
+    ]);
     setClasses(storedClasses);
     setMembers(
       (
@@ -343,9 +356,8 @@ export function TeacherAssignmentManager() {
         )
       ).flat(),
     );
-    setMaterials(storedMaterials);
     setAssignments(storedAssignments);
-  }, [assignmentRepository, classRepository, materialRepository]);
+  }, [assignmentRepository, classRepository]);
 
   useEffect(() => {
     const initialRefresh = window.setTimeout(() => void refresh(), 0);
@@ -364,6 +376,15 @@ export function TeacherAssignmentManager() {
       setMessage("Wähle mindestens eine Klasse für die Zuteilung aus.");
       return;
     }
+    const rounds = Number(form.targetRounds);
+    if (form.exercise && !form.targetRounds) {
+      setMessage("Wähle die Anzahl der Runden für die Übung.");
+      return;
+    }
+    if (!form.exercise && form.targetRounds) {
+      setMessage("Wähle eine Übung oder lass die Runden leer.");
+      return;
+    }
     const existing = assignments.find(({ id }) => id === editingId);
     const now = new Date().toISOString();
     const assignment: TeacherAssignment = {
@@ -372,6 +393,12 @@ export function TeacherAssignmentManager() {
       instructions: form.instructions,
       subject: form.subject,
       materialId: form.materialId || null,
+      ...(form.exercise
+        ? {
+            exercise: exerciseCardSchema.parse(form.exercise),
+            targetRounds: rounds,
+          }
+        : {}),
       classIds: form.classIds,
       memberIds: form.memberIds,
       dueDate: form.dueDate,
@@ -403,6 +430,11 @@ export function TeacherAssignmentManager() {
       instructions: assignment.instructions,
       subject: assignment.subject,
       materialId: assignment.materialId ?? "",
+      exercise: assignment.exercise,
+      targetRounds:
+        assignment.targetRounds === undefined
+          ? ""
+          : String(assignment.targetRounds),
       classIds: assignment.classIds,
       memberIds: assignment.memberIds ?? [],
       dueDate: assignment.dueDate,
@@ -494,7 +526,7 @@ export function TeacherAssignmentManager() {
             Arbeitsaufträge planen
           </h2>
           <p className="ui-small ui-muted">
-            Erstelle einen Auftrag, verknüpfe optional Material und teile ihn
+            Erstelle einen Auftrag, verknüpfe optional eine Übung und teile ihn
             einer oder mehreren Klassen zu.
           </p>
         </div>
@@ -579,26 +611,61 @@ export function TeacherAssignmentManager() {
               />
             </label>
           </div>
-          <label className="ui-labeled">
-            Material
-            <select
-              className="ui-input"
-              value={form.materialId}
-              onChange={(event) =>
-                setForm((current) => ({
-                  ...current,
-                  materialId: event.target.value,
-                }))
-              }
-            >
-              <option value="">Ohne Materialverknüpfung</option>
-              {materials.map((material) => (
-                <option key={material.id} value={material.id}>
-                  {material.title}
-                </option>
-              ))}
-            </select>
-          </label>
+          <fieldset className="ui-stack" aria-labelledby="assignment-exercise">
+            <legend id="assignment-exercise" className="ui-h-section">
+              Übung (optional)
+            </legend>
+            {form.exercise ? (
+              <div className="ui-row ui-wrap">
+                <p className="ui-small">
+                  Gewählte Übung:{" "}
+                  <strong>{exerciseCardTitle(form.exercise)}</strong>
+                </p>
+                <Button
+                  variant="soft"
+                  onClick={() =>
+                    setForm((current) => ({
+                      ...current,
+                      exercise: undefined,
+                      targetRounds: "",
+                    }))
+                  }
+                >
+                  Übung entfernen
+                </Button>
+              </div>
+            ) : (
+              <p className="ui-small ui-muted">Noch keine Übung gewählt.</p>
+            )}
+            <ExercisePicker
+              labels={ASSIGNMENT_PICKER_LABELS}
+              onAdd={(exercise) => {
+                setMessage("");
+                setForm((current) => ({ ...current, exercise }));
+              }}
+            />
+            <label className="ui-labeled">
+              Runden
+              <select
+                className="ui-input"
+                value={form.targetRounds}
+                onChange={(event) => {
+                  setMessage("");
+                  setForm((current) => ({
+                    ...current,
+                    targetRounds: event.target.value,
+                  }));
+                }}
+              >
+                <option value="">Runden wählen</option>
+                {ROUND_OPTIONS.map((count) => (
+                  <option key={count} value={count}>
+                    {count}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </fieldset>
           <fieldset className="ui-checks">
             <legend>Zuteilung an Klassen</legend>
             {classes.length === 0 ? (
@@ -717,6 +784,13 @@ export function TeacherAssignmentManager() {
                     </Pill>
                     <h4 className="ui-h-section">{assignment.title}</h4>
                     <p className="ui-small">{assignment.instructions}</p>
+                    {assignment.exercise && assignment.targetRounds ? (
+                      <p className="ui-small">
+                        Übung: {exerciseCardTitle(assignment.exercise)} ·{" "}
+                        {assignment.targetRounds}{" "}
+                        {assignment.targetRounds === 1 ? "Runde" : "Runden"}
+                      </p>
+                    ) : null}
                     <p className="ui-tiny ui-muted">
                       {classNames(assignment.classIds)}
                       {assignment.dueDate

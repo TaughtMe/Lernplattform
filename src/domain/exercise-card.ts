@@ -1,3 +1,4 @@
+import * as z from "zod";
 import { getLearningWordCollection } from "./german-learning-content";
 import { LEARNING_WORD_STAGES, type LearningWordStage } from "./learning-word";
 import {
@@ -155,3 +156,39 @@ export function parseMathCardParams(
   }
   return { operations, max: max as MathCardRange };
 }
+
+/**
+ * Gespeicherte Form einer Übung (Aufträge, L25-5). Nur Kennungen
+ * mitgelieferter Übungen, wie auf der Karte (Entscheidung 63).
+ */
+export const exerciseCardSchema = z.union([
+  z
+    .object({
+      kind: z.literal("wortbox"),
+      collectionId: z.string().trim().min(1).max(100),
+      stage: z.union(
+        LEARNING_WORD_STAGES.map((stage) => z.literal(stage)) as [
+          z.ZodLiteral<1>,
+          z.ZodLiteral<2>,
+          z.ZodLiteral<3>,
+          z.ZodLiteral<4>,
+          z.ZodLiteral<5>,
+          z.ZodLiteral<6>,
+        ],
+      ),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal("kopfrechnen"),
+      operations: z.array(z.enum(MATH_CARD_OPERATIONS)).min(1).max(4),
+      max: z.union([z.literal(20), z.literal(100), z.literal(1000)]),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal("kopfrechnen"),
+      mathKinds: z.array(z.enum(MATH_KINDS)).min(1).max(MATH_KINDS.length),
+    })
+    .strict(),
+]);

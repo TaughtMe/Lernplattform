@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { exerciseCardSchema } from "./exercise-card";
 import { classMemberSchema, teacherClassSchema } from "./class-enrollment";
 import { classModuleSchema } from "./class-workspace";
 import { teacherContentPackageSchema } from "./teacher-content-library";
@@ -47,6 +48,20 @@ export const teacherAssignmentSubjectSchema = z.enum([
   "custom",
 ]);
 
+/** Übung und Ziel gehören zusammen: beide oder keines (L25-5). */
+function exercisePairing(
+  value: { exercise?: unknown; targetRounds?: number | undefined },
+  context: z.RefinementCtx,
+) {
+  if ((value.exercise === undefined) !== (value.targetRounds === undefined)) {
+    context.addIssue({
+      code: "custom",
+      message: "Übung und Anzahl der Runden gehören zusammen.",
+      path: ["targetRounds"],
+    });
+  }
+}
+
 export const teacherAssignmentSchema = z
   .object({
     id: z.string().uuid(),
@@ -57,12 +72,17 @@ export const teacherAssignmentSchema = z
     classIds: z.array(z.string().uuid()).min(1),
     memberIds: z.array(z.string().uuid()).default([]),
     dueDate: z.union([z.literal(""), z.iso.date()]),
+    /** Übung des Auftrags (L25-5): nur Kennungen mitgelieferter Übungen (E 63). */
+    exercise: exerciseCardSchema.optional(),
+    /** Ziel in Runden; nur zusammen mit `exercise` (Entscheidung 62). */
+    targetRounds: z.number().int().min(1).max(10).optional(),
     status: z.enum(["draft", "assigned"]),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
   })
   .strict()
   .superRefine((assignment, context) => {
+    exercisePairing(assignment, context);
     if (new Set(assignment.classIds).size !== assignment.classIds.length) {
       context.addIssue({
         code: "custom",
@@ -83,9 +103,12 @@ export const teacherAssignmentQrSchema = z
     classIds: z.array(z.string().uuid()).min(1),
     memberIds: z.array(z.string().uuid()).default([]),
     dueDate: z.union([z.literal(""), z.iso.date()]),
+    exercise: exerciseCardSchema.optional(),
+    targetRounds: z.number().int().min(1).max(10).optional(),
     issuedAt: z.iso.datetime(),
   })
-  .strict();
+  .strict()
+  .superRefine(exercisePairing);
 
 export type TeacherProfile = z.infer<typeof teacherProfileSchema>;
 export type TeacherAssignment = z.infer<typeof teacherAssignmentSchema>;
@@ -163,6 +186,9 @@ export function createTeacherAssignmentCode(assignment: TeacherAssignment) {
     classIds: assignment.classIds,
     memberIds: assignment.memberIds,
     dueDate: assignment.dueDate,
+    ...(assignment.exercise && assignment.targetRounds
+      ? { exercise: assignment.exercise, targetRounds: assignment.targetRounds }
+      : {}),
     issuedAt: assignment.updatedAt,
   });
   return `lernraum:assignment:${JSON.stringify(payload)}`;
