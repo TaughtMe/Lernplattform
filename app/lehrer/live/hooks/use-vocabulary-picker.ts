@@ -25,6 +25,14 @@ import {
   suggestQuizTitle,
 } from "../../../../src/domain/vocabulary-catalog";
 import { createTeacherContentLibraryRepository } from "../../../../src/storage/teacher-class-settings";
+import { deliveredCorePackages } from "../../../../src/domain/core-content";
+import {
+  coreVocabularyCatalog,
+  isCoreCatalogId,
+} from "../../../../src/domain/core-vocabulary";
+
+// Geprüfte mitgelieferte Themen (R23-19); sie hängen an keiner Klasse.
+const CORE_CATALOG = coreVocabularyCatalog(deliveredCorePackages());
 
 type Args = {
   activeClass: string;
@@ -80,7 +88,10 @@ export function useVocabularyPicker(args: Args) {
   }, [reload]);
 
   // Vollständiger Katalog: darauf beziehen sich Auswahl und Übernahme.
-  const fullCatalog = useMemo(() => buildVocabularyCatalog(library), [library]);
+  const fullCatalog = useMemo(
+    () => [...buildVocabularyCatalog(library), ...CORE_CATALOG],
+    [library],
+  );
   const hasPackages = fullCatalog.length > 0;
 
   const classCatalog = useMemo(() => {
@@ -93,7 +104,9 @@ export function useVocabularyPicker(args: Args) {
         ids,
       ).map(({ id }) => id),
     );
-    return fullCatalog.filter(({ id }) => inClass.has(id));
+    return fullCatalog.filter(
+      ({ id }) => inClass.has(id) || isCoreCatalogId(id),
+    );
   }, [allClasses, args.activeClass, args.liveClasses, fullCatalog, library]);
 
   const heftIsEmpty = !args.vocabularyPairs.some(hasContent);

@@ -6,6 +6,8 @@ import {
   checkCoreAnswer,
   coreLearningBoxSource,
   corePackageToBundle,
+  coreVocabularyCatalog,
+  isCoreCatalogId,
   isWordPairsPackage,
 } from "./core-vocabulary";
 
@@ -78,5 +80,48 @@ describe("Mitgelieferte Vokabelthemen (R23-4)", () => {
         corePackageToBundle(core, "2026-12-03T08:00:00.000Z").vocabulary,
       ).toHaveLength(core.entries.length);
     }
+  });
+});
+
+describe("Grundwortschatz im Live-Raum (R23-19)", () => {
+  it("zeigt ein Thema als Katalogpaket mit Englisch links und Deutsch rechts", () => {
+    const [entry] = coreVocabularyCatalog([pkg]);
+    expect(entry).toMatchObject({
+      id: "core:en-grundlagen-test",
+      title: "Grundwortschatz · Test",
+      promptLocale: "en-GB",
+      answerLocale: "de-DE",
+      count: 2,
+      updatedAt: "2026-12-03T00:00:00.000Z",
+    });
+    expect(entry!.groups).toHaveLength(1);
+    expect(entry!.groups[0]!.pairs[0]).toEqual({
+      key: "core:en-grundlagen-test:0",
+      pair: {
+        id: "core:en-grundlagen-test:rubber",
+        left: { primary: "rubber", alternatives: ["eraser"] },
+        right: { primary: "der Radiergummi", alternatives: [] },
+      },
+    });
+    expect(isCoreCatalogId(entry!.id)).toBe(true);
+    expect(isCoreCatalogId("paket-1")).toBe(false);
+  });
+
+  it("lässt Kernwörter-Pakete weg", () => {
+    const coreWords = contentPackageSchema.parse({
+      format: 1,
+      id: "de-ck-tz",
+      revision: 1,
+      title: "ck und tz",
+      kind: "core-words",
+      subskill: "ck und tz",
+      stage: "B",
+      source: "core",
+      license: "CC BY-SA 4.0",
+      review: null,
+      locale: "de-DE",
+      entries: [{ id: "glueck", word: "Glück" }],
+    });
+    expect(coreVocabularyCatalog([coreWords])).toEqual([]);
   });
 });
