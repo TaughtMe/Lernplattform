@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-schule",
+  "revision": 1,
+  "title": "Schule",
+  "kind": "word-pairs",
+  "subskill": "Schule",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "school",
+      "prompt": "die Schule",
+      "answer": "school",
+      "partOfSpeech": "noun",
+      "sentence": "I go to school by bus.",
+      "gap": "school"
+    },
+    {
+      "id": "teacher",
+      "prompt": "der Lehrer, die Lehrerin",
+      "answer": "teacher",
+      "partOfSpeech": "noun",
+      "sentence": "Our teacher is very nice.",
+      "gap": "teacher"
+    },
+    {
+      "id": "pupil",
+      "prompt": "der Schüler, die Schülerin",
+      "answer": "pupil",
+      "answerAlternatives": ["student"],
+      "partOfSpeech": "noun",
+      "sentence": "Every pupil has a book.",
+      "gap": "pupil"
+    },
+    {
+      "id": "classroom",
+      "prompt": "das Klassenzimmer",
+      "answer": "classroom",
+      "partOfSpeech": "noun",
+      "sentence": "Our classroom is on the first floor.",
+      "gap": "classroom"
+    },
+    {
+      "id": "book",
+      "prompt": "das Buch",
+      "answer": "book",
+      "partOfSpeech": "noun",
+      "sentence": "Open your book, please.",
+      "gap": "book"
+    },
+    {
+      "id": "pencil",
+      "prompt": "der Bleistift",
+      "answer": "pencil",
+      "partOfSpeech": "noun",
+      "sentence": "I write with a pencil.",
+      "gap": "pencil"
+    },
+    {
+      "id": "pen",
+      "prompt": "der Kugelschreiber",
+      "answer": "pen",
+      "partOfSpeech": "noun",
+      "sentence": "Can I borrow your pen?",
+      "gap": "pen"
+    },
+    {
+      "id": "rubber",
+      "prompt": "der Radiergummi",
+      "answer": "rubber",
+      "answerAlternatives": ["eraser"],
+      "partOfSpeech": "noun",
+      "sentence": "I need a rubber.",
+      "gap": "rubber"
+    },
+    {
+      "id": "ruler",
+      "prompt": "das Lineal",
+      "answer": "ruler",
+      "partOfSpeech": "noun",
+      "sentence": "Draw a line with your ruler.",
+      "gap": "ruler"
+    },
+    {
+      "id": "bag",
+      "prompt": "die Tasche",
+      "answer": "bag",
+      "partOfSpeech": "noun",
+      "sentence": "My bag is very heavy.",
+      "gap": "bag"
+    },
+    {
+      "id": "desk",
+      "prompt": "das Pult",
+      "answer": "desk",
+      "partOfSpeech": "noun",
+      "sentence": "My pencil case is on the desk.",
+      "gap": "desk"
+    },
+    {
+      "id": "chair",
+      "prompt": "der Stuhl",
+      "answer": "chair",
+      "partOfSpeech": "noun",
+      "sentence": "Sit on your chair, please.",
+      "gap": "chair"
+    },
+    {
+      "id": "board",
+      "prompt": "die Tafel",
+      "answer": "board",
+      "partOfSpeech": "noun",
+      "sentence": "Look at the board.",
+      "gap": "board"
+    },
+    {
+      "id": "homework",
+      "prompt": "die Hausaufgaben",
+      "answer": "homework",
+      "partOfSpeech": "noun",
+      "sentence": "I do my homework after lunch.",
+      "gap": "homework"
+    },
+    {
+      "id": "lesson",
+      "prompt": "die Unterrichtsstunde",
+      "answer": "lesson",
+      "partOfSpeech": "noun",
+      "sentence": "The first lesson is maths.",
+      "gap": "lesson"
+    },
+    {
+      "id": "break",
+      "prompt": "die Pause",
+      "answer": "break",
+      "partOfSpeech": "noun",
+      "sentence": "We play football in the break.",
+      "gap": "break"
+    },
+    {
+      "id": "maths",
+      "prompt": "Mathe",
+      "answer": "maths",
+      "answerAlternatives": ["math"],
+      "partOfSpeech": "noun",
+      "sentence": "I like maths.",
+      "gap": "maths"
+    },
+    {
+      "id": "english",
+      "prompt": "Englisch",
+      "answer": "English",
+      "partOfSpeech": "noun",
+      "sentence": "We have English on Tuesday.",
+      "gap": "English"
+    },
+    {
+      "id": "read",
+      "prompt": "lesen",
+      "answer": "read",
+      "partOfSpeech": "verb",
+      "forms": ["read", "read", "read"],
+      "sentence": "Please read the text.",
+      "gap": "read"
+    },
+    {
+      "id": "write",
+      "prompt": "schreiben",
+      "answer": "write",
+      "partOfSpeech": "verb",
+      "forms": ["write", "wrote", "written"],
+      "sentence": "Please write your name on the paper.",
+      "gap": "write"
+    },
+    {
+      "id": "listen",
+      "prompt": "zuhören",
+      "answer": "listen",
+      "partOfSpeech": "verb",
+      "sentence": "Please listen to the teacher.",
+      "gap": "listen"
+    },
+    {
+      "id": "answer",
+      "prompt": "die Antwort",
+      "answer": "answer",
+      "partOfSpeech": "noun",
+      "sentence": "What is the answer?",
+      "gap": "answer"
+    },
+    {
+      "id": "question",
+      "prompt": "die Frage",
+      "answer": "question",
+      "partOfSpeech": "noun",
+      "sentence": "Can I ask a question?",
+      "gap": "question"
+    },
+    {
+      "id": "word",
+      "prompt": "das Wort",
+      "answer": "word",
+      "partOfSpeech": "noun",
+      "sentence": "What does this word mean?",
+      "gap": "word"
+    },
+    {
+      "id": "page",
+      "prompt": "die Seite",
+      "answer": "page",
+      "partOfSpeech": "noun",
+      "sentence": "Open your books at page ten.",
+      "gap": "page"
+    }
+  ]
+}

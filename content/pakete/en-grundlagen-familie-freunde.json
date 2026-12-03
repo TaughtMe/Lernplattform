@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-familie-freunde",
+  "revision": 1,
+  "title": "Familie und Freunde",
+  "kind": "word-pairs",
+  "subskill": "Familie und Freunde",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "family",
+      "prompt": "die Familie",
+      "answer": "family",
+      "partOfSpeech": "noun",
+      "sentence": "My family is big.",
+      "gap": "family"
+    },
+    {
+      "id": "mother",
+      "prompt": "die Mutter",
+      "answer": "mother",
+      "partOfSpeech": "noun",
+      "sentence": "My mother is a nurse.",
+      "gap": "mother"
+    },
+    {
+      "id": "father",
+      "prompt": "der Vater",
+      "answer": "father",
+      "partOfSpeech": "noun",
+      "sentence": "My father works in a shop.",
+      "gap": "father"
+    },
+    {
+      "id": "mum",
+      "prompt": "die Mama",
+      "answer": "mum",
+      "answerAlternatives": ["mom"],
+      "partOfSpeech": "noun",
+      "sentence": "My mum is at home.",
+      "gap": "mum"
+    },
+    {
+      "id": "dad",
+      "prompt": "der Papa",
+      "answer": "dad",
+      "partOfSpeech": "noun",
+      "sentence": "My dad likes football.",
+      "gap": "dad"
+    },
+    {
+      "id": "parents",
+      "prompt": "die Eltern",
+      "answer": "parents",
+      "partOfSpeech": "noun",
+      "sentence": "My parents are at work.",
+      "gap": "parents"
+    },
+    {
+      "id": "sister",
+      "prompt": "die Schwester",
+      "answer": "sister",
+      "partOfSpeech": "noun",
+      "sentence": "My sister is ten.",
+      "gap": "sister"
+    },
+    {
+      "id": "brother",
+      "prompt": "der Bruder",
+      "answer": "brother",
+      "partOfSpeech": "noun",
+      "sentence": "I have one brother.",
+      "gap": "brother"
+    },
+    {
+      "id": "grandma",
+      "prompt": "die Oma",
+      "answer": "grandma",
+      "answerAlternatives": ["granny"],
+      "partOfSpeech": "noun",
+      "sentence": "My grandma lives in Berlin.",
+      "gap": "grandma"
+    },
+    {
+      "id": "grandpa",
+      "prompt": "der Opa",
+      "answer": "grandpa",
+      "answerAlternatives": ["grandad"],
+      "partOfSpeech": "noun",
+      "sentence": "My grandpa tells funny stories.",
+      "gap": "grandpa"
+    },
+    {
+      "id": "aunt",
+      "prompt": "die Tante",
+      "answer": "aunt",
+      "partOfSpeech": "noun",
+      "sentence": "My aunt has a big dog.",
+      "gap": "aunt"
+    },
+    {
+      "id": "uncle",
+      "prompt": "der Onkel",
+      "answer": "uncle",
+      "partOfSpeech": "noun",
+      "sentence": "My uncle lives in London.",
+      "gap": "uncle"
+    },
+    {
+      "id": "cousin",
+      "prompt": "der Cousin, die Cousine",
+      "answer": "cousin",
+      "partOfSpeech": "noun",
+      "sentence": "My cousin is ten years old.",
+      "gap": "cousin"
+    },
+    {
+      "id": "baby",
+      "prompt": "das Baby",
+      "answer": "baby",
+      "partOfSpeech": "noun",
+      "sentence": "The baby is sleeping.",
+      "gap": "baby"
+    },
+    {
+      "id": "friend",
+      "prompt": "der Freund, die Freundin",
+      "answer": "friend",
+      "partOfSpeech": "noun",
+      "sentence": "Tom is my friend.",
+      "gap": "friend"
+    },
+    {
+      "id": "boy",
+      "prompt": "der Junge",
+      "answer": "boy",
+      "partOfSpeech": "noun",
+      "sentence": "The boy has a red bike.",
+      "gap": "boy"
+    },
+    {
+      "id": "girl",
+      "prompt": "das Mädchen",
+      "answer": "girl",
+      "partOfSpeech": "noun",
+      "sentence": "The girl is reading a book.",
+      "gap": "girl"
+    },
+    {
+      "id": "name",
+      "prompt": "der Name",
+      "answer": "name",
+      "partOfSpeech": "noun",
+      "sentence": "My name is Lea.",
+      "gap": "name"
+    },
+    {
+      "id": "old",
+      "prompt": "alt",
+      "answer": "old",
+      "partOfSpeech": "adjective",
+      "sentence": "How old are you?",
+      "gap": "old"
+    },
+    {
+      "id": "young",
+      "prompt": "jung",
+      "answer": "young",
+      "partOfSpeech": "adjective",
+      "sentence": "My cat is very young.",
+      "gap": "young"
+    },
+    {
+      "id": "birthday",
+      "prompt": "der Geburtstag",
+      "answer": "birthday",
+      "partOfSpeech": "noun",
+      "sentence": "Happy birthday!",
+      "gap": "birthday"
+    },
+    {
+      "id": "party",
+      "prompt": "die Party",
+      "answer": "party",
+      "partOfSpeech": "noun",
+      "sentence": "Come to my party on Saturday.",
+      "gap": "party"
+    },
+    {
+      "id": "live",
+      "prompt": "wohnen",
+      "answer": "live",
+      "partOfSpeech": "verb",
+      "sentence": "I live in Munich.",
+      "gap": "live"
+    },
+    {
+      "id": "love",
+      "prompt": "lieben",
+      "answer": "love",
+      "partOfSpeech": "verb",
+      "sentence": "I love my family.",
+      "gap": "love"
+    },
+    {
+      "id": "like",
+      "prompt": "mögen",
+      "answer": "like",
+      "partOfSpeech": "verb",
+      "sentence": "I like my teacher.",
+      "gap": "like"
+    }
+  ]
+}

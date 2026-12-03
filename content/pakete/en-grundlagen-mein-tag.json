@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-mein-tag",
+  "revision": 1,
+  "title": "Mein Tag",
+  "kind": "word-pairs",
+  "subskill": "Mein Tag",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "get-up",
+      "prompt": "aufstehen",
+      "answer": "get up",
+      "partOfSpeech": "phrase",
+      "sentence": "I get up at seven o'clock.",
+      "gap": "get up"
+    },
+    {
+      "id": "wash",
+      "prompt": "(sich) waschen",
+      "answer": "wash",
+      "partOfSpeech": "verb",
+      "sentence": "I wash my face.",
+      "gap": "wash"
+    },
+    {
+      "id": "brush",
+      "prompt": "(Zähne) putzen",
+      "answer": "brush",
+      "partOfSpeech": "verb",
+      "sentence": "I brush my teeth.",
+      "gap": "brush"
+    },
+    {
+      "id": "get-dressed",
+      "prompt": "sich anziehen",
+      "answer": "get dressed",
+      "partOfSpeech": "phrase",
+      "sentence": "I get dressed after breakfast.",
+      "gap": "get dressed"
+    },
+    {
+      "id": "go",
+      "prompt": "gehen",
+      "answer": "go",
+      "partOfSpeech": "verb",
+      "forms": ["go", "went", "gone"],
+      "sentence": "I go to school at half past seven.",
+      "gap": "go"
+    },
+    {
+      "id": "come",
+      "prompt": "kommen",
+      "answer": "come",
+      "partOfSpeech": "verb",
+      "forms": ["come", "came", "come"],
+      "sentence": "Can you come to my party?",
+      "gap": "come"
+    },
+    {
+      "id": "walk",
+      "prompt": "zu Fuß gehen",
+      "answer": "walk",
+      "partOfSpeech": "verb",
+      "sentence": "I walk to school.",
+      "gap": "walk"
+    },
+    {
+      "id": "bus",
+      "prompt": "der Bus",
+      "answer": "bus",
+      "partOfSpeech": "noun",
+      "sentence": "I take the bus to school.",
+      "gap": "bus"
+    },
+    {
+      "id": "home",
+      "prompt": "nach Hause",
+      "answer": "home",
+      "partOfSpeech": "adverb",
+      "sentence": "I go home after school.",
+      "gap": "home"
+    },
+    {
+      "id": "start",
+      "prompt": "anfangen",
+      "answer": "start",
+      "answerAlternatives": ["begin"],
+      "partOfSpeech": "verb",
+      "sentence": "Let's start!",
+      "gap": "start"
+    },
+    {
+      "id": "finish",
+      "prompt": "beenden",
+      "answer": "finish",
+      "partOfSpeech": "verb",
+      "sentence": "I finish my homework at four.",
+      "gap": "finish"
+    },
+    {
+      "id": "work",
+      "prompt": "arbeiten",
+      "answer": "work",
+      "partOfSpeech": "verb",
+      "sentence": "My parents work in a hospital.",
+      "gap": "work"
+    },
+    {
+      "id": "play",
+      "prompt": "spielen",
+      "answer": "play",
+      "partOfSpeech": "verb",
+      "sentence": "We play in the garden.",
+      "gap": "play"
+    },
+    {
+      "id": "sleep",
+      "prompt": "schlafen",
+      "answer": "sleep",
+      "partOfSpeech": "verb",
+      "forms": ["sleep", "slept", "slept"],
+      "sentence": "I sleep for nine hours.",
+      "gap": "sleep"
+    },
+    {
+      "id": "bed",
+      "prompt": "das Bett",
+      "answer": "bed",
+      "partOfSpeech": "noun",
+      "sentence": "I go to bed at nine o'clock.",
+      "gap": "bed"
+    },
+    {
+      "id": "early",
+      "prompt": "früh",
+      "answer": "early",
+      "partOfSpeech": "adverb",
+      "sentence": "I get up early.",
+      "gap": "early"
+    },
+    {
+      "id": "late",
+      "prompt": "spät",
+      "answer": "late",
+      "partOfSpeech": "adjective",
+      "sentence": "Sorry, I am late.",
+      "gap": "late"
+    },
+    {
+      "id": "always",
+      "prompt": "immer",
+      "answer": "always",
+      "partOfSpeech": "adverb",
+      "sentence": "I always walk to school.",
+      "gap": "always"
+    },
+    {
+      "id": "often",
+      "prompt": "oft",
+      "answer": "often",
+      "partOfSpeech": "adverb",
+      "sentence": "I often play with my friends.",
+      "gap": "often"
+    },
+    {
+      "id": "sometimes",
+      "prompt": "manchmal",
+      "answer": "sometimes",
+      "partOfSpeech": "adverb",
+      "sentence": "I sometimes read in bed.",
+      "gap": "sometimes"
+    },
+    {
+      "id": "never",
+      "prompt": "nie",
+      "answer": "never",
+      "partOfSpeech": "adverb",
+      "sentence": "I never eat fish.",
+      "gap": "never"
+    },
+    {
+      "id": "after",
+      "prompt": "nach (zeitlich)",
+      "answer": "after",
+      "partOfSpeech": "other",
+      "sentence": "I play after school.",
+      "gap": "after"
+    },
+    {
+      "id": "before",
+      "prompt": "vor (zeitlich)",
+      "answer": "before",
+      "partOfSpeech": "other",
+      "sentence": "I wash my hands before lunch.",
+      "gap": "before"
+    },
+    {
+      "id": "then",
+      "prompt": "dann",
+      "answer": "then",
+      "partOfSpeech": "adverb",
+      "sentence": "First I eat, then I go to school.",
+      "gap": "then"
+    },
+    {
+      "id": "every",
+      "prompt": "jeder, jede, jedes",
+      "answer": "every",
+      "partOfSpeech": "other",
+      "sentence": "I read every day.",
+      "gap": "every"
+    }
+  ]
+}
