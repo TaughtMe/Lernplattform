@@ -64,7 +64,7 @@ export const RELEASE_AREAS = {
   },
   lernbox: {
     label: "LernBox",
-    routes: ["/lernbox", "/frei/vocabulary"],
+    routes: ["/lernbox", "/frei/vocabulary", "/frei/englisch"],
     stage: "frei",
   },
   wortspeicher: {
