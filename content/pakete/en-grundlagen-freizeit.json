@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-freizeit",
+  "revision": 1,
+  "title": "Freizeit",
+  "kind": "word-pairs",
+  "subskill": "Freizeit",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "football",
+      "prompt": "der Fußball",
+      "answer": "football",
+      "partOfSpeech": "noun",
+      "sentence": "We play football in the park.",
+      "gap": "football"
+    },
+    {
+      "id": "tennis",
+      "prompt": "das Tennis",
+      "answer": "tennis",
+      "partOfSpeech": "noun",
+      "sentence": "My sister plays tennis.",
+      "gap": "tennis"
+    },
+    {
+      "id": "swim",
+      "prompt": "schwimmen",
+      "answer": "swim",
+      "partOfSpeech": "verb",
+      "forms": ["swim", "swam", "swum"],
+      "sentence": "I can swim.",
+      "gap": "swim"
+    },
+    {
+      "id": "ride",
+      "prompt": "(Rad) fahren, reiten",
+      "answer": "ride",
+      "partOfSpeech": "verb",
+      "forms": ["ride", "rode", "ridden"],
+      "sentence": "I ride my bike to the park.",
+      "gap": "ride"
+    },
+    {
+      "id": "bike",
+      "prompt": "das Fahrrad",
+      "answer": "bike",
+      "answerAlternatives": ["bicycle"],
+      "partOfSpeech": "noun",
+      "sentence": "My bike is blue.",
+      "gap": "bike"
+    },
+    {
+      "id": "game",
+      "prompt": "das Spiel",
+      "answer": "game",
+      "partOfSpeech": "noun",
+      "sentence": "This game is fun.",
+      "gap": "game"
+    },
+    {
+      "id": "music",
+      "prompt": "die Musik",
+      "answer": "music",
+      "partOfSpeech": "noun",
+      "sentence": "I listen to music.",
+      "gap": "music"
+    },
+    {
+      "id": "sing",
+      "prompt": "singen",
+      "answer": "sing",
+      "partOfSpeech": "verb",
+      "forms": ["sing", "sang", "sung"],
+      "sentence": "We sing a song.",
+      "gap": "sing"
+    },
+    {
+      "id": "song",
+      "prompt": "das Lied",
+      "answer": "song",
+      "partOfSpeech": "noun",
+      "sentence": "This is my favourite song.",
+      "gap": "song"
+    },
+    {
+      "id": "dance",
+      "prompt": "tanzen",
+      "answer": "dance",
+      "partOfSpeech": "verb",
+      "sentence": "Can you dance?",
+      "gap": "dance"
+    },
+    {
+      "id": "draw",
+      "prompt": "zeichnen",
+      "answer": "draw",
+      "partOfSpeech": "verb",
+      "forms": ["draw", "drew", "drawn"],
+      "sentence": "I like to draw animals.",
+      "gap": "draw"
+    },
+    {
+      "id": "paint",
+      "prompt": "malen",
+      "answer": "paint",
+      "partOfSpeech": "verb",
+      "sentence": "We paint a picture.",
+      "gap": "paint"
+    },
+    {
+      "id": "picture",
+      "prompt": "das Bild",
+      "answer": "picture",
+      "partOfSpeech": "noun",
+      "sentence": "Look at this picture.",
+      "gap": "picture"
+    },
+    {
+      "id": "film",
+      "prompt": "der Film",
+      "answer": "film",
+      "answerAlternatives": ["movie"],
+      "partOfSpeech": "noun",
+      "sentence": "Let's watch a film.",
+      "gap": "film"
+    },
+    {
+      "id": "watch",
+      "prompt": "anschauen",
+      "answer": "watch",
+      "partOfSpeech": "verb",
+      "sentence": "I watch TV in the evening.",
+      "gap": "watch"
+    },
+    {
+      "id": "tv",
+      "prompt": "der Fernseher",
+      "answer": "TV",
+      "answerAlternatives": ["television"],
+      "partOfSpeech": "noun",
+      "sentence": "The TV is in the living room.",
+      "gap": "TV"
+    },
+    {
+      "id": "computer",
+      "prompt": "der Computer",
+      "answer": "computer",
+      "partOfSpeech": "noun",
+      "sentence": "I play games on the computer.",
+      "gap": "computer"
+    },
+    {
+      "id": "phone",
+      "prompt": "das Handy",
+      "answer": "phone",
+      "answerAlternatives": ["mobile phone", "mobile"],
+      "partOfSpeech": "noun",
+      "sentence": "My phone is in my bag.",
+      "gap": "phone"
+    },
+    {
+      "id": "park",
+      "prompt": "der Park",
+      "answer": "park",
+      "partOfSpeech": "noun",
+      "sentence": "We meet in the park.",
+      "gap": "park"
+    },
+    {
+      "id": "holiday",
+      "prompt": "die Ferien, der Urlaub",
+      "answer": "holiday",
+      "answerAlternatives": ["holidays", "vacation"],
+      "partOfSpeech": "noun",
+      "sentence": "Our holiday starts tomorrow.",
+      "gap": "holiday"
+    },
+    {
+      "id": "beach",
+      "prompt": "der Strand",
+      "answer": "beach",
+      "partOfSpeech": "noun",
+      "sentence": "We play on the beach.",
+      "gap": "beach"
+    },
+    {
+      "id": "fun",
+      "prompt": "der Spaß",
+      "answer": "fun",
+      "partOfSpeech": "noun",
+      "sentence": "Have fun!",
+      "gap": "fun"
+    },
+    {
+      "id": "favourite",
+      "prompt": "Lieblings-",
+      "answer": "favourite",
+      "answerAlternatives": ["favorite"],
+      "partOfSpeech": "adjective",
+      "sentence": "Blue is my favourite colour.",
+      "gap": "favourite"
+    },
+    {
+      "id": "hobby",
+      "prompt": "das Hobby",
+      "answer": "hobby",
+      "partOfSpeech": "noun",
+      "sentence": "My hobby is reading.",
+      "gap": "hobby"
+    },
+    {
+      "id": "team",
+      "prompt": "die Mannschaft",
+      "answer": "team",
+      "partOfSpeech": "noun",
+      "sentence": "Our team wins the game.",
+      "gap": "team"
+    }
+  ]
+}

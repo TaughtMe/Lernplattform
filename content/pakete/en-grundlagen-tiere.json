@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-tiere",
+  "revision": 1,
+  "title": "Tiere",
+  "kind": "word-pairs",
+  "subskill": "Tiere",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "animal",
+      "prompt": "das Tier",
+      "answer": "animal",
+      "partOfSpeech": "noun",
+      "sentence": "What is your favourite animal?",
+      "gap": "animal"
+    },
+    {
+      "id": "dog",
+      "prompt": "der Hund",
+      "answer": "dog",
+      "partOfSpeech": "noun",
+      "sentence": "My dog likes to play.",
+      "gap": "dog"
+    },
+    {
+      "id": "cat",
+      "prompt": "die Katze",
+      "answer": "cat",
+      "partOfSpeech": "noun",
+      "sentence": "The cat is sleeping on the sofa.",
+      "gap": "cat"
+    },
+    {
+      "id": "bird",
+      "prompt": "der Vogel",
+      "answer": "bird",
+      "partOfSpeech": "noun",
+      "sentence": "A bird is singing in the tree.",
+      "gap": "bird"
+    },
+    {
+      "id": "horse",
+      "prompt": "das Pferd",
+      "answer": "horse",
+      "partOfSpeech": "noun",
+      "sentence": "I can ride a horse.",
+      "gap": "horse"
+    },
+    {
+      "id": "rabbit",
+      "prompt": "das Kaninchen",
+      "answer": "rabbit",
+      "partOfSpeech": "noun",
+      "sentence": "My rabbit eats carrots.",
+      "gap": "rabbit"
+    },
+    {
+      "id": "mouse",
+      "prompt": "die Maus",
+      "answer": "mouse",
+      "partOfSpeech": "noun",
+      "forms": ["mouse", "mice"],
+      "sentence": "The mouse is very small.",
+      "gap": "mouse"
+    },
+    {
+      "id": "pet",
+      "prompt": "das Haustier",
+      "answer": "pet",
+      "partOfSpeech": "noun",
+      "sentence": "Do you have a pet?",
+      "gap": "pet"
+    },
+    {
+      "id": "cow",
+      "prompt": "die Kuh",
+      "answer": "cow",
+      "partOfSpeech": "noun",
+      "sentence": "The cow gives milk.",
+      "gap": "cow"
+    },
+    {
+      "id": "pig",
+      "prompt": "das Schwein",
+      "answer": "pig",
+      "partOfSpeech": "noun",
+      "sentence": "The pig is pink.",
+      "gap": "pig"
+    },
+    {
+      "id": "sheep",
+      "prompt": "das Schaf",
+      "answer": "sheep",
+      "partOfSpeech": "noun",
+      "forms": ["sheep", "sheep"],
+      "sentence": "The sheep is in the field.",
+      "gap": "sheep"
+    },
+    {
+      "id": "duck",
+      "prompt": "die Ente",
+      "answer": "duck",
+      "partOfSpeech": "noun",
+      "sentence": "The duck swims on the lake.",
+      "gap": "duck"
+    },
+    {
+      "id": "frog",
+      "prompt": "der Frosch",
+      "answer": "frog",
+      "partOfSpeech": "noun",
+      "sentence": "The frog is green.",
+      "gap": "frog"
+    },
+    {
+      "id": "lion",
+      "prompt": "der Löwe",
+      "answer": "lion",
+      "partOfSpeech": "noun",
+      "sentence": "The lion is very strong.",
+      "gap": "lion"
+    },
+    {
+      "id": "tiger",
+      "prompt": "der Tiger",
+      "answer": "tiger",
+      "partOfSpeech": "noun",
+      "sentence": "A tiger has stripes.",
+      "gap": "tiger"
+    },
+    {
+      "id": "elephant",
+      "prompt": "der Elefant",
+      "answer": "elephant",
+      "partOfSpeech": "noun",
+      "sentence": "The elephant has big ears.",
+      "gap": "elephant"
+    },
+    {
+      "id": "monkey",
+      "prompt": "der Affe",
+      "answer": "monkey",
+      "partOfSpeech": "noun",
+      "sentence": "The monkey climbs the tree.",
+      "gap": "monkey"
+    },
+    {
+      "id": "bear",
+      "prompt": "der Bär",
+      "answer": "bear",
+      "partOfSpeech": "noun",
+      "sentence": "The bear is brown.",
+      "gap": "bear"
+    },
+    {
+      "id": "snake",
+      "prompt": "die Schlange",
+      "answer": "snake",
+      "partOfSpeech": "noun",
+      "sentence": "The snake is long.",
+      "gap": "snake"
+    },
+    {
+      "id": "spider",
+      "prompt": "die Spinne",
+      "answer": "spider",
+      "partOfSpeech": "noun",
+      "sentence": "A spider has eight legs.",
+      "gap": "spider"
+    },
+    {
+      "id": "zoo",
+      "prompt": "der Zoo",
+      "answer": "zoo",
+      "partOfSpeech": "noun",
+      "sentence": "We go to the zoo on Sunday.",
+      "gap": "zoo"
+    },
+    {
+      "id": "farm",
+      "prompt": "der Bauernhof",
+      "answer": "farm",
+      "partOfSpeech": "noun",
+      "sentence": "My uncle lives on a farm.",
+      "gap": "farm"
+    },
+    {
+      "id": "big",
+      "prompt": "groß",
+      "answer": "big",
+      "partOfSpeech": "adjective",
+      "sentence": "This dog is very big.",
+      "gap": "big"
+    },
+    {
+      "id": "small",
+      "prompt": "klein",
+      "answer": "small",
+      "partOfSpeech": "adjective",
+      "sentence": "My hamster is small.",
+      "gap": "small"
+    },
+    {
+      "id": "fast",
+      "prompt": "schnell",
+      "answer": "fast",
+      "partOfSpeech": "adjective",
+      "sentence": "The horse is very fast.",
+      "gap": "fast"
+    }
+  ]
+}

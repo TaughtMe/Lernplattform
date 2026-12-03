@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-essen",
+  "revision": 1,
+  "title": "Essen und Trinken",
+  "kind": "word-pairs",
+  "subskill": "Essen und Trinken",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "breakfast",
+      "prompt": "das Frühstück",
+      "answer": "breakfast",
+      "partOfSpeech": "noun",
+      "sentence": "I have breakfast at seven o'clock.",
+      "gap": "breakfast"
+    },
+    {
+      "id": "lunch",
+      "prompt": "das Mittagessen",
+      "answer": "lunch",
+      "partOfSpeech": "noun",
+      "sentence": "We have lunch at school.",
+      "gap": "lunch"
+    },
+    {
+      "id": "dinner",
+      "prompt": "das Abendessen",
+      "answer": "dinner",
+      "partOfSpeech": "noun",
+      "sentence": "We have dinner at six.",
+      "gap": "dinner"
+    },
+    {
+      "id": "bread",
+      "prompt": "das Brot",
+      "answer": "bread",
+      "partOfSpeech": "noun",
+      "sentence": "I eat bread with cheese.",
+      "gap": "bread"
+    },
+    {
+      "id": "cheese",
+      "prompt": "der Käse",
+      "answer": "cheese",
+      "partOfSpeech": "noun",
+      "sentence": "Do you like cheese?",
+      "gap": "cheese"
+    },
+    {
+      "id": "butter",
+      "prompt": "die Butter",
+      "answer": "butter",
+      "partOfSpeech": "noun",
+      "sentence": "Can you pass the butter, please?",
+      "gap": "butter"
+    },
+    {
+      "id": "egg",
+      "prompt": "das Ei",
+      "answer": "egg",
+      "partOfSpeech": "noun",
+      "sentence": "I have an egg for breakfast.",
+      "gap": "egg"
+    },
+    {
+      "id": "milk",
+      "prompt": "die Milch",
+      "answer": "milk",
+      "partOfSpeech": "noun",
+      "sentence": "I drink milk every morning.",
+      "gap": "milk"
+    },
+    {
+      "id": "water",
+      "prompt": "das Wasser",
+      "answer": "water",
+      "partOfSpeech": "noun",
+      "sentence": "Can I have some water, please?",
+      "gap": "water"
+    },
+    {
+      "id": "juice",
+      "prompt": "der Saft",
+      "answer": "juice",
+      "partOfSpeech": "noun",
+      "sentence": "Orange juice is my favourite drink.",
+      "gap": "juice"
+    },
+    {
+      "id": "tea",
+      "prompt": "der Tee",
+      "answer": "tea",
+      "partOfSpeech": "noun",
+      "sentence": "My mum drinks tea.",
+      "gap": "tea"
+    },
+    {
+      "id": "apple",
+      "prompt": "der Apfel",
+      "answer": "apple",
+      "partOfSpeech": "noun",
+      "sentence": "An apple a day keeps the doctor away.",
+      "gap": "apple"
+    },
+    {
+      "id": "banana",
+      "prompt": "die Banane",
+      "answer": "banana",
+      "partOfSpeech": "noun",
+      "sentence": "I eat a banana after school.",
+      "gap": "banana"
+    },
+    {
+      "id": "orange",
+      "prompt": "die Orange",
+      "answer": "orange",
+      "partOfSpeech": "noun",
+      "sentence": "This orange is sweet.",
+      "gap": "orange"
+    },
+    {
+      "id": "potato",
+      "prompt": "die Kartoffel",
+      "answer": "potato",
+      "partOfSpeech": "noun",
+      "forms": ["potato", "potatoes"],
+      "sentence": "Put the potato in the pot.",
+      "gap": "potato"
+    },
+    {
+      "id": "chicken",
+      "prompt": "das Hähnchen",
+      "answer": "chicken",
+      "partOfSpeech": "noun",
+      "sentence": "We have chicken for dinner.",
+      "gap": "chicken"
+    },
+    {
+      "id": "fish",
+      "prompt": "der Fisch",
+      "answer": "fish",
+      "partOfSpeech": "noun",
+      "sentence": "I don't like fish.",
+      "gap": "fish"
+    },
+    {
+      "id": "rice",
+      "prompt": "der Reis",
+      "answer": "rice",
+      "partOfSpeech": "noun",
+      "sentence": "We eat rice with vegetables.",
+      "gap": "rice"
+    },
+    {
+      "id": "soup",
+      "prompt": "die Suppe",
+      "answer": "soup",
+      "partOfSpeech": "noun",
+      "sentence": "The soup is hot.",
+      "gap": "soup"
+    },
+    {
+      "id": "cake",
+      "prompt": "der Kuchen",
+      "answer": "cake",
+      "partOfSpeech": "noun",
+      "sentence": "Grandma makes a chocolate cake.",
+      "gap": "cake"
+    },
+    {
+      "id": "chocolate",
+      "prompt": "die Schokolade",
+      "answer": "chocolate",
+      "partOfSpeech": "noun",
+      "sentence": "I love chocolate.",
+      "gap": "chocolate"
+    },
+    {
+      "id": "ice-cream",
+      "prompt": "das Eis",
+      "answer": "ice cream",
+      "partOfSpeech": "noun",
+      "sentence": "I want an ice cream.",
+      "gap": "ice cream"
+    },
+    {
+      "id": "eat",
+      "prompt": "essen",
+      "answer": "eat",
+      "partOfSpeech": "verb",
+      "forms": ["eat", "ate", "eaten"],
+      "sentence": "We eat at twelve o'clock.",
+      "gap": "eat"
+    },
+    {
+      "id": "drink",
+      "prompt": "trinken",
+      "answer": "drink",
+      "partOfSpeech": "verb",
+      "forms": ["drink", "drank", "drunk"],
+      "sentence": "What do you want to drink?",
+      "gap": "drink"
+    },
+    {
+      "id": "hungry",
+      "prompt": "hungrig",
+      "answer": "hungry",
+      "partOfSpeech": "adjective",
+      "sentence": "I am hungry.",
+      "gap": "hungry"
+    }
+  ]
+}

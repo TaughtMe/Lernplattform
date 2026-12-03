@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-zuhause",
+  "revision": 1,
+  "title": "Zuhause",
+  "kind": "word-pairs",
+  "subskill": "Zuhause",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "house",
+      "prompt": "das Haus",
+      "answer": "house",
+      "partOfSpeech": "noun",
+      "sentence": "Our house has a red door.",
+      "gap": "house"
+    },
+    {
+      "id": "flat",
+      "prompt": "die Wohnung",
+      "answer": "flat",
+      "answerAlternatives": ["apartment"],
+      "partOfSpeech": "noun",
+      "sentence": "We live in a flat.",
+      "gap": "flat"
+    },
+    {
+      "id": "room",
+      "prompt": "das Zimmer",
+      "answer": "room",
+      "partOfSpeech": "noun",
+      "sentence": "My room is small.",
+      "gap": "room"
+    },
+    {
+      "id": "kitchen",
+      "prompt": "die Küche",
+      "answer": "kitchen",
+      "partOfSpeech": "noun",
+      "sentence": "Mum is in the kitchen.",
+      "gap": "kitchen"
+    },
+    {
+      "id": "bathroom",
+      "prompt": "das Badezimmer",
+      "answer": "bathroom",
+      "partOfSpeech": "noun",
+      "sentence": "The bathroom is upstairs.",
+      "gap": "bathroom"
+    },
+    {
+      "id": "bedroom",
+      "prompt": "das Schlafzimmer",
+      "answer": "bedroom",
+      "partOfSpeech": "noun",
+      "sentence": "My bedroom is blue.",
+      "gap": "bedroom"
+    },
+    {
+      "id": "living-room",
+      "prompt": "das Wohnzimmer",
+      "answer": "living room",
+      "partOfSpeech": "noun",
+      "sentence": "We watch TV in the living room.",
+      "gap": "living room"
+    },
+    {
+      "id": "garden",
+      "prompt": "der Garten",
+      "answer": "garden",
+      "partOfSpeech": "noun",
+      "sentence": "We have a big garden.",
+      "gap": "garden"
+    },
+    {
+      "id": "door",
+      "prompt": "die Tür",
+      "answer": "door",
+      "partOfSpeech": "noun",
+      "sentence": "Close the door, please.",
+      "gap": "door"
+    },
+    {
+      "id": "window",
+      "prompt": "das Fenster",
+      "answer": "window",
+      "partOfSpeech": "noun",
+      "sentence": "Open the window, please.",
+      "gap": "window"
+    },
+    {
+      "id": "table",
+      "prompt": "der Tisch",
+      "answer": "table",
+      "partOfSpeech": "noun",
+      "sentence": "The plates are on the table.",
+      "gap": "table"
+    },
+    {
+      "id": "sofa",
+      "prompt": "das Sofa",
+      "answer": "sofa",
+      "partOfSpeech": "noun",
+      "sentence": "The cat sleeps on the sofa.",
+      "gap": "sofa"
+    },
+    {
+      "id": "lamp",
+      "prompt": "die Lampe",
+      "answer": "lamp",
+      "partOfSpeech": "noun",
+      "sentence": "Turn on the lamp.",
+      "gap": "lamp"
+    },
+    {
+      "id": "cupboard",
+      "prompt": "der Schrank",
+      "answer": "cupboard",
+      "partOfSpeech": "noun",
+      "sentence": "The cups are in the cupboard.",
+      "gap": "cupboard"
+    },
+    {
+      "id": "floor",
+      "prompt": "der Boden",
+      "answer": "floor",
+      "partOfSpeech": "noun",
+      "sentence": "My bag is on the floor.",
+      "gap": "floor"
+    },
+    {
+      "id": "wall",
+      "prompt": "die Wand",
+      "answer": "wall",
+      "partOfSpeech": "noun",
+      "sentence": "There is a picture on the wall.",
+      "gap": "wall"
+    },
+    {
+      "id": "stairs",
+      "prompt": "die Treppe",
+      "answer": "stairs",
+      "partOfSpeech": "noun",
+      "sentence": "Go up the stairs.",
+      "gap": "stairs"
+    },
+    {
+      "id": "key",
+      "prompt": "der Schlüssel",
+      "answer": "key",
+      "partOfSpeech": "noun",
+      "sentence": "Where is my key?",
+      "gap": "key"
+    },
+    {
+      "id": "clean",
+      "prompt": "putzen, sauber machen",
+      "answer": "clean",
+      "partOfSpeech": "verb",
+      "sentence": "I clean my room on Saturday.",
+      "gap": "clean"
+    },
+    {
+      "id": "cook",
+      "prompt": "kochen",
+      "answer": "cook",
+      "partOfSpeech": "verb",
+      "sentence": "My dad likes to cook.",
+      "gap": "cook"
+    },
+    {
+      "id": "help",
+      "prompt": "helfen",
+      "answer": "help",
+      "partOfSpeech": "verb",
+      "sentence": "Can you help me, please?",
+      "gap": "help"
+    },
+    {
+      "id": "open",
+      "prompt": "öffnen",
+      "answer": "open",
+      "partOfSpeech": "verb",
+      "sentence": "Can you open the box?",
+      "gap": "open"
+    },
+    {
+      "id": "close",
+      "prompt": "schließen",
+      "answer": "close",
+      "answerAlternatives": ["shut"],
+      "partOfSpeech": "verb",
+      "sentence": "Please close the window.",
+      "gap": "close"
+    },
+    {
+      "id": "on",
+      "prompt": "auf",
+      "answer": "on",
+      "partOfSpeech": "other",
+      "sentence": "The book is on the table.",
+      "gap": "on"
+    },
+    {
+      "id": "under",
+      "prompt": "unter",
+      "answer": "under",
+      "partOfSpeech": "other",
+      "sentence": "The ball is under the bed.",
+      "gap": "under"
+    }
+  ]
+}
