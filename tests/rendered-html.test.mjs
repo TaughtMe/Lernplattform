@@ -97,6 +97,7 @@ test("server-renders the complete learning and teacher workspaces", async () => 
     ["/lernen", "Loslegen"],
     ["/ueben", "Tastenwelt"],
     ["/frei/typing", "Bereiche von der Grundstellung"],
+    ["/frei/englisch", "Englisch-Themen"],
     ["/lernen/material", "Lernwerkstatt"],
     ["/frei/german/lernwoerter", "Lernwörter"],
     ["/frei/german/textbox", "Textbox"],

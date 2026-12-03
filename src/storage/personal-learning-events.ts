@@ -339,6 +339,16 @@ export async function migrateLegacyLearningBox(
   }
 }
 
+/** Weitere richtige Antworten stehen wie im Editor mit „|“. */
+function bundleAnswerText(item: {
+  answer: { text: string; alternatives?: readonly string[] | undefined };
+}): string {
+  return [item.answer.text, ...(item.answer.alternatives ?? [])]
+    .map((text) => text.trim())
+    .filter(Boolean)
+    .join(" | ");
+}
+
 export function createLearningBoxRepository(
   database = new PersonalLearningDatabase(),
 ) {
@@ -699,7 +709,7 @@ export function createLearningBoxRepository(
                 const nextCard: LearningBoxCard = {
                   ...existing,
                   question: item.prompt.text.trim(),
-                  answer: item.answer.text.trim(),
+                  answer: bundleAnswerText(item),
                   fingerprint: bundleItemFingerprint(item),
                   sourceLinks: nextLinks,
                 };
@@ -725,11 +735,7 @@ export function createLearningBoxRepository(
               ...createLearningBoxCard({
                 deckId: deck.id,
                 question: item.prompt.text,
-                // Weitere richtige Antworten stehen wie im Editor mit „|“.
-                answer: [item.answer.text, ...(item.answer.alternatives ?? [])]
-                  .map((text) => text.trim())
-                  .filter(Boolean)
-                  .join(" | "),
+                answer: bundleAnswerText(item),
                 ...(tagOf(item) ? { tag: tagOf(item) as string } : {}),
                 source: input.source,
               }),
