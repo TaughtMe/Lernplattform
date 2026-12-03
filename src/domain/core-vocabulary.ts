@@ -10,6 +10,7 @@ import {
   parseLearningBundleV1,
   type LearningBundleV1,
 } from "./learning-bundle";
+import type { CatalogPackage, CatalogPair } from "./vocabulary-catalog";
 
 /**
  * Mitgelieferte Vokabelthemen frei üben und in die LernBox übernehmen (R23-4).
@@ -107,4 +108,50 @@ export function advanceCoreRound(
   const [current, ...rest] = queue;
   if (current === undefined) return [];
   return correct ? rest : [...rest, current];
+}
+
+/**
+ * Mitgelieferte Themen als Quelle im Auswahldialog des Live-Raums (R23-19):
+ * „Grundwortschatz · Schule“ steht neben den Paketen der Ablage. Die Lehrkraft
+ * wählt Thema und Wörter selbst; nichts startet ohne den Einstellungsschritt
+ * (Entscheidung 86). Links die Fremdsprache, rechts Deutsch, wie die Pakete
+ * der Lehrkraft („apple;Apfel“); die Abfragerichtung stellt der Modus-Schritt.
+ */
+export function coreVocabularyCatalog(
+  packages: readonly ContentPackage[],
+): CatalogPackage[] {
+  return packages.filter(isWordPairsPackage).map((pkg) => {
+    const id = `core:${pkg.id}`;
+    const pairs: CatalogPair[] = pkg.entries.map((entry, index) => ({
+      key: `${id}:${index}`,
+      pair: {
+        id: contentEntryKey(pkg, entry),
+        left: {
+          primary: entry.answer,
+          alternatives: [...(entry.answerAlternatives ?? [])],
+        },
+        right: {
+          primary: entry.prompt,
+          alternatives: [...(entry.promptAlternatives ?? [])],
+        },
+      },
+    }));
+    return {
+      id,
+      title: `${CORE_CATALOG_PREFIX}${pkg.title}`,
+      promptLocale: pkg.answerLocale,
+      answerLocale: pkg.promptLocale,
+      updatedAt: pkg.review ? `${pkg.review.at}T00:00:00.000Z` : "",
+      count: pairs.length,
+      groups: [{ tag: null, pairs }],
+    };
+  });
+}
+
+/** Titelanfang mitgelieferter Themen im Auswahldialog. */
+export const CORE_CATALOG_PREFIX = "Grundwortschatz · ";
+
+/** Gehört der Katalogeintrag zu einem mitgelieferten Thema? */
+export function isCoreCatalogId(id: string): boolean {
+  return id.startsWith("core:");
 }
