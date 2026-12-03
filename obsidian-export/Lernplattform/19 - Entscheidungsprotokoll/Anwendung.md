@@ -981,3 +981,15 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** Entscheidung 62 verlangt einen Bezug zur Übung; ein Knopf daneben würde das Zählen umgehen.
 
 **Nicht wieder einbauen:** einen Erledigt-Knopf bei Aufträgen mit Übung. Keine voreingestellte Rundenzahl.
+
+## 89. Markenfiguren entfernt, Impressum freigegeben – 3. Dezember 2026
+
+**Beschlossen:** Antworten des Entwicklers vom 3.12.2026 („entfernen brand name Karaktere“, „Impressum fertig machen, richtige Adresse lassen wir aber noch auf Anfrage“).
+
+1. Die geheimen Figuren enthalten nur noch gemeinfreie Gestalten und historische Personen. Entfernt sind 29 Zeichnungen mit Marken- oder Urheberrechten Dritter: Star Wars (C-3PO, R2-D2, Yoda), DC und Marvel (Batman, Catwoman, Superman, Wonder Woman, Black Widow, Hulk, Spider-Man), Harry Potter (Harry, Hermine, Ron), Stranger Things (Demogorgon, Eleven), Disney (Mirabel), Ghibli (Nausicaä, Ohm), Nintendo (Mario), Die Tribute von Panem (Katniss), Der Herr der Ringe (Frodo und Sam), Willy Wonka, Homer Simpson und Frankenstein in der Universal-Gestalt. Die Klärung der CC0-Frage entfällt damit.
+2. Ein Profil mit einer entfernten Figur bleibt gültig: Das Kind behält Tier und Namen, das Bild fällt auf das Tier zurück. Freigeschaltete Figuren bleiben freigeschaltet.
+3. Das Impressum gilt als fertig. Die vollständige Anschrift wird weiter auf Anfrage über die E-Mail-Adresse mitgeteilt.
+
+**Begründung:** Vor jeder Lizenzdatei (Entscheidung 72) dürfen keine Dateien im Repository liegen, über die der Entwickler nicht verfügen darf.
+
+**Nicht wieder einbauen:** Figuren aus Comics, Filmen, Serien, Spielen oder Büchern mit bestehenden Rechten Dritter, auch nicht als geheime Figuren.
