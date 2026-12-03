@@ -52,6 +52,19 @@ export function EnglishTopicsApp({ packages }: Props) {
     else inputRef.current?.focus();
   }, [position, feedbackShown, round?.pkg.id]);
 
+  // Fokus auf die Überschrift, wenn die Runde endet oder die Liste zurückkommt;
+  // die Adresse bleibt gleich, deshalb greift `RouteFocus` hier nicht.
+  const view = round ? "round" : donePkg ? "done" : "list";
+  const lastView = useRef(view);
+  useEffect(() => {
+    if (lastView.current === view) return;
+    lastView.current = view;
+    if (view === "round") return;
+    const heading = document.getElementById("english-title");
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus();
+  }, [view]);
+
   function start(pkg: WordPairsPackage) {
     setNotice("");
     setError("");

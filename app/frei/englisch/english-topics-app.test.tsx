@@ -75,10 +75,13 @@ describe("EnglishTopicsApp", () => {
     await answer(user, "rubber");
     await user.click(screen.getByRole("button", { name: "Weiter" }));
 
-    expect(screen.getByRole("heading", { name: "Geschafft!" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Geschafft!" })).toHaveFocus();
     expect(screen.getByText(/1 von 2/)).toBeVisible();
     expect(ingestBundle).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: "Zur Themenliste" }));
+    expect(
+      screen.getByRole("heading", { name: "Englisch-Themen" }),
+    ).toHaveFocus();
     expect(screen.getByRole("heading", { name: "Schule" })).toBeVisible();
   });
 
