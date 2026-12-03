@@ -100,6 +100,17 @@ describe("EnglishTopicsApp", () => {
     );
   });
 
+  it("verspricht bei vorhandenen Vokabeln keinen Termin heute", async () => {
+    ingestBundle.mockResolvedValue({ deckId: "d1", added: 0, reused: 2 });
+    const user = userEvent.setup();
+    render(<EnglishTopicsApp packages={[pkg]} />);
+    await user.click(screen.getByRole("button", { name: /^In meine LernBox/ }));
+    expect(
+      await screen.findByText("2 Vokabeln waren schon in deiner LernBox."),
+    ).toBeVisible();
+    expect(screen.queryByText(/heute/)).toBeNull();
+  });
+
   it("meldet einen Fehler freundlich", async () => {
     ingestBundle.mockRejectedValue(new Error("kaputt"));
     const user = userEvent.setup();

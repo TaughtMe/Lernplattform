@@ -114,11 +114,16 @@ export function EnglishTopicsApp({ packages }: Props) {
         title: pkg.title,
         source: coreLearningBoxSource(pkg),
       });
-      setNotice(
+      // Vorhandene Karten behalten ihren Wiederholungstermin (Quelle „import“).
+      const added =
         result.added > 0
           ? `${result.added} Vokabeln sind heute in deiner LernBox dran.`
-          : `${result.reused} vorhandene Vokabeln sind heute wieder dran.`,
-      );
+          : "";
+      const reused =
+        result.reused > 0
+          ? `${result.reused} Vokabeln waren schon in deiner LernBox.`
+          : "";
+      setNotice([added, reused].filter(Boolean).join(" "));
     } catch {
       setError("Das hat leider nicht geklappt. Versuche es bitte noch einmal.");
     } finally {
