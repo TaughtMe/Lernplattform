@@ -157,7 +157,7 @@
       "answer": "jumper",
       "answerAlternatives": ["sweater", "pullover"],
       "partOfSpeech": "noun",
-      "sentence": "It is cold, put on your jumper.",
+      "sentence": "It is cold, so put on your jumper.",
       "gap": "jumper"
     },
     {
@@ -165,7 +165,7 @@
       "prompt": "die Jacke",
       "answer": "jacket",
       "partOfSpeech": "noun",
-      "sentence": "Take your jacket, it's raining.",
+      "sentence": "Take your jacket because it's raining.",
       "gap": "jacket"
     },
     {
@@ -206,7 +206,7 @@
       "answer": "wear",
       "partOfSpeech": "verb",
       "forms": ["wear", "wore", "worn"],
-      "sentence": "What do you wear today?",
+      "sentence": "What do you wear to school?",
       "gap": "wear"
     },
     {
