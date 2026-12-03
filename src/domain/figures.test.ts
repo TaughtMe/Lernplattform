@@ -68,17 +68,43 @@ describe("secret figures", () => {
   it("shows a chosen figure instead of the animal and keeps older profiles valid", () => {
     const base = createLearnerProfile("Fuchs", () => 0);
     expect(profileAvatar(base)).toBe("Fuchs");
-    const profile = { ...base, figuresUnlocked: true, figure: "yoda-1" };
+    const profile = { ...base, figuresUnlocked: true, figure: "sherlock-1" };
     expect(learnerProfileSchema.safeParse(profile).success).toBe(true);
-    expect(avatarSrc(profileAvatar(profile))).toBe("/figuren/yoda-1.svg");
-    expect(avatarLabel(profileAvatar(profile)!)).toBe("Yoda");
+    expect(avatarSrc(profileAvatar(profile))).toBe("/figuren/sherlock-1.svg");
+    expect(avatarLabel(profileAvatar(profile)!)).toBe("Sherlock Holmes");
     expect(avatarLabel("figur:guy-fawkes")).toBe("Guy Fawkes");
     expect(avatarLabel("Fuchs")).toBe("Fuchs");
     // Der Name folgt der Figur, nicht dem vorher gewählten Tier.
     expect(learnerDisplayName(base)).toBe("Fuchs");
-    expect(learnerDisplayName(profile)).toBe("Yoda");
-    expect(
-      learnerProfileSchema.safeParse({ ...base, figure: "unbekannt" }).success,
-    ).toBe(false);
+    expect(learnerDisplayName(profile)).toBe("Sherlock Holmes");
+  });
+
+  it("keeps a profile with a removed figure and falls back to the animal", () => {
+    const base = createLearnerProfile("Fuchs", () => 0);
+    // Entscheidung 89: Markenfiguren sind entfernt; das Profil bleibt gültig.
+    const stored = { ...base, figuresUnlocked: true, figure: "batman" };
+    const parsed = learnerProfileSchema.parse(stored);
+    expect(parsed).toMatchObject({
+      animal: "Fuchs",
+      figuresUnlocked: true,
+      figure: null,
+    });
+    expect(profileAvatar(parsed)).toBe("Fuchs");
+    expect(learnerDisplayName(parsed)).toBe("Fuchs");
+  });
+
+  it("contains no figures with third-party brand or character rights", () => {
+    const ids = FIGURES.map((figure) => figure.id);
+    for (const removed of [
+      "batman",
+      "mario",
+      "harry",
+      "yoda-1",
+      "spiderman-1",
+      "homer",
+      "wonka",
+      "frankenstein",
+    ])
+      expect(ids).not.toContain(removed);
   });
 });
