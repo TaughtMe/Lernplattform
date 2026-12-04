@@ -121,6 +121,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 86  | Schnellstart im Lehrerbereich aus | gültig; nimmt L25-10 und M24-6 (Startseite) zurück | Implementiert | Wortboxen als Live-Quelle später neu überdenken |
 | 87  | Inhalte zuerst: Startseite bleibt, ein Editor, Reiter „Für die Kinder“ | gültig | Implementiert | Aufgaben erst mit L25-5 |
 | 88  | Auftrag mit Übung: Rundenziel statt Material und Erledigt-Knopf | gültig; setzt 62 und 63 um | Implementiert | – |
+| 89  | Markenfiguren entfernt, Impressum freigegeben | gültig; erledigt den Prüfauftrag vom 12./15.11. | Implementiert | Anschrift im Impressum weiter auf Anfrage |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
