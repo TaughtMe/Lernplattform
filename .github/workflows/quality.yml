@@ -63,12 +63,21 @@ jobs:
   # eigener Job, alle gleichzeitig. Jeder Job führt test:e2e und test:e2e:live
   # für sein Projekt aus. fail-fast ist aus, damit jeder Browser sein Ergebnis
   # meldet.
+  # Läuft im offiziellen Playwright-Container wie der Designvergleich: Browser
+  # und Systempakete sind dort vorinstalliert. Ohne Container lud
+  # `playwright install --with-deps webkit` die Pakete teils so langsam vom
+  # Ubuntu-Spiegel, dass der Job vor dem ersten Test abbrach (#73, #74).
+  # HOME=/root braucht Firefox, wenn es im Container als root läuft.
   browser:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     name: browser (${{ matrix.project }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      HOME: /root
     strategy:
       fail-fast: false
       matrix:
@@ -94,7 +103,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npx playwright test --project=${{ matrix.project }}
       - run: npx playwright test --config playwright.live.config.ts --project=${{ matrix.project }}
@@ -115,6 +123,11 @@ jobs:
     name: production (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Container wie im Browser-Job (vorinstallierte Browser und Pakete).
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      HOME: /root
     strategy:
       fail-fast: false
       matrix:
@@ -131,7 +144,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npm run test:e2e:production -- ${{ matrix.projects }}
       - uses: actions/upload-artifact@v6
