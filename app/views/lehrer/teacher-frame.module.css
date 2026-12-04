@@ -342,7 +342,11 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0;
+  /* Trefferfläche mindestens 24 px breit (WCAG 2.5.8): Das Dreieck allein ist
+     je nach Schrift nur gut 11 px breit. Der Innenabstand vergrößert die
+     Fläche, der gleich große negative Außenabstand lässt das Layout gleich. */
+  padding: 0 6px 0 7px;
+  margin: 0 -6px 0 -7px;
   border: 0;
   background: transparent;
   color: inherit;
