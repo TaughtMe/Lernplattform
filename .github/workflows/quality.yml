@@ -68,6 +68,9 @@ jobs:
   # `playwright install --with-deps webkit` die Pakete teils so langsam vom
   # Ubuntu-Spiegel, dass der Job vor dem ersten Test abbrach (#73, #74).
   # HOME=/root braucht Firefox, wenn es im Container als root läuft.
+  # --init räumt beendete Prozesse ab: Ohne Init-Prozess bleibt der vom ersten
+  # Testlauf beendete Dev-Server als Zombie stehen, und vinext hält dessen PID
+  # in .vinext/dev/lock.json für lebendig.
   browser:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -76,6 +79,7 @@ jobs:
     timeout-minutes: 25
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --init
     env:
       HOME: /root
     strategy:
@@ -105,6 +109,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npx playwright test --project=${{ matrix.project }}
+      # Der erste Lauf beendet seinen Dev-Server hart; die Sperrdatei bleibt
+      # liegen. Im Container kann ihre PID schon einem anderen Prozess gehören.
+      - run: rm -f .vinext/dev/lock.json
       - run: npx playwright test --config playwright.live.config.ts --project=${{ matrix.project }}
       - uses: actions/upload-artifact@v6
         if: failure()
@@ -126,6 +133,7 @@ jobs:
     # Container wie im Browser-Job (vorinstallierte Browser und Pakete).
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --init
     env:
       HOME: /root
     strategy:
