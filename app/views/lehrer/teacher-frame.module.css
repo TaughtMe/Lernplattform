@@ -343,8 +343,13 @@
   gap: 6px;
   min-height: 36px;
   /* Trefferfläche mindestens 24 px breit (WCAG 2.5.8): Das Dreieck allein ist
-     je nach Schrift nur gut 11 px breit. Der Innenabstand vergrößert die
-     Fläche, der gleich große negative Außenabstand lässt das Layout gleich. */
+     je nach Browser und Schrift nur 10 bis 11 px breit. Der Innenabstand
+     vergrößert die Fläche, der gleich große negative Außenabstand lässt das
+     Layout gleich; die Mindestbreite sichert die 24 px auch dort, wo das
+     Dreieck schmaler ausfällt (Firefox). */
+  box-sizing: border-box;
+  min-width: 25px;
+  justify-content: center;
   padding: 0 6px 0 7px;
   margin: 0 -6px 0 -7px;
   border: 0;
