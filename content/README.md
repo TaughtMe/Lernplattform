@@ -51,24 +51,27 @@ bis 7 (Grundschulniveau), britisches Englisch. Beispielsätze selbst erstellt. D
 solange ihre Lizenzversion nicht am Original geprüft ist.
 
 Sätze „das oder dass“ (Entscheidung 91): selbst erstellt, Themen aus Schule und Freizeit von Jugendlichen,
-je Satz nur ein „das“ oder „dass“.
+je Satz nur ein „das“ oder „dass“. Sätze zur Großschreibung ebenso selbst erstellt; im Lückensatz steht das
+fehlende Wort als Hinweis in Großbuchstaben, darum ohne ß an der Stelle.
 
 ## Prüfliste
 
 <!-- pruefliste:start -->
 
-| Paket                            | Revision | Titel               | Art       | Teilkompetenz       | Stufe         | Einträge | Geprüft                |
-| -------------------------------- | -------- | ------------------- | --------- | ------------------- | ------------- | -------- | ---------------------- |
-| `de-satz-das-dass`               | 1        | das oder dass       | Sätze     | das/dass            | Sekundarstufe | 40       | 2026-12-09, Entwickler |
-| `en-grundlagen-essen`            | 1        | Essen und Trinken   | Wortpaare | Essen und Trinken   | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde | Wortpaare | Familie und Freunde | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-freizeit`         | 1        | Freizeit            | Wortpaare | Freizeit            | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben | Wortpaare | Kleidung und Farben | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle  | Wortpaare | Körper und Gefühle  | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-mein-tag`         | 1        | Mein Tag            | Wortpaare | Mein Tag            | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-schule`           | 1        | Schule              | Wortpaare | Schule              | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-tiere`            | 1        | Tiere               | Wortpaare | Tiere               | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit     | Wortpaare | Zahlen und Zeit     | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-zuhause`          | 1        | Zuhause             | Wortpaare | Zuhause             | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| Paket                            | Revision | Titel                          | Art       | Teilkompetenz                        | Stufe         | Einträge | Geprüft                |
+| -------------------------------- | -------- | ------------------------------ | --------- | ------------------------------------ | ------------- | -------- | ---------------------- |
+| `de-satz-das-dass`               | 1        | das oder dass                  | Sätze     | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
+| `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß        | Sätze     | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | offen                  |
+| `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen | Sätze     | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | offen                  |
+| `en-grundlagen-essen`            | 1        | Essen und Trinken              | Wortpaare | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde            | Wortpaare | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-freizeit`         | 1        | Freizeit                       | Wortpaare | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben            | Wortpaare | Kleidung und Farben                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle             | Wortpaare | Körper und Gefühle                   | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-mein-tag`         | 1        | Mein Tag                       | Wortpaare | Mein Tag                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-schule`           | 1        | Schule                         | Wortpaare | Schule                               | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-tiere`            | 1        | Tiere                          | Wortpaare | Tiere                                | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit                | Wortpaare | Zahlen und Zeit                      | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-zuhause`          | 1        | Zuhause                        | Wortpaare | Zuhause                              | Grundlagen    | 25       | 2026-12-09, Entwickler |
 
 <!-- pruefliste:end -->

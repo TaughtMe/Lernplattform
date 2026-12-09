@@ -15,6 +15,8 @@ import enTiere from "../../content/pakete/en-grundlagen-tiere.json";
 import enZuhause from "../../content/pakete/en-grundlagen-zuhause.json";
 import enKoerperGefuehle from "../../content/pakete/en-grundlagen-koerper-gefuehle.json";
 import deSatzDasDass from "../../content/pakete/de-satz-das-dass.json";
+import deSatzGrossNomen from "../../content/pakete/de-satz-gross-nomen.json";
+import deSatzGrossNominalisierung from "../../content/pakete/de-satz-gross-nominalisierung.json";
 
 /**
  * Mitgelieferte Inhaltspakete (F30-1, R23-1). Jede Datei in `content/pakete/`
@@ -36,6 +38,9 @@ const SOURCES: readonly unknown[] = [
   enKoerperGefuehle,
   // Entscheidung 91: Satzformate, erstes Paket das/dass (Entwurf).
   deSatzDasDass,
+  // Großschreibung im Satz (Entwurf).
+  deSatzGrossNomen,
+  deSatzGrossNominalisierung,
 ];
 
 export const CORE_CONTENT_PACKAGES: readonly ContentPackage[] = SOURCES.map(

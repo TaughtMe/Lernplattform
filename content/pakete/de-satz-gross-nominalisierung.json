@@ -1,0 +1,315 @@
+{
+  "format": 1,
+  "id": "de-satz-gross-nominalisierung",
+  "revision": 1,
+  "title": "Verben und Adjektive als Nomen",
+  "kind": "sentences",
+  "subskill": "Großschreibung: Nominalisierung",
+  "stage": "Sekundarstufe",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "nominal-01",
+      "text": "Beim Laufen schwitze ich.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-02",
+      "text": "Zum Lesen brauche ich Ruhe.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-03",
+      "text": "Das Schwimmen macht mir Spaß.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-04",
+      "text": "Er hat etwas Neues gelernt.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-05",
+      "text": "Wir haben nichts Besonderes vor.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-06",
+      "text": "Ich wünsche dir alles Gute.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-07",
+      "text": "Beim Essen redet man nicht.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-08",
+      "text": "Das Lernen fällt mir heute leicht.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-09",
+      "text": "Sie hat viel Schönes erlebt.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-10",
+      "text": "Zum Schreiben nehme ich einen Bleistift.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-11",
+      "text": "Beim Zocken vergesse ich die Zeit.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-12",
+      "text": "Ich habe etwas Wichtiges vergessen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-13",
+      "text": "Das Warten nervt mich.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-14",
+      "text": "Im Dunkeln sehe ich wenig.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-15",
+      "text": "Wir hören auf mit dem Reden.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-16",
+      "text": "Beim Fahrradfahren trage ich einen Helm.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-17",
+      "text": "Es gibt nichts Neues.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-18",
+      "text": "Das Rauchen ist hier verboten.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-19",
+      "text": "Er erzählt etwas Lustiges.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-20",
+      "text": "Beim Aufräumen finde ich alte Fotos.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-21",
+      "text": "Das Üben lohnt sich.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-22",
+      "text": "Sie macht das Beste daraus.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-23",
+      "text": "Vom Zuschauen allein lernt man nichts.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-24",
+      "text": "Ich mag das Singen im Chor.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-25",
+      "text": "Wir suchen etwas Leckeres zum Essen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-26",
+      "text": "Beim Rechnen mache ich oft Fehler.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-27",
+      "text": "Mit dem Joggen habe ich neu angefangen.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-28",
+      "text": "Ich kaufe nichts Teures.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-29",
+      "text": "Das Zeichnen gefällt mir sehr.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "nominal-30",
+      "text": "Er wünscht sich etwas Warmes.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-4"
+        }
+      ]
+    }
+  ]
+}
