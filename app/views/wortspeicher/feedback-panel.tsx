@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { homophoneHint, isHomophoneOf } from "../../../src/domain/homophones";
+import { spellingStrategyHint } from "../../../src/domain/spelling-strategy-hint";
 import type { WordResult } from "../../../src/domain/text-compare";
 import type { WordRoundFeedback } from "../../../src/domain/word-round";
 import { LetterCompare } from "./letter-compare";
@@ -24,9 +25,20 @@ function homophoneNote(word: string, input: string): string | undefined {
   return `Das klingt genauso. Gemeint war ‚${word}‘${hint ? ` (${hint})` : ""}.`;
 }
 
+/** Strategie am Fehlerort (R20-5): nur bei einer klaren Verwechslung. */
+function StrategyHint({ word, input }: { word: string; input: string }) {
+  const hint = spellingStrategyHint(word, input);
+  if (!hint) return null;
+  return (
+    <p className={styles.kindNote}>
+      <strong>Tipp: {hint.title}.</strong> {hint.text}
+    </p>
+  );
+}
+
 /**
- * Rückmeldung nach einem Fehler: Fehlerart, Buchstabenvergleich und der
- * Hinweis bei gleich klingenden Wörtern. Danach „Noch einmal versuchen“.
+ * Rückmeldung nach einem Fehler: Fehlerart, Buchstabenvergleich, der
+ * Hinweis bei gleich klingenden Wörtern oder die Strategie am Fehlerort. Danach „Noch einmal versuchen“.
  */
 export function FeedbackPanel({
   feedback,
@@ -63,7 +75,12 @@ export function FeedbackPanel({
           />
           {homophoneHints && homophone ? (
             <p className={styles.kindNote}>{homophone}</p>
-          ) : null}
+          ) : homophone ? null : (
+            <StrategyHint
+              word={single.word}
+              input={single.result.actual ?? feedback.input.trim()}
+            />
+          )}
         </>
       ) : (
         <>
@@ -82,10 +99,21 @@ export function FeedbackPanel({
                       {kindNote(entry.result)}
                     </span>
                     {entry.result.actual ? (
-                      <LetterCompare
-                        expected={entry.word}
-                        actual={entry.result.actual}
-                      />
+                      <>
+                        <LetterCompare
+                          expected={entry.word}
+                          actual={entry.result.actual}
+                        />
+                        {isHomophoneOf(
+                          entry.word,
+                          entry.result.actual,
+                        ) ? null : (
+                          <StrategyHint
+                            word={entry.word}
+                            input={entry.result.actual}
+                          />
+                        )}
+                      </>
                     ) : null}
                   </>
                 )}

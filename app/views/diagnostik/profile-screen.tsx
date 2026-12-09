@@ -16,7 +16,7 @@ import styles from "./profile-screen.module.css";
 function tone(level: ProfileRow["level"]) {
   return level === "sicher"
     ? { tone: "good" as const }
-    : level === "im-aufbau"
+    : level === "im-aufbau" || level === "muendlich-gewusst"
       ? { tone: "accent" as const }
       : {};
 }

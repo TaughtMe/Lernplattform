@@ -28,12 +28,15 @@ import { mathFamilyKey, mathReviews } from "./math-practice";
  * Selbsteinschätzung nach dem Aufdecken und die Wiederholung direkt nach dem
  * Fehler zählen nicht (D-004).
  *
- * Ausnahme Vokabeln (Entscheidung D2, wie die LernBox selbst): Bei einer
- * LernBox-Karte zählt auch „Gewusst“ nach dem Aufdecken (`answerMode:
- * "self-check"`) als Abruf für die **Bedeutung**. Schreiben bringt Bedeutung
- * und Schreiben weiter, Aufdecken nur die Bedeutung. Ein Stapel kann deshalb
- * mündlich „sicher“ werden (die Box steigt mündlich höchstens bis 3, das reicht
- * genau dafür). Ob auch geschrieben wurde, steht getrennt in `writing`.
+ * Nachweisstufe (F30-3): Trägt ein Ereignis eine Nachweisstufe (`evidence`),
+ * zählt als Tag nur die fällige Wiederholung (`spaced-recall`, N5).
+ * Abschreiben, Lücken und freies Üben am selben Tag zählen dann nicht.
+ * Ereignisse ohne Stufe (ältere, andere Quellen) folgen der Regel oben.
+ *
+ * Vokabeln (Entscheidung 64, nimmt Welle 3, D2-3 zurück): „Gewusst“ nach dem
+ * Aufdecken zählt als Üben, macht aber nicht „sicher“. Ein Stapel, der nur so
+ * geübt die Bedingungen erfüllt, heißt „mündlich gewusst“. Ob auch geschrieben
+ * wurde, steht getrennt in `writing`.
  *
  * Ein Teilbereich ist „sicher“, wenn mindestens `COMPETENCE_SAFE_SHARE` seiner
  * Objekte sicher sind, mindestens aber `COMPETENCE_MIN_SAFE_OBJECTS` (bei
@@ -46,7 +49,12 @@ export const COMPETENCE_SAFE_MIN_DAYS = 2;
 export const COMPETENCE_SAFE_SHARE = 0.8;
 export const COMPETENCE_MIN_SAFE_OBJECTS = 5;
 
-export type CompetenceLevel = "neu" | "im-aufbau" | "sicher";
+export type CompetenceLevel =
+  | "neu"
+  | "im-aufbau"
+  /** Nur Vokabelstapel: mündlich gewusst, aber nicht geschrieben (Entscheidung 64). */
+  | "muendlich-gewusst"
+  | "sicher";
 
 export type CompetenceKind =
   "wortbox" | "vokabelstapel" | "rechenart" | "textbox" | "tastenwelt";
@@ -60,6 +68,8 @@ export type CompetenceReason =
   /** Begonnen, aber nicht alle Bedingungen für „sicher“ erfüllt. */
   | { code: "building"; missing: CompetenceMissing[] }
   | { code: "safe" }
+  /** Vokabelstapel: genug Karten mündlich gewusst, aber zu wenige geschrieben. */
+  | { code: "oral-known" }
   /** Textbox und Tastenwelt haben keine Box; mehr als „im Aufbau“ ist nicht messbar. */
   | { code: "no-recall-box" };
 
@@ -79,6 +89,11 @@ export type CompetenceEntry = {
   started: number;
   /** Objekte bzw. Aufgaben, die die Bedingungen für „sicher“ erfüllen. */
   safe: number;
+  /**
+   * Nur Vokabelstapel: Karten, die die Bedingungen nur mündlich erfüllen
+   * (Box 3 und zwei Tage „Gewusst“), aber nicht sicher sind.
+   */
+  oralKnown?: number;
   /** So viele sichere Objekte braucht der Teilbereich für „sicher“ (0 ohne Anteilsregel). */
   needed: number;
   /** Objekte, deren letzte Antwort falsch war, bzw. bei Mathe offene Fehlerposten unter Box 3. */
@@ -117,11 +132,10 @@ export type CompetenceSources = {
 };
 
 type ObjectEvidence = {
-  /**
-   * Lokale Tage mit richtigem Abruf ohne Hilfe (erste Antwort je Runde). Bei
-   * LernBox-Karten zählt auch mündliches „Gewusst“ (Bedeutung).
-   */
+  /** Lokale Tage mit richtigem Abruf ohne Hilfe (erste Antwort je Runde). */
   cleanDays: Set<string>;
+  /** Lokale Tage mit mündlichem „Gewusst“ (LernBox, Bedeutung). */
+  oralDays: Set<string>;
   /** Lokale Tage mit richtigem, getipptem Abruf ohne Hilfe (Schreiben). */
   writtenDays: Set<string>;
   /** Die letzte Antwort war falsch. */
@@ -135,8 +149,14 @@ function isIncorrect(event: LearningEventV1) {
   );
 }
 
-/** Richtiger Abruf ohne Hilfe: getippt, richtig, ohne Hilfe, ohne Selbstkorrektur. */
+/**
+ * Richtiger Abruf ohne Hilfe: getippt, richtig, ohne Hilfe, ohne
+ * Selbstkorrektur. Mit Nachweisstufe zählt nur die fällige Wiederholung (N5).
+ */
 function isUnaidedRecall(event: LearningEventV1) {
+  if (event.evidence !== undefined && event.evidence !== "spaced-recall") {
+    return false;
+  }
   return (
     event.answerMode === "typed" &&
     event.help === "none" &&
@@ -173,6 +193,7 @@ function collectEvidence(events: readonly LearningEventV1[]) {
   for (const event of [...events].sort(byTime)) {
     const current = evidence.get(event.learningObjectId) ?? {
       cleanDays: new Set<string>(),
+      oralDays: new Set<string>(),
       writtenDays: new Set<string>(),
       lastIncorrect: false,
     };
@@ -186,7 +207,7 @@ function collectEvidence(events: readonly LearningEventV1[]) {
         current.cleanDays.add(day);
         current.writtenDays.add(day);
       } else if (isOralMeaningRecall(event)) {
-        current.cleanDays.add(day);
+        current.oralDays.add(day);
       }
     }
     evidence.set(event.learningObjectId, current);
@@ -201,10 +222,18 @@ function isSafeObject(box: number, evidence: ObjectEvidence | undefined) {
   );
 }
 
+/** Wie „sicher“, aber mündliches „Gewusst“ zählt mit (nur LernBox-Karten). */
+function isOralKnownObject(box: number, evidence: ObjectEvidence | undefined) {
+  if (!evidence || box < COMPETENCE_SAFE_MIN_BOX) return false;
+  const days = new Set([...evidence.cleanDays, ...evidence.oralDays]);
+  return days.size >= COMPETENCE_SAFE_MIN_DAYS;
+}
+
 type ShareCounts = {
   objects: number;
   started: number;
   safe: number;
+  oralKnown?: number;
   open: number;
   cleanDays: number;
 };
@@ -233,13 +262,33 @@ function shareEntry(
       reason: { code: "no-answers" },
     };
   }
-  const safe = counts.safe >= needed;
+  if (counts.safe >= needed) {
+    return {
+      ...base,
+      ...counts,
+      needed,
+      level: "sicher",
+      reason: { code: "safe" },
+    };
+  }
+  if (
+    counts.oralKnown !== undefined &&
+    counts.safe + counts.oralKnown >= needed
+  ) {
+    return {
+      ...base,
+      ...counts,
+      needed,
+      level: "muendlich-gewusst",
+      reason: { code: "oral-known" },
+    };
+  }
   return {
     ...base,
     ...counts,
     needed,
-    level: safe ? "sicher" : "im-aufbau",
-    reason: safe ? { code: "safe" } : { code: "building", missing: ["share"] },
+    level: "im-aufbau",
+    reason: { code: "building", missing: ["share"] },
   };
 }
 
@@ -396,16 +445,20 @@ function deckEntries(
     const days = new Set<string>();
     let started = 0;
     let safe = 0;
+    let oralKnown = 0;
     let open = 0;
     let written = 0;
     for (const card of cards) {
       addArea(areas, card.id, id);
       const own = evidence.get(card.id);
+      const box = cardBox(card, sources.now);
       if (own || card.interval > 0 || card.reverseInterval > 0) started += 1;
-      if (isSafeObject(cardBox(card, sources.now), own)) safe += 1;
+      if (isSafeObject(box, own)) safe += 1;
+      else if (isOralKnownObject(box, own)) oralKnown += 1;
       if (own && own.writtenDays.size > 0) written += 1;
       if (own?.lastIncorrect) open += 1;
       for (const day of own?.cleanDays ?? []) days.add(day);
+      for (const day of own?.oralDays ?? []) days.add(day);
     }
     entries.push(
       shareEntry(
@@ -417,7 +470,14 @@ function deckEntries(
           route: "/lernbox",
           writing: { practiced: written },
         },
-        { objects: cards.length, started, safe, open, cleanDays: days.size },
+        {
+          objects: cards.length,
+          started,
+          safe,
+          oralKnown,
+          open,
+          cleanDays: days.size,
+        },
       ),
     );
   }
@@ -550,10 +610,10 @@ export function buildCompetenceProfile(
 
 /**
  * Wie schwach ein Teilbereich ist (größer = schwächer): „im Aufbau“ vor „neu“
- * vor „sicher“, innerhalb von „im Aufbau“ der Anteil offener Fehler zuerst.
+ * und „mündlich gewusst“ vor „sicher“, innerhalb von „im Aufbau“ der Anteil offener Fehler zuerst.
  */
 export function competenceWeakness(entry: CompetenceEntry): number {
   if (entry.level === "sicher") return 0;
-  if (entry.level === "neu") return 1;
+  if (entry.level === "neu" || entry.level === "muendlich-gewusst") return 1;
   return 2 + (entry.started > 0 ? entry.open / entry.started : 0);
 }

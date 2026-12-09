@@ -1,3 +1,4 @@
+import type { EvidenceLevel } from "./learning-bundle";
 import { LEARNING_ARCHIVE_BONUS_DAYS } from "./leitner-schedule";
 import type { LearningWordStage } from "./learning-word";
 import { nextLocalDayStart } from "./local-day";
@@ -174,4 +175,33 @@ export function updateLearningWordProgress(
     helpUses: (current?.helpUses ?? 0) + (input.usedHelp ? 1 : 0),
     lastPracticedAt: input.now,
   };
+}
+
+/**
+ * Nachweisstufe eines Lernwort-Versuchs (F30-3). Stufe 1 ist Abschreiben,
+ * Stufe 2 und 3 zeigen einen Teil des Wortbilds. Erst ab Stufe 4 schreibt das
+ * Kind ohne Vorlage; das ist dieselbe Grenze, ab der die Box steigt. Ein
+ * Abruf zählt als Behalten (`spaced-recall`) nur in der fälligen Wiederholung
+ * an einem fälligen Wort, im ersten Versuch und ohne Hilfe.
+ */
+export function learningWordEvidence(
+  current: Pick<LearningWordProgress, "box" | "dueAt"> | undefined,
+  input: {
+    correct: boolean;
+    usedHelp: boolean;
+    selfCorrected: boolean;
+    stage: LearningWordStage;
+    now: string;
+    mode: LearningWordMode;
+    firstAttempt: boolean;
+  },
+): EvidenceLevel {
+  if (input.stage === 1) return "copy";
+  if (input.stage <= 3) return "recognition";
+  if (input.usedHelp || input.selfCorrected || !input.firstAttempt) {
+    return "aided";
+  }
+  const due =
+    current !== undefined && Date.parse(current.dueAt) <= Date.parse(input.now);
+  return input.mode === "due" && due ? "spaced-recall" : "recall";
 }
