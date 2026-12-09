@@ -52,17 +52,17 @@ solange ihre Lizenzversion nicht am Original geprüft ist.
 
 <!-- pruefliste:start -->
 
-| Paket                            | Revision | Titel               | Art       | Teilkompetenz       | Stufe      | Einträge | Geprüft |
-| -------------------------------- | -------- | ------------------- | --------- | ------------------- | ---------- | -------- | ------- |
-| `en-grundlagen-essen`            | 1        | Essen und Trinken   | Wortpaare | Essen und Trinken   | Grundlagen | 25       | offen   |
-| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde | Wortpaare | Familie und Freunde | Grundlagen | 25       | offen   |
-| `en-grundlagen-freizeit`         | 1        | Freizeit            | Wortpaare | Freizeit            | Grundlagen | 25       | offen   |
-| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben | Wortpaare | Kleidung und Farben | Grundlagen | 25       | offen   |
-| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle  | Wortpaare | Körper und Gefühle  | Grundlagen | 25       | offen   |
-| `en-grundlagen-mein-tag`         | 1        | Mein Tag            | Wortpaare | Mein Tag            | Grundlagen | 25       | offen   |
-| `en-grundlagen-schule`           | 1        | Schule              | Wortpaare | Schule              | Grundlagen | 25       | offen   |
-| `en-grundlagen-tiere`            | 1        | Tiere               | Wortpaare | Tiere               | Grundlagen | 25       | offen   |
-| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit     | Wortpaare | Zahlen und Zeit     | Grundlagen | 25       | offen   |
-| `en-grundlagen-zuhause`          | 1        | Zuhause             | Wortpaare | Zuhause             | Grundlagen | 25       | offen   |
+| Paket                            | Revision | Titel               | Art       | Teilkompetenz       | Stufe      | Einträge | Geprüft                |
+| -------------------------------- | -------- | ------------------- | --------- | ------------------- | ---------- | -------- | ---------------------- |
+| `en-grundlagen-essen`            | 1        | Essen und Trinken   | Wortpaare | Essen und Trinken   | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde | Wortpaare | Familie und Freunde | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-freizeit`         | 1        | Freizeit            | Wortpaare | Freizeit            | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben | Wortpaare | Kleidung und Farben | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle  | Wortpaare | Körper und Gefühle  | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-mein-tag`         | 1        | Mein Tag            | Wortpaare | Mein Tag            | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-schule`           | 1        | Schule              | Wortpaare | Schule              | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-tiere`            | 1        | Tiere               | Wortpaare | Tiere               | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit     | Wortpaare | Zahlen und Zeit     | Grundlagen | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-zuhause`          | 1        | Zuhause             | Wortpaare | Zuhause             | Grundlagen | 25       | 2026-12-09, Entwickler |
 
 <!-- pruefliste:end -->

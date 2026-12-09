@@ -994,9 +994,9 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Nicht wieder einbauen:** Figuren aus Comics, Filmen, Serien, Spielen oder Büchern mit bestehenden Rechten Dritter, auch nicht als geheime Figuren.
 
-## 90. Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind – 9. Dezember 2026
+## 90. Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei – 9. Dezember 2026
 
-**Beschlossen:** Antworten des Entwicklers vom 9.12.2026 auf die offenen Fragen aus Etappe 2 („Königin entfernen“, „Anfrage so lassen“, „Lizenz der Tierbilder laut cocomaterial offen … würde trotzdem auf sie verweisen“, „eher 10 min“, „ja“, „muss sich doch aus Übungen ergeben“).
+**Beschlossen:** Antworten des Entwicklers vom 9.12.2026 auf die offenen Fragen aus Etappe 2 („Königin entfernen“, „Anfrage so lassen“, „Lizenz der Tierbilder laut cocomaterial offen … würde trotzdem auf sie verweisen“, „eher 10 min“, „ja“, „muss sich doch aus Übungen ergeben“, Freigabe der Wortpaare „ohne meinen Namen“).
 
 1. Die geheime Figur „Königin Elisabeth“ ist entfernt. Eine reale Person der jüngeren Zeitgeschichte kann Persönlichkeitsrechte berühren. Profile mit dieser Figur bleiben gültig und fallen wie in Entscheidung 89 auf das Tier zurück.
 2. Das Impressum bleibt bei „Anschrift auf Anfrage“ (bestätigt 89, Nr. 3).
@@ -1005,7 +1005,9 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 5. **E2-2:** Der Startpunkt stellt die Übung selbst ein (L25-2, MA-4, F30-6, I31-8). Entscheidung 86 gilt weiter für den Live-Raum der Lehrkraft.
 6. **E2-3:** Keine Wahl durch die Lehrkraft nach Jahrgang am Kindgerät. Das Niveau ergibt sich aus den Übungen des Kindes. L25-3 entfällt in dieser Form.
 
-**Offen:** E2-4 (MA-5, Regel „sicher“ für Mathe) ist erklärt, aber nicht entschieden. Die Freigabe der 250 englischen Wortpaare (R23-2) wartet auf die ausdrückliche Prüfung durch den Entwickler.
+7. **R23-2:** Die 250 englischen Wortpaare „Grundlagen“ sind freigegeben. Der Prüfvermerk lautet auf „Entwickler“, ohne Namen. `/frei/englisch` und der Live-Raum zeigen die 10 Themen.
+
+**Offen:** E2-4 (MA-5, Regel „sicher“ für Mathe) ist erklärt, aber nicht entschieden.
 
 **Begründung:** Bildrechte vor der Lizenzdatei klären (Entscheidung 72, 89). Kurze Übungszeiten passen zum Unterricht; ein Niveau aus Übungen vermeidet eine Vorauswahl nach Jahrgang (Entscheidung 86).
 
