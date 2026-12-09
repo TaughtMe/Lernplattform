@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures";
+import { alertMessage, expect, test, type Page } from "./fixtures";
 import { analyzeAccessibility } from "./accessibility-helpers";
 
 // Lehrerbereich auf geteilten Geräten (Befund B-009): Gerätetyp beim ersten
@@ -198,7 +198,7 @@ test("die PIN-Sperre greift nach dem Start und weist eine falsche PIN ab", async
 
   await page.getByLabel("PIN (6 Ziffern)").fill("111111");
   await page.getByRole("button", { name: "Entsperren" }).click();
-  await expect(page.getByRole("alert")).toContainText("Die PIN stimmt nicht.");
+  await expect(alertMessage(page)).toContainText("Die PIN stimmt nicht.");
 
   await page.getByLabel("PIN (6 Ziffern)").fill(PIN);
   await page.getByRole("button", { name: "Entsperren" }).click();
@@ -240,12 +240,10 @@ test("fünf falsche PINs sperren die Eingabe für eine Minute, auch nach dem Neu
     await field.fill("111111");
     await page.getByRole("button", { name: "Entsperren" }).click();
     if (i < 4) {
-      await expect(page.getByRole("alert")).toContainText(
-        "Die PIN stimmt nicht.",
-      );
+      await expect(alertMessage(page)).toContainText("Die PIN stimmt nicht.");
     }
   }
-  await expect(page.getByRole("alert")).toContainText("Zu viele falsche PINs");
+  await expect(alertMessage(page)).toContainText("Zu viele falsche PINs");
   await expect(page.getByText(/Wieder möglich in/)).toBeVisible();
   await expect(field).toBeDisabled();
   await expect(page.getByRole("button", { name: "Entsperren" })).toBeDisabled();

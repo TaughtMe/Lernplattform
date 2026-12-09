@@ -93,6 +93,51 @@ describe("personal learning event repository", () => {
     expect(await db.learningEvents.count()).toBe(3);
   });
 
+  it("F30-3: schreibt die Nachweisstufe ins Lernereignis", async () => {
+    const db = createDatabase();
+    const repository = createLearningWordProgressRepository(db);
+    const now = "2026-09-08T09:00:00.000Z";
+    await db.learningWordProgress.put({
+      id: learningWordId("Baum"),
+      word: "Baum",
+      stage: 6,
+      box: 2,
+      dueAt: "2026-09-07T09:00:00.000Z",
+      attempts: 2,
+      incorrectAttempts: 0,
+      helpUses: 0,
+      lastPracticedAt: "2026-09-05T09:00:00.000Z",
+    });
+    const base = {
+      correct: true,
+      usedHelp: false,
+      selfCorrected: false,
+      roundId: "r",
+      now,
+    };
+    await repository.recordAttempt({
+      ...base,
+      words: ["Haus"],
+      stage: 1,
+      attemptId: "1",
+    });
+    await repository.recordAttempt({
+      ...base,
+      words: ["Baum"],
+      stage: 6,
+      mode: "due",
+      attemptId: "2",
+    });
+    const events = await db.learningEvents.toArray();
+    const byObject = Object.fromEntries(
+      events.map((entry) => [entry.learningObjectId, entry.evidence]),
+    );
+    expect(byObject).toEqual({
+      [learningWordId("Haus")]: "copy",
+      [learningWordId("Baum")]: "spaced-recall",
+    });
+  });
+
   it("A-1/A-2: Box 5 → Lernarchiv nur auf Stufe 6; Archivwörter sind nicht fällig", async () => {
     const db = createDatabase();
     const repository = createLearningWordProgressRepository(db);

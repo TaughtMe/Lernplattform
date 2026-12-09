@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, hydrationAware, test } from "./fixtures";
+import { alertMessage, expect, hydrationAware, test } from "./fixtures";
 
 test("local preview exposes the clear learner entries", async ({ page }) => {
   await page.goto("/");
@@ -172,7 +172,7 @@ test("room join keeps invalid input and shows an explicit unavailable state", as
   );
   await page.getByRole("button", { name: "Beitreten" }).click();
 
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(alertMessage(page)).toBeVisible();
   await page.getByRole("button", { name: /Zur Code-Eingabe/ }).click();
   await expect(page.getByRole("textbox", { name: "Ziffer 1" })).toHaveValue(
     "4",

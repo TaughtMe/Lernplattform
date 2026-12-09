@@ -1,0 +1,71 @@
+# Umsetzungsplan: Vision – Etappe 3
+
+Stand: 09.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
+„Das LRS-Training – die Extras“; Bausteine aus `docs/vision/20-rechtschreibung-handschrift.md`,
+`30-foerderkreislauf.md` und `31-inklusion.md`, Urteile aus `docs/vision/40-red-team.md`.
+Etappe 2: `docs/umsetzungsplan-vision-etappe-2.md`.
+
+## 0. Arbeitsweise
+
+Wie Etappe 1 und 2: `AGENTS.md`, `CLAUDE.md` (Abschnitt „Mehrere Agenten“), eine Statustafel,
+gesammelter Prüflauf nach mehreren Bausteinen. Freigaben und Rücknahmen entscheidet der Entwickler.
+
+Die meiste Arbeit dieser Etappe ist Inhaltsprüfung (Kernwörter, Sätze, Texte). Die Roadmap zieht die
+Anteile ohne neue Inhalte vor: R20-5, F30-3 und F30-7. Sie stehen zuerst.
+
+## 1. Statustafel
+
+Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `entfällt`.
+
+| Baustein        | Was                                                                                         | Inhaltsprüfung   | Stand                    | Wie / Commit                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------- | ---------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| F30-3           | Nachweisstufe im Lernereignis; Abschreiben zählt nicht mehr für „sicher“                    | nein             | umgesetzt                | siehe 2.1                                                                                                   |
+| F30-7 (gekürzt) | Zählung in Wörtern mit Herleitung; „mündlich gewusst“ (Entscheidung 64); „gefestigt“ später | nein             | umgesetzt                | siehe 2.2                                                                                                   |
+| R20-5           | Strategie am Fehlerort                                                                      | ja (15 Sätze)    | umgesetzt, Prüfung offen | siehe 2.3                                                                                                   |
+| R20-2           | Kernwort mit Stelle, Strategie, Beweis- und Kontrastwort; Prüfansicht                       | nein             | offen                    |                                                                                                             |
+| R20-3           | Kernbestand: zuerst 120, später 300 Kernwörter                                              | **ja, etwa 5 h** | offen                    |                                                                                                             |
+| I31-6           | Wortbox „lautgetreu und Silbe“ als unterste Stufe                                           | ja               | offen                    |                                                                                                             |
+| R20-6, R20-7    | Kontrastrunde; erst Beweiswort, dann Wort                                                   | in R20-3         | offen                    |                                                                                                             |
+| Satzformate     | Satz- und Lückensatzformate (Antwort vom 10.11.)                                            | ja               | umgesetzt (Vorschau)     | Entscheiden im Satz, Lückensatz, Hören und schreiben (`/frei/german/saetze`, E 91)                          |
+| R20-11, R20-12  | Großschreibung und das/dass im Satz                                                         | ja               | in Arbeit                | das/dass als Vorschau, Großschreibung offen; eigener Plan `docs/umsetzungsplan-grossschreibung-das-dass.md` |
+| R20-13          | Textbox-Texte prüfen                                                                        | ja, etwa 2 h     | offen                    |                                                                                                             |
+| R20-8, F30-4    | Übung aus dem eigenen Fehlermuster; nur nach Probe an 100 echten Falschschreibungen         | –                | offen (nur nach Probe)   |                                                                                                             |
+
+## 2. Umsetzung
+
+### 2.1 F30-3: Nachweisstufe
+
+- Neues optionales Feld `evidence` im Lernereignis (`src/domain/learning-bundle.ts`): `copy` (N0),
+  `recognition` (N1), `aided` (N2), `self-check` (N3), `recall` (N4), `spaced-recall` (N5), wie
+  Bericht 30, 4.2.
+- Lernwörter tragen die Stufe (`learningWordEvidence`): Stufe 1 ist Abschreiben, Stufe 2 und 3
+  Lücken. Ab Stufe 4 schreibt das Kind ohne Vorlage. Das ist dieselbe Grenze, ab der die Box steigt.
+  Abruf in der fälligen Wiederholung an einem fälligen Wort ist N5.
+- `competence-profile.ts`: Trägt ein Ereignis eine Stufe, zählt als Tag nur N5. Ereignisse ohne Stufe
+  (ältere Lernwörter, LernBox, Mathe, Live-Raum) folgen der bisherigen Regel.
+- Speicherformat: Das Feld ist optional, keine Dexie-Migration. Eine ältere App-Version legt neue
+  Ereignisse beim tolerant lesenden Laden in die Quarantäne (Regel S-1), wie bei Box 6.
+- Grenze: Ältere Lernwort-Ereignisse aus Stufe 1 zählen weiter, weil die Stufe nicht gespeichert war.
+
+### 2.2 F30-7 (gekürzt, Red Team): Zählung in Wörtern, „mündlich gewusst“
+
+- „Mein Stand“ zeigt zuerst die Zahl („14 Wörter sicher.“), darunter die Herleitung in einem Satz.
+  Der Abstand zum Ziel („von 100 … brauchst du 80“) entfällt.
+- Entscheidung 64: „Gewusst“ nach dem Aufdecken macht keine Karte mehr „sicher“. Ein Stapel, der die
+  Bedingungen nur mündlich erfüllt, heißt „mündlich gewusst“ (neue Stufe `muendlich-gewusst`, Grund
+  `oral-known`). Im Training zählt er wie „neu“.
+- „Gefestigt“ und „neu seit Montag“ folgen später (Red Team: „gefestigt“ später; M24-11 gestrichen).
+
+### 2.3 R20-5: Strategie am Fehlerort
+
+- `src/domain/spelling-strategy-hint.ts`: Ein Hinweis erscheint nur, wenn sich Eingabe und Wort an
+  genau einer Stelle durch eine typische Verwechslung unterscheiden: Auslaut d/t, g/k, b/p
+  (Verlängern), ä/e und äu/eu (Ableiten), ie/i, Doppelkonsonant, ck, tz, ss (Silbieren), ß und
+  Dehnungs-h (Merken), Groß- und Kleinschreibung (Probe mit Artikel), vertauschte Nachbarbuchstaben
+  (Mitsprechen). Sonst kein Hinweis. Kein Lernstand nötig, wirkt auf jedem Gerät.
+- Fuge („Fahrad“) bekommt keinen Doppelkonsonant-Hinweis (Bericht 20, Weg 2).
+- Anzeige: Wortspeicher-Rückmeldung unter dem Buchstabenvergleich, „Tipp: Verlängern.“ und ein
+  Satz. Bei gleich klingenden Wörtern bleibt der Homophon-Hinweis.
+- **Inhaltsprüfung offen:** Die 15 Sätze stehen gesammelt in `SPELLING_STRATEGY_TEXTS`. Bis R20-2
+  ist die Deutung eine Vermutung aus dem Buchstabenvergleich; mit ausgezeichneten Kernwörtern ersetzt
+  R20-4 sie.

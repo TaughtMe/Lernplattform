@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures";
+import { alertMessage, expect, test, type Page } from "./fixtures";
 import {
   createEnrollmentCode,
   createEnrollmentLink,
@@ -200,7 +200,7 @@ test("ein abgelaufener oder ungültiger Code zeigt eine Meldung und startet nich
 }) => {
   await page.goto(await guestLink(120));
 
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(alertMessage(page)).toContainText(
     "Der Gast-Code ist abgelaufen.",
   );
   await expect(
@@ -217,7 +217,7 @@ test("ein abgelaufener oder ungültiger Code zeigt eine Meldung und startet nich
   // Nur das Fragment ändert sich nicht als neue Seite; darum erst weg von /gast.
   await page.goto("/");
   await page.goto(valid.replace(/\.[0-9a-z]{8}\./, ".zzzzzzzz."));
-  await expect(page.getByRole("alert")).toContainText("nicht gültig");
+  await expect(alertMessage(page)).toContainText("nicht gültig");
   expect(
     await page.evaluate((key) => localStorage.getItem(key), GUEST_KEY),
   ).toBeNull();

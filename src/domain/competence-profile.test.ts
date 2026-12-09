@@ -115,6 +115,56 @@ describe("Kompetenzprofil: Wortboxen", () => {
     });
   });
 
+  describe("Nachweisstufe (F30-3)", () => {
+    const withEvidence = (
+      evidence: NonNullable<ReturnType<typeof learningEvent>["evidence"]>,
+    ) =>
+      FIVE.flatMap((word) =>
+        [20, 22].map((day) =>
+          learningEvent({
+            learningObjectId: learningWordId(word),
+            occurredAt: noon(day),
+            evidence,
+          }),
+        ),
+      );
+
+    it("zählt Abschreiben, Lücken und freies Üben nicht als Tag", () => {
+      for (const evidence of [
+        "copy",
+        "recognition",
+        "aided",
+        "recall",
+      ] as const) {
+        const profile = buildCompetenceProfile(
+          sources({
+            events: withEvidence(evidence),
+            words: FIVE.map((word) => wordProgress(word, 3)),
+          }),
+        );
+        expect(entryOf(profile, "wortbox:final-devoicing")).toMatchObject({
+          level: "im-aufbau",
+          safe: 0,
+          cleanDays: 0,
+        });
+      }
+    });
+
+    it("zählt die fällige Wiederholung (N5) als Tag", () => {
+      const profile = buildCompetenceProfile(
+        sources({
+          events: withEvidence("spaced-recall"),
+          words: FIVE.map((word) => wordProgress(word, 3)),
+        }),
+      );
+      expect(entryOf(profile, "wortbox:final-devoicing")).toMatchObject({
+        level: "sicher",
+        safe: 5,
+        cleanDays: 2,
+      });
+    });
+  });
+
   it("verlangt bei großen Wortboxen 80 Prozent der Wörter", () => {
     const words = Array.from({ length: 20 }, (_, index) => `Wort${index}`);
     const big: CompetenceWordBox = { ...BOX, words };
@@ -341,7 +391,7 @@ describe("Kompetenzprofil: Vokabelstapel", () => {
     });
   });
 
-  describe("mündliches Aufdecken (Entscheidung D2)", () => {
+  describe("mündliches Aufdecken (Entscheidung 64)", () => {
     /** Karte in Box 3, die mündlich höchstens erreichbar ist. */
     const boxThree = (id: string) =>
       card(id, "d1", {
@@ -371,7 +421,7 @@ describe("Kompetenzprofil: Vokabelstapel", () => {
         occurredAt: noon(day),
       });
 
-    it("macht einen Stapel mündlich „sicher“ und weist das Schreiben getrennt aus", () => {
+    it("macht einen Stapel mündlich nur „mündlich gewusst“, nie „sicher“", () => {
       const cards = Array.from({ length: 5 }, (_, i) => boxThree(`c${i}`));
       const events = cards.flatMap((entry) => [
         oral(entry.id, 20),
@@ -381,15 +431,16 @@ describe("Kompetenzprofil: Vokabelstapel", () => {
         sources({ wordBoxes: [], decks, cards, events }),
       );
       expect(entryOf(profile, "vokabelstapel:d1")).toMatchObject({
-        level: "sicher",
-        reason: { code: "safe" },
-        safe: 5,
+        level: "muendlich-gewusst",
+        reason: { code: "oral-known" },
+        safe: 0,
+        oralKnown: 5,
         cleanDays: 2,
         writing: { practiced: 0 },
       });
     });
 
-    it("zählt Schreiben für die Bedeutung mit und ergänzt es im Schreib-Stand", () => {
+    it("zählt einen Tag Aufdecken und einen Tag Schreiben als „mündlich gewusst“", () => {
       const cards = Array.from({ length: 5 }, (_, i) => boxThree(`c${i}`));
       const events = cards.flatMap((entry, index) => [
         // Ein Tag mündlich, ein Tag geschrieben: zusammen zwei Tage Bedeutung.
@@ -400,9 +451,29 @@ describe("Kompetenzprofil: Vokabelstapel", () => {
         sources({ wordBoxes: [], decks, cards, events }),
       );
       expect(entryOf(profile, "vokabelstapel:d1")).toMatchObject({
-        level: "sicher",
-        safe: 5,
+        level: "muendlich-gewusst",
+        safe: 0,
+        oralKnown: 5,
         writing: { practiced: 2 },
+      });
+    });
+
+    it("macht einen Stapel erst mit Schreiben an zwei Tagen „sicher“", () => {
+      const cards = Array.from({ length: 5 }, (_, i) => boxThree(`c${i}`));
+      const events = cards.flatMap((entry) => [
+        oral(entry.id, 19),
+        written(entry.id, 20),
+        written(entry.id, 22),
+      ]);
+      const profile = buildCompetenceProfile(
+        sources({ wordBoxes: [], decks, cards, events }),
+      );
+      expect(entryOf(profile, "vokabelstapel:d1")).toMatchObject({
+        level: "sicher",
+        reason: { code: "safe" },
+        safe: 5,
+        oralKnown: 0,
+        writing: { practiced: 5 },
       });
     });
 

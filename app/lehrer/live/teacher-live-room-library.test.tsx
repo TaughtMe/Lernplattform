@@ -27,6 +27,13 @@ const mocks = vi.hoisted(() => ({
   readTeacherLiveRoom: vi.fn(),
 }));
 
+// Hier geht es um die Ablage der Lehrkraft; der mitgelieferte Grundwortschatz
+// (R23-19, seit der Freigabe von R23-2 sichtbar) ist in
+// teacher-live-room-core.test.tsx abgedeckt.
+vi.mock("../../../src/domain/core-content", () => ({
+  deliveredCorePackages: () => [],
+}));
+
 vi.mock("../../../src/integrations/laufdiktat/live-room-client", () => {
   const channel = {
     on: () => channel,

@@ -14,6 +14,7 @@ export const COMPETENCE_LEVEL_LABELS: Readonly<
 > = {
   neu: "neu",
   "im-aufbau": "im Aufbau",
+  "muendlich-gewusst": "mündlich gewusst",
   sicher: "sicher",
 };
 
@@ -42,9 +43,8 @@ const MATH_MISSING: Readonly<Record<string, string>> = {
 };
 
 /**
- * Vokabelstapel: Aufdecken zählt für die Bedeutung, das Schreiben steht extra.
- * So sieht das Kind, dass ein Stapel „sicher“ sein kann und Schreiben trotzdem
- * noch offen ist.
+ * Vokabelstapel: Aufdecken zählt als Üben, „sicher“ braucht Schreiben
+ * (Entscheidung 64). Das Schreiben steht deshalb extra da.
  */
 function writingSentence(entry: CompetenceEntry): string {
   if (!entry.writing) return "";
@@ -57,27 +57,53 @@ function writingSentence(entry: CompetenceEntry): string {
   return "";
 }
 
-/** Ein Satz (bei Vokabeln zwei), warum der Teilbereich so heißt. */
+/** „14 Wörter sicher“: zählt, was das Kind kann (F30-7, Entscheidung 83). */
+function safeCount(entry: CompetenceEntry): string {
+  const card = entry.kind === "vokabelstapel";
+  if (entry.safe === 0) {
+    return card ? "Noch keine Karte sicher." : "Noch kein Wort sicher.";
+  }
+  const noun = card
+    ? entry.safe === 1
+      ? "Karte"
+      : "Karten"
+    : entry.safe === 1
+      ? "Wort"
+      : "Wörter";
+  return `${entry.safe} ${noun} sicher.`;
+}
+
+/** Die Herleitung in einem Satz: wann ein Wort oder eine Karte „sicher“ heißt. */
+function derivation(entry: CompetenceEntry): string {
+  return entry.kind === "vokabelstapel"
+    ? "Eine Karte ist sicher, wenn du sie an zwei Tagen ohne Hilfe richtig geschrieben hast."
+    : "Ein Wort ist sicher, wenn du es in der Wiederholung an zwei Tagen ohne Hilfe richtig geschrieben hast.";
+}
+
+/** Zuerst die Zahl, dann die Herleitung (F30-7); bei Vokabeln das Schreiben. */
 export function competenceExplanation(entry: CompetenceEntry): string {
   const reason = entry.reason;
   switch (reason.code) {
     case "no-answers":
       return "Hier hast du noch nichts geübt.";
-    case "safe":
-      return entry.kind === "vokabelstapel"
-        ? `Das sitzt. Du hast die Karten an mehreren Tagen richtig gewusst.${writingSentence(entry)}`
-        : "Das sitzt. Du hast es an mehreren Tagen ohne Hilfe richtig gemacht.";
     case "no-recall-box":
       return "Du übst hier. Mehr messen wir hier noch nicht.";
+    case "oral-known": {
+      const known = entry.safe + (entry.oralKnown ?? 0);
+      return `${known} ${known === 1 ? "Karte" : "Karten"} mündlich gewusst. Für „sicher“ schreibe die Wörter auch.${writingSentence(entry)}`;
+    }
+    case "safe":
     case "building": {
       if (entry.kind === "rechenart") {
+        if (reason.code === "safe") {
+          return "Das sitzt. Du hast es an mehreren Tagen ohne Hilfe richtig gemacht.";
+        }
         return reason.missing
           .map((missing) => MATH_MISSING[missing])
           .filter(Boolean)
           .join(" ");
       }
-      const noun = entry.kind === "vokabelstapel" ? "Karten" : "Wörtern";
-      return `${entry.safe} von ${entry.objects} ${noun} sind sicher. Für „sicher“ brauchst du ${entry.needed}.${writingSentence(entry)}`;
+      return `${safeCount(entry)} ${derivation(entry)}${writingSentence(entry)}`;
     }
   }
 }
