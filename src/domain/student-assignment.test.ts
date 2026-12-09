@@ -90,3 +90,62 @@ describe("student assignments", () => {
     ).resolves.toBe(false);
   });
 });
+
+describe("Auftrag mit Übung und Ziel (L25-5)", () => {
+  it("trägt Übung und Rundenziel vom Lehrer-QR bis zum Kind", async () => {
+    const { createTeacherAssignmentCode, teacherAssignmentSchema } =
+      await import("./teacher-workspace");
+    const classId = "123e4567-e89b-42d3-a456-426614174001";
+    const assignment = teacherAssignmentSchema.parse({
+      id: "123e4567-e89b-42d3-a456-426614174099",
+      title: "ck und tz üben",
+      instructions: "Drei Runden bis Freitag.",
+      subject: "german",
+      materialId: null,
+      classIds: [classId],
+      memberIds: [],
+      dueDate: "",
+      exercise: { kind: "wortbox", collectionId: "ck-tz", stage: 3 },
+      targetRounds: 3,
+      status: "assigned",
+      createdAt: "2026-11-30T08:00:00.000Z",
+      updatedAt: "2026-11-30T08:00:00.000Z",
+    });
+    const accepted = acceptStudentAssignment(
+      createTeacherAssignmentCode(assignment),
+      [
+        {
+          classId,
+          membershipId: "123e4567-e89b-42d3-a456-426614174055",
+        } as never,
+      ],
+    );
+    expect(accepted.exercise).toEqual({
+      kind: "wortbox",
+      collectionId: "ck-tz",
+      stage: 3,
+    });
+    expect(accepted.targetRounds).toBe(3);
+  });
+
+  it("verlangt Übung und Ziel nur zusammen", async () => {
+    const { teacherAssignmentSchema } = await import("./teacher-workspace");
+    const base = {
+      id: "123e4567-e89b-42d3-a456-426614174099",
+      title: "Übung",
+      instructions: "Bitte üben.",
+      subject: "german",
+      materialId: null,
+      classIds: ["123e4567-e89b-42d3-a456-426614174001"],
+      memberIds: [],
+      dueDate: "",
+      status: "assigned",
+      createdAt: "2026-11-30T08:00:00.000Z",
+      updatedAt: "2026-11-30T08:00:00.000Z",
+    };
+    expect(teacherAssignmentSchema.safeParse(base).success).toBe(true);
+    expect(
+      teacherAssignmentSchema.safeParse({ ...base, targetRounds: 3 }).success,
+    ).toBe(false);
+  });
+});

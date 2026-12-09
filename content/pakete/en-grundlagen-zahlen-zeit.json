@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-zahlen-zeit",
+  "revision": 1,
+  "title": "Zahlen und Zeit",
+  "kind": "word-pairs",
+  "subskill": "Zahlen und Zeit",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "one",
+      "prompt": "eins",
+      "answer": "one",
+      "partOfSpeech": "other",
+      "sentence": "I have one sister.",
+      "gap": "one"
+    },
+    {
+      "id": "two",
+      "prompt": "zwei",
+      "answer": "two",
+      "partOfSpeech": "other",
+      "sentence": "We have two cats.",
+      "gap": "two"
+    },
+    {
+      "id": "three",
+      "prompt": "drei",
+      "answer": "three",
+      "partOfSpeech": "other",
+      "sentence": "I have three pencils.",
+      "gap": "three"
+    },
+    {
+      "id": "four",
+      "prompt": "vier",
+      "answer": "four",
+      "partOfSpeech": "other",
+      "sentence": "My dog has four legs.",
+      "gap": "four"
+    },
+    {
+      "id": "five",
+      "prompt": "fünf",
+      "answer": "five",
+      "partOfSpeech": "other",
+      "sentence": "We have five lessons today.",
+      "gap": "five"
+    },
+    {
+      "id": "six",
+      "prompt": "sechs",
+      "answer": "six",
+      "partOfSpeech": "other",
+      "sentence": "My brother is six years old.",
+      "gap": "six"
+    },
+    {
+      "id": "seven",
+      "prompt": "sieben",
+      "answer": "seven",
+      "partOfSpeech": "other",
+      "sentence": "A week has seven days.",
+      "gap": "seven"
+    },
+    {
+      "id": "eight",
+      "prompt": "acht",
+      "answer": "eight",
+      "partOfSpeech": "other",
+      "sentence": "School starts at eight o'clock.",
+      "gap": "eight"
+    },
+    {
+      "id": "nine",
+      "prompt": "neun",
+      "answer": "nine",
+      "partOfSpeech": "other",
+      "sentence": "There are nine apples in the bag.",
+      "gap": "nine"
+    },
+    {
+      "id": "ten",
+      "prompt": "zehn",
+      "answer": "ten",
+      "partOfSpeech": "other",
+      "sentence": "I can count to ten.",
+      "gap": "ten"
+    },
+    {
+      "id": "twelve",
+      "prompt": "zwölf",
+      "answer": "twelve",
+      "partOfSpeech": "other",
+      "sentence": "A year has twelve months.",
+      "gap": "twelve"
+    },
+    {
+      "id": "twenty",
+      "prompt": "zwanzig",
+      "answer": "twenty",
+      "partOfSpeech": "other",
+      "sentence": "There are twenty children in my class.",
+      "gap": "twenty"
+    },
+    {
+      "id": "day",
+      "prompt": "der Tag",
+      "answer": "day",
+      "partOfSpeech": "noun",
+      "sentence": "Have a nice day!",
+      "gap": "day"
+    },
+    {
+      "id": "week",
+      "prompt": "die Woche",
+      "answer": "week",
+      "partOfSpeech": "noun",
+      "sentence": "I see my grandma every week.",
+      "gap": "week"
+    },
+    {
+      "id": "month",
+      "prompt": "der Monat",
+      "answer": "month",
+      "partOfSpeech": "noun",
+      "sentence": "My birthday is next month.",
+      "gap": "month"
+    },
+    {
+      "id": "year",
+      "prompt": "das Jahr",
+      "answer": "year",
+      "partOfSpeech": "noun",
+      "sentence": "Next year I will be twelve.",
+      "gap": "year"
+    },
+    {
+      "id": "today",
+      "prompt": "heute",
+      "answer": "today",
+      "partOfSpeech": "adverb",
+      "sentence": "It is sunny today.",
+      "gap": "today"
+    },
+    {
+      "id": "tomorrow",
+      "prompt": "morgen",
+      "answer": "tomorrow",
+      "partOfSpeech": "adverb",
+      "sentence": "See you tomorrow!",
+      "gap": "tomorrow"
+    },
+    {
+      "id": "yesterday",
+      "prompt": "gestern",
+      "answer": "yesterday",
+      "partOfSpeech": "adverb",
+      "sentence": "I was at home yesterday.",
+      "gap": "yesterday"
+    },
+    {
+      "id": "morning",
+      "prompt": "der Morgen",
+      "answer": "morning",
+      "partOfSpeech": "noun",
+      "sentence": "Good morning, Mr Smith!",
+      "gap": "morning"
+    },
+    {
+      "id": "evening",
+      "prompt": "der Abend",
+      "answer": "evening",
+      "partOfSpeech": "noun",
+      "sentence": "I read a book in the evening.",
+      "gap": "evening"
+    },
+    {
+      "id": "monday",
+      "prompt": "der Montag",
+      "answer": "Monday",
+      "partOfSpeech": "noun",
+      "sentence": "On Monday I have English.",
+      "gap": "Monday"
+    },
+    {
+      "id": "weekend",
+      "prompt": "das Wochenende",
+      "answer": "weekend",
+      "partOfSpeech": "noun",
+      "sentence": "What do you do at the weekend?",
+      "gap": "weekend"
+    },
+    {
+      "id": "hour",
+      "prompt": "die Stunde",
+      "answer": "hour",
+      "partOfSpeech": "noun",
+      "sentence": "The film is one hour long.",
+      "gap": "hour"
+    },
+    {
+      "id": "minute",
+      "prompt": "die Minute",
+      "answer": "minute",
+      "partOfSpeech": "noun",
+      "sentence": "Wait a minute, please.",
+      "gap": "minute"
+    }
+  ]
+}

@@ -8,11 +8,13 @@ import { ReleaseProvider } from "./release/release-context";
 import { AreaFrame } from "./ui/shell/area-frame";
 import { GuestModeHost } from "./ui/guest-mode-host";
 import { HardwareKeyboardHost } from "./ui/hardware-keyboard-host";
+import { SpeechModelAutoInstall } from "./components/speech-voice-settings";
 import { hydrationBootScript } from "./ui/hydration-boot";
 import { HydrationMark } from "./ui/hydration-mark";
 import { ServiceWorkerRegistration } from "./ui/service-worker-registration";
 import { UpdateToast } from "./ui/update-toast";
 import { SiteFooter } from "./ui/site-footer";
+import { SpeechNoticeHost } from "./ui/speech-notice";
 import "@fontsource-variable/work-sans/wght.css";
 import "@fontsource-variable/fredoka/wght.css";
 import "katex/dist/katex.min.css";
@@ -127,8 +129,10 @@ export default async function RootLayout({
           <HydrationMark />
           <ServiceWorkerRegistration />
           <UpdateToast />
+          <SpeechNoticeHost />
           <GuestModeHost />
           <HardwareKeyboardHost />
+          <SpeechModelAutoInstall />
         </ReleaseProvider>
       </body>
     </html>

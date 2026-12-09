@@ -7,7 +7,8 @@ import styles from "./start-screen.module.css";
 
 export type StartKind = "text" | "vocabulary" | "math";
 
-export type StartTab = "prepared" | "archive";
+/** `kids`: „Für die Kinder“ (K8-3, Entscheidung 87). */
+export type StartTab = "prepared" | "archive" | "kids";
 
 export type StartClassChip = {
   /** Kurzname, z. B. „7b“. */
@@ -16,10 +17,13 @@ export type StartClassChip = {
   own: boolean;
 };
 
+/** Art einer Zeile: wie die Kacheln, dazu Lernwortlisten im Reiter „Für die Kinder“. */
+export type StartRowKind = StartKind | "wordlist";
+
 export type StartRow = {
   id: string;
   title: string;
-  kind: StartKind;
+  kind: StartRowKind;
   /** Modus · Optionen (vorbereitet) bzw. Modus · durchgeführt-Datum (Archiv). */
   meta: string;
   classes: readonly StartClassChip[];
@@ -28,6 +32,11 @@ export type StartRow = {
    * an, weil es ein Eintrag für alle Klassen ist, keine Kopie.
    */
   shared?: boolean;
+  /**
+   * „An die Kinder geben“ (K8-2): Verweis auf die Freigabe mit diesem Inhalt.
+   * Nur für Vokabelpakete; sie werden zum Stapel in der LernBox der Kinder.
+   */
+  transferHref?: string;
 };
 
 export type StartSource = { id: string; label: string; count: number };
@@ -64,6 +73,26 @@ export type StartRoom = {
   href: string;
 };
 
+export type StartQuickPreset = {
+  id: string;
+  label: string;
+  group: "math" | "words";
+};
+
+/** Schnellstart: ein Raum ohne Vorbereitung (Kopfrechnen live, Wortbox). */
+export type StartQuick = {
+  /** Wählbare Jahrgänge für „Kopfrechnen live“. */
+  grades: readonly number[];
+  grade: number;
+  /** Was der gewählte Jahrgang übt, z. B. „Plus und Minus bis 100“. */
+  gradeHint: string;
+  onGrade?: (grade: number) => void;
+  /** „Raum öffnen“ für den gewählten Jahrgang. */
+  onLive?: () => void;
+  presets: readonly StartQuickPreset[];
+  onPreset?: (id: string) => void;
+};
+
 export type StartScreenProps = {
   /** Zeile über dem Titel, z. B. „Klasse 7b · Start“. */
   eyebrow: string;
@@ -77,8 +106,13 @@ export type StartScreenProps = {
   onTab?: (tab: StartTab) => void;
   prepared: readonly StartRow[];
   archived: readonly StartRow[];
+  /**
+   * Reiter „Für die Kinder“: Vokabelpakete und Lernwortlisten, die per
+   * QR-Code auf die Geräte gehen. Ohne Angabe fehlt der Reiter.
+   */
+  kids?: readonly StartRow[];
   /** Text für einen leeren Reiter. */
-  emptyText: Record<StartTab, string>;
+  emptyText: Record<"prepared" | "archive", string> & { kids?: string };
   onStart?: (id: string) => void;
   onEdit?: (id: string) => void;
   /** `class`: nur aus der gewählten Klasse nehmen, `all`: ganz löschen. */
@@ -87,6 +121,8 @@ export type StartScreenProps = {
   onPrepareAgain?: (id: string) => void;
   /** „Aus anderen Klassen holen“; ohne Angabe fehlt der Abschnitt. */
   other?: StartOther;
+  /** Schnellstart über der Liste; ohne Angabe fehlt der Abschnitt. */
+  quick?: StartQuick;
   /** Hinweis am Ende der Seite, z. B. zum Schutz der lokalen Daten. */
   notice?: string;
 };
@@ -98,6 +134,10 @@ const KINDS: Record<StartKind, { label: string; glyph: string; cta: string }> =
     math: { label: "Mathe", glyph: "±", cta: "Aufgaben erzeugen" },
   };
 const KIND_ORDER: readonly StartKind[] = ["text", "vocabulary", "math"];
+
+function kindLabel(kind: StartRowKind) {
+  return kind === "wordlist" ? "Lernwörter" : KINDS[kind].label;
+}
 
 /** So viele Zeilen zeigt das Handy, bevor „Alle N anzeigen“ erscheint. */
 const PHONE_ROWS = 4;
@@ -113,13 +153,21 @@ export function StartScreen(props: StartScreenProps) {
   const { tab, classShort, other } = props;
   const [expanded, setExpanded] = useState(false);
   const [confirmId, setConfirmId] = useState<string | null>(null);
-  const rows = tab === "prepared" ? props.prepared : props.archived;
+  const rows =
+    tab === "kids"
+      ? (props.kids ?? [])
+      : tab === "prepared"
+        ? props.prepared
+        : props.archived;
   const own = classShort ?? "";
 
   function tabKey(event: KeyboardEvent<HTMLButtonElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    const next: StartTab = tab === "prepared" ? "archive" : "prepared";
+    const ids = tabs.map((item) => item.id);
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next =
+      ids[(ids.indexOf(tab) + step + ids.length) % ids.length] ?? "prepared";
     props.onTab?.(next);
     document.getElementById(`start-tab-${next}`)?.focus();
   }
@@ -142,6 +190,16 @@ export function StartScreen(props: StartScreenProps) {
       short: "Archiv",
       count: props.archived.length,
     },
+    ...(props.kids
+      ? [
+          {
+            id: "kids" as const,
+            long: "Für die Kinder",
+            short: "Für Kinder",
+            count: props.kids.length,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -200,6 +258,7 @@ export function StartScreen(props: StartScreenProps) {
       </section>
 
       <div className={styles.lower}>
+        {props.quick ? <QuickSection quick={props.quick} /> : null}
         <section className={styles.listSection} aria-label="Laufdiktate">
           <div
             className={styles.tabBar}
@@ -236,9 +295,11 @@ export function StartScreen(props: StartScreenProps) {
               );
             })}
             <span className={styles.tabHint}>
-              {tab === "prepared"
-                ? "Nach dem Durchführen wandert es ins Archiv"
-                : "Wieder vorbereiten holt es zurück"}
+              {tab === "kids"
+                ? "Per QR-Code auf die Geräte der Kinder"
+                : tab === "prepared"
+                  ? "Nach dem Durchführen wandert es ins Archiv"
+                  : "Wieder vorbereiten holt es zurück"}
             </span>
           </div>
           <div
@@ -248,19 +309,23 @@ export function StartScreen(props: StartScreenProps) {
             className={cx(styles.listBox, !expanded && styles.collapsed)}
           >
             {rows.length === 0 ? (
-              <p className={styles.empty}>{props.emptyText[tab]}</p>
+              <p className={styles.empty}>
+                {tab === "kids"
+                  ? (props.emptyText.kids ?? "")
+                  : props.emptyText[tab]}
+              </p>
             ) : (
               <ul className={styles.rows}>
                 {rows.map((row, index) => (
                   <li key={row.id} className={styles.row}>
                     <span className={styles.kindCol}>
-                      {KINDS[row.kind].label}
+                      {kindLabel(row.kind)}
                     </span>
                     <span className={styles.main}>
                       <span className={styles.rowTitle}>{row.title}</span>
                       <span className={styles.rowLine}>
                         <span className={styles.kindInline}>
-                          {KINDS[row.kind].label}
+                          {kindLabel(row.kind)}
                         </span>
                         <span className={styles.meta}>{row.meta}</span>
                         <span className={styles.chipsInline}>
@@ -311,7 +376,7 @@ export function StartScreen(props: StartScreenProps) {
                       </span>
                     ) : (
                       <span className={styles.actions}>
-                        {tab === "prepared" ? (
+                        {tab === "kids" ? null : tab === "prepared" ? (
                           <button
                             type="button"
                             className={cx(
@@ -336,6 +401,27 @@ export function StartScreen(props: StartScreenProps) {
                             </span>
                           </button>
                         )}
+                        {row.transferHref ? (
+                          <Link
+                            href={row.transferHref}
+                            className={cx(styles.toolButton, styles.transfer)}
+                            aria-label={`${row.title} an die Kinder geben`}
+                            title="An die Kinder geben"
+                          >
+                            <svg
+                              className={styles.editIcon}
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2" />
+                            </svg>
+                          </Link>
+                        ) : null}
                         <button
                           type="button"
                           className={cx(styles.toolButton, styles.edit)}
@@ -514,6 +600,76 @@ function OtherSection({ other, own }: { other: StartOther; own: string }) {
           </ul>
         )}
       </div>
+    </section>
+  );
+}
+
+function QuickSection({ quick }: { quick: StartQuick }) {
+  const groups: ReadonlyArray<{
+    id: StartQuickPreset["group"];
+    label: string;
+  }> = [
+    { id: "math", label: "Rechnen" },
+    { id: "words", label: "Wörter üben (Wortbox)" },
+  ];
+  return (
+    <section className={styles.quick} aria-labelledby="quick-title">
+      <h2 id="quick-title" className={styles.quickTitle}>
+        Schnellstart
+      </h2>
+      <p className={styles.quickText}>
+        Raum sofort öffnen, ohne etwas vorzubereiten.
+      </p>
+      <div className={styles.quickLive}>
+        <label className={styles.quickField}>
+          <span className={styles.quickLabel}>Jahrgang</span>
+          <select
+            className={styles.quickSelect}
+            value={quick.grade}
+            onChange={(event) => quick.onGrade?.(Number(event.target.value))}
+          >
+            {quick.grades.map((grade) => (
+              <option key={grade} value={grade}>
+                {grade}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          className={styles.quickGo}
+          onClick={() => quick.onLive?.()}
+        >
+          Kopfrechnen live
+        </button>
+        <p className={styles.quickHint}>{quick.gradeHint}</p>
+      </div>
+      {groups.map((group) => {
+        const presets = quick.presets.filter(({ group: g }) => g === group.id);
+        if (presets.length === 0) return null;
+        return (
+          <div
+            key={group.id}
+            className={styles.quickGroup}
+            role="group"
+            aria-label={group.label}
+          >
+            <span className={styles.quickLabel}>{group.label}</span>
+            <span className={styles.quickChips}>
+              {presets.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  className={styles.quickChip}
+                  onClick={() => quick.onPreset?.(preset.id)}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </span>
+          </div>
+        );
+      })}
     </section>
   );
 }

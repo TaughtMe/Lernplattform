@@ -7,6 +7,9 @@ import type { ProgressDeliveryStatus } from "../../../src/integrations/laufdikta
 import type { LiveProgress } from "../../../src/integrations/laufdiktat/room-api";
 import { MathDisplay } from "../../components/math-display";
 import { useThemeToggle } from "../../ui/theme";
+import { speak } from "../../../src/speech/speaker";
+import { useModelSpeech } from "../../ui/use-model-speech";
+import { useSpeechAhead } from "../../ui/use-speech-ahead";
 import { StudentDictationScreen } from "../../views/laufdiktat/student-dictation-screen";
 import { useHoldToReveal } from "./use-hold-to-reveal";
 import { DeliveryNotice, GameWarning } from "./game-parts";
@@ -32,6 +35,8 @@ export function LiveStationGame({
   deliveryStatus = "idle",
   onRetryProgress,
 }: Props) {
+  // Vorschau: Vorlesen mit dem Sprachmodell (docs/umsetzungsplan-sprachmodell.md).
+  const modelSpeech = useModelSpeech();
   const [stationNumber, setStationNumber] = useState<number | null>(null);
   const [index, setIndex] = useState(0);
   const [peeks, setPeeks] = useState(0);
@@ -60,6 +65,11 @@ export function LiveStationGame({
 
   const seenKey = stationNumber + ":" + index;
   const currentPrompt = words[index]?.prompt ?? words[index]?.targetWord ?? "";
+  // Das Wort im Hintergrund vorab erzeugen: „Vorlesen“ klingt dann sofort.
+  useSpeechAhead(
+    currentPrompt ? [currentPrompt] : [],
+    words[index]?.promptLang ?? "de-DE",
+  );
   useEffect(() => {
     if (stationNumber === null || loading || revealed || loadError) return;
     const timer = window.setTimeout(() => {
@@ -134,12 +144,13 @@ export function LiveStationGame({
 
   const readAloud = () => {
     const current = words[index];
-    if (!current || !("speechSynthesis" in window)) return;
-    const utterance = new SpeechSynthesisUtterance(currentPrompt);
-    utterance.lang = current.promptLang ?? "de-DE";
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-    reveal(false);
+    if (!current) return;
+    // Gemeinsame Sprachausgabe: Lernraum-Stimme oder nur lokale Stimmen, sonst
+    // ein Hinweis (B-012). Als Hinsehen zählt nur, was wirklich gesprochen wird.
+    void speak(currentPrompt, current.promptLang ?? "de-DE", {
+      ...(modelSpeech ? { model: true } : {}),
+      onStart: () => reveal(false),
+    });
   };
   const notices =
     deliveryStatus !== "idle" || connectionWarning ? (

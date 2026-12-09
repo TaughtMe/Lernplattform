@@ -20,7 +20,7 @@ export type StartSheetStage = {
    * das Ergebnis der letzten Runde, die Fehlerwörter die Zahl der Wörter (W-12).
    */
   last?:
-    { coverage: number } | { percent: number } | { words: number } | undefined;
+    { mastered: number } | { percent: number } | { words: number } | undefined;
   recommended: boolean;
   /** Grund, warum die Stufe nicht wählbar ist (z. B. keine deutsche Stimme). */
   disabledHint?: string | undefined;
@@ -39,6 +39,7 @@ export function StartSheet({
   blockSize,
   starting,
   error,
+  hint,
   onStage,
   onRoundSize,
   onBlockSize,
@@ -58,6 +59,8 @@ export function StartSheet({
   blockSize: 1 | 2 | 3 | 5;
   starting?: boolean | undefined;
   error?: string | undefined;
+  /** Hinweis zur Vorauswahl einer Übungskarte (z. B. gesperrte Stufe). */
+  hint?: string | undefined;
   onStage: (stage: LearningWordStage) => void;
   onRoundSize: (size: RoundSize) => void;
   onBlockSize: (size: 1 | 2 | 3 | 5) => void;
@@ -81,6 +84,12 @@ export function StartSheet({
           <p className="ui-small">
             Aus dem Lernarchiv: <strong>{archiveWords.join(", ")}</strong>
           </p>
+        ) : null}
+
+        {hint ? (
+          <Notice role="status" data-testid="card-hint">
+            {hint}
+          </Notice>
         ) : null}
 
         <h3 className="ui-label" id="stufen-title">
@@ -108,8 +117,10 @@ export function StartSheet({
                 <span className={styles.stageBest}>
                   {entry.last === undefined
                     ? "Zuletzt –"
-                    : "coverage" in entry.last
-                      ? `${entry.last.coverage} % der Box`
+                    : "mastered" in entry.last
+                      ? `${entry.last.mastered} ${
+                          entry.last.mastered === 1 ? "Wort" : "Wörter"
+                        } geschafft`
                       : "percent" in entry.last
                         ? `Zuletzt ${entry.last.percent} %`
                         : practicedWordsLabel(entry.last.words)}

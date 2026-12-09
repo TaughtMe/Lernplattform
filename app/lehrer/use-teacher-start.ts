@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { useAreaVisible } from "../release/release-context";
 import type { TeacherClass } from "../../src/domain/class-enrollment";
 import {
   activeClassIdsOf,
@@ -19,6 +20,7 @@ import {
   UNASSIGNED,
   type RoomContentPackage,
 } from "../../src/domain/teacher-content-summary";
+import type { TeacherContentPackage } from "../../src/domain/teacher-content-library";
 import type { TeacherProfile } from "../../src/domain/teacher-workspace";
 import {
   createTeacherClassRepository,
@@ -27,12 +29,20 @@ import {
 } from "../../src/storage/teacher-class-settings";
 import type {
   StartKind,
+  StartQuick,
   StartOtherRow,
   StartRow,
   StartScreenProps,
   StartTab,
 } from "../views/lehrer/start-screen";
 import { writeLiveIntent } from "./live-intent";
+import {
+  DEFAULT_QUICK_GRADE,
+  gradePresetId,
+  quickGradeHint,
+  quickPresets,
+  QUICK_GRADES,
+} from "./quick-start";
 import { TEACHER_DATA_EVENT } from "./prepared-settings";
 import { useRunningRoom } from "./running-room";
 
@@ -44,10 +54,24 @@ const KINDS: readonly StartKind[] = ["text", "vocabulary", "math"];
 type Loaded = {
   classes: TeacherClass[];
   packages: RoomContentPackage[];
+  /** Alle Inhalte der Ablage, auch Lernwortlisten (Reiter „Für die Kinder“). */
+  all: TeacherContentPackage[];
   profile: TeacherProfile | undefined;
 };
 
 /** „Klasse 7b“ → „7b“ für Chips, Reiter und Knöpfe. */
+
+/** Geht per QR-Code an die Geräte: Vokabelpakete und Lernwortlisten. */
+function isForKids(entry: TeacherContentPackage) {
+  const kind = contentKindOf(entry);
+  return kind === "vocabulary" || kind === "wordlist";
+}
+
+/** Freigabe-Seite mit vorgewähltem Paket (K8-2). */
+export function transferHrefFor(id: string): string {
+  return `/lehrer/material?paket=${encodeURIComponent(id)}`;
+}
+
 export function classShortName(name: string) {
   return name.replace(/^Klasse\s+/i, "").trim() || name;
 }
@@ -87,6 +111,9 @@ export function useTeacherStart(): {
   const [tab, setTab] = useState<StartTab>("prepared");
   const [source, setSource] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [quickGrade, setQuickGrade] = useState<number>(DEFAULT_QUICK_GRADE);
+  // Schnellstart ist aus (Entscheidung 86); der Code bleibt für später.
+  const quickVisible = useAreaVisible("schnellstart");
   // Gerade geholte Einträge bleiben in ihrer Quelle stehen („✓ Bei 7b“).
   const [justAdded, setJustAdded] = useState<Readonly<Record<string, string>>>(
     {},
@@ -106,6 +133,7 @@ export function useTeacherStart(): {
           setLoaded({
             classes,
             packages: packages.filter(isRoomContent),
+            all: packages,
             profile,
           });
           setFailed(false);
@@ -175,7 +203,7 @@ export function useTeacherStart(): {
     const course = classes.find((item) => item.id === id);
     return course ? classShortName(course.name) : id;
   };
-  const toRow = (entry: RoomContentPackage, meta: string): StartRow => {
+  const toRow = (entry: TeacherContentPackage, meta: string): StartRow => {
     const ids = activeClassIdsOf(entry, activeIds).sort(
       (left, right) =>
         Number(right === selection) - Number(left === selection) ||
@@ -191,10 +219,18 @@ export function useTeacherStart(): {
         own: id === selection,
       })),
       shared: selectedClass !== undefined && ids.length > 1,
+      // K8-2: Vokabelpakete und Lernwortlisten direkt an die Kinder geben.
+      ...(isForKids(entry) ? { transferHref: transferHrefFor(entry.id) } : {}),
     };
   };
 
   const mine = filterByClass(packages, selection, activeIds);
+  // K8-3: alles, was per QR-Code auf die Geräte geht, neueste zuerst.
+  const forKids = filterByClass(
+    (loaded?.all ?? []).filter(isForKids),
+    selection,
+    activeIds,
+  ).sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
   const prepared = sortPrepared(mine.filter((entry) => !isArchived(entry)));
   const archived = sortArchived(mine.filter((entry) => isArchived(entry)));
 
@@ -253,14 +289,17 @@ export function useTeacherStart(): {
   // Solange die Klassen laden, steht die Wahl nur in der Adresse.
   const linkClass = loaded ? selection : requested;
   const classParam = linkClass ? `klasse=${encodeURIComponent(linkClass)}` : "";
-  const find = (id: string) => packages.find((entry) => entry.id === id);
+  const find = (id: string) =>
+    (loaded?.all ?? []).find((entry) => entry.id === id);
 
   async function change(action: () => Promise<unknown>) {
     try {
       await action();
-      const next = (await library.list()).filter(isRoomContent);
+      const all = await library.list();
       setLoaded((current) =>
-        current ? { ...current, packages: next } : current,
+        current
+          ? { ...current, packages: all.filter(isRoomContent), all }
+          : current,
       );
       window.dispatchEvent(new Event(TEACHER_DATA_EVENT));
     } catch {
@@ -275,6 +314,30 @@ export function useTeacherStart(): {
       library.assignClasses(id, update([...(entry.classIds ?? [])])),
     );
   }
+
+  // Schnellstart: Absicht schreiben und in den Live-Raum wechseln. Geht der
+  // Sitzungsspeicher nicht, bleibt der Weg über „Mathe“ (Inhaltsschritt).
+  function startQuick(id: string) {
+    const written = writeLiveIntent({
+      quick: id,
+      mode: "LAUFDIKTAT",
+      classId: selectedClass ? selection : "",
+    });
+    router.push(
+      written
+        ? "/lehrer/live"
+        : `/lehrer/live?neu=${id.startsWith("wortbox-") ? "text" : "math"}${classParam ? `&${classParam}` : ""}`,
+    );
+  }
+  const quick: StartQuick = {
+    grades: QUICK_GRADES,
+    grade: quickGrade,
+    gradeHint: quickGradeHint(quickGrade),
+    onGrade: setQuickGrade,
+    onLive: () => startQuick(gradePresetId(quickGrade)),
+    presets: quickPresets(),
+    onPreset: startQuick,
+  };
 
   const loading = !loaded;
   const emptyPrepared = loading
@@ -304,13 +367,21 @@ export function useTeacherStart(): {
           `/lehrer/live?neu=${kind}${classParam ? `&${classParam}` : ""}`,
         ]),
       ) as Record<StartKind, string>,
+      ...(quickVisible ? { quick } : {}),
       tab,
       onTab: setTab,
       prepared: prepared.map((entry) =>
         toRow(entry, describePrepared(entry.prepared)),
       ),
       archived: archived.map((entry) => toRow(entry, describeRun(entry))),
-      emptyText: { prepared: emptyPrepared, archive: emptyArchive },
+      kids: forKids.map((entry) => toRow(entry, describeContent(entry))),
+      emptyText: {
+        prepared: emptyPrepared,
+        archive: emptyArchive,
+        kids: loading
+          ? "Wird geladen …"
+          : "Noch keine Vokabelpakete oder Lernwortlisten für diese Klasse.",
+      },
       onStart: (id) => {
         const entry = find(id);
         if (!entry) return;
@@ -324,7 +395,10 @@ export function useTeacherStart(): {
       },
       onEdit: (id) =>
         router.push(
-          `/lehrer/live?inhalt=${encodeURIComponent(id)}&schritt=inhalt&${classParam}`,
+          // Lernwortlisten bearbeitet die Freigabe; alles andere der Editor.
+          find(id)?.kind === "wordlist"
+            ? transferHrefFor(id)
+            : `/lehrer/live?inhalt=${encodeURIComponent(id)}&schritt=inhalt&${classParam}`,
         ),
       onDelete: (id, scope) =>
         scope === "class" && selectedClass

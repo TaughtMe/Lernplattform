@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-koerper-gefuehle",
+  "revision": 1,
+  "title": "Körper und Gefühle",
+  "kind": "word-pairs",
+  "subskill": "Körper und Gefühle",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "head",
+      "prompt": "der Kopf",
+      "answer": "head",
+      "partOfSpeech": "noun",
+      "sentence": "My head hurts.",
+      "gap": "head"
+    },
+    {
+      "id": "eye",
+      "prompt": "das Auge",
+      "answer": "eye",
+      "partOfSpeech": "noun",
+      "sentence": "Close one eye.",
+      "gap": "eye"
+    },
+    {
+      "id": "ear",
+      "prompt": "das Ohr",
+      "answer": "ear",
+      "partOfSpeech": "noun",
+      "sentence": "My dog has one black ear.",
+      "gap": "ear"
+    },
+    {
+      "id": "nose",
+      "prompt": "die Nase",
+      "answer": "nose",
+      "partOfSpeech": "noun",
+      "sentence": "The clown has a red nose.",
+      "gap": "nose"
+    },
+    {
+      "id": "mouth",
+      "prompt": "der Mund",
+      "answer": "mouth",
+      "partOfSpeech": "noun",
+      "sentence": "Open your mouth, please.",
+      "gap": "mouth"
+    },
+    {
+      "id": "hand",
+      "prompt": "die Hand",
+      "answer": "hand",
+      "partOfSpeech": "noun",
+      "sentence": "Put up your hand.",
+      "gap": "hand"
+    },
+    {
+      "id": "arm",
+      "prompt": "der Arm",
+      "answer": "arm",
+      "partOfSpeech": "noun",
+      "sentence": "I broke my arm.",
+      "gap": "arm"
+    },
+    {
+      "id": "leg",
+      "prompt": "das Bein",
+      "answer": "leg",
+      "partOfSpeech": "noun",
+      "sentence": "Stand on one leg.",
+      "gap": "leg"
+    },
+    {
+      "id": "foot",
+      "prompt": "der Fuß",
+      "answer": "foot",
+      "partOfSpeech": "noun",
+      "forms": ["foot", "feet"],
+      "sentence": "My foot is cold.",
+      "gap": "foot"
+    },
+    {
+      "id": "hair",
+      "prompt": "die Haare",
+      "answer": "hair",
+      "partOfSpeech": "noun",
+      "sentence": "She has long hair.",
+      "gap": "hair"
+    },
+    {
+      "id": "face",
+      "prompt": "das Gesicht",
+      "answer": "face",
+      "partOfSpeech": "noun",
+      "sentence": "Wash your face.",
+      "gap": "face"
+    },
+    {
+      "id": "tooth",
+      "prompt": "der Zahn",
+      "answer": "tooth",
+      "partOfSpeech": "noun",
+      "forms": ["tooth", "teeth"],
+      "sentence": "My tooth hurts.",
+      "gap": "tooth"
+    },
+    {
+      "id": "happy",
+      "prompt": "glücklich, froh",
+      "answer": "happy",
+      "partOfSpeech": "adjective",
+      "sentence": "I am happy today.",
+      "gap": "happy"
+    },
+    {
+      "id": "sad",
+      "prompt": "traurig",
+      "answer": "sad",
+      "partOfSpeech": "adjective",
+      "sentence": "Why are you sad?",
+      "gap": "sad"
+    },
+    {
+      "id": "angry",
+      "prompt": "wütend",
+      "answer": "angry",
+      "partOfSpeech": "adjective",
+      "sentence": "My brother is angry.",
+      "gap": "angry"
+    },
+    {
+      "id": "tired",
+      "prompt": "müde",
+      "answer": "tired",
+      "partOfSpeech": "adjective",
+      "sentence": "I am tired after school.",
+      "gap": "tired"
+    },
+    {
+      "id": "scared",
+      "prompt": "ängstlich",
+      "answer": "scared",
+      "answerAlternatives": ["afraid"],
+      "partOfSpeech": "adjective",
+      "sentence": "I am scared of spiders.",
+      "gap": "scared"
+    },
+    {
+      "id": "ill",
+      "prompt": "krank",
+      "answer": "ill",
+      "answerAlternatives": ["sick"],
+      "partOfSpeech": "adjective",
+      "sentence": "I am ill today.",
+      "gap": "ill"
+    },
+    {
+      "id": "fine",
+      "prompt": "gut (Befinden)",
+      "answer": "fine",
+      "partOfSpeech": "adjective",
+      "sentence": "I'm fine, thank you.",
+      "gap": "fine"
+    },
+    {
+      "id": "feel",
+      "prompt": "(sich) fühlen",
+      "answer": "feel",
+      "partOfSpeech": "verb",
+      "forms": ["feel", "felt", "felt"],
+      "sentence": "How do you feel?",
+      "gap": "feel"
+    },
+    {
+      "id": "hurt",
+      "prompt": "wehtun",
+      "answer": "hurt",
+      "partOfSpeech": "verb",
+      "forms": ["hurt", "hurt", "hurt"],
+      "sentence": "Does it hurt?",
+      "gap": "hurt"
+    },
+    {
+      "id": "doctor",
+      "prompt": "der Arzt, die Ärztin",
+      "answer": "doctor",
+      "partOfSpeech": "noun",
+      "sentence": "I go to the doctor.",
+      "gap": "doctor"
+    },
+    {
+      "id": "laugh",
+      "prompt": "lachen",
+      "answer": "laugh",
+      "partOfSpeech": "verb",
+      "sentence": "We laugh a lot.",
+      "gap": "laugh"
+    },
+    {
+      "id": "cry",
+      "prompt": "weinen",
+      "answer": "cry",
+      "partOfSpeech": "verb",
+      "sentence": "The baby starts to cry.",
+      "gap": "cry"
+    },
+    {
+      "id": "smile",
+      "prompt": "lächeln",
+      "answer": "smile",
+      "partOfSpeech": "verb",
+      "sentence": "Please smile for the photo.",
+      "gap": "smile"
+    }
+  ]
+}

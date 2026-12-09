@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "id": "en-grundlagen-kleidung-farben",
+  "revision": 1,
+  "title": "Kleidung und Farben",
+  "kind": "word-pairs",
+  "subskill": "Kleidung und Farben",
+  "stage": "Grundlagen",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "promptLocale": "de-DE",
+  "answerLocale": "en-GB",
+  "entries": [
+    {
+      "id": "colour",
+      "prompt": "die Farbe",
+      "answer": "colour",
+      "answerAlternatives": ["color"],
+      "partOfSpeech": "noun",
+      "sentence": "What colour is your bag?",
+      "gap": "colour"
+    },
+    {
+      "id": "red",
+      "prompt": "rot",
+      "answer": "red",
+      "partOfSpeech": "adjective",
+      "sentence": "My bike is red.",
+      "gap": "red"
+    },
+    {
+      "id": "blue",
+      "prompt": "blau",
+      "answer": "blue",
+      "partOfSpeech": "adjective",
+      "sentence": "The sky is blue.",
+      "gap": "blue"
+    },
+    {
+      "id": "green",
+      "prompt": "grün",
+      "answer": "green",
+      "partOfSpeech": "adjective",
+      "sentence": "The grass is green.",
+      "gap": "green"
+    },
+    {
+      "id": "yellow",
+      "prompt": "gelb",
+      "answer": "yellow",
+      "partOfSpeech": "adjective",
+      "sentence": "Bananas are yellow.",
+      "gap": "yellow"
+    },
+    {
+      "id": "black",
+      "prompt": "schwarz",
+      "answer": "black",
+      "partOfSpeech": "adjective",
+      "sentence": "My cat is black.",
+      "gap": "black"
+    },
+    {
+      "id": "white",
+      "prompt": "weiß",
+      "answer": "white",
+      "partOfSpeech": "adjective",
+      "sentence": "Snow is white.",
+      "gap": "white"
+    },
+    {
+      "id": "brown",
+      "prompt": "braun",
+      "answer": "brown",
+      "partOfSpeech": "adjective",
+      "sentence": "The dog is brown.",
+      "gap": "brown"
+    },
+    {
+      "id": "pink",
+      "prompt": "rosa",
+      "answer": "pink",
+      "partOfSpeech": "adjective",
+      "sentence": "Her T-shirt is pink.",
+      "gap": "pink"
+    },
+    {
+      "id": "grey",
+      "prompt": "grau",
+      "answer": "grey",
+      "answerAlternatives": ["gray"],
+      "partOfSpeech": "adjective",
+      "sentence": "The elephant is grey.",
+      "gap": "grey"
+    },
+    {
+      "id": "purple",
+      "prompt": "lila",
+      "answer": "purple",
+      "partOfSpeech": "adjective",
+      "sentence": "I have a purple pencil case.",
+      "gap": "purple"
+    },
+    {
+      "id": "t-shirt",
+      "prompt": "das T-Shirt",
+      "answer": "T-shirt",
+      "partOfSpeech": "noun",
+      "sentence": "I wear a T-shirt in summer.",
+      "gap": "T-shirt"
+    },
+    {
+      "id": "shirt",
+      "prompt": "das Hemd",
+      "answer": "shirt",
+      "partOfSpeech": "noun",
+      "sentence": "Dad wears a white shirt.",
+      "gap": "shirt"
+    },
+    {
+      "id": "trousers",
+      "prompt": "die Hose",
+      "answer": "trousers",
+      "answerAlternatives": ["pants"],
+      "partOfSpeech": "noun",
+      "sentence": "My trousers are too long.",
+      "gap": "trousers"
+    },
+    {
+      "id": "jeans",
+      "prompt": "die Jeans",
+      "answer": "jeans",
+      "partOfSpeech": "noun",
+      "sentence": "I like my blue jeans.",
+      "gap": "jeans"
+    },
+    {
+      "id": "skirt",
+      "prompt": "der Rock",
+      "answer": "skirt",
+      "partOfSpeech": "noun",
+      "sentence": "She wears a red skirt.",
+      "gap": "skirt"
+    },
+    {
+      "id": "dress",
+      "prompt": "das Kleid",
+      "answer": "dress",
+      "partOfSpeech": "noun",
+      "sentence": "The dress is beautiful.",
+      "gap": "dress"
+    },
+    {
+      "id": "jumper",
+      "prompt": "der Pullover",
+      "answer": "jumper",
+      "answerAlternatives": ["sweater", "pullover"],
+      "partOfSpeech": "noun",
+      "sentence": "It is cold, so put on your jumper.",
+      "gap": "jumper"
+    },
+    {
+      "id": "jacket",
+      "prompt": "die Jacke",
+      "answer": "jacket",
+      "partOfSpeech": "noun",
+      "sentence": "Take your jacket because it's raining.",
+      "gap": "jacket"
+    },
+    {
+      "id": "coat",
+      "prompt": "der Mantel",
+      "answer": "coat",
+      "partOfSpeech": "noun",
+      "sentence": "My coat is warm.",
+      "gap": "coat"
+    },
+    {
+      "id": "shoes",
+      "prompt": "die Schuhe",
+      "answer": "shoes",
+      "partOfSpeech": "noun",
+      "sentence": "Put on your shoes.",
+      "gap": "shoes"
+    },
+    {
+      "id": "socks",
+      "prompt": "die Socken",
+      "answer": "socks",
+      "partOfSpeech": "noun",
+      "sentence": "My socks are wet.",
+      "gap": "socks"
+    },
+    {
+      "id": "hat",
+      "prompt": "der Hut",
+      "answer": "hat",
+      "partOfSpeech": "noun",
+      "sentence": "Wear a hat in the sun.",
+      "gap": "hat"
+    },
+    {
+      "id": "wear",
+      "prompt": "tragen (Kleidung)",
+      "answer": "wear",
+      "partOfSpeech": "verb",
+      "forms": ["wear", "wore", "worn"],
+      "sentence": "What do you wear to school?",
+      "gap": "wear"
+    },
+    {
+      "id": "cold",
+      "prompt": "kalt",
+      "answer": "cold",
+      "partOfSpeech": "adjective",
+      "sentence": "It is cold today.",
+      "gap": "cold"
+    }
+  ]
+}

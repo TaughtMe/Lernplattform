@@ -216,6 +216,19 @@ describe("learning box repository", () => {
     });
     expect(byQuestion.get("classroom")?.answer).toBe("Klassenzimmer");
     expect(byQuestion.get("classroom")?.tag).toBeUndefined();
+
+    // Erneute Übernahme derselben Revision behält die Alternativen.
+    await expect(
+      repository.ingestBundle({
+        bundle,
+        title: "Unit 3",
+        source: { kind: "teacher", sourceId: bundle.id },
+      }),
+    ).resolves.toMatchObject({ added: 0, reused: 2 });
+    const again = await repository.listCards(result.deckId);
+    expect(again.find((card) => card.question === "school")?.answer).toBe(
+      "Schule | Lehranstalt",
+    );
   });
 
   it("keeps personal progress unchanged across repeated teacher-package revisions", async () => {

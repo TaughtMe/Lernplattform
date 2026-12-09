@@ -13,17 +13,20 @@ export default function ImpressumPage() {
       intro="Angaben zum verantwortlichen Anbieter des Lernraums."
     >
       <aside className="ui-legal__beta" aria-labelledby="impressum-beta-title">
-        <h2 id="impressum-beta-title">Beta-Test im geschlossenen Rahmen</h2>
+        <h2 id="impressum-beta-title">
+          Beta-Betrieb in einzelnen Schulklassen
+        </h2>
         <p>
-          Der Lernraum befindet sich in einer Beta-Testphase und wird
-          ausschließlich in einem geschlossenen Rahmen mit ausgewählten
-          Testpersonen erprobt. Er ist nicht öffentlich zugänglich.
+          Der Lernraum ist in einer Beta-Phase. Er wird in einzelnen
+          Schulklassen im Unterricht erprobt. Verantwortlich ist eine
+          Privatperson, keine Schule, kein Schulträger und kein Unternehmen.
         </p>
         <p>
-          Derzeit liegen weder eine Auftragsverarbeitungsvereinbarung (AVV) noch
-          eine abschließende Datenschutzerklärung vor. Bitte gib daher keine
-          echten personenbezogenen Daten von Schülerinnen und Schülern ein und
-          setze den Lernraum nicht im regulären Schulbetrieb ein.
+          Der Lernraum ist kostenlos und zeigt keine Werbung. Er ist nicht von
+          einer Schulbehörde geprüft oder freigegeben. Eine
+          Auftragsverarbeitungsvereinbarung (AVV) liegt nicht vor. Bitte gib
+          deshalb keine echten Namen von Schülerinnen und Schülern und keine
+          Angaben zu Förderbedarf oder LRS ein.
         </p>
       </aside>
 
@@ -45,9 +48,38 @@ export default function ImpressumPage() {
       <section>
         <h2>Urheberrecht</h2>
         <p>
-          © 2026 Toby Bryson. Konzept, Quellcode und eigens erstellte Inhalte
-          sind urheberrechtlich geschützt. Eingesetzte Open-Source-Software
-          unterliegt den Lizenzbedingungen der jeweiligen Projekte.
+          © 2026 Toby Bryson. Der Lernraum soll frei bleiben: Geplant ist, den
+          Quellcode unter der EUPL-1.2 und die eigens erstellten Inhalte unter
+          CC BY-SA 4.0 zu veröffentlichen. Name und Logo „Lernraum“ sind davon
+          ausgenommen. Bis die Lizenzdateien veröffentlicht sind, gilt das
+          Urheberrecht.
+        </p>
+        <p>
+          Eingesetzte Open-Source-Software unterliegt den Lizenzbedingungen der
+          jeweiligen Projekte. Bilder und Figuren Dritter unterliegen den
+          Rechten ihrer Inhaber.
+        </p>
+      </section>
+
+      <section>
+        <h2>Software für das Vorlesen</h2>
+        <p>
+          Der Lernraum liest Texte mit einem Sprachmodell (KittenTTS 2 Nano,
+          Apache-2.0) auf dem Gerät vor. Die Lautschrift erzeugt eSpeak NG unter
+          der GNU General Public License, Version 3. Der Text verlässt dabei das
+          Gerät nicht. In den Einstellungen lässt sich die Lernraum-Stimme je
+          Gerät ausschalten; dann lesen nur Stimmen, die auf dem Gerät laufen.
+        </p>
+        <p>
+          <a href="/speech/phonemizer/HINWEISE.md">Herkunft und Lizenzen</a>
+          {" · "}
+          <a href="/speech/phonemizer/LIZENZ-GPL-3.0.txt">GPL-3.0</a>
+          {" · "}
+          <a href="/speech/phonemizer/quellen/espeak-ng_1.52.0+dfsg.orig.tar.gz">
+            Quellen von eSpeak NG
+          </a>
+          {" · "}
+          <a href="/speech/phonemizer/quellen/build.sh">Build-Skript</a>
         </p>
       </section>
 

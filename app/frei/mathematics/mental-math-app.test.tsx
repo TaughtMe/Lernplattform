@@ -88,6 +88,33 @@ describe("MentalMathApp", () => {
     expect(screen.getByRole("button", { name: "7" })).toBeVisible();
   });
 
+  it("bietet die Aufgabenarten der Mittelschule ohne Vorauswahl an (MA-11, Entscheidung 86)", async () => {
+    const user = userEvent.setup();
+    render(<MentalMathApp />);
+    const group = screen.getByRole("group", { name: /Aufgabenarten/ });
+    const buttons = within(group).getAllByRole("button");
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      expect.stringContaining("Zehnereinmaleins"),
+      expect.stringContaining("Große Zahlen"),
+      expect.stringContaining("Runden"),
+      expect.stringContaining("Komma und Geld"),
+      expect.stringContaining("Größen umrechnen"),
+    ]);
+    // Nichts ist vorgewählt, auch nicht nach Jahrgang.
+    for (const button of buttons)
+      expect(button).toHaveAttribute("aria-pressed", "false");
+    await user.click(within(group).getByRole("button", { name: /Runden/ }));
+    expect(
+      within(group).getByRole("button", { name: /Runden/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "Aufgaben erzeugen" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "10 Aufgaben · Runden",
+    );
+    await user.click(screen.getByRole("button", { name: "Runde starten" }));
+    expect(await screen.findByText(/^Runde .+ auf /)).toBeVisible();
+  });
+
   it("accepts safe custom expressions and starts a keyboard-first round", async () => {
     const user = userEvent.setup();
     render(<MentalMathApp />);
@@ -448,6 +475,56 @@ describe("Hinweis und Lösungsweg bei Fehlern (D-008)", () => {
     expect(
       screen.getByRole("heading", { level: 1 }).querySelector(".katex"),
     ).toBeNull();
+  });
+});
+
+describe("Übungskarte (L25-4)", () => {
+  it("belegt Rechenarten und Zahlenraum vor und startet nicht", async () => {
+    window.history.pushState(
+      null,
+      "",
+      "/frei/mathematics?rechnen=plus,mal&bis=100",
+    );
+    render(<MentalMathApp />);
+    expect(await screen.findByTestId("card-note")).toHaveTextContent(
+      "Plus und Mal bis 100",
+    );
+    expect(screen.getByRole("button", { name: /Plus/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: /Minus/ })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(screen.getByRole("spinbutton", { name: "Bis" })).toHaveValue(100);
+    expect(screen.getByRole("heading", { name: "Kopfrechnen" })).toBeVisible();
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it("belegt Aufgabenarten mit ?arten= vor", async () => {
+    window.history.pushState(null, "", "/frei/mathematics?arten=tens,decimal");
+    render(<MentalMathApp />);
+    expect(await screen.findByTestId("card-note")).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("button", { pressed: true }).length,
+    ).toBeGreaterThanOrEqual(2);
+  });
+
+  it("ignoriert ungültige Kartenwerte und lässt ?heute=1 den Vortritt", async () => {
+    window.history.pushState(null, "", "/frei/mathematics?rechnen=x&bis=7");
+    const { unmount } = render(<MentalMathApp />);
+    await screen.findByRole("heading", { name: "Kopfrechnen" });
+    expect(screen.queryByTestId("card-note")).not.toBeInTheDocument();
+    unmount();
+    window.history.pushState(
+      null,
+      "",
+      "/frei/mathematics?heute=1&rechnen=plus&bis=100",
+    );
+    render(<MentalMathApp />);
+    await waitFor(() => expect(progress).toHaveBeenCalled());
+    expect(screen.queryByTestId("card-note")).not.toBeInTheDocument();
   });
 });
 

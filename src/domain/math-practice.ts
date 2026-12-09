@@ -8,6 +8,8 @@ import {
   parseMentalMathTask,
   type MentalMathTask,
 } from "./mental-math";
+import { mathTaskFeature, type MathTaskFeature } from "./mental-math-features";
+import { MATH_KINDS, generateMathKindTasks } from "./mental-math-kinds";
 import type { LearningEventV1 } from "./learning-bundle";
 import { REPETITION_RULES, reviewRepetition } from "./spaced-repetition";
 
@@ -32,6 +34,8 @@ export const mathOptionsSchema = z
       .array(z.enum(["left", "right", "result"]))
       .max(50)
       .optional(),
+    /** Gewählte Aufgabenarten der Mittelschule (MA-11); fehlt bei älteren Daten. */
+    kinds: z.array(z.enum(MATH_KINDS)).max(MATH_KINDS.length).optional(),
   })
   .strict()
   .refine(
@@ -54,6 +58,8 @@ export const mathTaskSchema = z
       "mixed-expression",
     ]),
     gap: z.enum(["left", "right", "result"]).optional(),
+    /** Aufgabenart der Mittelschule (MA-11); fehlt bei älteren Daten. */
+    kind: z.enum(MATH_KINDS).optional(),
   })
   .strict();
 
@@ -127,6 +133,20 @@ export function mathTaskFromPrompt(
 }
 
 export function optionsForMathTask(task: MentalMathTask): MathOptions {
+  if (task.kind) {
+    return {
+      operations: [
+        task.operation === "mixed-expression" ? "add" : task.operation,
+      ],
+      minValue: 0,
+      maxValue: Math.min(
+        1000000,
+        Math.max(1, Math.ceil(Math.abs(task.answer))),
+      ),
+      count: 5,
+      kinds: [task.kind],
+    };
+  }
   const expression = parseMentalMathExpression(task.source);
   const numbers = expression
     ? [expression.left, expression.right, expression.result]
@@ -287,14 +307,68 @@ export function mathRoundReviews(
 }
 
 /**
+ * Merkmal einer Aufgabe: Übergang ja/nein und Stellenwertart (z. B. `ZE+E`).
+ * Nur Plus und Minus mit ganzen Zahlen; sonst `null`. Wird aus dem Aufgabentext
+ * berechnet, nicht gespeichert.
+ */
+export function mathFeatureOfTask(
+  task: Pick<MentalMathTask, "source" | "operation" | "kind">,
+): MathTaskFeature | null {
+  // Aufgaben der Mittelschul-Arten (MA-11) haben ihre eigene Familie.
+  if (task.kind) return null;
+  if (task.operation !== "add" && task.operation !== "subtract") return null;
+  const expression = parseMentalMathExpression(task.source);
+  return expression
+    ? mathTaskFeature(expression.left, expression.operator, expression.right)
+    : null;
+}
+
+/**
  * Aufgabenfamilie eines Postens: Rechenart, Lückenposition und bei ×/÷ die
  * Einmaleinsreihe, sonst die Zahlenraum-Stufe (≤20, ≤100, ≤1000, größer).
  * Gemischte Ausdrücke bilden eine eigene Familie.
+ *
+ * Mit Merkmal siehe `mathFamilyKeyWithFeature`. Dieser Schlüssel bleibt wie
+ * bisher, denn Tagesplan und Profil gruppieren danach.
  */
 export function mathFamilyKey(
   review: Pick<MathReview, "task" | "options">,
 ): string {
+  return baseMathFamilyKey(review);
+}
+
+/**
+ * Familie mit Merkmal (MA-1): bei Plus und Minus kommt „mit Übergang“ oder
+ * „ohne Übergang“ und die Stellenwertart dazu, z. B.
+ * `add:normal:bis-100:uebergang:ZE+E`. Sonst derselbe Schlüssel wie
+ * `mathFamilyKey`. Für die Regel „sicher“ je Merkmal (MA-5); Tagesplan und
+ * Profil benutzen sie noch nicht.
+ */
+export function mathFamilyKeyWithFeature(
+  review: Pick<MathReview, "task" | "options">,
+): string {
+  const key = baseMathFamilyKey(review);
+  const feature = mathFeatureOfTask(review.task);
+  return feature
+    ? `${key}:${feature.bridge ? "uebergang" : "ohne-uebergang"}:${feature.placeValue}`
+    : key;
+}
+
+/** Familien der Aufgabenarten; `mathFamilyLabel` übersetzt sie in Kinderworte. */
+const MATH_KIND_FAMILY = {
+  tens: "zehner",
+  big: "gross",
+  round: "runden",
+  decimal: "komma",
+  units: "groessen",
+} as const;
+
+function baseMathFamilyKey(
+  review: Pick<MathReview, "task" | "options">,
+): string {
   const { task, options } = review;
+  // Aufgabenarten der Mittelschule (MA-11): eine Familie je Art, ohne Zahlenraum.
+  if (task.kind) return MATH_KIND_FAMILY[task.kind];
   if (task.operation === "mixed-expression") return "mixed-expression";
   const prefix = `${task.operation}:${task.gap ?? "normal"}`;
   if (task.operation === "multiply" || task.operation === "divide") {
@@ -336,6 +410,26 @@ export function buildMathReviewRound(
       id: `review-${index}`,
       practiceKey: review.id,
     };
+    // MA-11: Neue Aufgaben derselben Art; fehlt die Art an der Aufgabe (Zeilen
+    // aus dem Live-Raum), gelten die gewählten Arten der Einstellung.
+    const kinds = review.task.kind
+      ? [review.task.kind]
+      : review.task.operation === "mixed-expression"
+        ? []
+        : (review.options.kinds ?? []);
+    if (kinds.length) {
+      const variants = generateMathKindTasks(
+        { kinds, count: Math.max(1, Math.floor(10 / chosen.length) - 1) },
+        random,
+      )
+        .filter((task) => task.source !== review.task.source)
+        .map((task, offset) => ({
+          ...task,
+          id: `variant-${index}-${offset}`,
+          practiceKey: review.id,
+        }));
+      return includeOriginal ? [original, ...variants] : variants;
+    }
     if (review.task.operation === "mixed-expression") return [original];
     const expression = parseMentalMathExpression(review.task.source);
     if (
@@ -346,6 +440,9 @@ export function buildMathReviewRound(
     )
       return [original];
     const inferred = optionsForMathTask(review.task);
+    // MA-3: Ein Fehler mit Übergang bringt Aufgaben mit Übergang in derselben
+    // Stellenwertart (und ohne Übergang entsprechend ohne).
+    const focus = mathFeatureOfTask(review.task);
     const matchingTables = review.options.multiplicationTables?.filter(
       (table) =>
         review.task.operation === "divide"
@@ -378,6 +475,7 @@ export function buildMathReviewRound(
           ...(review.task.gap
             ? { gapSlots: Array(10).fill(review.task.gap) }
             : {}),
+          ...(focus ? { focus } : {}),
         },
         random,
       );

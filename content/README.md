@@ -1,0 +1,68 @@
+# Mitgelieferte Inhalte
+
+Dieser Ordner enthält die Inhaltspakete, die der Lernraum mitliefert (F30-1, R23-1). Inhalte stehen unter
+**CC BY-SA 4.0**, der Code unter EUPL-1.2 (Entscheidung 72). Die Lizenzdateien selbst kommen mit dem
+Lizenzbaustein; bis dahin trägt jedes Paket die Lizenz in seinem Kopf.
+
+## Format
+
+Ein Paket ist eine JSON-Datei in `pakete/`. Das Schema steht in `src/domain/content-package.ts`.
+
+| Feld       | Bedeutung                                                       |
+| ---------- | --------------------------------------------------------------- |
+| `format`   | immer `1`                                                       |
+| `id`       | Kennung des Pakets, nur `a–z`, `0–9`, `-`; ändert sich nie      |
+| `revision` | steigt bei jeder inhaltlichen Änderung um 1                     |
+| `title`    | Titel in Kinderworten                                           |
+| `kind`     | `word-pairs` (Wortpaare) oder `core-words` (Kernwörter)         |
+| `subskill` | Teilkompetenz: Thema (Vokabeln) oder Phänomen (Rechtschreibung) |
+| `stage`    | Platz im Lernpfad ohne Jahrgang, z. B. „Grundlagen“             |
+| `source`   | immer `core`                                                    |
+| `license`  | immer `CC BY-SA 4.0`                                            |
+| `review`   | `null` oder `{ "at": "JJJJ-MM-TT", "by": "Name" }`              |
+
+Wortpaare haben `promptLocale`, `answerLocale` und `entries` mit `id`, `prompt`, `answer`, freiwillig
+`promptAlternatives`, `answerAlternatives`, `partOfSpeech` (`noun`, `verb`, `adjective`, `adverb`,
+`phrase`, `other`), `forms`, `sentence` und `gap` (das fehlende Wort im Satz). Kernwörter haben `locale` und
+`entries` mit `id` und `word`.
+
+Die `id` eines Eintrags bleibt über alle Revisionen gleich, denn an ihr hängt später der Lernstand. Ein
+Eintrag wird nicht umbenannt, sondern entfernt und neu angelegt.
+
+## Prüfregel
+
+Ungeprüftes wird nicht ausgeliefert. Ein Paket mit `"review": null` liegt im Repository, erscheint aber nicht
+in der App. Nach der Prüfung trägt der Prüfer Datum und Namen ein. Jede neue Revision braucht eine neue
+Prüfung.
+
+## Neues Paket
+
+1. Datei in `pakete/` anlegen.
+2. Sie in `src/domain/core-content.ts` importieren und in `SOURCES` eintragen.
+3. Die Prüfliste unten erneuern: Ausgabe von `contentReviewMarkdown()` zwischen die Marker setzen und
+   `npx prettier --write content/README.md` ausführen. Ein Test vergleicht beides.
+
+## Herkunft
+
+Englisch „Grundlagen“ (R23-2): Auswahl der Wörter nach eigenem Urteil für die Lebenswelt der Jahrgänge 5
+bis 7 (Grundschulniveau), britisches Englisch. Beispielsätze selbst erstellt. Die NGSL wurde nicht verwendet,
+solange ihre Lizenzversion nicht am Original geprüft ist.
+
+## Prüfliste
+
+<!-- pruefliste:start -->
+
+| Paket                            | Revision | Titel               | Art       | Teilkompetenz       | Stufe      | Einträge | Geprüft |
+| -------------------------------- | -------- | ------------------- | --------- | ------------------- | ---------- | -------- | ------- |
+| `en-grundlagen-essen`            | 1        | Essen und Trinken   | Wortpaare | Essen und Trinken   | Grundlagen | 25       | offen   |
+| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde | Wortpaare | Familie und Freunde | Grundlagen | 25       | offen   |
+| `en-grundlagen-freizeit`         | 1        | Freizeit            | Wortpaare | Freizeit            | Grundlagen | 25       | offen   |
+| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben | Wortpaare | Kleidung und Farben | Grundlagen | 25       | offen   |
+| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle  | Wortpaare | Körper und Gefühle  | Grundlagen | 25       | offen   |
+| `en-grundlagen-mein-tag`         | 1        | Mein Tag            | Wortpaare | Mein Tag            | Grundlagen | 25       | offen   |
+| `en-grundlagen-schule`           | 1        | Schule              | Wortpaare | Schule              | Grundlagen | 25       | offen   |
+| `en-grundlagen-tiere`            | 1        | Tiere               | Wortpaare | Tiere               | Grundlagen | 25       | offen   |
+| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit     | Wortpaare | Zahlen und Zeit     | Grundlagen | 25       | offen   |
+| `en-grundlagen-zuhause`          | 1        | Zuhause             | Wortpaare | Zuhause             | Grundlagen | 25       | offen   |
+
+<!-- pruefliste:end -->

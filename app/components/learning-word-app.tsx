@@ -27,6 +27,7 @@ import {
   parseWordsParam,
 } from "../../src/domain/practice-bridge";
 import type { WordBoxView } from "../../src/domain/word-box";
+import { missingVoiceMessage } from "../../src/speech/voices";
 import {
   buildWordRoundSnapshot,
   wordRoundProgress,
@@ -75,6 +76,7 @@ import {
 } from "../views/wortspeicher/overview-screen";
 import { RoundScreen } from "../views/wortspeicher/round-screen";
 import type { RoundSize } from "../views/wortspeicher/stage-copy";
+import { useCardStage } from "./learning-word-card-stage";
 import { StartSheet } from "../views/wortspeicher/start-sheet";
 import {
   TEXTBOX_BOX_TITLE,
@@ -83,6 +85,7 @@ import {
 import { WORD_STORE_WORKSHEET_PATH } from "./word-store-progress-section";
 import { useHydrated } from "../ui/use-hydrated";
 import { useSpeech } from "./use-speech";
+import { useSpeechAhead } from "../ui/use-speech-ahead";
 import { useWordStore, type WordStoreRepositories } from "./use-word-store";
 
 const SAVE_ISSUE =
@@ -152,7 +155,8 @@ function messageOf(error: unknown, fallback: string) {
     : fallback;
 }
 
-const NO_VOICE = "Auf diesem Gerät gibt es keine deutsche Stimme.";
+const VOICES_LOADING = "Stimmen werden geladen …";
+const NO_VOICE = missingVoiceMessage("de-DE");
 const VOICE_FAILED =
   "Die Stimme konnte nicht vorbereitet werden. Wähle eine andere Stufe oder versuche es noch einmal.";
 
@@ -548,6 +552,14 @@ export function LearningWordApp({
       ? (currentBlock(run.state)[0] ?? "")
       : "";
   const roundKey = run?.state.roundId;
+  // Das aktuelle und die nächsten zwei Wörter vorab erzeugen.
+  const aheadWords =
+    run && runStage === 6
+      ? run.state.blocks
+          .slice(run.state.index, run.state.index + 3)
+          .map((block) => block[0] ?? "")
+      : [];
+  useSpeechAhead(aheadWords, "de-DE");
   const { say, stop } = speech;
   useEffect(() => {
     if (listenWord) void say(listenWord);
@@ -782,6 +794,19 @@ export function LearningWordApp({
   const collection = sheetView
     ? getLearningWordCollection(sheetView.id)
     : undefined;
+
+  function stageHint(boxId: string, stage: LearningWordStage) {
+    if (lockedStage(boxId, stage)) return FALLIGE_STAGE_HINT;
+    if (stage !== 6 || speech.hasVoice === true) return undefined;
+    return speech.hasVoice === undefined ? VOICES_LOADING : NO_VOICE;
+  }
+  const cardStage = useCardStage({
+    search: searchParams,
+    sheetId: sheetView?.id,
+    blocked: (stage) => stageHint(sheetView?.id ?? "", stage),
+    waiting: (stage) => stage === 6 && speech.hasVoice === undefined,
+    onStage: (stage) => setConfig((current) => ({ ...current, stage })),
+  });
 
   let body;
   if (store.status === "unavailable") {
@@ -1034,26 +1059,21 @@ export function LearningWordApp({
                     ? { words: last.lastWords ?? 0 }
                     : hasBoxCoverage(sheetView)
                       ? {
-                          coverage: boxCoverage(
+                          mastered: boxCoverage(
                             sheetView.words,
                             store.rounds,
                             sheetView.id,
                             stage,
-                          ).percent,
+                          ).mastered,
                         }
                       : { percent: last.lastPercent },
               recommended: recommended === stage && !locked,
-              disabledHint: locked
-                ? FALLIGE_STAGE_HINT
-                : stage === 6 && speech.hasVoice !== true
-                  ? speech.hasVoice === undefined
-                    ? "Stimmen werden geladen …"
-                    : NO_VOICE
-                  : undefined,
+              disabledHint: stageHint(sheetView.id, stage),
             };
           })}
           starting={starting}
           error={startError}
+          hint={cardStage.hint}
           onHistory={() => openHistory(sheetView.id)}
           stage={config.stage}
           roundSize={config.roundSize}

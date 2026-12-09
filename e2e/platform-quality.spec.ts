@@ -383,7 +383,10 @@ test("many imported words give a portion of at most 20 and 'Weiterlernen' starts
   await sheet.getByRole("button", { name: "Los geht's" }).click();
   await expect(page.getByText(/10 übrig/)).toBeVisible();
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
-  await page.getByRole("button", { name: "Antwort zeigen" }).click();
+  // Der Knopf bleibt kompakt und füllt nicht die freie Höhe der Lernrunde.
+  const reveal = page.getByRole("button", { name: "Antwort zeigen" });
+  expect((await reveal.boundingBox())?.height ?? 0).toBeLessThan(80);
+  await reveal.click();
   await page.getByRole("button", { name: "Gewusst", exact: true }).click();
   await expect(page.getByText(/9 übrig/)).toBeVisible();
 
@@ -806,9 +809,11 @@ test("teacher material and assignment tools share a consistent grid", async ({
   await expect(
     page.getByRole("region", { name: "Vokabelpakete" }),
   ).toBeVisible();
+  // Vokabelpakete bearbeitet nur noch der Live-Raum (Entscheidung 87); die
+  // Freigabe verweist dorthin.
   await expect(
-    page.getByRole("button", { name: "Datei importieren" }),
-  ).toBeVisible();
+    page.getByRole("link", { name: "Neues Vokabelpaket anlegen" }),
+  ).toHaveAttribute("href", "/lehrer/live?neu=vocabulary");
 
   // Aufgaben sind noch in der Vorschau.
   await page.goto("/lehrer/aufgaben?vorschau=an");
@@ -949,7 +954,7 @@ test("teachers can prepare every native live-room content type", async ({
 
   await page.getByRole("button", { name: /^Raum (jetzt )?öffnen$/ }).click();
   await expect(page.getByRole("alert")).toContainText(
-    "Live-Räume sind lokal noch nicht konfiguriert",
+    "Live-Räume sind auf diesem Server nicht eingerichtet",
   );
   await expect(
     page.getByRole("heading", { name: "Modus wählen" }),

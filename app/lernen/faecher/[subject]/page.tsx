@@ -4,6 +4,8 @@ import {
   findPersonalSubject,
   PERSONAL_SUBJECTS,
 } from "../../../../src/domain/personal-learning-space";
+import { deliveredCorePackages } from "../../../../src/domain/core-content";
+import { isWordPairsPackage } from "../../../../src/domain/core-vocabulary";
 import { DailyPracticePanel } from "../../../components/daily-practice-panel";
 import { StudentPage } from "../../../ui/shell/student-page";
 import { SubjectIcon } from "../../../components/subject-icon";
@@ -29,6 +31,9 @@ export async function generateMetadata({
 export default async function SubjectPage({ params }: SubjectPageProps) {
   const subject = findPersonalSubject((await params).subject);
   if (!subject) notFound();
+  const hasEnglishTopics =
+    subject.id === "vocabulary" &&
+    deliveredCorePackages().some(isWordPairsPackage);
 
   return (
     <StudentPage activePath={subject.hubRoute}>
@@ -75,6 +80,11 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
             <ButtonLink href={subject.practiceRoute}>
               {subject.practiceLabel}
             </ButtonLink>
+            {hasEnglishTopics ? (
+              <ButtonLink variant="ghost" href="/frei/englisch">
+                Englisch-Themen üben
+              </ButtonLink>
+            ) : null}
           </Card>
           <Card
             look="soft"

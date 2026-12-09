@@ -142,8 +142,12 @@ export const learnerProfileSchema = z
     adjective: z.string().refine((value) => ADJECTIVES.includes(value)),
     /** Freigeschaltete Figuren; ältere Profile ohne das Feld bleiben gültig. */
     figuresUnlocked: z.boolean().optional(),
-    /** Bild statt Tier im eigenen Profil; Name und Raum bleiben beim Tier. */
-    figure: z.enum(FIGURE_IDS).nullable().optional(),
+    /**
+     * Bild statt Tier im eigenen Profil; Name und Raum bleiben beim Tier.
+     * Eine entfernte Figur (Entscheidung 89) gilt als keine Figur, damit das
+     * Profil mit Tier und Name gültig bleibt.
+     */
+    figure: z.enum(FIGURE_IDS).nullable().optional().catch(null),
   })
   .strict();
 export type LearnerProfile = z.infer<typeof learnerProfileSchema>;
