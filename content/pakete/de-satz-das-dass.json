@@ -1,0 +1,415 @@
+{
+  "format": 1,
+  "id": "de-satz-das-dass",
+  "revision": 1,
+  "title": "das oder dass",
+  "kind": "sentences",
+  "subskill": "das/dass",
+  "stage": "Sekundarstufe",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "das-01",
+      "text": "Das Handy liegt auf dem Tisch.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-02",
+      "text": "Ich finde das Spiel langweilig.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-03",
+      "text": "Wo ist das Ladekabel?",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-04",
+      "text": "Das Training fällt heute aus.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-05",
+      "text": "Kannst du mir das erklären?",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-06",
+      "text": "Das stimmt nicht.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-07",
+      "text": "Wer hat das gesagt?",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-08",
+      "text": "Das Video hat viele Klicks.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-09",
+      "text": "Ich habe das Fahrrad repariert.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-10",
+      "text": "Das Essen in der Mensa schmeckt heute gut.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-11",
+      "text": "Hier ist ein Foto, das ich gestern gemacht habe.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-12",
+      "text": "Ich kaufe mir ein Spiel, das wenig kostet.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-13",
+      "text": "Wir hatten ein Gespräch, das lange dauerte.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-14",
+      "text": "Er zeigt mir ein Video, das sehr lustig ist.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-15",
+      "text": "Das war knapp!",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-16",
+      "text": "Ist das dein Rucksack?",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-17",
+      "text": "Mir gefällt das neue Trikot.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-18",
+      "text": "Das Konzert beginnt um acht Uhr.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-19",
+      "text": "Ich glaube, das ist falsch.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-20",
+      "text": "Wir schauen das Fußballspiel zusammen an.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "dass-01",
+      "text": "Ich hoffe, dass du kommst.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-02",
+      "text": "Er weiß, dass er gewonnen hat.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-03",
+      "text": "Schön, dass du da bist.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-04",
+      "text": "Sie sagt, dass sie später kommt.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-05",
+      "text": "Ich glaube, dass es heute regnet.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-06",
+      "text": "Mama freut sich, dass ich geholfen habe.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-07",
+      "text": "Wir wissen, dass die Prüfung schwer wird.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-08",
+      "text": "Es ist wichtig, dass du genug schläfst.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-09",
+      "text": "Dass du gewonnen hast, freut mich.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-10",
+      "text": "Ich merke, dass mein Akku leer ist.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-11",
+      "text": "Der Trainer meint, dass wir besser spielen können.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-12",
+      "text": "Hast du gehört, dass morgen frei ist?",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-13",
+      "text": "Es nervt, dass der Bus immer zu spät kommt.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-14",
+      "text": "Ich verspreche, dass ich pünktlich bin.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-15",
+      "text": "Er hat vergessen, dass wir verabredet waren.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-16",
+      "text": "Sie ist so müde, dass sie sofort einschläft.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-17",
+      "text": "Ich bin froh, dass die Ferien bald beginnen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-18",
+      "text": "Wir hoffen, dass es morgen sonnig wird.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-19",
+      "text": "Gut, dass du fragst.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-20",
+      "text": "Ich finde es toll, dass du mitspielst.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-2"
+        }
+      ]
+    }
+  ]
+}
