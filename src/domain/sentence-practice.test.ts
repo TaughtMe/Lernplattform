@@ -1,0 +1,241 @@
+import { describe, expect, it } from "vitest";
+import dasDass from "../../content/pakete/de-satz-das-dass.json";
+import {
+  contentPackageSchema,
+  type SentenceEntry,
+  type SentencesPackage,
+} from "./content-package";
+import { areaForPath, RELEASE_AREAS } from "./release";
+import {
+  advanceSentenceQueue,
+  checkDictation,
+  checkWord,
+  choiceOptions,
+  DICTATION_MAX_WORDS,
+  dictationHint,
+  entriesForFormat,
+  pickRoundEntries,
+  SENTENCE_PROBES,
+  SENTENCES_PATH,
+  sentenceSegments,
+  sentenceWords,
+} from "./sentence-practice";
+
+function pkg(entries: unknown[]) {
+  return {
+    format: 1,
+    id: "de-satz-test",
+    revision: 1,
+    title: "Test",
+    kind: "sentences",
+    subskill: "das/dass",
+    stage: "Sekundarstufe",
+    source: "core",
+    license: "CC BY-SA 4.0",
+    review: null,
+    locale: "de-DE",
+    entries,
+  };
+}
+
+function entry(text: string, index: number, skill: string, id = "s1") {
+  return { id, text, focus: [{ index, skill }] };
+}
+
+function parsed(entries: unknown[]) {
+  return contentPackageSchema.parse(pkg(entries)) as SentencesPackage;
+}
+
+function errors(entries: unknown[]) {
+  const result = contentPackageSchema.safeParse(pkg(entries));
+  return result.success ? [] : result.error.issues.map((i) => i.message);
+}
+
+describe("Paketart sentences", () => {
+  it("nimmt einen gültigen Satz an", () => {
+    expect(errors([entry("Ich hoffe, dass du kommst.", 2, "DD-2")])).toEqual(
+      [],
+    );
+  });
+
+  it("verlangt das bzw. dass an der Stelle", () => {
+    expect(errors([entry("Ich hoffe, dass du kommst.", 2, "DD-1")])).toEqual([
+      "DD-1 steht nur auf „das“.",
+    ]);
+    expect(errors([entry("Ich finde das gut.", 2, "DD-2")])).toEqual([
+      "DD-2 steht nur auf „dass“.",
+    ]);
+  });
+
+  it("lehnt Stellen außerhalb des Satzes und doppelte Stellen ab", () => {
+    expect(errors([entry("Das stimmt.", 5, "DD-1")])).toEqual([
+      "Die Stelle liegt außerhalb des Satzes.",
+    ]);
+    expect(
+      errors([
+        {
+          id: "s1",
+          text: "Das stimmt.",
+          focus: [
+            { index: 0, skill: "DD-1" },
+            { index: 0, skill: "GS-1" },
+          ],
+        },
+      ]),
+    ).toContain("Eine Stelle kommt doppelt vor.");
+  });
+
+  it("prüft Großschreibung nicht am Satzanfang und nur auf großen Wörtern", () => {
+    expect(errors([entry("Hunde bellen laut.", 0, "GS-2")])).toEqual([
+      "GS-2 steht nicht auf dem ersten Wort.",
+    ]);
+    expect(errors([entry("Wir laufen schnell.", 1, "GS-4")])).toEqual([
+      "GS-4 steht nur auf großgeschriebenen Wörtern.",
+    ]);
+    expect(errors([entry("Beim Laufen schwitze ich.", 1, "GS-4")])).toEqual([]);
+    expect(errors([entry("Wir laufen.", 1, "GS-1")])).toEqual([
+      "GS-1 steht auf dem großen ersten Wort.",
+    ]);
+  });
+
+  it("lehnt zu lange und doppelte Sätze ab", () => {
+    expect(
+      errors([
+        entry(
+          "Das ist ein Satz mit viel zu vielen Wörtern für eine einzige Runde heute.",
+          0,
+          "DD-1",
+        ),
+      ]),
+    ).toEqual(["Ein Satz hat höchstens 12 Wörter."]);
+    expect(
+      errors([
+        entry("Das stimmt.", 0, "DD-1", "a"),
+        entry("Das stimmt.", 0, "DD-1", "b"),
+      ]),
+    ).toEqual(["Der Satz kommt doppelt vor."]);
+  });
+});
+
+describe("Paket das oder dass", () => {
+  const delivered = contentPackageSchema.parse(dasDass) as SentencesPackage;
+
+  it("ist gültig und hat genug kurze Sätze für das Satzdiktat", () => {
+    expect(delivered.entries).toHaveLength(40);
+    expect(
+      entriesForFormat(delivered, "dictation").length,
+    ).toBeGreaterThanOrEqual(20);
+  });
+
+  it("hat je Satz genau ein das oder dass, und es ist die Stelle", () => {
+    for (const item of delivered.entries) {
+      const words = sentenceWords(item.text).map((word) =>
+        word.toLocaleLowerCase("de-DE"),
+      );
+      const targets = words.filter((word) => word === "das" || word === "dass");
+      expect(targets, item.text).toHaveLength(1);
+      expect(item.focus).toHaveLength(1);
+    }
+  });
+
+  it("enthält beide Teilkompetenzen etwa gleich oft", () => {
+    const skills = delivered.entries.map((item) => item.focus[0]!.skill);
+    expect(skills.filter((skill) => skill === "DD-1")).toHaveLength(20);
+    expect(skills.filter((skill) => skill === "DD-2")).toHaveLength(20);
+  });
+});
+
+describe("Satzrunde", () => {
+  const sample = parsed([
+    entry("Ich hoffe, dass du kommst.", 2, "DD-2", "a"),
+    entry("Das Essen in der Mensa schmeckt heute richtig gut.", 0, "DD-1", "b"),
+    entry("Beim Laufen schwitze ich.", 1, "GS-4", "c"),
+  ]);
+  const [hope, food, running] = sample.entries as [
+    SentenceEntry,
+    SentenceEntry,
+    SentenceEntry,
+  ];
+
+  it("nimmt für das Satzdiktat nur kurze Sätze", () => {
+    expect(entriesForFormat(sample, "dictation").map((e) => e.id)).toEqual([
+      "a",
+      "c",
+    ]);
+    expect(entriesForFormat(sample, "gap")).toHaveLength(3);
+    expect(sentenceWords(food.text).length).toBeGreaterThan(
+      DICTATION_MAX_WORDS,
+    );
+  });
+
+  it("wählt höchstens die Rundengröße und verliert keinen Satz", () => {
+    const picked = pickRoundEntries(sample.entries, () => 0, 2);
+    expect(picked).toHaveLength(2);
+    const all = pickRoundEntries(sample.entries, () => 0.5);
+    expect(all.map((e) => e.id).sort()).toEqual(["a", "b", "c"]);
+  });
+
+  it("schiebt Fehler ans Ende", () => {
+    expect(advanceSentenceQueue([0, 1, 2], false)).toEqual([1, 2, 0]);
+    expect(advanceSentenceQueue([0, 1, 2], true)).toEqual([1, 2]);
+    expect(advanceSentenceQueue([], true)).toEqual([]);
+  });
+
+  it("zeigt die Lücke ohne ihren Text zu verraten", () => {
+    const segments = sentenceSegments(hope.text, 2);
+    expect(segments.filter((s) => s.gap).map((s) => s.text)).toEqual(["dass"]);
+    expect(segments.map((s) => s.text).join("|")).toBe(
+      "Ich|hoffe|,|dass|du|kommst|.",
+    );
+    expect(segments[2]!.spaceBefore).toBe(false);
+  });
+
+  it("bietet beide Schreibungen in fester Reihenfolge an", () => {
+    expect(choiceOptions(hope)).toEqual({
+      options: ["das", "dass"],
+      correct: "dass",
+    });
+    expect(choiceOptions(food)).toEqual({
+      options: ["Das", "Dass"],
+      correct: "Das",
+    });
+    expect(choiceOptions(running)).toEqual({
+      options: ["Laufen", "laufen"],
+      correct: "Laufen",
+    });
+  });
+
+  it("wertet Groß- und Kleinschreibung beim Einzelwort", () => {
+    expect(checkWord("dass", " dass ")).toBe("richtig");
+    expect(checkWord("Laufen", "laufen")).toBe("gross-klein");
+    expect(checkWord("dass", "das")).toBe("falsch");
+  });
+
+  it("wertet das Satzdiktat ohne Satzzeichen, aber mit Großschreibung", () => {
+    expect(checkDictation(hope.text, "Ich hoffe dass du kommst").correct).toBe(
+      true,
+    );
+    const wrong = checkDictation(hope.text, "ich hoffe, das du kommst.");
+    expect(wrong.correct).toBe(false);
+    expect(wrong.mistakes.map((m) => m.kind)).toEqual([
+      "gross-klein",
+      "falsch",
+    ]);
+    expect(dictationHint(hope, wrong.mistakes)).toBe(SENTENCE_PROBES["DD-2"]);
+    const caseOnly = checkDictation(hope.text, "ich hoffe, dass du kommst.");
+    expect(dictationHint(hope, caseOnly.mistakes)).toBe(
+      "Schau auf Groß- und Kleinschreibung.",
+    );
+    const other = checkDictation(hope.text, "Ich hofe, dass du kommst.");
+    expect(dictationHint(hope, other.mistakes)).toBe(
+      "Vergleiche deinen Satz Wort für Wort.",
+    );
+  });
+});
+
+describe("Freigabe", () => {
+  it("die Seite gehört zum Bereich saetze, der nur mit Vorschau sichtbar ist", () => {
+    expect(areaForPath(SENTENCES_PATH)).toBe("saetze");
+    expect(RELEASE_AREAS.saetze.stage).toBe("vorschau");
+  });
+});

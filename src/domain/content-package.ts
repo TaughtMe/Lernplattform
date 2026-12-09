@@ -1,12 +1,14 @@
 import * as z from "zod";
+import { tokenizeText, wordsOf } from "./text-compare";
 
 /**
  * Ein Inhaltspaket für mitgelieferte Inhalte (F30-1, R23-1).
  *
  * Gemeinsame Kopffelder: Kennung, Revision, Teilkompetenz, Stufe, Quelle,
  * Lizenz, geprüft am und durch (Bericht 30, 4.2). Der Rumpf bleibt fachlich:
- * Wortpaare für Vokabeln, Kernwörter für Rechtschreibung. Satz und Lücke sind
- * freiwillig (Red-Team-Kürzung zu R23-1).
+ * Wortpaare für Vokabeln, Kernwörter für Rechtschreibung, Sätze für
+ * Großschreibung und das/dass (Entscheidung 91). Satz und Lücke sind bei
+ * Wortpaaren freiwillig (Red-Team-Kürzung zu R23-1).
  *
  * Die Pakete liegen als JSON-Dateien in `content/pakete/` (Inhalte in eigenen
  * Dateien, Entscheidung 72). Ungeprüftes wird nicht ausgeliefert
@@ -159,14 +161,145 @@ const coreWordsPackageSchema = z
   .strict()
   .superRefine((pkg, context) => uniqueIds(pkg.entries, context, "entries"));
 
+/**
+ * Teilkompetenzen der Satzpakete (docs/umsetzungsplan-grossschreibung-das-dass.md,
+ * Abschnitt 4): GS = Großschreibung, DD = das/dass.
+ */
+export const SENTENCE_SKILLS = [
+  "GS-1",
+  "GS-2",
+  "GS-3",
+  "GS-4",
+  "DD-1",
+  "DD-2",
+] as const;
+export type SentenceSkill = (typeof SENTENCE_SKILLS)[number];
+
+/** Längster Satz eines Satzpakets in Wörtern. */
+export const SENTENCE_MAX_WORDS = 12;
+
+const sentenceFocusSchema = z
+  .object({
+    /** Wortnummer im Satz, ab 0, gezählt wie `tokenizeText`. */
+    index: z
+      .number()
+      .int()
+      .min(0)
+      .max(SENTENCE_MAX_WORDS - 1),
+    skill: z.enum(SENTENCE_SKILLS),
+  })
+  .strict();
+
+const sentenceEntrySchema = z
+  .object({
+    id: slugSchema,
+    /** Der Satz, genau wie er geschrieben werden soll. */
+    text: z.string().trim().min(1).max(160),
+    /** Die geübten Stellen. */
+    focus: z.array(sentenceFocusSchema).min(1).max(3),
+  })
+  .strict()
+  .superRefine((entry, context) => {
+    const words = wordsOf(tokenizeText(entry.text));
+    if (words.length > SENTENCE_MAX_WORDS) {
+      context.addIssue({
+        code: "custom",
+        path: ["text"],
+        message: `Ein Satz hat höchstens ${SENTENCE_MAX_WORDS} Wörter.`,
+      });
+    }
+    const seen = new Set<number>();
+    entry.focus.forEach((focus, position) => {
+      const path = ["focus", position, "index"];
+      const word = words[focus.index];
+      if (word === undefined) {
+        context.addIssue({
+          code: "custom",
+          path,
+          message: "Die Stelle liegt außerhalb des Satzes.",
+        });
+        return;
+      }
+      if (seen.has(focus.index)) {
+        context.addIssue({
+          code: "custom",
+          path,
+          message: "Eine Stelle kommt doppelt vor.",
+        });
+      }
+      seen.add(focus.index);
+      const problem = focusProblem(focus.skill, focus.index, word);
+      if (problem) context.addIssue({ code: "custom", path, message: problem });
+    });
+  });
+
+function startsUpper(word: string) {
+  const first = Array.from(word)[0] ?? "";
+  return first !== first.toLocaleLowerCase("de-DE");
+}
+
+/** Passt die Teilkompetenz zum Wort an der Stelle? */
+function focusProblem(
+  skill: SentenceSkill,
+  index: number,
+  word: string,
+): string | null {
+  const lower = word.toLocaleLowerCase("de-DE");
+  switch (skill) {
+    case "DD-1":
+      return lower === "das" ? null : "DD-1 steht nur auf „das“.";
+    case "DD-2":
+      return lower === "dass" ? null : "DD-2 steht nur auf „dass“.";
+    case "GS-1":
+      return index === 0 && startsUpper(word)
+        ? null
+        : "GS-1 steht auf dem großen ersten Wort.";
+    default:
+      // Am Satzanfang prüfte die Stelle den Satzanfang, nicht das Nomen.
+      if (index === 0) return `${skill} steht nicht auf dem ersten Wort.`;
+      return startsUpper(word)
+        ? null
+        : `${skill} steht nur auf großgeschriebenen Wörtern.`;
+  }
+}
+
+const sentencesPackageSchema = z
+  .object({
+    ...headerShape,
+    kind: z.literal("sentences"),
+    locale: localeSchema,
+    entries: z
+      .array(sentenceEntrySchema)
+      .min(1)
+      .max(CONTENT_PACKAGE_MAX_ENTRIES),
+  })
+  .strict()
+  .superRefine((pkg, context) => {
+    uniqueIds(pkg.entries, context, "entries");
+    const texts = new Set<string>();
+    pkg.entries.forEach((entry, position) => {
+      if (texts.has(entry.text)) {
+        context.addIssue({
+          code: "custom",
+          path: ["entries", position, "text"],
+          message: "Der Satz kommt doppelt vor.",
+        });
+      }
+      texts.add(entry.text);
+    });
+  });
+
 export const contentPackageSchema = z.discriminatedUnion("kind", [
   wordPairsPackageSchema,
   coreWordsPackageSchema,
+  sentencesPackageSchema,
 ]);
 
 export type ContentPackage = z.infer<typeof contentPackageSchema>;
 export type WordPairsPackage = z.infer<typeof wordPairsPackageSchema>;
 export type WordPairEntry = WordPairsPackage["entries"][number];
+export type SentencesPackage = z.infer<typeof sentencesPackageSchema>;
+export type SentenceEntry = SentencesPackage["entries"][number];
 
 /** Nur geprüfte Pakete gehen an die Oberfläche. */
 export function deliverableContentPackages(
@@ -202,6 +335,7 @@ export function assertUniquePackageIds(
 const KIND_LABELS: Record<ContentPackage["kind"], string> = {
   "word-pairs": "Wortpaare",
   "core-words": "Kernwörter",
+  sentences: "Sätze",
 };
 
 /**

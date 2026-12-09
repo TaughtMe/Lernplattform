@@ -1012,3 +1012,19 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** Bildrechte vor der Lizenzdatei klären (Entscheidung 72, 89). Kurze Übungszeiten passen zum Unterricht; ein Niveau aus Übungen vermeidet eine Vorauswahl nach Jahrgang (Entscheidung 86).
 
 **Nicht wieder einbauen:** Zeichnungen realer Personen der jüngeren Zeitgeschichte als Figuren. Eine Themenliste nach Jahrgang am Kindgerät.
+
+## 91. Satzformate für das/dass und Großschreibung jetzt als Vorschau – 9. Dezember 2026
+
+**Beschlossen:** Antwort des Entwicklers vom 9.12.2026 („ja“) auf die Fragen G-1 bis G-5 in `docs/umsetzungsplan-grossschreibung-das-dass.md`, Abschnitt 12.
+
+1. Die Satzformate (Entscheiden im Satz, Lückensatz, Hören und schreiben) werden jetzt gebaut, Freigabestufe `vorschau` (Bereich `saetze`).
+2. Sie stehen im Wortspeicher, Abschnitt „Sätze“, nicht in der LernBox.
+3. Satzrunden werden zunächst nicht gespeichert: kein Lernstand, keine Dexie-Version, keine Wirkung auf Wortboxen, LernBox oder Tagesportion.
+4. Satzpakete sind eigene, geprüfte Inhaltspakete (`kind: "sentences"`) und warten nicht auf die Kernwörter (R20-2, R20-3).
+5. Erstes Paket ist das/dass; die Großschreibung folgt im selben Format.
+
+**Zurückgenommen:** Entscheidung 61, „Gebaut werden sie frühestens im zweiten Jahr“ (nur der Zeitpunkt; als `vorschau` jetzt). Außerdem die Abhängigkeit „R20-11 setzt R20-3 voraus“ aus Bericht 20, Tabelle R20.
+
+**Begründung:** Großschreibung und das/dass sind der Kernstoff der Mittelschule (Offene Entscheidungen Nr. 8). Mit eigenen Satzpaketen hängt der Baustein nicht an 300 Kernwörtern und etwa 5 Stunden Prüfung.
+
+**Nicht wieder einbauen:** Sätze, die zur Laufzeit erzeugt werden (gilt aus 61 weiter); ungeprüfte Satzpakete an der Oberfläche; Speicherung von Satzrunden ohne eigenen Plan mit Migrationstest.

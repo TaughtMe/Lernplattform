@@ -93,7 +93,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 58  | Vorlesen nur in der Aufgabe | gültig; nimmt D5-3 für Start- und Einstellungsblätter zurück; ergänzt durch 71 | Implementiert | Knopf am 11.11.2026 in keiner Aufgabe eingebaut (Bericht 40, Abschnitt 10, Nr. 4) |
 | 59  | Freigaben in der Beta, Google Drive aus             | gültig                                             | Implementiert              | Diagnostik pädagogisch nicht abgestimmt (D2)                                 |
 | 60  | Lernwortlisten statt Wortauftrag per Link-QR | gültig; Ausnahme durch 63 | Implementiert | nachgetragen am 14.11.2026 (Welle 3, D4) |
-| 61  | Satzformate erlaubt | gültig; nimmt Teil von 55 zurück | Geplant (frühestens zweites Jahr) | – |
+| 61  | Satzformate erlaubt | gültig; nimmt Teil von 55 zurück; Zeitpunkt durch 91 geändert | Geplant (frühestens zweites Jahr) | – |
 | 62  | „Erledigt“ aus gezählten Runden | gültig; nimmt Teil von 45 zurück | Geplant | – |
 | 63  | Auftrags-QR mit Kennungen | gültig; nimmt 60 für mitgelieferte Übungen zurück | Geplant | – |
 | 64  | Vokabelstapel mündlich nicht „sicher“ | gültig; nimmt Welle 3, D2-3 zurück | Geplant | – |
@@ -123,6 +123,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 88  | Auftrag mit Übung: Rundenziel statt Material und Erledigt-Knopf | gültig; setzt 62 und 63 um | Implementiert | – |
 | 89  | Markenfiguren entfernt, Impressum freigegeben | gültig; erledigt den Prüfauftrag vom 12./15.11. | Implementiert | Anschrift im Impressum weiter auf Anfrage |
 | 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Teilweise | Figur, Bildherkunft und R23-2 umgesetzt; L25-1/L25-2 offen; E2-4 offen |
+| 91  | Satzformate das/dass und Großschreibung als Vorschau | gültig; nimmt Zeitpunkt aus 61 zurück | Geplant (Vorschau) | – |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
