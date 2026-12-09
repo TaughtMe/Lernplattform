@@ -75,6 +75,35 @@ describe("Rundgang beim ersten Besuch", () => {
   });
 });
 
+describe("Rundgang bei Speicherfehlern", () => {
+  it("schließt auch, wenn das Merken fehlschlägt", async () => {
+    const user = userEvent.setup();
+    const setItem = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new DOMException("voll", "QuotaExceededError");
+      });
+    try {
+      render(<FirstVisitOnboarding audience="schueler" />);
+      await screen.findByRole("heading", { name: "Willkommen im Lernraum!" });
+      await user.click(screen.getByRole("button", { name: "Überspringen" }));
+      expect(dialog()).not.toHaveAttribute("open");
+    } finally {
+      setItem.mockRestore();
+    }
+  });
+
+  it("nimmt beim Schließen den Vorlese-Knopf weg (beendet das Vorlesen)", async () => {
+    const user = userEvent.setup();
+    render(<FirstVisitOnboarding audience="schueler" />);
+    await screen.findByRole("button", { name: "Vorlesen" });
+    await user.click(screen.getByRole("button", { name: "Überspringen" }));
+    expect(
+      screen.queryByRole("button", { name: "Vorlesen", hidden: true }),
+    ).toBeNull();
+  });
+});
+
 describe("Rundgang wieder ansehen", () => {
   it("öffnet den Rundgang auch nach dem ersten Besuch erneut", async () => {
     const user = userEvent.setup();

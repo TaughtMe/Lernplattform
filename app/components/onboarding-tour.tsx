@@ -74,7 +74,8 @@ export function OnboardingTour({
             ))}
           </div>
         </div>
-        {child ? (
+        {/* Geschlossen: Der Knopf verschwindet und beendet so ein laufendes Vorlesen. */}
+        {child && open ? (
           <div>
             <ReadAloudButton
               // Ein neuer Schritt beendet ein laufendes Vorlesen.
@@ -113,11 +114,16 @@ export function FirstVisitOnboarding({
 }) {
   const hydrated = useHydrated();
   const [seen, markSeen] = useOnboardingSeen(audience);
+  // Schlägt das Merken fehl (Speicher voll), schließt der Rundgang trotzdem.
+  const [dismissed, setDismissed] = useState(false);
   return (
     <OnboardingTour
       audience={audience}
-      open={hydrated && !seen}
-      onClose={markSeen}
+      open={hydrated && !seen && !dismissed}
+      onClose={() => {
+        setDismissed(true);
+        markSeen();
+      }}
     />
   );
 }
