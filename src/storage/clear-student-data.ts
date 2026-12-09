@@ -37,6 +37,8 @@ export const STUDENT_LOCAL_KEYS: readonly string[] = [
   "tastenwelt-keyboard-settings",
   "lernraum-spiegelschrift-bis",
   "lernraum-laufdiktat-sterne",
+  // Rundgang „gesehen“: Das nächste Kind am Gastgerät sieht ihn wieder.
+  "lernraum-rundgang-schueler",
   // Zwischenstand laufender Übungsrunden (C-001).
   ...Object.values(ROUND_SNAPSHOT_KEYS),
 ];

@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import {
   expect,
   hydrationAware,
+  skipOnboarding,
   test,
   type Browser,
   type BrowserContext,
@@ -62,6 +63,7 @@ async function device(browser: Browser, baseURL: string | undefined) {
   // Mit Vorschau fragt der Lehrerbereich nach dem Gerätetyp; beide Geräte sind
   // hier eigene Lehrergeräte („Tafel“ ist nur ihr Name).
   await markOwnDevice(context);
+  await skipOnboarding(context);
   const page = hydrationAware(await context.newPage());
   return { context, page };
 }
