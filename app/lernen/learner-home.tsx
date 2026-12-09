@@ -1,5 +1,6 @@
 "use client";
 
+import { FirstVisitOnboarding } from "../components/onboarding-tour";
 import {
   RestoreBackupCloud,
   StorageProtectionNotice,
@@ -63,50 +64,65 @@ export function LearnerHome() {
     : "Loslegen";
 
   return (
-    <HomeScreen
-      title={
-        snapshot.className
-          ? `Klasse ${snapshot.className.replace(/^Klasse\s+/i, "")}`
-          : "Lernraum"
-      }
-      animal={profileAvatar(profile)}
-      theme={theme}
-      onToggleTheme={toggleTheme}
-      // Tagesziel und „Heute dran“ zählen dieselben Portionselemente; freies
-      // Üben und Rückstand ändern das Ziel nicht.
-      done={plan.done}
-      target={plan.total}
-      continueHref={continueHref}
-      mainLabel={mainLabel}
-      firstContact={firstContact}
-      todayTasks={tasks}
-      week={weekStates(snapshot.activeDays)}
-      due={{ done: plan.done, total: plan.total }}
-      difficult={snapshot.difficult}
-      practiceHref={snapshot.difficult[0]?.route ?? null}
-      streakDays={
-        motivation && snapshot.streak > 0 ? snapshot.streak : undefined
-      }
-      duelHref={duel ? "/duell" : undefined}
-      // Startpunkt, Training und „Mein Stand“ (Entscheidung 59, Vision
-      // Nachtrag 1, Nr. 3). Beim Erstkontakt hilft nur der Startpunkt; bis der
-      // Lernstand geladen ist, steht noch kein Weg da.
-      links={
-        diagnostics && snapshot.loaded
-          ? firstContact
-            ? [{ href: "/lernen/startpunkt", label: "Startpunkt", icon: "pin" }]
-            : [
-                { href: "/lernen/training", label: "Training", icon: "run" },
-                { href: "/lernen/profil", label: "Mein Stand", icon: "chart" },
-              ]
-          : undefined
-      }
-      notice={
-        <StorageProtectionNotice hasLearningState={snapshot.hasLearningState} />
-      }
-      headAction={
-        <RestoreBackupCloud hasLearningState={snapshot.hasLearningState} />
-      }
-    />
+    <>
+      <FirstVisitOnboarding audience="schueler" />
+      <HomeScreen
+        title={
+          snapshot.className
+            ? `Klasse ${snapshot.className.replace(/^Klasse\s+/i, "")}`
+            : "Lernraum"
+        }
+        animal={profileAvatar(profile)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        // Tagesziel und „Heute dran“ zählen dieselben Portionselemente; freies
+        // Üben und Rückstand ändern das Ziel nicht.
+        done={plan.done}
+        target={plan.total}
+        continueHref={continueHref}
+        mainLabel={mainLabel}
+        firstContact={firstContact}
+        todayTasks={tasks}
+        week={weekStates(snapshot.activeDays)}
+        due={{ done: plan.done, total: plan.total }}
+        difficult={snapshot.difficult}
+        practiceHref={snapshot.difficult[0]?.route ?? null}
+        streakDays={
+          motivation && snapshot.streak > 0 ? snapshot.streak : undefined
+        }
+        duelHref={duel ? "/duell" : undefined}
+        // Startpunkt, Training und „Mein Stand“ (Entscheidung 59, Vision
+        // Nachtrag 1, Nr. 3). Beim Erstkontakt hilft nur der Startpunkt; bis der
+        // Lernstand geladen ist, steht noch kein Weg da.
+        links={
+          diagnostics && snapshot.loaded
+            ? firstContact
+              ? [
+                  {
+                    href: "/lernen/startpunkt",
+                    label: "Startpunkt",
+                    icon: "pin",
+                  },
+                ]
+              : [
+                  { href: "/lernen/training", label: "Training", icon: "run" },
+                  {
+                    href: "/lernen/profil",
+                    label: "Mein Stand",
+                    icon: "chart",
+                  },
+                ]
+            : undefined
+        }
+        notice={
+          <StorageProtectionNotice
+            hasLearningState={snapshot.hasLearningState}
+          />
+        }
+        headAction={
+          <RestoreBackupCloud hasLearningState={snapshot.hasLearningState} />
+        }
+      />
+    </>
   );
 }

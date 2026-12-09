@@ -776,6 +776,56 @@
   }
 }
 
+/* Rundgang (Onboarding) im Sheet */
+.ui-tour__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.ui-tour__symbol {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.ui-tour__text {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.ui-tour__text p {
+  margin: 0;
+}
+.ui-tour--child .ui-tour__text {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.ui-tour__dots {
+  display: flex;
+  gap: 6px;
+}
+.ui-tour__dots > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line2);
+}
+.ui-tour__dots > span[data-active] {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.ui-tour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* ============ Bewegung ============ */
 @keyframes ui-bob {
   0%,

@@ -1,0 +1,90 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("../ui/read-aloud-button", () => ({
+  ReadAloudButton: ({ text }: { text: string }) => (
+    <button type="button" data-text={text}>
+      Vorlesen
+    </button>
+  ),
+}));
+
+import {
+  FirstVisitOnboarding,
+  OnboardingReplayButton,
+} from "./onboarding-tour";
+import { ONBOARDING_KEYS } from "../ui/use-onboarding";
+
+afterEach(() => window.localStorage.clear());
+
+const dialog = () => document.querySelector("dialog");
+
+describe("Rundgang beim ersten Besuch", () => {
+  it("öffnet sich für Kinder, blättert und merkt sich das Ende", async () => {
+    const user = userEvent.setup();
+    render(<FirstVisitOnboarding audience="schueler" />);
+    expect(
+      await screen.findByRole("heading", { name: "Willkommen im Lernraum!" }),
+    ).toBeInTheDocument();
+    expect(dialog()).toHaveAttribute("open");
+    expect(screen.getByText(/Schritt 1 von/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Vorlesen" })).toHaveAttribute(
+      "data-text",
+      expect.stringMatching(/^Willkommen im Lernraum!/),
+    );
+
+    await user.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(
+      screen.getByRole("heading", { name: "Das ist dein Tier" }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Zurück" }));
+    expect(
+      screen.getByRole("heading", { name: "Willkommen im Lernraum!" }),
+    ).toBeInTheDocument();
+
+    while (!screen.queryByRole("button", { name: "Los geht’s" }))
+      await user.click(screen.getByRole("button", { name: "Weiter" }));
+    await user.click(screen.getByRole("button", { name: "Los geht’s" }));
+    expect(window.localStorage.getItem(ONBOARDING_KEYS.schueler)).toBe("1");
+    expect(dialog()).not.toHaveAttribute("open");
+  });
+
+  it("lässt sich überspringen und bleibt dann zu", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<FirstVisitOnboarding audience="lehrkraft" />);
+    await screen.findByRole("heading", {
+      name: "Willkommen im Lehrerbereich",
+    });
+    expect(screen.queryByRole("button", { name: "Vorlesen" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Überspringen" }));
+    expect(window.localStorage.getItem(ONBOARDING_KEYS.lehrkraft)).toBe("1");
+    unmount();
+
+    render(<FirstVisitOnboarding audience="lehrkraft" />);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(dialog()).not.toHaveAttribute("open");
+  });
+
+  it("merkt Kind und Lehrkraft getrennt", async () => {
+    window.localStorage.setItem(ONBOARDING_KEYS.lehrkraft, "1");
+    render(<FirstVisitOnboarding audience="schueler" />);
+    expect(
+      await screen.findByRole("heading", { name: "Willkommen im Lernraum!" }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("Rundgang wieder ansehen", () => {
+  it("öffnet den Rundgang auch nach dem ersten Besuch erneut", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(ONBOARDING_KEYS.schueler, "1");
+    render(<OnboardingReplayButton audience="schueler" />);
+    expect(dialog()).not.toHaveAttribute("open");
+    await user.click(screen.getByRole("button", { name: "Rundgang ansehen" }));
+    expect(dialog()).toHaveAttribute("open");
+    expect(screen.getByText(/Schritt 1 von/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Schließen" }));
+    expect(dialog()).not.toHaveAttribute("open");
+  });
+});

@@ -1,4 +1,9 @@
-import { test as base, type Page, type Response } from "@playwright/test";
+import {
+  test as base,
+  type BrowserContext,
+  type Page,
+  type Response,
+} from "@playwright/test";
 
 export { expect } from "@playwright/test";
 export type * from "@playwright/test";
@@ -63,10 +68,37 @@ export function hydrationAware(page: Page): Page {
   return page;
 }
 
-export const test = base.extend({
+/** Schlüssel aus `app/ui/use-onboarding.ts`; Wert ist die Rundgang-Version. */
+const ONBOARDING_SEEN = {
+  "lernraum-rundgang-schueler": "1",
+  "lernraum-rundgang-lehrkraft": "1",
+};
+
+/**
+ * Markiert den Rundgang (Onboarding) als gesehen, bevor eine Seite lädt.
+ * Sonst legt sich der Dialog beim ersten Besuch von `/lernen` und `/lehrer`
+ * über die Seite. Browser-Tests bekommen das über die Fixture; für eigene
+ * Kontexte aus `browser.newContext()` diese Funktion aufrufen.
+ */
+export async function skipOnboarding(context: BrowserContext) {
+  await context.addInitScript((entries) => {
+    try {
+      for (const [key, value] of Object.entries(entries))
+        if (window.localStorage.getItem(key) === null)
+          window.localStorage.setItem(key, value);
+    } catch {
+      // Ohne Speicher erscheint der Rundgang ohnehin nicht.
+    }
+  }, ONBOARDING_SEEN);
+}
+
+export const test = base.extend<{ onboarding: "gesehen" | "neu" }>({
+  /** `test.use({ onboarding: "neu" })` zeigt den Rundgang wie beim ersten Besuch. */
+  onboarding: ["gesehen", { option: true }],
   // `provide` statt des üblichen `use`: ESLint hielte `use` für einen React-Hook.
-  context: async ({ context }, provide) => {
+  context: async ({ context, onboarding }, provide) => {
     context.on("page", hydrationAware);
+    if (onboarding === "gesehen") await skipOnboarding(context);
     await provide(context);
   },
   page: async ({ page }, provide) => {

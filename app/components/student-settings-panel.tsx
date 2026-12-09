@@ -23,6 +23,7 @@ import { PersonalLearningDatabase } from "../../src/storage/personal-learning-ev
 import { countUnreadableRecords } from "../../src/storage/unreadable-records";
 import { AnimalImage } from "../ui/animal";
 import { CloudSyncPanel } from "./cloud-sync-panel";
+import { StudentOnboardingCard } from "./onboarding-tour";
 import { StudentVoiceSettings } from "./speech-voice-settings";
 import { InstallStorageHint } from "./storage-protection";
 import { AnimalPicker } from "../ui/animal-picker";
@@ -153,6 +154,8 @@ export function StudentSettingsPanel() {
         </section>
 
         <StudentVoiceSettings />
+
+        <StudentOnboardingCard />
 
         <BackupCard />
 
