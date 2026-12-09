@@ -8,7 +8,7 @@
   "stage": "Sekundarstufe",
   "source": "core",
   "license": "CC BY-SA 4.0",
-  "review": null,
+  "review": { "at": "2026-12-09", "by": "Entwickler" },
   "locale": "de-DE",
   "entries": [
     {
