@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures";
+import { alertMessage, expect, test, type Page } from "./fixtures";
 import {
   createEnrollmentCode,
   createEnrollmentLink,
@@ -953,7 +953,7 @@ test("teachers can prepare every native live-room content type", async ({
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
 
   await page.getByRole("button", { name: /^Raum (jetzt )?öffnen$/ }).click();
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(alertMessage(page)).toContainText(
     "Live-Räume sind auf diesem Server nicht eingerichtet",
   );
   await expect(
