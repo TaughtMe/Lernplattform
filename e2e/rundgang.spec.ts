@@ -25,7 +25,7 @@ test("Kinder sehen beim ersten Besuch den Rundgang, danach nicht mehr", async ({
 
   await page.reload();
   await expect(
-    page.getByRole("link", { name: "Profileinstellungen" }),
+    page.getByRole("link", { name: "Profil-Einstellungen" }),
   ).toBeVisible();
   await expect(page.getByRole("dialog")).toBeHidden();
 
