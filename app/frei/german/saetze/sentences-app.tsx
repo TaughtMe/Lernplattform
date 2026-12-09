@@ -13,6 +13,7 @@ import {
   choiceOptions,
   dictationHint,
   entriesForFormat,
+  gapHint,
   pickRoundEntries,
   primaryFocus,
   SENTENCE_FORMAT_HINTS,
@@ -250,6 +251,11 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
               <label className="ui-h-section" htmlFor="sentences-answer">
                 {round.format === "gap" ? "Fehlendes Wort" : "Dein Satz"}
               </label>
+              {round.format === "gap" && gapHint(entry) ? (
+                <p className="ui-small ui-muted">
+                  Setze ein: <strong>{gapHint(entry)}</strong>. Groß oder klein?
+                </p>
+              ) : null}
               <input
                 id="sentences-answer"
                 ref={inputRef}

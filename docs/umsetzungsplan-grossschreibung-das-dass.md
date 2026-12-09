@@ -81,7 +81,7 @@ Wortspeicher (`/frei/german`), sofern G-2 nicht anders entschieden wird.
 | Format | Name im Kind-Text                          | Ablauf                                                                                                                | Gewertet wird                                                               |
 | ------ | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | S1     | „Entscheide im Satz“                       | Satz mit einer markierten Stelle; zwei Knöpfe („das“ / „dass“ bzw. „groß“ / „klein“, das Wort jeweils ausgeschrieben) | die Wahl                                                                    |
-| S2     | „Lückensatz“                               | Satz sichtbar, ein Wort fehlt (ohne Hinweis auf groß oder klein); das Kind tippt das Wort                             | das Wort, mit Groß- und Kleinschreibung                                     |
+| S2     | „Lückensatz“                               | Satz sichtbar, ein Wort fehlt (bei Großschreibung als Hinweis in Großbuchstaben); das Kind tippt es                   | das Wort, mit Groß- und Kleinschreibung                                     |
 | S3     | „Hören und schreiben“ (Satzdiktat, R20-11) | Satz wird vorgelesen, das Kind schreibt den ganzen Satz; satzweise wiederhören                                        | alle Wörter mit `alignWords` und `scoreWords`; `gross-klein` eigens gezählt |
 
 **Regeln für alle drei:**
@@ -161,7 +161,8 @@ Sätzen die Zeit stoppen (wie Etappe 2).
 - S1-Knöpfe mindestens 44 × 44 px, Wort ausgeschrieben; die Wahl wird nicht nur über Farbe gezeigt.
 - Markierte Stelle in S1: Unterstreichung und Rahmen, für Screenreader „markiertes Wort: …“.
 - Rückmeldung als `role="status"`; bei wiederholtem Fehler neu angesagt (wie LernBox-Lernformen).
-- Verratsschutz: Die Lücke in S2 hat feste Breite; weder Platzhalter noch Vorlesen zeigen groß oder
+- Verratsschutz: Die Lücke in S2 hat feste Breite. Bei Großschreibung steht das Wort als Hinweis in
+  Großbuchstaben darunter (sonst wäre es nicht zu erraten), deshalb kein ß an der Stelle; weder Platzhalter noch Vorlesen zeigen groß oder
   klein. Bei S3 liest der Vorlese-Knopf nur den Satz vor, nicht die Probe.
 - Gestaltung nach `docs/design/README.md`; neue Ansichten bekommen einen Eintrag in `design-quality`.
 
@@ -178,16 +179,16 @@ Sätzen die Zeit stoppen (wie Etappe 2).
 
 Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `entfällt`.
 
-| Baustein | Was                                                                           | Inhaltsprüfung | Stand                | Wie / Commit                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------- | -------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GD-0     | Antworten des Entwicklers auf G-1 bis G-5                                     | –              | umgesetzt            | Entscheidung 91                                                                                                                                                 |
-| GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | umgesetzt            | `content-package.ts`: Paketart `sentences`, Stellenprüfung je Teilkompetenz, höchstens 12 Wörter, keine doppelten Sätze                                         |
-| GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | umgesetzt (das/dass) | Nur das/dass (G-5): `content/pakete/de-satz-das-dass.json`, 40 Sätze (20 DD-1, 20 DD-2, 23 mit höchstens 6 Wörtern), geprüft am 9.12.2026. Großschreibung folgt |
-| GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | umgesetzt            | `src/domain/sentence-practice.ts`: Formate, Auswahl, Lücke, Wortprüfung, Satzdiktat ohne Satzzeichen, Probentexte                                               |
-| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | umgesetzt            | `/frei/german/saetze` (`app/frei/german/saetze/`), Link „Sätze üben“ im Wortspeicher; Bereich `saetze` auf `vorschau`                                           |
-| GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | umgesetzt            | Vorbereiten im Klick, Satz bei jedem neuen Satz und über „Anhören“; ohne Stimme Hinweis statt Knopf                                                             |
-| GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | umgesetzt            | Unit `sentence-practice.test.ts`, `sentences-app.test.tsx`; Browser `e2e/saetze.spec.ts` (Leerzustand, axe, kein Überlauf)                                      |
-| GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | später               | G-3: erst nach Erprobung, eigener Plan                                                                                                                          |
+| Baustein | Was                                                                           | Inhaltsprüfung | Stand                                    | Wie / Commit                                                                                                                                                                 |
+| -------- | ----------------------------------------------------------------------------- | -------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GD-0     | Antworten des Entwicklers auf G-1 bis G-5                                     | –              | umgesetzt                                | Entscheidung 91                                                                                                                                                              |
+| GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | umgesetzt                                | `content-package.ts`: Paketart `sentences`, Stellenprüfung je Teilkompetenz, höchstens 12 Wörter, keine doppelten Sätze                                                      |
+| GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | das/dass geprüft; Großschreibung Entwurf | `de-satz-das-dass` (40, geprüft 9.12.); `de-satz-gross-nomen` (40: GS-1 10, GS-2 15, GS-3 15) und `de-satz-gross-nominalisierung` (30, GS-4), `review: null` bis zur Prüfung |
+| GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | umgesetzt                                | `src/domain/sentence-practice.ts`: Formate, Auswahl, Lücke, Wortprüfung, Satzdiktat ohne Satzzeichen, Probentexte                                                            |
+| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | umgesetzt                                | `/frei/german/saetze` (`app/frei/german/saetze/`), Link „Sätze üben“ im Wortspeicher; Bereich `saetze` auf `vorschau`                                                        |
+| GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | umgesetzt                                | Vorbereiten im Klick, Satz bei jedem neuen Satz und über „Anhören“; ohne Stimme Hinweis statt Knopf                                                                          |
+| GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | umgesetzt                                | Unit `sentence-practice.test.ts`, `sentences-app.test.tsx`; Browser `e2e/saetze.spec.ts` (Leerzustand, axe, kein Überlauf)                                                   |
+| GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | später                                   | G-3: erst nach Erprobung, eigener Plan                                                                                                                                       |
 
 Reihenfolge: GD-1 → GD-2 und GD-3 parallel (getrennte Dateien) → GD-4 → GD-5 → GD-6.
 GD-2 kann der Entwickler prüfen, während GD-3 bis GD-5 entstehen; ausgeliefert wird erst nach der Prüfung.

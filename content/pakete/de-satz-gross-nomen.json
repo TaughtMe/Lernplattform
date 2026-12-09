@@ -1,0 +1,415 @@
+{
+  "format": 1,
+  "id": "de-satz-gross-nomen",
+  "revision": 1,
+  "title": "Nomen schreibt man groß",
+  "kind": "sentences",
+  "subskill": "Großschreibung: Satzanfang und Nomen",
+  "stage": "Sekundarstufe",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "satzanfang-01",
+      "text": "Heute schreiben wir eine Arbeit.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-02",
+      "text": "Morgen fahren wir ins Schwimmbad.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-03",
+      "text": "Gestern hat es lange geregnet.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-04",
+      "text": "Nach der Schule gehe ich nach Hause.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-05",
+      "text": "Wir treffen uns am Bahnhof.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-06",
+      "text": "Vielleicht kommt mein Bruder auch mit.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-07",
+      "text": "Leider ist mein Handy kaputt.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-08",
+      "text": "Am Wochenende spiele ich Fußball.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-09",
+      "text": "Bitte mach die Musik leiser.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "satzanfang-10",
+      "text": "Plötzlich ging das Licht aus.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "GS-1"
+        }
+      ]
+    },
+    {
+      "id": "nomen-01",
+      "text": "Ich packe meine Tasche.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-02",
+      "text": "Der Bus kommt zu spät.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-03",
+      "text": "Wir essen in der Pause.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-04",
+      "text": "Mein Fahrrad hat einen Platten.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-05",
+      "text": "Sie wartet vor der Tür.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-06",
+      "text": "Er spielt jeden Tag Gitarre.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-07",
+      "text": "Die Lehrerin erklärt die Aufgabe.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-08",
+      "text": "Ich trinke ein Glas Wasser.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-09",
+      "text": "Unser Hund bellt laut.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-10",
+      "text": "Kannst du mir deinen Stift leihen?",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-11",
+      "text": "Das Spiel beginnt gleich.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-12",
+      "text": "Wir fahren mit dem Zug.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-13",
+      "text": "Im Sommer gehen wir oft baden.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-14",
+      "text": "Meine Schwester hört laut Musik.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "nomen-15",
+      "text": "Ich habe meinen Schlüssel verloren.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-2"
+        }
+      ]
+    },
+    {
+      "id": "endung-01",
+      "text": "Wir schreiben eine Zeitung.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-02",
+      "text": "Die Freiheit ist wichtig.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-03",
+      "text": "Er hat keine Ahnung.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-04",
+      "text": "Das war eine schöne Überraschung.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-05",
+      "text": "Ich habe die Erlaubnis bekommen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-06",
+      "text": "Die Gesundheit geht vor.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-07",
+      "text": "Danke für deine Freundlichkeit.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-08",
+      "text": "Das Ergebnis ist gut.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-09",
+      "text": "Unsere Mannschaft hat gewonnen.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-10",
+      "text": "Das ist ein großes Geheimnis.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-11",
+      "text": "Die Wohnung ist sehr klein.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-12",
+      "text": "Ich spüre große Müdigkeit.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-13",
+      "text": "Wir feiern unsere Freundschaft.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-14",
+      "text": "Die Prüfung war schwer.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "endung-15",
+      "text": "Der Helm gibt dir Sicherheit.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-3"
+        }
+      ]
+    }
+  ]
+}
