@@ -32,9 +32,9 @@
     "test:design": "playwright test --config playwright.design.config.ts"
   },
   "dependencies": {
-    "@fontsource-variable/fredoka": "^5.3.0",
-    "@fontsource-variable/work-sans": "^5.3.0",
-    "@supabase/supabase-js": "2.118.0",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/work-sans": "^5.3.1",
+    "@supabase/supabase-js": "2.120.0",
     "dexie": "4.4.7",
     "katex": "^0.19.1",
     "onnxruntime-web": "1.31.1",
