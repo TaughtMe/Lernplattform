@@ -552,7 +552,8 @@ describe("Lernstand: Modus und erster Versuch", () => {
     });
   });
 
-  it("schreibt unverändert ein Lernereignis je Versuch und keine zusätzlichen Felder", async () => {
+  // F30-3 ergänzt bewusst genau ein Feld: die Nachweisstufe `evidence`.
+  it("schreibt ein Lernereignis je Versuch, mit Nachweisstufe und sonst keinen zusätzlichen Feldern", async () => {
     const { database, repository } = await seeded("2026-10-20T08:00:00.000Z");
     await repository.recordAttempt({
       ...attempt,
@@ -567,6 +568,7 @@ describe("Lernstand: Modus und erster Versuch", () => {
       "answerMode",
       "assessment",
       "direction",
+      "evidence",
       "help",
       "id",
       "learningArea",

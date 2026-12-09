@@ -32,19 +32,31 @@ describe("Kompetenzprofil: Texte", () => {
         entry({ level: "neu", reason: { code: "no-answers" } }),
       ),
     ).toBe("Hier hast du noch nichts geübt.");
+    // Zuerst die Zahl, dann die Herleitung; kein Abstand zum Ziel (F30-7).
     expect(competenceExplanation(entry())).toBe(
-      "20 von 100 Wörtern sind sicher. Für „sicher“ brauchst du 80.",
+      "20 Wörter sicher. Ein Wort ist sicher, wenn du es in der Wiederholung an zwei Tagen ohne Hilfe richtig geschrieben hast.",
+    );
+    expect(competenceExplanation(entry({ safe: 1 }))).toMatch(
+      /^1 Wort sicher\./,
+    );
+    expect(competenceExplanation(entry({ safe: 0 }))).toMatch(
+      /^Noch kein Wort sicher\./,
     );
     expect(
       competenceExplanation(
         entry({ kind: "vokabelstapel", objects: 10, safe: 3, needed: 8 }),
       ),
-    ).toBe("3 von 10 Karten sind sicher. Für „sicher“ brauchst du 8.");
+    ).toBe(
+      "3 Karten sicher. Eine Karte ist sicher, wenn du sie an zwei Tagen ohne Hilfe richtig geschrieben hast.",
+    );
     expect(
       competenceExplanation(
-        entry({ level: "sicher", reason: { code: "safe" } }),
+        entry({ level: "sicher", reason: { code: "safe" }, safe: 84 }),
       ),
-    ).toMatch(/sitzt/);
+    ).toMatch(/^84 Wörter sicher\./);
+    for (const text of [competenceExplanation(entry())]) {
+      expect(text).not.toMatch(/brauchst du|von 100/);
+    }
     expect(
       competenceExplanation(
         entry({
@@ -66,31 +78,45 @@ describe("Kompetenzprofil: Texte", () => {
   });
 
   it("weist bei Vokabeln das Schreiben getrennt vom Wissen aus", () => {
-    const deck = (writing: { practiced: number }, safe = false) =>
+    const deck = (
+      writing: { practiced: number },
+      overrides: Partial<CompetenceEntry> = {},
+    ) =>
       competenceExplanation(
         entry({
           kind: "vokabelstapel",
           objects: 10,
-          safe: safe ? 10 : 3,
+          safe: 3,
           needed: 8,
           writing,
-          ...(safe ? { level: "sicher", reason: { code: "safe" } } : {}),
+          ...overrides,
         }),
       );
-    // Ein Stapel kann „sicher“ sein, auch wenn nie geschrieben wurde.
-    expect(deck({ practiced: 0 }, true)).toBe(
-      "Das sitzt. Du hast die Karten an mehreren Tagen richtig gewusst. Schreiben hast du hier noch nicht geübt.",
+    // Mündlich gewusst ist nicht „sicher“ (Entscheidung 64).
+    const oral = {
+      level: "muendlich-gewusst",
+      reason: { code: "oral-known" },
+      safe: 0,
+      oralKnown: 9,
+    } as const;
+    expect(deck({ practiced: 0 }, oral)).toBe(
+      "9 Karten mündlich gewusst. Für „sicher“ schreibe die Wörter auch. Schreiben hast du hier noch nicht geübt.",
     );
-    expect(deck({ practiced: 4 }, true)).toMatch(
+    expect(deck({ practiced: 4 }, oral)).toMatch(
       /Geschrieben hast du 4 von 10 Karten\.$/,
     );
-    expect(deck({ practiced: 10 }, true)).toBe(
-      "Das sitzt. Du hast die Karten an mehreren Tagen richtig gewusst.",
+    expect(
+      deck(
+        { practiced: 10 },
+        { level: "sicher", reason: { code: "safe" }, safe: 10 },
+      ),
+    ).toBe(
+      "10 Karten sicher. Eine Karte ist sicher, wenn du sie an zwei Tagen ohne Hilfe richtig geschrieben hast.",
     );
-    expect(deck({ practiced: 0 })).toBe(
-      "3 von 10 Karten sind sicher. Für „sicher“ brauchst du 8. Schreiben hast du hier noch nicht geübt.",
+    expect(deck({ practiced: 0 })).toMatch(
+      /^3 Karten sicher\..* Schreiben hast du hier noch nicht geübt\.$/,
     );
-    for (const text of [deck({ practiced: 0 }, true), deck({ practiced: 4 })]) {
+    for (const text of [deck({ practiced: 0 }, oral), deck({ practiced: 4 })]) {
       for (const word of FORBIDDEN) expect(text).not.toMatch(word);
     }
   });

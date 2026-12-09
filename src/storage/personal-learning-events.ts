@@ -45,6 +45,7 @@ import type {
 import {
   isLearningWordDue,
   learningWordId,
+  learningWordEvidence,
   updateLearningWordProgress,
 } from "../domain/learning-word-progress";
 import type {
@@ -853,17 +854,18 @@ export function createLearningWordProgressRepository(
               stored === undefined
                 ? undefined
                 : learningWordProgressSchema.parse(stored);
+            const attempt = {
+              word,
+              correct: input.correct,
+              usedHelp: input.usedHelp,
+              selfCorrected: input.selfCorrected,
+              stage: input.stage,
+              now,
+              mode: input.mode ?? "free",
+              firstAttempt: input.firstAttempt ?? true,
+            } as const;
             await database.learningWordProgress.put(
-              updateLearningWordProgress(current, {
-                word,
-                correct: input.correct,
-                usedHelp: input.usedHelp,
-                selfCorrected: input.selfCorrected,
-                stage: input.stage,
-                now,
-                mode: input.mode ?? "free",
-                firstAttempt: input.firstAttempt ?? true,
-              }),
+              updateLearningWordProgress(current, attempt),
             );
             await database.learningEvents.add(
               learningEventV1Schema.parse({
@@ -876,6 +878,7 @@ export function createLearningWordProgressRepository(
                 direction: "prompt-to-answer",
                 answerMode: "typed",
                 help: input.usedHelp ? "hint" : "none",
+                evidence: learningWordEvidence(current, attempt),
                 assessment: {
                   knowledge: input.correct ? "correct" : "incorrect",
                   writing: input.correct ? "correct" : "incorrect",

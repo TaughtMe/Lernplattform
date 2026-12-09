@@ -30,6 +30,27 @@ export const learningAreaSchema = z.enum([
   "typing",
 ]);
 export const helpKindSchema = z.enum(["none", "hint", "solution"]);
+/**
+ * Nachweisstufe eines Lernereignisses (F30-3; Bericht 30, 4.2, N0 bis N5).
+ * Optional: ältere Ereignisse und Quellen, die die Stufe nicht kennen, tragen
+ * sie nicht; für sie gilt die bisherige Regel.
+ *
+ * - `copy` (N0): Abschreiben, die Vorlage ist sichtbar.
+ * - `recognition` (N1): Auswahl, Lücke oder Teil des Wortbilds sichtbar.
+ * - `aided` (N2): richtig erst mit Hilfe, im zweiten Anlauf oder korrigiert.
+ * - `self-check` (N3): Selbsteinschätzung nach dem Aufdecken.
+ * - `recall` (N4): getippter Abruf ohne Hilfe, erster Versuch, nicht fällig.
+ * - `spaced-recall` (N5): getippter Abruf ohne Hilfe in der fälligen
+ *   Wiederholung; das einzige Signal für Behalten.
+ */
+export const evidenceLevelSchema = z.enum([
+  "copy",
+  "recognition",
+  "aided",
+  "self-check",
+  "recall",
+  "spaced-recall",
+]);
 export const assessmentSchema = z.enum([
   "correct",
   "incorrect",
@@ -82,6 +103,7 @@ export const learningEventV1Schema = z
     direction: learningDirectionSchema,
     answerMode: answerModeSchema,
     help: helpKindSchema,
+    evidence: evidenceLevelSchema.optional(),
     math: mathAttemptSchema.optional(),
     practice: z
       .object({
@@ -212,6 +234,7 @@ export type AnswerMode = z.infer<typeof answerModeSchema>;
 export type EventSource = z.infer<typeof eventSourceSchema>;
 export type LearningArea = z.infer<typeof learningAreaSchema>;
 export type HelpKind = z.infer<typeof helpKindSchema>;
+export type EvidenceLevel = z.infer<typeof evidenceLevelSchema>;
 export type Assessment = z.infer<typeof assessmentSchema>;
 export type VocabularyItemV1 = z.infer<typeof vocabularyItemV1Schema>;
 export type VocabularyStackV1 = z.infer<typeof vocabularyStackV1Schema>;

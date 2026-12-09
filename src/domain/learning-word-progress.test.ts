@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LearningWordStage } from "./learning-word";
 import {
+  learningWordEvidence,
   isLearningArchiveBonusDue,
   isLearningArchiveWord,
   isLearningWordDue,
@@ -776,4 +777,54 @@ describe("Regeltabelle Vault 06 an den Lernwörtern", () => {
     if (row.applies && !row.applies(learningWordModule)) continue;
     it(row.rule, () => row.run(learningWordModule));
   }
+});
+
+describe("Nachweisstufe eines Lernwort-Versuchs (F30-3)", () => {
+  const now = "2026-12-09T10:00:00.000Z";
+  const due = { box: 2 as const, dueAt: "2026-12-08T23:00:00.000Z" };
+  const later = { box: 2 as const, dueAt: "2026-12-12T23:00:00.000Z" };
+  const attempt = (
+    overrides: Partial<Parameters<typeof learningWordEvidence>[1]> = {},
+  ) => ({
+    correct: true,
+    usedHelp: false,
+    selfCorrected: false,
+    stage: 6 as LearningWordStage,
+    now,
+    mode: "due" as const,
+    firstAttempt: true,
+    ...overrides,
+  });
+
+  it("nennt Abschreiben und Lücken nie Abruf", () => {
+    expect(learningWordEvidence(due, attempt({ stage: 1 }))).toBe("copy");
+    expect(learningWordEvidence(due, attempt({ stage: 2 }))).toBe(
+      "recognition",
+    );
+    expect(learningWordEvidence(due, attempt({ stage: 3 }))).toBe(
+      "recognition",
+    );
+  });
+
+  it("zählt nur die fällige Wiederholung als Behalten", () => {
+    expect(learningWordEvidence(due, attempt())).toBe("spaced-recall");
+    expect(learningWordEvidence(due, attempt({ stage: 4 }))).toBe(
+      "spaced-recall",
+    );
+    expect(learningWordEvidence(later, attempt())).toBe("recall");
+    expect(learningWordEvidence(due, attempt({ mode: "free" }))).toBe("recall");
+    expect(learningWordEvidence(undefined, attempt())).toBe("recall");
+  });
+
+  it("nennt Hilfe, Korrektur und zweiten Anlauf „mit Hilfe“", () => {
+    expect(learningWordEvidence(due, attempt({ usedHelp: true }))).toBe(
+      "aided",
+    );
+    expect(learningWordEvidence(due, attempt({ selfCorrected: true }))).toBe(
+      "aided",
+    );
+    expect(learningWordEvidence(due, attempt({ firstAttempt: false }))).toBe(
+      "aided",
+    );
+  });
 });
