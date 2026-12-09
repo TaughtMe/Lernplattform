@@ -45,6 +45,12 @@ describe("Strategie am Fehlerort (R20-5)", () => {
     // Fuge: vor rr steht h, das ist kein kurzer Vokal (Bericht 20, Weg 2).
     expect(spellingStrategyHint("Fahrrad", "Fahrad")).toBeUndefined();
     expect(spellingStrategyHint("Schifffahrt", "Schiffahrt")).toBeUndefined();
+    // Zwielaut oder Vorsilbe davor: keine Regel vom kurzen Vokal.
+    expect(spellingStrategyHint("auffallen", "aufallen")).toBeUndefined();
+    expect(spellingStrategyHint("Kauffrau", "Kaufrau")).toBeUndefined();
+    expect(spellingStrategyHint("aussuchen", "ausuchen")).toBeUndefined();
+    expect(spellingStrategyHint("abbauen", "abauen")).toBeUndefined();
+    expect(spellingStrategyHint("verraten", "veraten")).toBeUndefined();
   });
 
   it("kennt ck, tz und die s-Schreibung", () => {

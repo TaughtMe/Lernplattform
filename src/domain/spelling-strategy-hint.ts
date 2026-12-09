@@ -144,6 +144,22 @@ const DOUBLE_LETTERS = new Set([
   "s",
   "t",
 ]);
+/** Vorsilben, an deren Ende ein Doppelkonsonant als Fuge entsteht. */
+const PREFIXES = [
+  "ab",
+  "an",
+  "auf",
+  "aus",
+  "um",
+  "ver",
+  "zer",
+  "er",
+  "her",
+  "hin",
+  "mit",
+  "un",
+  "dis",
+];
 const AUSLAUT_PAIRS: Readonly<Record<string, string>> = {
   d: "t",
   t: "d",
@@ -279,10 +295,22 @@ function matchRule(
     return { rule: "tz" };
   }
 
+  // Doppelung nach kurzem Vokal: genau ein Vokal davor (kein Zwielaut wie
+  // in „auffallen“) und keine Vorsilbe, die mit dem Buchstaben endet
+  // („abbauen“, „aussuchen“). Sonst lässt sich die Regel nicht begründen.
+  const afterShortVowel = (at: number) =>
+    isVowel(word[at - 1]) &&
+    !isVowel(word[at - 2]) &&
+    word[at + 2] !== word[at] &&
+    !PREFIXES.some(
+      (prefix) =>
+        lower.startsWith(prefix) && at === Array.from(prefix).length - 1,
+    );
+
   // s-Schreibung.
   if (
-    oneReplacement(word, typed, "ss", "s") ||
-    oneReplacement(word, typed, "ss", "ß")
+    oneReplacement(word, typed, "ss", "s", afterShortVowel) ||
+    oneReplacement(word, typed, "ss", "ß", afterShortVowel)
   ) {
     return { rule: "ss-statt-s" };
   }
@@ -293,7 +321,7 @@ function matchRule(
     return { rule: "sz-statt-ss" };
   }
 
-  // Doppelkonsonant fehlt: nur direkt nach einem Vokal, nie in einer Fuge
+  // Doppelkonsonant fehlt: nur nach kurzem Vokal (s. o.), nie in einer Fuge
   // („Fahrrad“: vor rr steht h) und nie bei drei gleichen Buchstaben.
   for (const letter of DOUBLE_LETTERS) {
     const hit = oneReplacement(
@@ -301,10 +329,7 @@ function matchRule(
       typed,
       `${letter}${letter}`,
       letter,
-      (at) =>
-        isVowel(word[at - 1]) &&
-        word[at + 2] !== letter &&
-        word[at - 1] !== letter,
+      afterShortVowel,
     );
     if (hit) return { rule: "doppel-fehlt", a: letter };
   }
