@@ -68,6 +68,17 @@ export function hydrationAware(page: Page): Page {
   return page;
 }
 
+/**
+ * Meldungen mit `role="alert"` auf der Seite, ohne den leeren Routen-Ansager
+ * des Frameworks (`#__next-route-announcer__`, seit vinext 1.4 wie in Next.js
+ * ebenfalls `role="alert"`).
+ */
+export function alertMessage(page: Page) {
+  return page
+    .getByRole("alert")
+    .and(page.locator(":not(#__next-route-announcer__)"));
+}
+
 /** Schlüssel aus `app/ui/use-onboarding.ts`; Wert ist die Rundgang-Version. */
 const ONBOARDING_SEEN = {
   "lernraum-rundgang-schueler": "1",

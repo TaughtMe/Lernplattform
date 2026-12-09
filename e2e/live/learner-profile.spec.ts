@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { alertMessage, expect, test } from "../fixtures";
 
 test("failed automatic join keeps the code and retries only on request", async ({
   page,
@@ -9,14 +9,14 @@ test("failed automatic join keeps the code and retries only on request", async (
     await route.fulfill({ json: [] });
   });
   await page.goto("/raum?code=4829");
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(alertMessage(page)).toBeVisible();
   expect(attempts).toBe(1);
   await page.getByRole("button", { name: /Zur Code-Eingabe/ }).click();
   await expect(page.getByRole("textbox", { name: "Ziffer 1" })).toHaveValue(
     "4",
   );
   await page.getByRole("button", { name: "Beitreten", exact: true }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(alertMessage(page)).toBeVisible();
   expect(attempts).toBe(2);
 });
 
