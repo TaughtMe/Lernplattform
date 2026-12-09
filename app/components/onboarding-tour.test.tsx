@@ -28,7 +28,9 @@ describe("Rundgang beim ersten Besuch", () => {
       await screen.findByRole("heading", { name: "Willkommen im Lernraum!" }),
     ).toBeInTheDocument();
     expect(dialog()).toHaveAttribute("open");
-    expect(screen.getByText(/^Schritt 1 von \d+$/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Schritt 1 von \d+$/, { selector: ".ui-tour__badge" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Vorlesen" })).toHaveAttribute(
       "data-text",
       expect.stringMatching(/^Willkommen im Lernraum!/),
@@ -116,8 +118,12 @@ describe("Rundgang wieder ansehen", () => {
     expect(dialog()).not.toHaveAttribute("open");
     await user.click(screen.getByRole("button", { name: "Rundgang ansehen" }));
     expect(dialog()).toHaveAttribute("open");
-    expect(screen.getByText(/^Schritt 1 von \d+$/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Schließen" }));
+    expect(
+      screen.getByText(/Schritt 1 von \d+$/, { selector: ".ui-tour__badge" }),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Rundgang schließen" }),
+    );
     expect(dialog()).not.toHaveAttribute("open");
   });
 });

@@ -45,14 +45,27 @@ export type AreaVisibility = Partial<Record<ReleaseAreaId, boolean>>;
 export const ONBOARDING_VERSION = 1;
 
 /** Übungsbereiche unter „Üben“, in der Reihenfolge der Übersicht. */
-const PRACTICE_AREAS: ReadonlyArray<{ area: ReleaseAreaId; name: string }> = [
-  { area: "lernbox", name: "LernBox" },
-  { area: "wortspeicher", name: "Wortspeicher" },
-  { area: "mathe", name: "Kopfrechnen" },
-  { area: "tastenwelt", name: "Tastenwelt" },
-  { area: "textbox", name: "Textbox" },
-  { area: "laufdiktat-frei", name: "Laufdiktat" },
+const PRACTICE_AREAS: ReadonlyArray<{
+  area: ReleaseAreaId;
+  name: string;
+  hint: string;
+}> = [
+  { area: "lernbox", name: "LernBox", hint: "Vokabeln mit Karten" },
+  { area: "wortspeicher", name: "Wortspeicher", hint: "Lernwörter schreiben" },
+  { area: "mathe", name: "Kopfrechnen", hint: "Schnell im Kopf rechnen" },
+  { area: "tastenwelt", name: "Tastenwelt", hint: "Zehn-Finger-Tippen" },
+  { area: "textbox", name: "Textbox", hint: "Texte abschreiben" },
+  { area: "laufdiktat-frei", name: "Laufdiktat", hint: "Allein üben" },
 ];
+
+/** Freigegebene Übungen mit kurzer Erklärung (für das Bild im Rundgang). */
+export function onboardingPracticeAreas(
+  visibility: AreaVisibility,
+): Array<{ name: string; hint: string }> {
+  return PRACTICE_AREAS.filter((entry) => visibility[entry.area]).map(
+    ({ name, hint }) => ({ name, hint }),
+  );
+}
 
 const STUDENT_STEPS: readonly OnboardingStep[] = [
   {

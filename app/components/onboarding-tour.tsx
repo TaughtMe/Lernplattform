@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { profileAvatar } from "../../src/domain/learner-profile";
 import {
+  onboardingPracticeAreas,
   onboardingSpeech,
   onboardingSteps,
   type OnboardingRole,
@@ -10,15 +12,19 @@ import { useRelease } from "../release/release-context";
 import { Icon } from "../ui/icons";
 import { Button } from "../ui/primitives";
 import { ReadAloudButton } from "../ui/read-aloud-button";
-import { Sheet } from "../ui/sheet";
 import { useHydrated } from "../ui/use-hydrated";
+import { useLearnerProfile } from "../ui/use-learner-profile";
 import { useOnboardingSeen } from "../ui/use-onboarding";
 import { manageStyles as m } from "../views/lehrer/manage-parts";
 import { SettingsGroup } from "../views/lehrer/settings-screen";
+import { TourIllustration } from "./onboarding-illustrations";
 
 /**
- * Rundgang durch die Schüler- bzw. Lehreransicht: wenige kurze Schritte in
- * einem Dialog, jederzeit überspringbar, für Kinder vorlesbar.
+ * Rundgang durch die Schüler- bzw. Lehreransicht nach dem Entwurf
+ * „Onboarding Lernplattform“: links ein Bild der Ansicht, rechts kurzer Text,
+ * unten Punkte und Weiter. Jederzeit überspringbar, für Kinder vorlesbar.
+ * Natives <dialog>: Fokusfalle, Escape und Hintergrund-Sperre kommen vom
+ * Browser.
  */
 export function OnboardingTour({
   audience,
@@ -30,67 +36,119 @@ export function OnboardingTour({
   onClose: () => void;
 }) {
   const visibility = useRelease();
+  const profile = useLearnerProfile();
   const steps = useMemo(
     () => onboardingSteps(audience, visibility),
     [audience, visibility],
   );
+  const practice = useMemo(
+    () => onboardingPracticeAreas(visibility),
+    [visibility],
+  );
   const [index, setIndex] = useState(0);
   const current = Math.min(index, steps.length - 1);
   const step = steps[current];
+  const titleId = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
 
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (open && !element.open) {
+      if (typeof element.showModal === "function") element.showModal();
+      else element.setAttribute("open", "");
+    }
+    if (!open && element.open) {
+      if (typeof element.close === "function") element.close();
+      else element.removeAttribute("open");
+    }
+  }, [open]);
+
+  if (!step) return null;
+  const last = current === steps.length - 1;
+  const child = audience === "schueler";
   // Jeder neue Rundgang beginnt wieder vorne.
   const close = () => {
     setIndex(0);
     onClose();
   };
 
-  if (!step) return null;
-  const last = current === steps.length - 1;
-  const child = audience === "schueler";
-
   return (
-    <Sheet open={open} title={step.title} onClose={close}>
-      <div className={`ui-stack ui-tour${child ? " ui-tour--child" : ""}`}>
-        <div className="ui-between">
-          <p className="ui-eyebrow">
-            Schritt {current + 1} von {steps.length}
-          </p>
-          <div className="ui-tour__dots" aria-hidden="true">
-            {steps.map((entry, position) => (
-              <span
-                key={entry.id}
-                data-active={position === current ? "" : undefined}
+    <dialog
+      ref={dialog}
+      className={`ui ui-tour${child ? " ui-tour--child" : ""}`}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+    >
+      <div className="ui-tour__top">
+        <span className="ui-tour__badge">
+          {child ? "Für dich" : "Überblick"} · Schritt {current + 1} von{" "}
+          {steps.length}
+        </span>
+        <button
+          type="button"
+          className="ui-icon-btn"
+          aria-label="Rundgang schließen"
+          onClick={close}
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+      {/* Der Fokus bleibt auf „Weiter“; so hören Screenreader den neuen Schritt. */}
+      <p className="ui-sr-only" aria-live="polite">
+        {open
+          ? `Schritt ${current + 1} von ${steps.length}: ${onboardingSpeech(step)}`
+          : ""}
+      </p>
+      <div className="ui-tour__stage">
+        <TourIllustration
+          audience={audience}
+          stepId={step.id}
+          animal={profileAvatar(profile)}
+          practice={practice}
+        />
+        <div className="ui-tour__copy">
+          <h2 id={titleId} className="ui-tour__title">
+            {step.title}
+          </h2>
+          {step.text.map((line, position) => (
+            <p
+              key={line}
+              className={position === 0 ? "ui-tour__lead" : "ui-tour__note"}
+            >
+              {line}
+            </p>
+          ))}
+          {/* Geschlossen: Der Knopf verschwindet und beendet so ein laufendes Vorlesen. */}
+          {child && open ? (
+            <div>
+              <ReadAloudButton
+                // Ein neuer Schritt beendet ein laufendes Vorlesen.
+                key={step.id}
+                text={onboardingSpeech(step)}
+                label="Schritt vorlesen"
               />
-            ))}
-          </div>
+            </div>
+          ) : null}
         </div>
-        {/* Der Fokus bleibt auf „Weiter“; so hören Screenreader den neuen Schritt. */}
-        <p className="ui-sr-only" aria-live="polite">
-          {open
-            ? `Schritt ${current + 1} von ${steps.length}: ${onboardingSpeech(step)}`
-            : ""}
-        </p>
-        <div className="ui-tour__body">
-          <span className="ui-tour__symbol" aria-hidden="true">
-            <Icon name={step.symbol} size={26} />
-          </span>
-          <div className="ui-tour__text">
-            {step.text.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
+      </div>
+      <div className="ui-tour__bottom">
+        <div className="ui-tour__dots">
+          {steps.map((entry, position) => (
+            <button
+              key={entry.id}
+              type="button"
+              aria-label={`Schritt ${position + 1}: ${entry.title}`}
+              aria-current={position === current ? "step" : undefined}
+              onClick={() => setIndex(position)}
+            >
+              <span />
+            </button>
+          ))}
         </div>
-        {/* Geschlossen: Der Knopf verschwindet und beendet so ein laufendes Vorlesen. */}
-        {child && open ? (
-          <div>
-            <ReadAloudButton
-              // Ein neuer Schritt beendet ein laufendes Vorlesen.
-              key={step.id}
-              text={onboardingSpeech(step)}
-              label="Schritt vorlesen"
-            />
-          </div>
-        ) : null}
         <div className="ui-tour__actions">
           {current > 0 ? (
             <Button variant="ghost" onClick={() => setIndex(current - 1)}>
@@ -102,13 +160,17 @@ export function OnboardingTour({
             </Button>
           )}
           {last ? (
-            <Button onClick={close}>{child ? "Los geht’s" : "Fertig"}</Button>
+            <Button variant="green" onClick={close}>
+              {child ? "Los geht’s" : "Fertig"}
+            </Button>
           ) : (
-            <Button onClick={() => setIndex(current + 1)}>Weiter</Button>
+            <Button variant="dark" onClick={() => setIndex(current + 1)}>
+              Weiter
+            </Button>
           )}
         </div>
       </div>
-    </Sheet>
+    </dialog>
   );
 }
 
