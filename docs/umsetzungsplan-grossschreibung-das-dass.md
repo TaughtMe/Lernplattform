@@ -4,7 +4,7 @@ Stand: 09.12.2026 · Bausteine R20-11 (Satzdiktat) und R20-12 (Paket Sekundarstu
 Quellen: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md` (Etappe 3, Gruppe „Wortarten,
 Sätze, Texte“), `docs/vision/20-rechtschreibung-handschrift.md` (Stufe E, 4.2, 4.6, Tabelle R20),
 `docs/vision/31-inklusion.md` (Zeile „20 Rechtschreibung“), `docs/vision/40-red-team.md` (H, R20-11/12),
-Offene Entscheidungen Nr. 8. Nur Planung, noch kein Code.
+Offene Entscheidungen Nr. 8. Antworten des Entwicklers: Entscheidung 91 (9.12.2026, alle Empfehlungen aus Abschnitt 12 angenommen).
 
 ## 0. Arbeitsweise
 
@@ -178,21 +178,23 @@ Sätzen die Zeit stoppen (wie Etappe 2).
 
 Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `entfällt`.
 
-| Baustein | Was                                                                           | Inhaltsprüfung | Stand     | Wie / Commit |
-| -------- | ----------------------------------------------------------------------------- | -------------- | --------- | ------------ |
-| GD-0     | Antworten des Entwicklers auf G-1 bis G-5                                     | –              | Rückfrage | Abschnitt 12 |
-| GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | offen     |              |
-| GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | offen     |              |
-| GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | offen     |              |
-| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | offen     |              |
-| GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | offen     |              |
-| GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | offen     |              |
-| GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | Rückfrage | G-3          |
+| Baustein | Was                                                                           | Inhaltsprüfung | Stand     | Wie / Commit                           |
+| -------- | ----------------------------------------------------------------------------- | -------------- | --------- | -------------------------------------- |
+| GD-0     | Antworten des Entwicklers auf G-1 bis G-5                                     | –              | umgesetzt | Entscheidung 91                        |
+| GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | offen     |                                        |
+| GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | offen     |                                        |
+| GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | offen     |                                        |
+| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | offen     |                                        |
+| GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | offen     |                                        |
+| GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | offen     |                                        |
+| GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | später    | G-3: erst nach Erprobung, eigener Plan |
 
 Reihenfolge: GD-1 → GD-2 und GD-3 parallel (getrennte Dateien) → GD-4 → GD-5 → GD-6.
 GD-2 kann der Entwickler prüfen, während GD-3 bis GD-5 entstehen; ausgeliefert wird erst nach der Prüfung.
 
 ## 12. Fragen an den Entwickler
+
+Beantwortet am 9.12.2026: alle fünf wie empfohlen (Entscheidung 91).
 
 | Nr. | Frage                                                                           | Empfehlung                                                                                                          | Folge der Empfehlung                                                                 |
 | --- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
