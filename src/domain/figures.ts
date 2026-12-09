@@ -29,7 +29,6 @@ export const SECRET_FIGURES: ReadonlyArray<{ id: string; name: string }> = [
   { id: "gladiator-2", name: "Gladiator" },
   { id: "guy-fawkes", name: "Guy Fawkes" },
   { id: "peter-pan", name: "Peter Pan" },
-  { id: "koenigin", name: "Königin Elisabeth" },
   { id: "robinson", name: "Robinson Crusoe" },
   { id: "weihnachtsmann", name: "Weihnachtsmann" },
   { id: "shakespeare", name: "Shakespeare" },

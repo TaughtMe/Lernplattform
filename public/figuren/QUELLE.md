@@ -9,6 +9,6 @@ an denen Dritte Marken- oder Urheberrechte halten (Comic-, Film-, Spiel- und
 Buchfiguren wie Batman, Mario, Harry Potter oder Yoda), sind entfernt
 (Entscheidung 89, 03.12.2026).
 
-Hinweis: CC0 betrifft die Zeichnungen. Abgebildete reale Personen (z. B.
-Königin Elisabeth) können Persönlichkeitsrechte berühren; vor einer
-öffentlichen Nutzung außerhalb des Klassenraums prüfen.
+Reale Personen der jüngeren Zeitgeschichte sind ebenfalls entfernt: Die
+Zeichnung von Königin Elisabeth II. kann Persönlichkeitsrechte berühren
+(Entscheidung 90, 09.12.2026).
