@@ -33,14 +33,7 @@ export interface OnboardingStep {
   text: readonly string[];
   /** Sichtbar, wenn einer dieser Bereiche freigegeben ist; leer heißt immer. */
   areas?: readonly ReleaseAreaId[];
-  /**
-   * Was der Lichtkegel hervorhebt: CSS-Selektoren, der erste sichtbare Treffer
-   * gilt. Fehlt er (z. B. eingeklappte Leiste), steht die Karte allein da.
-   */
-  spotlight?: readonly string[];
 }
-
-const STUDENT_NAV = 'nav[aria-label="Hauptnavigation"]';
 
 /** Freigabestand der Bereiche, wie ihn `useRelease()` liefert. */
 export type AreaVisibility = Partial<Record<ReleaseAreaId, boolean>>;
@@ -52,14 +45,27 @@ export type AreaVisibility = Partial<Record<ReleaseAreaId, boolean>>;
 export const ONBOARDING_VERSION = 1;
 
 /** Übungsbereiche unter „Üben“, in der Reihenfolge der Übersicht. */
-const PRACTICE_AREAS: ReadonlyArray<{ area: ReleaseAreaId; name: string }> = [
-  { area: "lernbox", name: "LernBox" },
-  { area: "wortspeicher", name: "Wortspeicher" },
-  { area: "mathe", name: "Kopfrechnen" },
-  { area: "tastenwelt", name: "Tastenwelt" },
-  { area: "textbox", name: "Textbox" },
-  { area: "laufdiktat-frei", name: "Laufdiktat" },
+const PRACTICE_AREAS: ReadonlyArray<{
+  area: ReleaseAreaId;
+  name: string;
+  hint: string;
+}> = [
+  { area: "lernbox", name: "LernBox", hint: "Vokabeln mit Karten" },
+  { area: "wortspeicher", name: "Wortspeicher", hint: "Lernwörter schreiben" },
+  { area: "mathe", name: "Kopfrechnen", hint: "Schnell im Kopf rechnen" },
+  { area: "tastenwelt", name: "Tastenwelt", hint: "Zehn-Finger-Tippen" },
+  { area: "textbox", name: "Textbox", hint: "Texte abschreiben" },
+  { area: "laufdiktat-frei", name: "Laufdiktat", hint: "Allein üben" },
 ];
+
+/** Freigegebene Übungen mit kurzer Erklärung (für das Bild im Rundgang). */
+export function onboardingPracticeAreas(
+  visibility: AreaVisibility,
+): Array<{ name: string; hint: string }> {
+  return PRACTICE_AREAS.filter((entry) => visibility[entry.area]).map(
+    ({ name, hint }) => ({ name, hint }),
+  );
+}
 
 const STUDENT_STEPS: readonly OnboardingStep[] = [
   {
@@ -79,7 +85,6 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
       "Dein Tier gehört zu dir. Unter „Profil“ kannst du ein anderes aussuchen.",
       "Alles bleibt auf deinem Gerät.",
     ],
-    spotlight: ['a[aria-label="Profileinstellungen"]'],
   },
   {
     id: "lernen",
@@ -90,7 +95,6 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
       "Hast du alles geschafft? Dann ist der Rest ein Extra.",
     ],
     areas: ["lernen"],
-    spotlight: [`${STUDENT_NAV} a[href="/lernen"]`],
   },
   {
     id: "ueben",
@@ -101,7 +105,6 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
       "Eine Runde dauert nur ein paar Minuten.",
     ],
     areas: PRACTICE_AREAS.map((entry) => entry.area),
-    spotlight: [`${STUDENT_NAV} a[href="/ueben"]`],
   },
   {
     id: "raum",
@@ -112,7 +115,6 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
       "Gib den Code ein oder scanne den QR-Code.",
     ],
     areas: ["raum"],
-    spotlight: [`${STUDENT_NAV} a[href="/raum"]`],
   },
   {
     id: "vorlesen",
@@ -143,10 +145,6 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
       "Unter „Klassen“ legen Sie Ihre Klassen mit ihren Fächern an. Die Kinder treten per QR-Code bei.",
       "Eine PIN schützt den Lehrerbereich auf diesem Gerät.",
     ],
-    spotlight: [
-      'a[aria-label="Klassenübersicht"]',
-      'button[aria-label="Klassen"]',
-    ],
   },
   {
     id: "vorbereiten",
@@ -156,7 +154,6 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
       "Auf „Start“ wählen Sie Text, Vokabeln oder Rechnen. Matheaufgaben erzeugt der Lernraum auf Knopfdruck.",
       "Vorbereitetes wartet auf der Startseite, Durchgeführtes wandert ins Archiv.",
     ],
-    spotlight: ['section[aria-labelledby="start-title"]'],
   },
   {
     id: "raum",
@@ -167,7 +164,6 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
       "Im Live-Bild sehen Sie, wer dabei ist und wie weit jedes Kind ist.",
     ],
     areas: ["lehrer-live"],
-    spotlight: ['section[aria-label="Laufdiktate"]'],
   },
   {
     id: "freigabe",
@@ -177,7 +173,6 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
       "Unter „Freigabe an Schüler“ legen Sie Vokabelpakete und Lernwortlisten an oder importieren sie.",
       "Ein QR-Code bringt sie auf die Geräte der Kinder. Kopfrechnen braucht kein Material.",
     ],
-    spotlight: ['a[href="/lehrer/material"]'],
   },
   {
     id: "lernbox",
@@ -197,7 +192,6 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
       "Lernstände liegen beim Kind, nicht in einer Cloud. Ihre Daten sichern Sie unter „Einstellungen“ als Datei oder gleichen sie verschlüsselt ab.",
       "Diesen Rundgang finden Sie dort jederzeit wieder.",
     ],
-    spotlight: ['a[href="/lehrer/einstellungen"]'],
   },
 ];
 

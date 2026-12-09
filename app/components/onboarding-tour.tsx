@@ -1,115 +1,30 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { profileAvatar } from "../../src/domain/learner-profile";
 import {
+  onboardingPracticeAreas,
   onboardingSpeech,
   onboardingSteps,
   type OnboardingRole,
 } from "../../src/domain/onboarding";
 import { useRelease } from "../release/release-context";
-import { AnimalImage } from "../ui/animal";
 import { Icon } from "../ui/icons";
 import { Button } from "../ui/primitives";
 import { ReadAloudButton } from "../ui/read-aloud-button";
-import {
-  placeTourCard,
-  spotlightBox,
-  tourCardWidth,
-  type Box,
-  type Size,
-} from "../ui/tour-placement";
 import { useHydrated } from "../ui/use-hydrated";
 import { useLearnerProfile } from "../ui/use-learner-profile";
 import { useOnboardingSeen } from "../ui/use-onboarding";
 import { manageStyles as m } from "../views/lehrer/manage-parts";
 import { SettingsGroup } from "../views/lehrer/settings-screen";
-
-/** Erster sichtbarer Treffer der Selektoren, als Box im Bild. */
-function findTarget(selectors: readonly string[]): Box | null {
-  for (const selector of selectors) {
-    for (const element of document.querySelectorAll(selector)) {
-      const rect = element.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0)
-        return {
-          top: rect.top,
-          left: rect.left,
-          width: rect.width,
-          height: rect.height,
-        };
-    }
-  }
-  return null;
-}
-
-type Layout = { viewport: Size; hole: Box | null };
+import { TourIllustration } from "./onboarding-illustrations";
 
 /**
- * Misst das hervorgehobene Element und das Fenster, solange der Rundgang offen
- * ist, und folgt Größenänderungen und Scrollen.
- */
-function useSpotlight(open: boolean, selectors: readonly string[]) {
-  const [layout, setLayout] = useState<Layout | null>(null);
-  const key = selectors.join("|");
-  useEffect(() => {
-    if (!open) return;
-    let frame = 0;
-    const measure = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const viewport = {
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
-        const target = key ? findTarget(key.split("|")) : null;
-        setLayout({
-          viewport,
-          hole: target ? spotlightBox(target, viewport) : null,
-        });
-      });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, true);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure, true);
-    };
-  }, [open, key]);
-  return layout;
-}
-
-/** Höhe der Karte, damit sie neben den Lichtkegel passt. */
-function useHeight<T extends HTMLElement>() {
-  const [height, setHeight] = useState(0);
-  const observer = useRef<ResizeObserver | null>(null);
-  const ref = useCallback((element: T | null) => {
-    observer.current?.disconnect();
-    if (!element) return;
-    setHeight(element.offsetHeight);
-    if (typeof ResizeObserver === "undefined") return;
-    observer.current = new ResizeObserver(() =>
-      setHeight(element.offsetHeight),
-    );
-    observer.current.observe(element);
-  }, []);
-  return [ref, height] as const;
-}
-
-/**
- * Rundgang durch die Schüler- bzw. Lehreransicht: wenige kurze Schritte, ein
- * Lichtkegel auf dem gemeinten Knopf und eine Karte daneben. Jederzeit
- * überspringbar, für Kinder vorlesbar. Natives <dialog>: Fokusfalle, Escape
- * und Hintergrund-Sperre kommen vom Browser.
+ * Rundgang durch die Schüler- bzw. Lehreransicht nach dem Entwurf
+ * „Onboarding Lernplattform“: links ein Bild der Ansicht, rechts kurzer Text,
+ * unten Punkte und Weiter. Jederzeit überspringbar, für Kinder vorlesbar.
+ * Natives <dialog>: Fokusfalle, Escape und Hintergrund-Sperre kommen vom
+ * Browser.
  */
 export function OnboardingTour({
   audience,
@@ -126,13 +41,15 @@ export function OnboardingTour({
     () => onboardingSteps(audience, visibility),
     [audience, visibility],
   );
+  const practice = useMemo(
+    () => onboardingPracticeAreas(visibility),
+    [visibility],
+  );
   const [index, setIndex] = useState(0);
   const current = Math.min(index, steps.length - 1);
   const step = steps[current];
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
-  const layout = useSpotlight(open, step?.spotlight ?? []);
-  const [cardRef, cardHeight] = useHeight<HTMLDivElement>();
 
   useEffect(() => {
     const element = dialog.current;
@@ -156,102 +73,82 @@ export function OnboardingTour({
     onClose();
   };
 
-  const hole = layout?.hole ?? null;
-  let cardStyle: CSSProperties | undefined;
-  if (layout) {
-    const width = tourCardWidth(layout.viewport);
-    const place = placeTourCard(hole, layout.viewport, {
-      width,
-      height: cardHeight,
-    });
-    cardStyle = { top: place.top, left: place.left, width };
-  }
-
   return (
     <dialog
       ref={dialog}
-      className={`ui ui-tour${hole ? " ui-tour--spot" : ""}${child ? " ui-tour--child" : ""}`}
+      className={`ui ui-tour${child ? " ui-tour--child" : ""}`}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
         close();
       }}
     >
-      {hole ? (
-        <div
-          className="ui-tour__hole"
-          aria-hidden="true"
-          style={{
-            top: hole.top,
-            left: hole.left,
-            width: hole.width,
-            height: hole.height,
-          }}
+      <div className="ui-tour__top">
+        <span className="ui-tour__badge">
+          {child ? "Für dich" : "Überblick"} · Schritt {current + 1} von{" "}
+          {steps.length}
+        </span>
+        <button
+          type="button"
+          className="ui-icon-btn"
+          aria-label="Rundgang schließen"
+          onClick={close}
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+      {/* Der Fokus bleibt auf „Weiter“; so hören Screenreader den neuen Schritt. */}
+      <p className="ui-sr-only" aria-live="polite">
+        {open
+          ? `Schritt ${current + 1} von ${steps.length}: ${onboardingSpeech(step)}`
+          : ""}
+      </p>
+      <div className="ui-tour__stage">
+        <TourIllustration
+          audience={audience}
+          stepId={step.id}
+          animal={profileAvatar(profile)}
+          practice={practice}
         />
-      ) : null}
-      <div
-        ref={cardRef}
-        className="ui-tour__card ui-stack"
-        style={cardStyle}
-        data-placed={layout ? "" : undefined}
-      >
-        <div className="ui-between">
-          <div className="ui-tour__dots" aria-hidden="true">
-            {steps.map((entry, position) => (
-              <span
-                key={entry.id}
-                data-active={position === current ? "" : undefined}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            className="ui-icon-btn"
-            aria-label="Schließen"
-            onClick={close}
-          >
-            <Icon name="close" size={18} />
-          </button>
-        </div>
-        <div className="ui-tour__head">
-          <span className="ui-tour__symbol" aria-hidden="true">
-            {child && step.id === "tier" ? (
-              <AnimalImage animal={profileAvatar(profile)} size={44} />
-            ) : (
-              <Icon name={step.symbol} size={26} />
-            )}
-          </span>
-          <div>
-            <p className="ui-eyebrow">
-              Schritt {current + 1} von {steps.length}
+        <div className="ui-tour__copy">
+          <h2 id={titleId} className="ui-tour__title">
+            {step.title}
+          </h2>
+          {step.text.map((line, position) => (
+            <p
+              key={line}
+              className={position === 0 ? "ui-tour__lead" : "ui-tour__note"}
+            >
+              {line}
             </p>
-            <h2 id={titleId} className="ui-h-section">
-              {step.title}
-            </h2>
-          </div>
+          ))}
+          {/* Geschlossen: Der Knopf verschwindet und beendet so ein laufendes Vorlesen. */}
+          {child && open ? (
+            <div>
+              <ReadAloudButton
+                // Ein neuer Schritt beendet ein laufendes Vorlesen.
+                key={step.id}
+                text={onboardingSpeech(step)}
+                label="Schritt vorlesen"
+              />
+            </div>
+          ) : null}
         </div>
-        {/* Der Fokus bleibt auf „Weiter“; so hören Screenreader den neuen Schritt. */}
-        <p className="ui-sr-only" aria-live="polite">
-          {open
-            ? `Schritt ${current + 1} von ${steps.length}: ${onboardingSpeech(step)}`
-            : ""}
-        </p>
-        <div className="ui-tour__text">
-          {step.text.map((line) => (
-            <p key={line}>{line}</p>
+      </div>
+      <div className="ui-tour__bottom">
+        <div className="ui-tour__dots">
+          {steps.map((entry, position) => (
+            <button
+              key={entry.id}
+              type="button"
+              aria-label={`Schritt ${position + 1}: ${entry.title}`}
+              aria-current={position === current ? "step" : undefined}
+              onClick={() => setIndex(position)}
+            >
+              <span />
+            </button>
           ))}
         </div>
-        {/* Geschlossen: Der Knopf verschwindet und beendet so ein laufendes Vorlesen. */}
-        {child && open ? (
-          <div>
-            <ReadAloudButton
-              // Ein neuer Schritt beendet ein laufendes Vorlesen.
-              key={step.id}
-              text={onboardingSpeech(step)}
-              label="Schritt vorlesen"
-            />
-          </div>
-        ) : null}
         <div className="ui-tour__actions">
           {current > 0 ? (
             <Button variant="ghost" onClick={() => setIndex(current - 1)}>
@@ -263,9 +160,13 @@ export function OnboardingTour({
             </Button>
           )}
           {last ? (
-            <Button onClick={close}>{child ? "Los geht’s" : "Fertig"}</Button>
+            <Button variant="green" onClick={close}>
+              {child ? "Los geht’s" : "Fertig"}
+            </Button>
           ) : (
-            <Button onClick={() => setIndex(current + 1)}>Weiter</Button>
+            <Button variant="dark" onClick={() => setIndex(current + 1)}>
+              Weiter
+            </Button>
           )}
         </div>
       </div>

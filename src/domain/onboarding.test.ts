@@ -3,6 +3,7 @@ import {
   isOnboardingSeen,
   listNames,
   onboardingSpeech,
+  onboardingPracticeAreas,
   onboardingSteps,
   ONBOARDING_VERSION,
 } from "./onboarding";
@@ -75,6 +76,15 @@ describe("onboardingSteps", () => {
       (s) => s.id === "lernbox",
     );
     expect(step?.text.join(" ")).toContain("14 Tage nach ihrer Fälligkeit");
+  });
+});
+
+describe("onboardingPracticeAreas", () => {
+  it("liefert nur freigegebene Übungen mit Erklärung", () => {
+    expect(onboardingPracticeAreas({ mathe: true, textbox: true })).toEqual([
+      { name: "Kopfrechnen", hint: "Schnell im Kopf rechnen" },
+      { name: "Textbox", hint: "Texte abschreiben" },
+    ]);
   });
 });
 
