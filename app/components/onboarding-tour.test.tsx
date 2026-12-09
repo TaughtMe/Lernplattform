@@ -28,7 +28,7 @@ describe("Rundgang beim ersten Besuch", () => {
       await screen.findByRole("heading", { name: "Willkommen im Lernraum!" }),
     ).toBeInTheDocument();
     expect(dialog()).toHaveAttribute("open");
-    expect(screen.getByText(/Schritt 1 von/)).toBeInTheDocument();
+    expect(screen.getByText(/^Schritt 1 von \d+$/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Vorlesen" })).toHaveAttribute(
       "data-text",
       expect.stringMatching(/^Willkommen im Lernraum!/),
@@ -38,6 +38,10 @@ describe("Rundgang beim ersten Besuch", () => {
     expect(
       screen.getByRole("heading", { name: "Das ist dein Tier" }),
     ).toBeInTheDocument();
+    // Screenreader hören den neuen Schritt, obwohl der Fokus auf „Weiter“ bleibt.
+    expect(
+      screen.getByText(/^Schritt 2 von \d+: Das ist dein Tier/),
+    ).toHaveAttribute("aria-live", "polite");
     await user.click(screen.getByRole("button", { name: "Zurück" }));
     expect(
       screen.getByRole("heading", { name: "Willkommen im Lernraum!" }),
@@ -112,7 +116,7 @@ describe("Rundgang wieder ansehen", () => {
     expect(dialog()).not.toHaveAttribute("open");
     await user.click(screen.getByRole("button", { name: "Rundgang ansehen" }));
     expect(dialog()).toHaveAttribute("open");
-    expect(screen.getByText(/Schritt 1 von/)).toBeInTheDocument();
+    expect(screen.getByText(/^Schritt 1 von \d+$/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Schließen" }));
     expect(dialog()).not.toHaveAttribute("open");
   });

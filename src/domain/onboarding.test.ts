@@ -19,6 +19,13 @@ const ALL = {
   "laufdiktat-frei": true,
 } as const;
 
+it("verweist nicht auf eine Beschriftung, die beim Erstkontakt fehlt", () => {
+  const text = onboardingSteps("schueler", ALL)
+    .flatMap((s) => s.text)
+    .join(" ");
+  expect(text).not.toContain("Weiterlernen");
+});
+
 describe("onboardingSteps", () => {
   it("zeigt Kindern alle Schritte, wenn alles freigegeben ist", () => {
     expect(onboardingSteps("schueler", ALL).map((s) => s.id)).toEqual([
@@ -39,6 +46,7 @@ describe("onboardingSteps", () => {
     expect(ids).toContain("ueben");
     const teacher = onboardingSteps("lehrkraft", {}).map((s) => s.id);
     expect(teacher).not.toContain("raum");
+    expect(teacher).not.toContain("lernbox");
     expect(teacher).toContain("klassen");
   });
 

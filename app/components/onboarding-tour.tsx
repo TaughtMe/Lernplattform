@@ -64,6 +64,12 @@ export function OnboardingTour({
             ))}
           </div>
         </div>
+        {/* Der Fokus bleibt auf „Weiter“; so hören Screenreader den neuen Schritt. */}
+        <p className="ui-sr-only" aria-live="polite">
+          {open
+            ? `Schritt ${current + 1} von ${steps.length}: ${onboardingSpeech(step)}`
+            : ""}
+        </p>
         <div className="ui-tour__body">
           <span className="ui-tour__symbol" aria-hidden="true">
             <Icon name={step.symbol} size={26} />

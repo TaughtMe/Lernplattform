@@ -78,7 +78,7 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
     symbol: "learn",
     title: "Schau, was heute dran ist",
     text: [
-      "Unter „Lernen“ stehen deine Aufgaben für heute. Tipp auf „Weiterlernen“.",
+      "Unter „Lernen“ siehst du, was heute dran ist. Der große Knopf führt dich hin.",
       "Hast du alles geschafft? Dann ist der Rest ein Extra.",
     ],
     areas: ["lernen"],
@@ -169,6 +169,7 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
       "Jedes Kind bekommt täglich eine Portion von 20 Aufgaben: eigene Fehler, Wiederholungen und Neues.",
       "Karten wandern durch fünf Boxen (1, 3, 7, 14 und 30 Tage). Bleibt eine Karte über 14 Tage nach ihrer Fälligkeit liegen, rutscht sie eine Box zurück.",
     ],
+    areas: ["lernbox", "wortspeicher"],
   },
   {
     id: "daten",

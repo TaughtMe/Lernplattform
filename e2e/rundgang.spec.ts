@@ -11,7 +11,7 @@ test("Kinder sehen beim ersten Besuch den Rundgang, danach nicht mehr", async ({
   await page.goto("/lernen");
   const tour = page.getByRole("dialog", { name: "Willkommen im Lernraum!" });
   await expect(tour).toBeVisible();
-  await expect(tour.getByText(/Schritt 1 von \d/)).toBeVisible();
+  await expect(tour.getByText(/^Schritt 1 von \d+$/)).toBeVisible();
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
 
   await tour.getByRole("button", { name: "Weiter" }).click();
