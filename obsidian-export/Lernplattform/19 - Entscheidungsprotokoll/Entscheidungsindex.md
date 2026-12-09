@@ -122,6 +122,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 87  | Inhalte zuerst: Startseite bleibt, ein Editor, Reiter „Für die Kinder“ | gültig | Implementiert | Aufgaben erst mit L25-5 |
 | 88  | Auftrag mit Übung: Rundenziel statt Material und Erledigt-Knopf | gültig; setzt 62 und 63 um | Implementiert | – |
 | 89  | Markenfiguren entfernt, Impressum freigegeben | gültig; erledigt den Prüfauftrag vom 12./15.11. | Implementiert | Anschrift im Impressum weiter auf Anfrage |
+| 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Teilweise | Figur und Bildherkunft umgesetzt; L25-1/L25-2 offen; E2-4 und R23-2 offen |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

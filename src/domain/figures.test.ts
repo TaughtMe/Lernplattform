@@ -104,6 +104,8 @@ describe("secret figures", () => {
       "homer",
       "wonka",
       "frankenstein",
+      // Entscheidung 90: reale Person mit Persönlichkeitsrechten.
+      "koenigin",
     ])
       expect(ids).not.toContain(removed);
   });
