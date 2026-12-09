@@ -173,6 +173,14 @@ export const RELEASE_AREAS = {
     routes: [],
     stage: "frei",
   },
+  saetze: {
+    label: "Sätze: das oder dass, Großschreibung",
+    // Entscheidung 91: Satzformate im Wortspeicher, zunächst als Vorschau.
+    // Freies Üben, nichts wird gespeichert
+    // (docs/umsetzungsplan-grossschreibung-das-dass.md).
+    routes: ["/frei/german/saetze"],
+    stage: "vorschau",
+  },
   gastmodus: {
     label: "Gastmodus (geteilte Geräte)",
     // Schaltet die Einstiegsseite /gast und den Knopf „Gast-QR“ der Lehrkraft.

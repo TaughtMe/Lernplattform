@@ -178,16 +178,16 @@ Sätzen die Zeit stoppen (wie Etappe 2).
 
 Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `entfällt`.
 
-| Baustein | Was                                                                           | Inhaltsprüfung | Stand     | Wie / Commit                           |
-| -------- | ----------------------------------------------------------------------------- | -------------- | --------- | -------------------------------------- |
-| GD-0     | Antworten des Entwicklers auf G-1 bis G-5                                     | –              | umgesetzt | Entscheidung 91                        |
-| GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | offen     |                                        |
-| GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | offen     |                                        |
-| GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | offen     |                                        |
-| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | offen     |                                        |
-| GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | offen     |                                        |
-| GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | offen     |                                        |
-| GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | später    | G-3: erst nach Erprobung, eigener Plan |
+| Baustein | Was                                                                           | Inhaltsprüfung | Stand                  | Wie / Commit                                                                                                                                              |
+| -------- | ----------------------------------------------------------------------------- | -------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GD-0     | Antworten des Entwicklers auf G-1 bis G-5                                     | –              | umgesetzt              | Entscheidung 91                                                                                                                                           |
+| GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | umgesetzt              | `content-package.ts`: Paketart `sentences`, Stellenprüfung je Teilkompetenz, höchstens 12 Wörter, keine doppelten Sätze                                   |
+| GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | Entwurf, Prüfung offen | Nur das/dass (G-5): `content/pakete/de-satz-das-dass.json`, 40 Sätze (20 DD-1, 20 DD-2, 23 mit höchstens 6 Wörtern), `review: null`. Großschreibung folgt |
+| GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | umgesetzt              | `src/domain/sentence-practice.ts`: Formate, Auswahl, Lücke, Wortprüfung, Satzdiktat ohne Satzzeichen, Probentexte                                         |
+| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | umgesetzt              | `/frei/german/saetze` (`app/frei/german/saetze/`), Link „Sätze üben“ im Wortspeicher; Bereich `saetze` auf `vorschau`                                     |
+| GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | umgesetzt              | Vorbereiten im Klick, Satz bei jedem neuen Satz und über „Anhören“; ohne Stimme Hinweis statt Knopf                                                       |
+| GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | umgesetzt              | Unit `sentence-practice.test.ts`, `sentences-app.test.tsx`; Browser `e2e/saetze.spec.ts` (Leerzustand, axe, kein Überlauf)                                |
+| GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | später                 | G-3: erst nach Erprobung, eigener Plan                                                                                                                    |
 
 Reihenfolge: GD-1 → GD-2 und GD-3 parallel (getrennte Dateien) → GD-4 → GD-5 → GD-6.
 GD-2 kann der Entwickler prüfen, während GD-3 bis GD-5 entstehen; ausgeliefert wird erst nach der Prüfung.

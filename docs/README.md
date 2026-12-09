@@ -78,7 +78,7 @@ Funktionen wurden im Audit nicht vollständig nachgeprüft.
 | [umsetzungsplan-vision-etappe-1.md](umsetzungsplan-vision-etappe-1.md)                     | Vision: Sofortliste und Etappe 1       | umgesetzt bis auf K8 (Statustafel, Merge #62)                    |
 | [umsetzungsplan-inhalte-zuerst.md](umsetzungsplan-inhalte-zuerst.md)                       | Inhalte zuerst (K8, Audit C-010)       | umgesetzt bis auf K8-4 (entfällt, E 87); Merge #64, #65          |
 | [umsetzungsplan-vision-etappe-2.md](umsetzungsplan-vision-etappe-2.md)                     | Vision: Etappe 2                       | in Arbeit (Statustafel im Plan)                                  |
-| [umsetzungsplan-grossschreibung-das-dass.md](umsetzungsplan-grossschreibung-das-dass.md)   | Etappe 3: Großschreibung, das/dass     | Plan, Stand 09.12.2026, Rückfragen G-1 bis G-5                   |
+| [umsetzungsplan-grossschreibung-das-dass.md](umsetzungsplan-grossschreibung-das-dass.md)   | Etappe 3: Großschreibung, das/dass     | in Arbeit: das/dass als Vorschau (E 91), Sätze ungeprüft         |
 
 ## Hinweise zur Pflege
 

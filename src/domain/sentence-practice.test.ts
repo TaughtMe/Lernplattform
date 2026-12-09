@@ -5,6 +5,7 @@ import {
   type SentenceEntry,
   type SentencesPackage,
 } from "./content-package";
+import { areaForPath, RELEASE_AREAS } from "./release";
 import {
   advanceSentenceQueue,
   checkDictation,
@@ -15,6 +16,7 @@ import {
   entriesForFormat,
   pickRoundEntries,
   SENTENCE_PROBES,
+  SENTENCES_PATH,
   sentenceSegments,
   sentenceWords,
 } from "./sentence-practice";
@@ -228,5 +230,12 @@ describe("Satzrunde", () => {
     expect(dictationHint(hope, other.mistakes)).toBe(
       "Vergleiche deinen Satz Wort für Wort.",
     );
+  });
+});
+
+describe("Freigabe", () => {
+  it("die Seite gehört zum Bereich saetze, der nur mit Vorschau sichtbar ist", () => {
+    expect(areaForPath(SENTENCES_PATH)).toBe("saetze");
+    expect(RELEASE_AREAS.saetze.stage).toBe("vorschau");
   });
 });

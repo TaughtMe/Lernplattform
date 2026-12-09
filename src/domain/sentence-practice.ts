@@ -1,5 +1,6 @@
 import { normalizeWordCharacters } from "./answer-normalization";
 import type {
+  ContentPackage,
   SentenceEntry,
   SentenceSkill,
   SentencesPackage,
@@ -18,6 +19,9 @@ import {
  * gespeichert, keine Box ändert sich (W-1 bis W-8). Sätze kommen nur aus
  * geprüften Paketen, nie zur Laufzeit erzeugt (Entscheidung 61).
  */
+
+/** Seite der Satzformate (Freigabebereich `saetze`). */
+export const SENTENCES_PATH = "/frei/german/saetze";
 
 export type SentenceFormat = "choose" | "gap" | "dictation";
 
@@ -62,6 +66,12 @@ export const SENTENCE_PROBES: Record<SentenceSkill, string> = {
   "DD-2":
     "Ersatzprobe: Passt weder dieses noch jenes noch welches? Dann schreibst du dass.",
 };
+
+export function isSentencesPackage(
+  pkg: ContentPackage,
+): pkg is SentencesPackage {
+  return pkg.kind === "sentences";
+}
 
 export function sentenceWords(text: string): string[] {
   return wordsOf(tokenizeText(text));

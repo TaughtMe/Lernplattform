@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import type { LearningWordStage } from "../../../src/domain/learning-word";
+import { SENTENCES_PATH } from "../../../src/domain/sentence-practice";
 import { WORD_BOX_LIMITS } from "../../../src/domain/word-box";
+import { useAreaVisible } from "../../release/release-context";
 import {
   practicedWordsLabel,
   type BoxCoverage,
@@ -86,6 +88,8 @@ export function OverviewScreen({
   /** „Weitermachen“ für eine unterbrochene Runde (C-001). */
   resumeOffer?: ReactNode;
 }) {
+  // Satzformate das/dass und Großschreibung (Entscheidung 91), nur mit Freigabe.
+  const sentencesVisible = useAreaVisible("saetze");
   const [creating, setCreating] = useState(false);
   const [title, setTitle] = useState("");
   const [pending, setPending] = useState(false);
@@ -107,6 +111,11 @@ export function OverviewScreen({
         <h1 id="wortspeicher-title" className={styles.title} tabIndex={-1}>
           Wortspeicher
         </h1>
+        {sentencesVisible ? (
+          <ButtonLink variant="ghost" href={SENTENCES_PATH}>
+            Sätze üben
+          </ButtonLink>
+        ) : null}
         {worksheetHref ? (
           <ButtonLink variant="ghost" href={worksheetHref}>
             Laufzettel
