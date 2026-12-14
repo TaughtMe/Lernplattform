@@ -1028,3 +1028,15 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** Großschreibung und das/dass sind der Kernstoff der Mittelschule (Offene Entscheidungen Nr. 8). Mit eigenen Satzpaketen hängt der Baustein nicht an 300 Kernwörtern und etwa 5 Stunden Prüfung.
 
 **Nicht wieder einbauen:** Sätze, die zur Laufzeit erzeugt werden (gilt aus 61 weiter); ungeprüfte Satzpakete an der Oberfläche; Speicherung von Satzrunden ohne eigenen Plan mit Migrationstest.
+
+## 92. Mathe „sicher“ erst mit Aufgaben über den Zehner – 9. Dezember 2026
+
+**Beschlossen:** Antwort des Entwicklers vom 9.12.2026 auf E2-4 (MA-5, „Ok“ zum Vorschlag).
+
+1. Bei Plus und Minus mit einem Zahlenraum über 10 heißt eine Familie erst „sicher“, wenn unter ihren sicheren Aufgaben mindestens 3 über den Zehner gehen (z. B. 47 + 8). Die übrigen Bedingungen bleiben: 5 verschiedene Aufgaben, zwei Tage, kein offener Fehler unter Box 3.
+2. Fehlt nur das Merkmal, steht im Profil: „Übe auch Aufgaben über den Zehner.“
+3. Mal, Geteilt, Plus und Minus bis 10, gemischte Ausdrücke und die Mittelschul-Arten bleiben ohne Merkmalsregel.
+
+**Begründung:** „Sicher bei Plus bis 100“ soll heißen, dass das Kind auch über den Zehner rechnen kann. Bisher reichten fünf beliebige Aufgaben wie 23 + 4.
+
+**Hinweis:** Die Regel wird beim Lesen aus den gespeicherten Übungen berechnet. Familien, die bisher „sicher“ waren, können deshalb wieder auf „im Aufbau“ fallen.
