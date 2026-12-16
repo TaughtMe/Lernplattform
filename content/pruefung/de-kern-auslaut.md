@@ -1,6 +1,6 @@
 # Prüftabelle: d oder t, g oder k, b oder p am Ende
 
-Paket `de-kern-auslaut`, Revision 1. Geprüft: offen.
+Paket `de-kern-auslaut`, Revision 1. Geprüft: 2026-12-16, Entwickler.
 
 Erzeugt aus `content/pakete/` mit `coreWordReviewMarkdown()`; nicht von Hand ändern.
 In eckigen Klammern steht die schwierige Stelle. Je Zeile prüfen: Stelle, Strategie, Beweiswort,
