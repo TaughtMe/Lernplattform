@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  addGlottalOnsets,
   englishFallback,
   englishG2P,
   espeakG2P,
@@ -32,6 +33,7 @@ const espeak: Record<string, string> = {
   Schmetterlinge: "ʃmˈɛtɜlˌɪŋə",
   Lernraum: "lˈɜːnɹa^ʊm",
   hello: "(en)həlˈo^ʊ(de)",
+  "Das Auto ist rot": "das ˈa^ʊtoː ɪst rˈoːt",
 };
 const raw = (words: string) => espeak[words] ?? words;
 
@@ -105,5 +107,39 @@ describe("Vokabular und Stücke", () => {
     for (const chunk of chunks)
       expect(chunk.length).toBeLessThanOrEqual(MAX_PHON);
     expect(phonemeChunks("", { language: "de", vocab, raw })).toEqual([]);
+  });
+});
+
+describe("Knacklaut vor Vokalanlaut (Deutsch)", () => {
+  it("setzt ʔ vor Wörter mit Vokal am Anfang, vor das Betonungszeichen", () => {
+    expect(addGlottalOnsets("ˈWtoː")).toBe("ʔˈWtoː");
+    expect(addGlottalOnsets("das ˈWtoː ɪst rˈoːt.")).toBe(
+      "das ʔˈWtoː ʔɪst rˈoːt.",
+    );
+    expect(addGlottalOnsets("(ɪm vˈalt), ˈɑːbənt")).toBe(
+      "(ʔɪm vˈalt), ʔˈɑːbənt",
+    );
+  });
+
+  it("lässt Vokale im Wort und Konsonanten am Anfang stehen", () => {
+    expect(addGlottalOnsets("fɛɾˌInən")).toBe("fɛɾˌInən");
+    expect(addGlottalOnsets("vˈɛtɜ hˈWs")).toBe("vˈɛtɜ hˈWs");
+  });
+
+  it("gilt nur mit glottalOnsets und nur für Deutsch", () => {
+    const parts = { language: "de", vocab, raw };
+    expect(phonemeChunks("Das Auto ist rot.", parts)).toEqual([
+      "das ˈWtoː ɪst rˈoːt.",
+    ]);
+    expect(
+      phonemeChunks("Das Auto ist rot.", { ...parts, glottalOnsets: true }),
+    ).toEqual(["das ʔˈWtoː ʔɪst rˈoːt."]);
+    expect(
+      phonemeChunks("Das Auto ist rot.", {
+        ...parts,
+        language: "fr",
+        glottalOnsets: true,
+      }),
+    ).toEqual(["das ˈWtoː ɪst rˈoːt."]);
   });
 });
