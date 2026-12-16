@@ -23,8 +23,13 @@ Ein Paket ist eine JSON-Datei in `pakete/`. Das Schema steht in `src/domain/cont
 
 Wortpaare haben `promptLocale`, `answerLocale` und `entries` mit `id`, `prompt`, `answer`, freiwillig
 `promptAlternatives`, `answerAlternatives`, `partOfSpeech` (`noun`, `verb`, `adjective`, `adverb`,
-`phrase`, `other`), `forms`, `sentence` und `gap` (das fehlende Wort im Satz). Kernwörter haben `locale` und
-`entries` mit `id` und `word`. Sätze haben `locale` und `entries` mit `id`, `text` (höchstens 12 Wörter) und
+`phrase`, `other`), `forms`, `sentence` und `gap` (das fehlende Wort im Satz). Kernwörter (R20-2, Modell in
+`src/domain/core-word.ts`) haben `locale` und `entries` mit `id`, `word`, `partOfSpeech` (`noun`, `verb`,
+`adjective`, `other`), `article` (nur bei Nomen), `level` (`Grundlagen`, `Aufbau`, `Sekundarstufe`), `role`
+(`target` oder `contrast`), freiwillig `syllables` und `contrast` (Kennung eines Kontrastworts), `sentence` und
+`spots`: ein bis vier schwierige Stellen mit `index` (Buchstabe ab 0), `letters`, `phenomenon`, `strategy`,
+`proof` (Beweiswort, Pflicht bei Verlängern und Ableiten) und `confusion` (erwartete Falschschreibung, leer =
+Buchstabe fehlt). Sätze haben `locale` und `entries` mit `id`, `text` (höchstens 12 Wörter) und
 `focus`: ein bis drei Stellen mit `index` (Wortnummer ab 0) und `skill` (`GS-1` bis `GS-4`, `DD-1`, `DD-2`;
 siehe `docs/umsetzungsplan-grossschreibung-das-dass.md`, Abschnitt 4 und 6).
 
@@ -44,6 +49,10 @@ Prüfung.
 3. Die Prüfliste unten erneuern: Ausgabe von `contentReviewMarkdown()` zwischen die Marker setzen und
    `npx prettier --write content/README.md` ausführen. Ein Test vergleicht beides.
 
+Kernwortpakete prüft man an ihrer Prüftabelle in `pruefung/<paket>.md` (Prüfansicht ohne App, Red-Team-Kürzung
+zu R20-2). Sie wird erzeugt: `UPDATE_PRUEFUNG=1 npx vitest run src/domain/core-word.test.ts`; ein Test
+vergleicht sie mit dem Paket. Die letzte Spalte nennt, wo die Stellen von den Regelmustern abweichen.
+
 ## Herkunft
 
 Englisch „Grundlagen“ (R23-2): Auswahl der Wörter nach eigenem Urteil für die Lebenswelt der Jahrgänge 5
@@ -54,24 +63,28 @@ Sätze „das oder dass“ (Entscheidung 91): selbst erstellt, Themen aus Schule
 je Satz nur ein „das“ oder „dass“. Sätze zur Großschreibung ebenso selbst erstellt; im Lückensatz steht das
 fehlende Wort als Hinweis in Großbuchstaben, darum ohne ß an der Stelle.
 
+Kernwörter „Auslaut“ (R20-3, erstes Paket): Zielwörter aus der vorhandenen Sammlung Auslautverhärtung, Kontrastwörter
+mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
+
 ## Prüfliste
 
 <!-- pruefliste:start -->
 
-| Paket                            | Revision | Titel                          | Art       | Teilkompetenz                        | Stufe         | Einträge | Geprüft                |
-| -------------------------------- | -------- | ------------------------------ | --------- | ------------------------------------ | ------------- | -------- | ---------------------- |
-| `de-satz-das-dass`               | 1        | das oder dass                  | Sätze     | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
-| `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß        | Sätze     | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |
-| `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen | Sätze     | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | 2026-12-16, Entwickler |
-| `en-grundlagen-essen`            | 1        | Essen und Trinken              | Wortpaare | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde            | Wortpaare | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-freizeit`         | 1        | Freizeit                       | Wortpaare | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben            | Wortpaare | Kleidung und Farben                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle             | Wortpaare | Körper und Gefühle                   | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-mein-tag`         | 1        | Mein Tag                       | Wortpaare | Mein Tag                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-schule`           | 1        | Schule                         | Wortpaare | Schule                               | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-tiere`            | 1        | Tiere                          | Wortpaare | Tiere                                | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit                | Wortpaare | Zahlen und Zeit                      | Grundlagen    | 25       | 2026-12-09, Entwickler |
-| `en-grundlagen-zuhause`          | 1        | Zuhause                        | Wortpaare | Zuhause                              | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| Paket                            | Revision | Titel                                | Art        | Teilkompetenz                        | Stufe         | Einträge | Geprüft                |
+| -------------------------------- | -------- | ------------------------------------ | ---------- | ------------------------------------ | ------------- | -------- | ---------------------- |
+| `de-kern-auslaut`                | 1        | d oder t, g oder k, b oder p am Ende | Kernwörter | d/t, g/k, b/p am Ende                | C             | 30       | offen                  |
+| `de-satz-das-dass`               | 1        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
+| `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |
+| `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | 2026-12-16, Entwickler |
+| `en-grundlagen-essen`            | 1        | Essen und Trinken                    | Wortpaare  | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde                  | Wortpaare  | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-freizeit`         | 1        | Freizeit                             | Wortpaare  | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-kleidung-farben`  | 1        | Kleidung und Farben                  | Wortpaare  | Kleidung und Farben                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-koerper-gefuehle` | 1        | Körper und Gefühle                   | Wortpaare  | Körper und Gefühle                   | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-mein-tag`         | 1        | Mein Tag                             | Wortpaare  | Mein Tag                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-schule`           | 1        | Schule                               | Wortpaare  | Schule                               | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-tiere`            | 1        | Tiere                                | Wortpaare  | Tiere                                | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-zahlen-zeit`      | 1        | Zahlen und Zeit                      | Wortpaare  | Zahlen und Zeit                      | Grundlagen    | 25       | 2026-12-09, Entwickler |
+| `en-grundlagen-zuhause`          | 1        | Zuhause                              | Wortpaare  | Zuhause                              | Grundlagen    | 25       | 2026-12-09, Entwickler |
 
 <!-- pruefliste:end -->

@@ -1,0 +1,615 @@
+{
+  "format": 1,
+  "id": "de-kern-auslaut",
+  "revision": 1,
+  "title": "d oder t, g oder k, b oder p am Ende",
+  "kind": "core-words",
+  "subskill": "d/t, g/k, b/p am Ende",
+  "stage": "C",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "hund",
+      "word": "Hund",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Hunde",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "bunt",
+      "sentence": "Der Hund wartet vor der Tür."
+    },
+    {
+      "id": "wald",
+      "word": "Wald",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Wälder",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "welt",
+      "sentence": "Im Wald ist es abends sehr still."
+    },
+    {
+      "id": "kind",
+      "word": "Kind",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Kinder",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "zelt",
+      "sentence": "Jedes Kind bekommt ein Arbeitsblatt."
+    },
+    {
+      "id": "bild",
+      "word": "Bild",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Bilder",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "welt",
+      "sentence": "Das Bild hängt schief an der Wand."
+    },
+    {
+      "id": "freund",
+      "word": "Freund",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Freunde",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "zelt",
+      "sentence": "Mein Freund wohnt gleich nebenan."
+    },
+    {
+      "id": "hand",
+      "word": "Hand",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Hände",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "hut",
+      "sentence": "Sie hebt die Hand und meldet sich."
+    },
+    {
+      "id": "mund",
+      "word": "Mund",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Münder",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "bunt",
+      "sentence": "Mit vollem Mund spricht man nicht."
+    },
+    {
+      "id": "pferd",
+      "word": "Pferd",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Pferde",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "wort",
+      "sentence": "Das Pferd steht auf der Weide."
+    },
+    {
+      "id": "rad",
+      "word": "Rad",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Räder",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "rat",
+      "sentence": "Ich fahre mit dem Rad zur Schule."
+    },
+    {
+      "id": "lied",
+      "word": "Lied",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        },
+        {
+          "index": 3,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Lieder",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "brot",
+      "sentence": "Das Lied läuft gerade überall."
+    },
+    {
+      "id": "tag",
+      "word": "Tag",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Tage",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "werk",
+      "sentence": "Heute war ein langer Tag."
+    },
+    {
+      "id": "zug",
+      "word": "Zug",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Züge",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "werk",
+      "sentence": "Der Zug hat zehn Minuten Verspätung."
+    },
+    {
+      "id": "berg",
+      "word": "Berg",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Berge",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "stark",
+      "sentence": "Auf dem Berg liegt noch Schnee."
+    },
+    {
+      "id": "weg",
+      "word": "Weg",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Wege",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "stark",
+      "sentence": "Der Weg zum Sportplatz ist kurz."
+    },
+    {
+      "id": "flug",
+      "word": "Flug",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Flüge",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "volk",
+      "sentence": "Der Flug nach Spanien dauert drei Stunden."
+    },
+    {
+      "id": "sieg",
+      "word": "Sieg",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        },
+        {
+          "index": 3,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Siege",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "volk",
+      "sentence": "Nach dem Sieg jubelt die ganze Mannschaft."
+    },
+    {
+      "id": "korb",
+      "word": "Korb",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "b",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Körbe",
+          "confusion": "p"
+        }
+      ],
+      "contrast": "hut",
+      "sentence": "Der Ball fliegt genau in den Korb."
+    },
+    {
+      "id": "staub",
+      "word": "Staub",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "b",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "staubig",
+          "confusion": "p"
+        }
+      ],
+      "contrast": "brot",
+      "sentence": "Unter dem Bett liegt viel Staub."
+    },
+    {
+      "id": "gelb",
+      "word": "gelb",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "b",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "gelbe",
+          "confusion": "p"
+        }
+      ],
+      "contrast": "rat",
+      "sentence": "Mein neues Fahrrad ist gelb."
+    },
+    {
+      "id": "gesund",
+      "word": "gesund",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "d",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "gesunde",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "wort",
+      "sentence": "Obst und Gemüse halten dich gesund."
+    },
+    {
+      "id": "bunt",
+      "word": "bunt",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "bunte",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Die Wand im Jugendraum ist bunt."
+    },
+    {
+      "id": "hut",
+      "word": "Hut",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Hüte",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Der Hut ist ihm viel zu groß."
+    },
+    {
+      "id": "welt",
+      "word": "Welt",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Welten",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Sie möchte später um die Welt reisen."
+    },
+    {
+      "id": "brot",
+      "word": "Brot",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Brote",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Zum Frühstück esse ich ein Brot mit Käse."
+    },
+    {
+      "id": "zelt",
+      "word": "Zelt",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Zelte",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Im Zelt wird es nachts ziemlich kalt."
+    },
+    {
+      "id": "werk",
+      "word": "Werk",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Werke",
+          "confusion": "g"
+        }
+      ],
+      "sentence": "Im Werk arbeiten viele Menschen."
+    },
+    {
+      "id": "stark",
+      "word": "stark",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "k",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "starke",
+          "confusion": "g"
+        }
+      ],
+      "sentence": "Der Wind ist heute sehr stark."
+    },
+    {
+      "id": "volk",
+      "word": "Volk",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Völker",
+          "confusion": "g"
+        }
+      ],
+      "sentence": "Das Volk wählt ein neues Parlament."
+    },
+    {
+      "id": "rat",
+      "word": "Rat",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Räte",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Ich frage meine Schwester um Rat."
+    },
+    {
+      "id": "wort",
+      "word": "Wort",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "t",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Wörter",
+          "confusion": "d"
+        }
+      ],
+      "sentence": "Dieses Wort kenne ich noch nicht."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Umsetzungsplan: Vision – Etappe 3
 
-Stand: 09.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
+Stand: 16.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
 „Das LRS-Training – die Extras“; Bausteine aus `docs/vision/20-rechtschreibung-handschrift.md`,
 `30-foerderkreislauf.md` und `31-inklusion.md`, Urteile aus `docs/vision/40-red-team.md`.
 Etappe 2: `docs/umsetzungsplan-vision-etappe-2.md`.
@@ -22,8 +22,8 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
 | F30-3           | Nachweisstufe im Lernereignis; Abschreiben zählt nicht mehr für „sicher“                    | nein             | umgesetzt                | siehe 2.1                                                                                                                         |
 | F30-7 (gekürzt) | Zählung in Wörtern mit Herleitung; „mündlich gewusst“ (Entscheidung 64); „gefestigt“ später | nein             | umgesetzt                | siehe 2.2                                                                                                                         |
 | R20-5           | Strategie am Fehlerort                                                                      | ja (15 Sätze)    | umgesetzt, Prüfung offen | siehe 2.3                                                                                                                         |
-| R20-2           | Kernwort mit Stelle, Strategie, Beweis- und Kontrastwort; Prüfansicht                       | nein             | offen                    |                                                                                                                                   |
-| R20-3           | Kernbestand: zuerst 120, später 300 Kernwörter                                              | **ja, etwa 5 h** | offen                    |                                                                                                                                   |
+| R20-2           | Kernwort mit Stelle, Strategie, Beweis- und Kontrastwort; Prüfansicht                       | nein             | umgesetzt                | siehe 2.4                                                                                                                         |
+| R20-3           | Kernbestand: zuerst 120, später 300 Kernwörter                                              | **ja, etwa 5 h** | begonnen, Prüfung offen  | erstes Paket `de-kern-auslaut` (30 Wörter, Entwurf), siehe 2.4                                                                    |
 | I31-6           | Wortbox „lautgetreu und Silbe“ als unterste Stufe                                           | ja               | offen                    |                                                                                                                                   |
 | R20-6, R20-7    | Kontrastrunde; erst Beweiswort, dann Wort                                                   | in R20-3         | offen                    |                                                                                                                                   |
 | Satzformate     | Satz- und Lückensatzformate (Antwort vom 10.11.)                                            | ja               | umgesetzt (Vorschau)     | Entscheiden im Satz, Lückensatz, Hören und schreiben (`/frei/german/saetze`, E 91)                                                |
@@ -69,3 +69,20 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
 - **Inhaltsprüfung offen:** Die 15 Sätze stehen gesammelt in `SPELLING_STRATEGY_TEXTS`. Bis R20-2
   ist die Deutung eine Vermutung aus dem Buchstabenvergleich; mit ausgezeichneten Kernwörtern ersetzt
   R20-4 sie.
+
+### 2.4 R20-2: Kernwort-Modell und Prüftabelle; erstes Paket für R20-3
+
+- `src/domain/core-word.ts`: Ein Kernwort hat Wort, Wortart, Artikel (nur Nomen), Niveau, Rolle
+  (Ziel- oder Kontrastwort), freiwillig Silben, einen Beispielsatz mit dem Wort und ein bis vier
+  Stellen mit Position, Buchstaben, Phänomen, Strategie, Beweiswort (Pflicht bei Verlängern und
+  Ableiten) und erwarteter Verwechslung. Zielwörter verweisen auf ein Kontrastwort im Paket.
+- Das Schema prüft, dass die Buchstaben an der Position stehen, Stellen sich nicht überlappen, der
+  Satz das Wort enthält und Kontrastverweise stimmen.
+- Red-Team-Kürzung: keine Prüfansicht in der App. `coreWordReviewMarkdown()` erzeugt je Paket eine
+  Prüftabelle in `content/pruefung/<paket>.md`; ein Test hält sie aktuell. Regelmuster
+  (`suggestCoreWordSpots`) schlagen Stellen vor; die letzte Spalte nennt Abweichungen.
+- Speicherformat: Es gab noch kein Kernwortpaket und keinen Lernstand dazu; keine Migration.
+- R20-3 begonnen: `content/pakete/de-kern-auslaut.json`, 20 Zielwörter mit d, g oder b am Ende und
+  10 Kontrastwörter mit t oder k, `review: null`, also noch nicht ausgeliefert. Erst die Prüfzeit
+  dieser 30 Wörter messen, dann weitere Phänomene (Bericht 20, 4.2).
+- Noch keine Übung nutzt die Kernwörter; R20-4 (Fehlerdeutung), R20-6 und R20-7 bauen darauf auf.

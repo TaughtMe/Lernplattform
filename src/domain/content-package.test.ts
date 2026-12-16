@@ -54,7 +54,26 @@ const coreWords = {
   license: "CC BY-SA 4.0",
   review: { at: "2026-11-30", by: "Prüferin" },
   locale: "de-DE",
-  entries: [{ id: "glueck", word: "Glück" }],
+  entries: [
+    {
+      id: "glueck",
+      word: "Glück",
+      partOfSpeech: "noun",
+      article: "das",
+      level: "Grundlagen",
+      role: "target",
+      spots: [
+        {
+          index: 3,
+          letters: "ck",
+          phenomenon: "ck",
+          strategy: "silbieren",
+          confusion: "k",
+        },
+      ],
+      sentence: "Wir haben Glück gehabt.",
+    },
+  ],
 } as const;
 
 describe("Inhaltspaket (F30-1, R23-1)", () => {
