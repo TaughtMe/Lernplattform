@@ -206,7 +206,8 @@ describe("useLiveRoomSession: Sitzung und Ende", () => {
       CONFIG,
       result.current.room,
       expect.any(String),
-      roomConfig,
+      // Startzeit für den Countdown auf den Schülergeräten (M24-1).
+      { ...roomConfig, startedAt: expect.any(Number) },
     );
     expect(mocks.send).not.toHaveBeenCalled();
     expect(result.current.flow).toMatchObject({ stage: "live", busy: false });

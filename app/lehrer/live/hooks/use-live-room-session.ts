@@ -376,7 +376,8 @@ export function useLiveRoomSession({
         liveRoomConfig,
         room,
         crypto.randomUUID(),
-        roomConfig,
+        // Startzeit für den Countdown auf den Schülergeräten (M24-1).
+        { ...roomConfig, startedAt: Date.now() },
       );
       setStudents([]);
       dispatchFlow({ type: "sessionStarted", hasRoom: true });

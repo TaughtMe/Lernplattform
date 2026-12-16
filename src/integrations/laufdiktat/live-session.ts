@@ -50,6 +50,11 @@ const liveSessionConfigSchema = z
     /** Mathe: Aufgabe nach mehreren Fehlern im Antwortfeld wieder zeigen. */
     showTaskAfterErrors: z.boolean().default(false),
     stationShuffle: z.boolean().default(false),
+    /**
+     * Startzeit der Runde (ms, Uhr des Lehrergeräts) für den Countdown
+     * „3, 2, 1“ auf den Schülergeräten (M24-1); ältere Sitzungen: keine.
+     */
+    startedAt: z.number().int().min(0).optional().catch(undefined),
     // Störangriffe sind standardmäßig an (Entscheidung 78, 15.11.2026).
     battleOptions: z
       .object({
