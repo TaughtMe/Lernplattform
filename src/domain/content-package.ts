@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { coreWordEntrySchema, coreWordPackageProblems } from "./core-word";
 import { tokenizeText, wordsOf } from "./text-compare";
 
 /**
@@ -6,8 +7,9 @@ import { tokenizeText, wordsOf } from "./text-compare";
  *
  * Gemeinsame Kopffelder: Kennung, Revision, Teilkompetenz, Stufe, Quelle,
  * Lizenz, geprüft am und durch (Bericht 30, 4.2). Der Rumpf bleibt fachlich:
- * Wortpaare für Vokabeln, Kernwörter für Rechtschreibung, Sätze für
- * Großschreibung und das/dass (Entscheidung 91). Satz und Lücke sind bei
+ * Wortpaare für Vokabeln, Kernwörter für Rechtschreibung (Modell in
+ * `core-word.ts`, R20-2), Sätze für Großschreibung und das/dass
+ * (Entscheidung 91). Satz und Lücke sind bei
  * Wortpaaren freiwillig (Red-Team-Kürzung zu R23-1).
  *
  * Die Pakete liegen als JSON-Dateien in `content/pakete/` (Inhalte in eigenen
@@ -144,10 +146,6 @@ const wordPairsPackageSchema = z
   .strict()
   .superRefine((pkg, context) => uniqueIds(pkg.entries, context, "entries"));
 
-const coreWordEntrySchema = z
-  .object({ id: slugSchema, word: textSchema })
-  .strict();
-
 const coreWordsPackageSchema = z
   .object({
     ...headerShape,
@@ -159,7 +157,12 @@ const coreWordsPackageSchema = z
       .max(CONTENT_PACKAGE_MAX_ENTRIES),
   })
   .strict()
-  .superRefine((pkg, context) => uniqueIds(pkg.entries, context, "entries"));
+  .superRefine((pkg, context) => {
+    uniqueIds(pkg.entries, context, "entries");
+    for (const issue of coreWordPackageProblems(pkg.entries)) {
+      context.addIssue({ code: "custom", ...issue });
+    }
+  });
 
 /**
  * Teilkompetenzen der Satzpakete (docs/umsetzungsplan-grossschreibung-das-dass.md,
@@ -298,6 +301,7 @@ export const contentPackageSchema = z.discriminatedUnion("kind", [
 export type ContentPackage = z.infer<typeof contentPackageSchema>;
 export type WordPairsPackage = z.infer<typeof wordPairsPackageSchema>;
 export type WordPairEntry = WordPairsPackage["entries"][number];
+export type CoreWordsPackage = z.infer<typeof coreWordsPackageSchema>;
 export type SentencesPackage = z.infer<typeof sentencesPackageSchema>;
 export type SentenceEntry = SentencesPackage["entries"][number];
 
