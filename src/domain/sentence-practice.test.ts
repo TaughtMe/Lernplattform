@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import dasDass from "../../content/pakete/de-satz-das-dass.json";
+import grossNomen from "../../content/pakete/de-satz-gross-nomen.json";
+import grossNominal from "../../content/pakete/de-satz-gross-nominalisierung.json";
 import {
   contentPackageSchema,
   type SentenceEntry,
@@ -14,6 +16,7 @@ import {
   DICTATION_MAX_WORDS,
   dictationHint,
   entriesForFormat,
+  gapHint,
   pickRoundEntries,
   SENTENCE_PROBES,
   SENTENCES_PATH,
@@ -145,6 +148,46 @@ describe("Paket das oder dass", () => {
   });
 });
 
+describe("Pakete zur Großschreibung", () => {
+  const nouns = contentPackageSchema.parse(grossNomen) as SentencesPackage;
+  const nominal = contentPackageSchema.parse(grossNominal) as SentencesPackage;
+  const skillsOf = (pkg: SentencesPackage) =>
+    pkg.entries.map((item) => item.focus[0]!.skill);
+
+  it("sind gültig, mit genug kurzen Sätzen für das Satzdiktat", () => {
+    expect(nouns.entries).toHaveLength(40);
+    expect(nominal.entries).toHaveLength(30);
+    for (const pkg of [nouns, nominal]) {
+      expect(entriesForFormat(pkg, "dictation").length).toBeGreaterThanOrEqual(
+        pkg.entries.length / 2,
+      );
+    }
+  });
+
+  it("decken die Teilkompetenzen ab", () => {
+    expect(new Set(skillsOf(nouns))).toEqual(new Set(["GS-1", "GS-2", "GS-3"]));
+    expect(new Set(skillsOf(nominal))).toEqual(new Set(["GS-4"]));
+  });
+
+  it("GS-3 steht nur auf Wörtern mit den genannten Endungen", () => {
+    for (const item of nouns.entries) {
+      const focus = item.focus[0]!;
+      if (focus.skill !== "GS-3") continue;
+      expect(sentenceWords(item.text)[focus.index], item.text).toMatch(
+        /(ung|heit|keit|nis|schaft|tum)$/u,
+      );
+    }
+  });
+
+  it("Hinweiswörter bleiben in Großbuchstaben eindeutig (kein ß)", () => {
+    for (const item of [...nouns.entries, ...nominal.entries]) {
+      const word = sentenceWords(item.text)[item.focus[0]!.index]!;
+      expect(word, item.text).not.toMatch(/ß/u);
+      expect(gapHint(item)).toBe(word.toLocaleUpperCase("de-DE"));
+    }
+  });
+});
+
 describe("Satzrunde", () => {
   const sample = parsed([
     entry("Ich hoffe, dass du kommst.", 2, "DD-2", "a"),
@@ -203,6 +246,11 @@ describe("Satzrunde", () => {
       options: ["Laufen", "laufen"],
       correct: "Laufen",
     });
+  });
+
+  it("gibt nur bei Großschreibung ein Hinweiswort in Großbuchstaben", () => {
+    expect(gapHint(running)).toBe("LAUFEN");
+    expect(gapHint(hope)).toBeUndefined();
   });
 
   it("wertet Groß- und Kleinschreibung beim Einzelwort", () => {

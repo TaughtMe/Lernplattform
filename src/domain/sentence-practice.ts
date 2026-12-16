@@ -166,6 +166,17 @@ export function choiceOptions(entry: SentenceEntry): {
   };
 }
 
+/**
+ * Hinweiswort für den Lückensatz zur Großschreibung: Ohne es wäre das
+ * fehlende Wort nicht zu erraten. In Großbuchstaben verrät es weder groß noch
+ * klein. Bei das/dass gibt es keinen Hinweis; die Lücke ist die Aufgabe.
+ */
+export function gapHint(entry: SentenceEntry): string | undefined {
+  const focus = primaryFocus(entry);
+  if (focus.skill === "DD-1" || focus.skill === "DD-2") return undefined;
+  return sentenceWords(entry.text)[focus.index]!.toLocaleUpperCase("de-DE");
+}
+
 export type WordCheck = "richtig" | "gross-klein" | "falsch";
 
 /** Ein Wort: Groß- und Kleinschreibung zählt, Leerraum am Rand nicht. */

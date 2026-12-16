@@ -102,6 +102,28 @@ describe("SentencesApp", () => {
     expect(screen.getByText(/Richtig ist:/)).toBeInTheDocument();
   });
 
+  it("Lückensatz zur Großschreibung: zeigt das Wort in Großbuchstaben", async () => {
+    const gross = contentPackageSchema.parse({
+      ...pkg,
+      id: "de-satz-gross-test",
+      title: "Nomen",
+      entries: [
+        {
+          id: "a",
+          text: "Beim Laufen schwitze ich.",
+          focus: [{ index: 1, skill: "GS-4" }],
+        },
+      ],
+    }) as SentencesPackage;
+    const user = userEvent.setup();
+    render(<SentencesApp packages={[gross]} random={keepOrder} />);
+    await user.click(screen.getByRole("button", { name: "Lückensatz: Nomen" }));
+    expect(screen.getByText("LAUFEN")).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Fehlendes Wort"), "laufen");
+    await user.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(screen.getByText(SENTENCE_PROBES["GS-4"])).toBeInTheDocument();
+  });
+
   it("Hören und schreiben: liest vor und prüft den ganzen Satz", async () => {
     const user = userEvent.setup();
     render(<SentencesApp packages={[pkg]} random={keepOrder} />);
