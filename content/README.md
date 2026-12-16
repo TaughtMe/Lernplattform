@@ -61,8 +61,8 @@ fehlende Wort als Hinweis in Großbuchstaben, darum ohne ß an der Stelle.
 | Paket                            | Revision | Titel                          | Art       | Teilkompetenz                        | Stufe         | Einträge | Geprüft                |
 | -------------------------------- | -------- | ------------------------------ | --------- | ------------------------------------ | ------------- | -------- | ---------------------- |
 | `de-satz-das-dass`               | 1        | das oder dass                  | Sätze     | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
-| `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß        | Sätze     | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | offen                  |
-| `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen | Sätze     | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | offen                  |
+| `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß        | Sätze     | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |
+| `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen | Sätze     | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | 2026-12-16, Entwickler |
 | `en-grundlagen-essen`            | 1        | Essen und Trinken              | Wortpaare | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde            | Wortpaare | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-freizeit`         | 1        | Freizeit                       | Wortpaare | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
