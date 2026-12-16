@@ -6,7 +6,14 @@
 // - schreibt public/speech/manifest.json mit Größe und SHA-256 jeder Datei
 // ONNX-Kopie und Manifest sind erzeugt und nicht eingecheckt (.gitignore).
 import { createHash } from "node:crypto";
-import { copyFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import {
+  copyFile,
+  mkdir,
+  readFile,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,6 +69,13 @@ for (const [code, entry] of Object.entries(sources.languages)) {
     label: entry.label,
     espeak: entry.espeak,
     model: await asset(entry.model.path, entry.model.sha256),
+    ...(entry.modelParts
+      ? {
+          modelParts: await Promise.all(
+            entry.modelParts.map((part) => asset(part.path, part.sha256)),
+          ),
+        }
+      : {}),
     voices: await asset(entry.voices.path, entry.voices.sha256),
     ...(entry.lexicon
       ? { lexicon: await asset(entry.lexicon.path, entry.lexicon.sha256) }

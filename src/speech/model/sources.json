@@ -17,22 +17,37 @@
     "de": {
       "label": "Deutsch",
       "espeak": "de",
-      "model": {
-        "path": "/speech/kitten2/de/model.onnx",
-        "from": "kitten_tts_2_nano_de.onnx",
-        "sha256": "ca09996f77955c3c50ac7713f4660fb1c4aa7c691a2db97ad4161942fd1127f6"
+      "source": {
+        "name": "Kitten TTS 2 Mini",
+        "repo": "https://huggingface.co/KittenML/kitten-tts-2-mini",
+        "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+        "license": "Apache-2.0",
+        "weights": "int4",
+        "hinweis": "kitten_tts_2_mini_int4.onnx (47,5 MB, SHA-256 1b81e037d2381934d1c3d13dd63b5cbf7243cf78273d4135b5aa7288ff93d2a8) ist mit `split -n 2 -d -a 1` in zwei Teile geteilt: Cloudflare liefert höchstens 25 MiB je Datei aus. Der Worker setzt die Teile wieder zusammen."
       },
+      "model": {
+        "path": "/speech/kitten2/de/model.part1.onnx",
+        "from": "kitten_tts_2_mini_int4.onnx (Teil 1)",
+        "sha256": "8789b9528ac24897af67903366efaf88642c537f2353717c6e877925a4c9c719"
+      },
+      "modelParts": [
+        {
+          "path": "/speech/kitten2/de/model.part2.onnx",
+          "from": "kitten_tts_2_mini_int4.onnx (Teil 2)",
+          "sha256": "2d042ccef030e2b832235b1e8e944c0419be24d80183a4efb6c5951999893158"
+        }
+      ],
       "voices": {
         "path": "/speech/kitten2/de/voices.npz",
         "from": "voices_de.npz",
-        "sha256": "6e2d792497a0097ce8deec3ec1ead649653dcaf7c1819faadc2789e89ac31827"
+        "sha256": "b33f8c44a7f3968ed53aca31666bed9110d5ab0023a75dc69125f3e3218e9a9d"
       },
-      "defaultVoice": "anna",
+      "defaultVoice": "jonas",
       "voiceList": [
-        { "id": "anna", "label": "Anna", "description": "weiblich" },
-        { "id": "mia", "label": "Mia", "description": "weiblich" },
-        { "id": "lukas", "label": "Lukas", "description": "männlich" },
-        { "id": "paul", "label": "Paul", "description": "männlich" }
+        { "id": "jonas", "label": "Jonas", "description": "männlich" },
+        { "id": "felix", "label": "Felix", "description": "männlich" },
+        { "id": "lena", "label": "Lena", "description": "weiblich" },
+        { "id": "greta", "label": "Greta", "description": "weiblich" }
       ]
     },
     "en": {

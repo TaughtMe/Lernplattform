@@ -4,14 +4,16 @@ import { createBox } from "./wortspeicher-helpers";
 
 /**
  * Vorlesen mit dem Sprachmodell (docs/umsetzungsplan-sprachmodell.md, 5) mit
- * dem echten KittenTTS 2 Nano aus public/speech/kitten2. Geprüft wird die
+ * den echten KittenTTS-2-Modellen aus public/speech/kitten2 (Deutsch: Mini
+ * int4 in zwei Teilen, Englisch: Nano). Geprüft wird die
  * ganze Kette im Browser: Manifest, Cache mit Prüfsumme, eSpeak NG,
  * Frontend, ONNX Runtime im Worker und Wiedergabe. Die Gerätestimme hat keine
  * deutsche Stimme. Das Modell rauscht (RandomNormalLike), die Länge ist aber
- * fest: „Rad“ mit Anna und Tempo 0,9 ergibt 34 800 Samples, gemessen mit der
- * Original-Pipeline (Python, ONNX Runtime, kittenml `_chunk`).
+ * fest: „Rad“ mit Jonas und Tempo 0,9 ergibt 40 200 Samples, gemessen mit
+ * onnxruntime-web in Node und dem Zuschnitt von `_chunk` (dieselbe Messung
+ * ergab für Nano mit Anna die 34 800 der Original-Pipeline).
  */
-const EXPECTED_SAMPLES = 34_800;
+const EXPECTED_SAMPLES = 40_200;
 
 async function expectAccessible(page: Page) {
   expect((await analyzeAccessibility(page)).violations).toEqual([]);

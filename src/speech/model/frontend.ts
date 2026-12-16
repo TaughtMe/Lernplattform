@@ -229,6 +229,23 @@ function* wrap(phonemes: string): Generator<string> {
 
 const SENTENCE_END = /(?<=[.!?…।])\s+/u;
 
+/** Vokale nach `ESPEAK_MERGES` (`I` = aɪ, `W` = aʊ, `Y` = ɔɪ, …). */
+const VOWEL_START = "aɑɐeɛəɜiɪoɔøœuʊyʏAIOQWY";
+const VOWEL_ONSET = new RegExp(
+  `(^|[^\\p{L}\\p{M}])([ˈˌ]?)(?=[${VOWEL_START}])`,
+  "gu",
+);
+
+/**
+ * Knacklaut `ʔ` vor jedem Wort, das mit einem Vokal beginnt („Auto“ →
+ * `ʔˈWtoː`). Weicht bewusst vom Training ab: eSpeak setzt im Deutschen keinen
+ * Knacklaut, und ohne ihn blendet das Modell den Vokal leise und gerundet ein
+ * („Wauto“). Satzzeichen davor zählen als Wortgrenze.
+ */
+export function addGlottalOnsets(phonemes: string): string {
+  return phonemes.replace(VOWEL_ONSET, "$1ʔ$2");
+}
+
 export type FrontendParts = {
   /** `de`, `en`, … */
   language: string;
@@ -236,13 +253,18 @@ export type FrontendParts = {
   raw: RawPhonemize;
   /** Nur Englisch. */
   lexicon?: Lexicon | undefined;
+  /** Nur Deutsch: Knacklaut vor Vokalanlaut (`addGlottalOnsets`). */
+  glottalOnsets?: boolean | undefined;
 };
 
 function phonemizeOnce(text: string, parts: FrontendParts): string {
-  const phonemes =
+  let phonemes =
     parts.language === "en"
       ? englishG2P(text, parts.lexicon ?? {}, parts.raw)
       : espeakG2P(text, parts.raw);
+  if (parts.glottalOnsets && parts.language === "de") {
+    phonemes = addGlottalOnsets(phonemes);
+  }
   return foldToVocabulary(phonemes, parts.vocab);
 }
 

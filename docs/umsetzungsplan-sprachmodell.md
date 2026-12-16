@@ -384,3 +384,21 @@ Modell, nicht bei der Lautschrift.
   nicht doppelt erzeugt, veraltete Vorab-Aufträge (vorige Karte) fallen weg. Der Schlüssel des
   Audio-Speichers nutzt Grundsprache und aufgelöste Stimme (`de` = `de-DE`).
 - Gemessen: Tippen bis Ton ohne Vorab 0,75 s (Modell geladen), mit Vorab sofort.
+
+## 11. Deutsch mit KittenTTS 2 Mini, Knacklaut (16.12.2026, Entscheidung 93)
+
+- Anlass: Die deutsche Nano-Stimme klang unsauber, „Auto“ wie „Wauto“. Ursache des „w“: eSpeak NG
+  setzt im Deutschen keinen Knacklaut, und das Modell blendet einen Vokal am Wortanfang dann etwa
+  80–100 ms leise und gerundet ein.
+- Knacklaut: `addGlottalOnsets` in `src/speech/model/frontend.ts` setzt `ʔ` vor jedes deutsche Wort
+  mit Vokal am Anfang. Nur der Worker schaltet es ein (`glottalOnsets`); `scripts/phonemizer/parity.mjs`
+  vergleicht weiter mit der Original-Pipeline.
+- Deutsch: `KittenML/kitten-tts-2-mini`, Revision `8e89ae2a718ee4bb893c67d67657e520e6112faf`, int4
+  (47,5 MB), Stimmen Jonas (Vorgabe), Felix, Lena, Greta. Gleiche Ein- und Ausgaben wie Nano;
+  Phonemizer v2 ist für Deutsch v1 plus zusätzliche Faltungen, die deutsche Lautschrift nicht
+  betreffen. `vocab.json` von Nano passt (Mini ergänzt nur `ʉ` auf der freien Nummer 29).
+- Cloudflare liefert höchstens 25 MiB je Datei aus. Darum liegt das Modell geteilt vor
+  (`de/model.part1.onnx`, `de/model.part2.onnx`, `split -n 2 -d -a 1`); das Manifest nennt den
+  zweiten Teil unter `modelParts`, der Worker setzt die Teile in Reihenfolge zusammen.
+- Gemessen (Node, onnxruntime-web, ein Kern): Mini int4 braucht etwa 3,5-mal so lange wie Nano.
+  Erstes Laden Deutsch etwa 70 MB statt 34 MB.
