@@ -16,6 +16,7 @@ describe("Freigaberegister", () => {
     expect(areaForPath("/raum/")).toBe("raum");
     expect(areaForPath("/lehrer/live")).toBe("lehrer-live");
     expect(areaForPath("/lehrer/klassen")).toBe("lehrer");
+    expect(areaForPath("/hinweise/schulleitung")).toBe("hinweise");
     expect(areaForPath("/lehrer/haeuser")).toBe("motivation");
     expect(areaForPath("/frei/german/laufdiktat")).toBe("laufdiktat-frei");
     expect(areaForPath("/frei/german/lernwoerter")).toBe("wortspeicher");

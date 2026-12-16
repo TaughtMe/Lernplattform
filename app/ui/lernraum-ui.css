@@ -4386,6 +4386,10 @@ body:has(.ui-dictation.is-active-round) .ui-footer {
   color: var(--accent);
   font-weight: 700;
 }
+/* Hinweisseiten (F30-9, L25-14): Aufzählungen mit Zeichen. */
+.ui-hinweise .ui-legal__sections :is(ul, ol) {
+  list-style: revert;
+}
 
 /* ============ Ältere Schülerseiten im neuen Rahmen ============ */
 .ui-student-page__head {
