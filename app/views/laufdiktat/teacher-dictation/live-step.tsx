@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { countdownLeft } from "../../../../src/domain/live-countdown";
 import { summarizeLiveProjection } from "../../../../src/domain/live-projection";
 import { Animal, cx, Eyebrow } from "../../parts/parts";
 import styles from "../teacher-dictation-screen.module.css";
@@ -309,9 +310,6 @@ function ProjectionPanel({
   );
 }
 
-/** Dauer des Countdowns beim Start: „3“, „2“, „1“, je eine Sekunde. */
-const COUNTDOWN_SECONDS = 3;
-
 /**
  * „3, 2, 1“ über der Tafel, wenn die Lehrkraft die Runde gerade gestartet hat.
  * Rein zur Ansicht; blendet sich nach drei Sekunden selbst aus. Die Zahlen
@@ -340,12 +338,6 @@ function StartCountdown({ startedAt }: { startedAt: number | undefined }) {
       </span>
     </div>
   );
-}
-
-function countdownLeft(startedAt: number | undefined, now: number) {
-  if (startedAt === undefined) return 0;
-  const left = COUNTDOWN_SECONDS - Math.floor((now - startedAt) / 1000);
-  return left > COUNTDOWN_SECONDS ? COUNTDOWN_SECONDS : Math.max(0, left);
 }
 
 /** Wie viele Fehlerwörter je Tier ausgeschrieben werden; der Rest bleibt in der Zahl. */

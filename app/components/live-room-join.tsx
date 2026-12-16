@@ -29,6 +29,8 @@ import { learnerProfileRepository } from "../../src/storage/learner-profile";
 import { animalTokenFromDisplayName } from "../../src/domain/learner-profile";
 import { AnimalImage } from "../ui/animal";
 import { RoomFrame } from "../ui/room-frame";
+import { LiveStartCountdown } from "./live-start-countdown";
+import { deviceCountdownStart } from "../../src/domain/live-countdown";
 import { useLearnerProfile } from "../ui/use-learner-profile";
 import { useRelease } from "../release/release-context";
 import { LiveRunningDictationGame } from "../raum/spiel/live-game";
@@ -115,6 +117,8 @@ export function LiveRoomJoin({
       !requiredVersion,
   );
   const [session, setSession] = useState<LiveSession | null>(null);
+  // Start des Countdowns „3, 2, 1“ für die geladene Runde (M24-1).
+  const [countdownStart, setCountdownStart] = useState<number | undefined>();
   // Letzte bekannte Runde: nach dem Ende wird `session` geleert, die Übernahme
   // der Vokabeln braucht sie aber noch.
   const lastSessionRef = useRef<LiveSession | null>(null);
@@ -189,6 +193,9 @@ export function LiveRoomJoin({
             setRequiredVersion(null);
             setInitialProgress(progress);
             lastSessionRef.current = nextSession;
+            setCountdownStart(
+              deviceCountdownStart(nextSession.startedAt, Date.now()),
+            );
             setSession(nextSession);
             setView("game");
             loadedSession = state.sessionId;
@@ -464,24 +471,32 @@ export function LiveRoomJoin({
 
   if (view === "game" && room && session) {
     return (
-      <LiveRunningDictationGame
+      <LiveStartCountdown
         key={session.sessionId}
+        startedAt={countdownStart}
         code={code}
-        studentName={room.studentName}
-        displayName={lobbyName}
         animal={frameAnimal}
-        session={session}
-        connectionWarning={connectionWarning}
-        deliveryStatus={deliveryStatus}
-        onRetryProgress={retryProgress}
-        initialProgress={initialProgress}
-        onProgress={reportProgress}
-        onLoadProgress={loadProgress}
-        roster={roster}
-        peers={peers}
-        incomingAttack={incomingAttack}
-        onSendAttack={sendAttack}
-      />
+        subtitle={lobbyName}
+      >
+        <LiveRunningDictationGame
+          key={session.sessionId}
+          code={code}
+          studentName={room.studentName}
+          displayName={lobbyName}
+          animal={frameAnimal}
+          session={session}
+          connectionWarning={connectionWarning}
+          deliveryStatus={deliveryStatus}
+          onRetryProgress={retryProgress}
+          initialProgress={initialProgress}
+          onProgress={reportProgress}
+          onLoadProgress={loadProgress}
+          roster={roster}
+          peers={peers}
+          incomingAttack={incomingAttack}
+          onSendAttack={sendAttack}
+        />
+      </LiveStartCountdown>
     );
   }
 
