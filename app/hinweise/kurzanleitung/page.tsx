@@ -42,8 +42,9 @@ export default function KurzanleitungPage() {
         <p>
           Beim ersten Öffnen fragt der Lehrerbereich, ob er auf Ihrem eigenen
           Gerät oder auf der Tafel läuft. Auf der Tafel bleiben Klassen und
-          Kinderlisten gesperrt. Auf Ihrem Gerät schützt eine PIN den
-          Lehrerbereich.
+          Kinderlisten gesperrt. Auf Ihrem eigenen Gerät legen Sie unter
+          „Einstellungen“ eine PIN fest; sie schützt dann die Bereiche mit
+          Klassen und Namen.
         </p>
       </section>
 
