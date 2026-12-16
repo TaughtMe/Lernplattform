@@ -617,6 +617,38 @@ describe("Kompetenzprofil: Rechenarten", () => {
     expect(entry.reason).toEqual({ code: "building", missing: ["box"] });
   });
 
+  it("verlangt bei Plus bis 100 drei sichere Aufgaben über den Zehner (MA-5)", () => {
+    const withoutBridge = ["23 + 4", "31 + 5", "42 + 6", "51 + 7", "62 + 3"];
+    const twoDays = (list: string[]) =>
+      list.flatMap((task, index) => [
+        mathEvent(task, { occurredAt: noon(20) }),
+        ...(index < 2 ? [mathEvent(task, { occurredAt: noon(22) })] : []),
+      ]);
+    const plain = entryOf(
+      buildCompetenceProfile(
+        sources({ wordBoxes: [], events: twoDays(withoutBridge) }),
+      ),
+      "rechenart:add:normal:bis-100",
+    );
+    expect(plain).toMatchObject({
+      level: "im-aufbau",
+      safe: 5,
+      reason: { code: "building", missing: ["feature"] },
+    });
+
+    const withBridge = ["23 + 4", "31 + 5", "47 + 8", "38 + 6", "59 + 7"];
+    const bridged = entryOf(
+      buildCompetenceProfile(
+        sources({ wordBoxes: [], events: twoDays(withBridge) }),
+      ),
+      "rechenart:add:normal:bis-100",
+    );
+    expect(bridged).toMatchObject({
+      level: "sicher",
+      reason: { code: "safe" },
+    });
+  });
+
   it("trennt Rechenart und Zahlenraum", () => {
     const profile = buildCompetenceProfile(
       sources({

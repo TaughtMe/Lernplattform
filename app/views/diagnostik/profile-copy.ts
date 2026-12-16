@@ -40,6 +40,7 @@ const MATH_MISSING: Readonly<Record<string, string>> = {
   box: "Ein Fehler wartet noch auf eine Wiederholung.",
   days: "Übe auch an einem anderen Tag.",
   breadth: "Übe noch mehr verschiedene Aufgaben.",
+  feature: "Übe auch Aufgaben über den Zehner.",
 };
 
 /**

@@ -10,7 +10,7 @@ import {
   type LearningWordProgress,
 } from "./learning-word-progress";
 import { localDayKey } from "./local-day";
-import { mathFamilyKey, mathReviews } from "./math-practice";
+import { mathFamilyKey, mathFeatureOfTask, mathReviews } from "./math-practice";
 
 /**
  * Kompetenzprofil (Umsetzungsplan Welle 3, D2-3; Audit D-003, D-004).
@@ -48,6 +48,11 @@ export const COMPETENCE_SAFE_MIN_BOX = 3;
 export const COMPETENCE_SAFE_MIN_DAYS = 2;
 export const COMPETENCE_SAFE_SHARE = 0.8;
 export const COMPETENCE_MIN_SAFE_OBJECTS = 5;
+/**
+ * Mathe (MA-5, Entscheidung 92): Bei Plus und Minus über 10 müssen so viele der
+ * sicheren Aufgaben das Familienmerkmal tragen, also über den Zehner gehen.
+ */
+export const COMPETENCE_MIN_FEATURE_TASKS = 3;
 
 export type CompetenceLevel =
   | "neu"
@@ -60,7 +65,13 @@ export type CompetenceKind =
   "wortbox" | "vokabelstapel" | "rechenart" | "textbox" | "tastenwelt";
 
 /** Was zur nächsten Stufe noch fehlt (maschinenlesbar, die Ansicht formuliert den Text). */
-export type CompetenceMissing = "share" | "box" | "days" | "breadth";
+export type CompetenceMissing =
+  | "share"
+  | "box"
+  | "days"
+  | "breadth"
+  /** Nur Mathe (MA-5): zu wenige sichere Aufgaben mit dem Familienmerkmal. */
+  | "feature";
 
 export type CompetenceReason =
   /** Noch keine Antwort in diesem Teilbereich. */
@@ -342,6 +353,10 @@ type MathFamilyData = {
   tasks: Set<string>;
   cleanTasks: Set<string>;
   cleanDays: Set<string>;
+  /** Sichere Aufgaben mit Zehnerübergang (MA-5). */
+  cleanBridgeTasks: Set<string>;
+  /** Plus oder Minus mit einem Zahlenraum über 10: Die Merkmalsregel gilt. */
+  needsFeature: boolean;
 };
 
 /**
@@ -352,6 +367,9 @@ type MathFamilyData = {
  *   Box 3 (`mathReviews`, gefestigte Posten gelten als erledigt).
  * - Richtiger Abruf ohne Hilfe an mindestens zwei Tagen, mit mindestens
  *   `COMPETENCE_MIN_SAFE_OBJECTS` verschiedenen Aufgaben (Breite).
+ * - Plus und Minus über 10 (MA-5, Entscheidung 92): Mindestens
+ *   `COMPETENCE_MIN_FEATURE_TASKS` dieser Aufgaben gehen über den Zehner.
+ *   „Sicher bei Plus bis 100“ heißt dann auch: über den Zehner.
  */
 function mathEntry(
   familyKey: string,
@@ -377,6 +395,12 @@ function mathEntry(
   if (data.cleanTasks.size < COMPETENCE_MIN_SAFE_OBJECTS) {
     missing.push("breadth");
   }
+  if (
+    data.needsFeature &&
+    data.cleanBridgeTasks.size < COMPETENCE_MIN_FEATURE_TASKS
+  ) {
+    missing.push("feature");
+  }
   return missing.length === 0
     ? { ...base, level: "sicher", reason: { code: "safe" } }
     : { ...base, level: "im-aufbau", reason: { code: "building", missing } };
@@ -395,8 +419,18 @@ function mathEntries(
       tasks: new Set<string>(),
       cleanTasks: new Set<string>(),
       cleanDays: new Set<string>(),
+      cleanBridgeTasks: new Set<string>(),
+      needsFeature: false,
     };
     families.set(familyKey, data);
+    const { task, options } = event.math;
+    if (
+      !task.kind &&
+      (task.operation === "add" || task.operation === "subtract") &&
+      options.maxValue > 10
+    ) {
+      data.needsFeature = true;
+    }
     data.tasks.add(event.learningObjectId);
     addArea(areas, event.learningObjectId, `rechenart:${familyKey}`);
     const attempt = `${event.learningObjectId}|${event.roundId}`;
@@ -405,6 +439,9 @@ function mathEntries(
     if (isUnaidedRecall(event)) {
       data.cleanTasks.add(event.learningObjectId);
       data.cleanDays.add(localDayKey(event.occurredAt));
+      if (mathFeatureOfTask(task)?.bridge) {
+        data.cleanBridgeTasks.add(event.learningObjectId);
+      }
     }
   }
   const openByFamily = new Map<string, number>();
