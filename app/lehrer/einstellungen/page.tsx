@@ -3,6 +3,7 @@ import { TeacherOnboardingSettings } from "../../components/onboarding-tour";
 import { CloudSyncSetup } from "../../components/cloud-sync-setup";
 import { TeacherVoiceSettings } from "../../components/speech-voice-settings";
 import { TeacherDeviceSettings } from "../../components/teacher-device-settings";
+import { TeacherGuideLinks } from "../../components/teacher-guide-links";
 import {
   TeacherDataPanel,
   TeacherProfilePanel,
@@ -26,6 +27,7 @@ export default function Page() {
         <CloudSyncSetup />
         <TeacherDataPanel />
         <TeacherOnboardingSettings />
+        <TeacherGuideLinks />
       </SettingsGroups>
     </ManagePage>
   );

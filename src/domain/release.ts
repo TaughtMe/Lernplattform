@@ -35,6 +35,13 @@ export const RELEASE_AREAS = {
     routes: ["/impressum", "/datenschutz"],
     stage: "frei",
   },
+  hinweise: {
+    label: "Kurzanleitung, Schulleitung, Messen und Material",
+    // F30-9 und L25-14: Seiten zum Weitergeben. Texte am 16.12.2026
+    // freigegeben (Prüfvermerk „Entwickler“).
+    routes: ["/hinweise"],
+    stage: "frei",
+  },
   raum: { label: "Laufdiktat-Raum", routes: ["/raum"], stage: "frei" },
   "lehrer-live": {
     label: "Laufdiktat Lehrkraft",

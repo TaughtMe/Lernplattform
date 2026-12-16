@@ -1,8 +1,8 @@
 # Mitgelieferte Inhalte
 
 Dieser Ordner enthält die Inhaltspakete, die der Lernraum mitliefert (F30-1, R23-1). Inhalte stehen unter
-**CC BY-SA 4.0**, der Code unter EUPL-1.2 (Entscheidung 72). Die Lizenzdateien selbst kommen mit dem
-Lizenzbaustein; bis dahin trägt jedes Paket die Lizenz in seinem Kopf.
+**CC BY-SA 4.0** ([LICENSE](LICENSE)), der Code unter EUPL-1.2 (Entscheidung 72). Jedes Paket nennt die
+Lizenz zusätzlich in seinem Kopf. Überblick: [LIZENZEN.md](../LIZENZEN.md).
 
 ## Format
 
