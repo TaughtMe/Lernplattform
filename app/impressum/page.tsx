@@ -78,11 +78,12 @@ export default function ImpressumPage() {
       <section>
         <h2>Software für das Vorlesen</h2>
         <p>
-          Der Lernraum liest Texte mit einem Sprachmodell (KittenTTS 2 Nano,
-          Apache-2.0) auf dem Gerät vor. Die Lautschrift erzeugt eSpeak NG unter
-          der GNU General Public License, Version 3. Der Text verlässt dabei das
-          Gerät nicht. In den Einstellungen lässt sich die Lernraum-Stimme je
-          Gerät ausschalten; dann lesen nur Stimmen, die auf dem Gerät laufen.
+          Der Lernraum liest Texte mit Sprachmodellen (KittenTTS 2 Mini für
+          Deutsch, KittenTTS 2 Nano für Englisch, beide Apache-2.0) auf dem
+          Gerät vor. Die Lautschrift erzeugt eSpeak NG unter der GNU General
+          Public License, Version 3. Der Text verlässt dabei das Gerät nicht. In
+          den Einstellungen lässt sich die Lernraum-Stimme je Gerät ausschalten;
+          dann lesen nur Stimmen, die auf dem Gerät laufen.
         </p>
         <p>
           <a href="/speech/phonemizer/HINWEISE.md">Herkunft und Lizenzen</a>

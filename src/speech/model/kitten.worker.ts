@@ -134,6 +134,20 @@ function loadVocab(manifest: SpeechManifest, onBytes?: Progress) {
   return vocab;
 }
 
+/** Modellteile in Reihenfolge zu einer Datei. */
+function joinParts(parts: ArrayBuffer[]): Uint8Array {
+  if (parts.length === 1) return new Uint8Array(parts[0] as ArrayBuffer);
+  const bytes = new Uint8Array(
+    parts.reduce((sum, part) => sum + part.byteLength, 0),
+  );
+  let offset = 0;
+  for (const part of parts) {
+    bytes.set(new Uint8Array(part), offset);
+    offset += part.byteLength;
+  }
+  return bytes;
+}
+
 function loadLanguage(
   manifest: SpeechManifest,
   lang: string,
@@ -157,11 +171,15 @@ function loadLanguage(
       loadVocab(manifest, onBytes),
     ]);
     const [model, voicesFile, lexicon] = await Promise.all([
-      loadAsset(entry.model, onBytes),
+      Promise.all(
+        [entry.model, ...(entry.modelParts ?? [])].map((part) =>
+          loadAsset(part, onBytes),
+        ),
+      ).then(joinParts),
       loadAsset(entry.voices, onBytes),
       entry.lexicon ? json<Lexicon>(entry.lexicon, onBytes) : undefined,
     ]);
-    const session = await ort.InferenceSession.create(new Uint8Array(model), {
+    const session = await ort.InferenceSession.create(model, {
       executionProviders: ["wasm"],
     });
     const voices = await parseNpz(voicesFile, inflateRaw);

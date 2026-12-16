@@ -24,9 +24,15 @@ describe("Stimmen-Datei (voices.npz)", () => {
       file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength),
       noInflate,
     );
-    expect(Object.keys(table)).toEqual(["anna", "mia", "lukas", "paul"]);
-    expect(table["anna"]?.shape).toEqual([510, 256]);
-    expect(table["anna"]?.data).toHaveLength(510 * 256);
+    // Kitten TTS 2 Mini: vier deutsche Stimmen, dazu die englischen Figuren.
+    expect(Object.keys(table).slice(0, 4)).toEqual([
+      "lena",
+      "greta",
+      "jonas",
+      "felix",
+    ]);
+    expect(table["jonas"]?.shape).toEqual([510, 256]);
+    expect(table["jonas"]?.data).toHaveLength(510 * 256);
   });
 
   it("liest ein Float32-Array mit Form", () => {

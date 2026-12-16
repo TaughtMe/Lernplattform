@@ -42,6 +42,26 @@ describe("Manifest des Sprachmodells", () => {
     expect(parseSpeechManifest(null)).toBeNull();
   });
 
+  it("nennt geteilte Modelldateien in Reihenfolge", () => {
+    const manifest = parseSpeechManifest({
+      ...testManifest,
+      languages: {
+        de: {
+          ...testManifest.languages.de,
+          model: asset("/speech/kitten2/de/model.part1.onnx"),
+          modelParts: [asset("/speech/kitten2/de/model.part2.onnx")],
+        },
+      },
+    });
+    const entry = languageEntry(manifest, "de");
+    if (!entry) throw new Error("Manifest ungültig");
+    expect(languageAssets(entry).map((item) => item.path)).toEqual([
+      "/speech/kitten2/de/model.part1.onnx",
+      "/speech/kitten2/de/model.part2.onnx",
+      "/speech/kitten2/de/voices.npz",
+    ]);
+  });
+
   it("findet die Sprache über den Grundcode", () => {
     const manifest = parseSpeechManifest(testManifest);
     expect(baseLanguage("de-AT")).toBe("de");

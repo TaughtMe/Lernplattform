@@ -1040,3 +1040,15 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** „Sicher bei Plus bis 100“ soll heißen, dass das Kind auch über den Zehner rechnen kann. Bisher reichten fünf beliebige Aufgaben wie 23 + 4.
 
 **Hinweis:** Die Regel wird beim Lesen aus den gespeicherten Übungen berechnet. Familien, die bisher „sicher“ waren, können deshalb wieder auf „im Aufbau“ fallen.
+
+## 93. Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen – 16. Dezember 2026
+
+**Beschlossen:** Auf Wunsch der projektverantwortlichen Lehrkraft (Hörvergleich am 16.12.2026: „Mini ist deutlich besser als Nano“, Wahl int4) liest Deutsch mit KittenTTS 2 Mini (int4, Revision `8e89ae2…` von `KittenML/kitten-tts-2-mini`, Apache-2.0). Standardstimme ist Jonas; zur Wahl stehen Jonas, Felix, Lena und Greta. Englisch bleibt bei KittenTTS 2 Nano. Die Modelldatei (47,5 MB) liegt in zwei Teilen im Repository, weil Cloudflare höchstens 25 MiB je Datei ausliefert; der Worker setzt sie zusammen. Vor jedes deutsche Wort, das mit einem Vokal beginnt, setzt die Textaufbereitung einen Knacklaut (`ʔ`), weil eSpeak NG ihn nicht liefert und das Modell den Vokal sonst leise und gerundet einblendet („Auto“ klang wie „Wauto“). Plan: `docs/umsetzungsplan-sprachmodell.md`, Abschnitt 11.
+
+**Zurückgenommen:** Entscheidung 81, Punkt „KittenTTS 2 Nano für Deutsch“ (Stimmen Anna, Mia, Lukas, Paul).
+
+**Begründung:** Die deutsche Nano-Stimme klang unsauber; im Hörvergleich war Mini deutlich besser. Mini nutzt dieselben Ein- und Ausgaben und dieselbe deutsche Lautschrift wie Nano.
+
+**Nicht wieder einbauen:** Kein Nano für Deutsch ohne neuen Hörvergleich. Keine Modelldatei über 25 MiB unter `public/`. Kein Laden von Hugging Face zur Laufzeit (gilt weiter aus 81).
+
+**Bekannte Grenzen:** Erstes Laden für Deutsch etwa 70 MB statt 34 MB. Mini rechnet etwa dreimal so lange wie Nano; das Vorab-Erzeugen (Plan 10.7) fängt das meist ab, auf schwachen Tablets kann das erste Vorlesen trotzdem spürbar warten. Eine gespeicherte Stimmenwahl (Anna, Mia, Lukas, Paul) fällt auf Jonas zurück.

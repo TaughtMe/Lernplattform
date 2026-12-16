@@ -29,6 +29,11 @@ const languageSchema = z.object({
   /** Sprachwahl für eSpeak, z. B. `de` oder `en-us`. */
   espeak: z.string().min(2),
   model: assetSchema,
+  /**
+   * Weitere Teile des Modells in dieser Reihenfolge hinter `model`: Cloudflare
+   * liefert höchstens 25 MiB je Datei aus (Deutsch: Kitten TTS 2 Mini).
+   */
+  modelParts: z.array(assetSchema).optional(),
   voices: assetSchema,
   /** Nur Englisch: Aussprachewörterbuch im misaki-Alphabet. */
   lexicon: assetSchema.optional(),
@@ -89,7 +94,12 @@ export function sharedAssets(manifest: SpeechManifest): SpeechAsset[] {
 
 /** Dateien, die nur zu einer Sprache gehören. */
 export function languageAssets(entry: SpeechLanguage): SpeechAsset[] {
-  return [entry.model, entry.voices, ...(entry.lexicon ? [entry.lexicon] : [])];
+  return [
+    entry.model,
+    ...(entry.modelParts ?? []),
+    entry.voices,
+    ...(entry.lexicon ? [entry.lexicon] : []),
+  ];
 }
 
 /** Alle Dateien, die für eine Sprache gebraucht werden. */

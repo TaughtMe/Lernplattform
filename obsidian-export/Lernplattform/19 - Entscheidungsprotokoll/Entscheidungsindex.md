@@ -125,6 +125,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Teilweise | Figur, Bildherkunft und R23-2 umgesetzt; L25-1/L25-2 offen; E2-4 offen |
 | 91  | Satzformate das/dass und Großschreibung als Vorschau | gültig; nimmt Zeitpunkt aus 61 zurück | Geplant (Vorschau) | – |
 | 92  | Mathe „sicher“ erst mit Aufgaben über den Zehner | gültig; entscheidet E2-4 (MA-5) | Implementiert | Bisher sichere Familien können zurückfallen |
+| 93  | Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen | gültig; nimmt Nano für Deutsch aus 81 zurück | Implementiert | Erstes Laden Deutsch etwa 70 MB; langsamer als Nano |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
