@@ -7,6 +7,7 @@ import {
   parseClockParam,
   readClock,
   remainingMinutes,
+  shouldStartClock,
   startClock,
   type PracticeClock,
 } from "../../src/domain/practice-clock";
@@ -22,10 +23,9 @@ function load(): PracticeClock | null {
   }
 }
 
-function save(clock: PracticeClock | null) {
+function save(clock: PracticeClock) {
   try {
-    if (clock) sessionStorage.setItem(KEY, JSON.stringify(clock));
-    else sessionStorage.removeItem(KEY);
+    sessionStorage.setItem(KEY, JSON.stringify(clock));
   } catch {
     // Ohne Speicher läuft die Uhr nur bis zum nächsten Neuladen.
   }
@@ -47,13 +47,13 @@ export function PracticeClockBand() {
     const wanted = parseClockParam(
       new URLSearchParams(window.location.search).get("uhr"),
     );
-    const finished = next !== null && remainingMinutes(next, current) === 0;
+    const source = `${window.location.pathname}${window.location.search}`;
     if (
       wanted !== undefined &&
       !pathname.startsWith("/lernen/startpunkt") &&
-      (next === null || finished)
+      shouldStartClock(next, source, current)
     ) {
-      next = startClock(wanted, current);
+      next = startClock(wanted, current, source);
       save(next);
     }
     // Abgleich mit dem Tab-Speicher nach jedem Seitenwechsel.
@@ -68,12 +68,14 @@ export function PracticeClockBand() {
     return () => window.clearInterval(timer);
   }, [clock]);
 
-  if (!clock || now === 0) return null;
+  if (!clock || clock.stopped || now === 0) return null;
   const done = remainingMinutes(clock, now) === 0;
   const text = clockText(clock, now);
+  // Abgeschaltet bleibt gemerkt, damit Neuladen dieselbe Uhr nicht neu startet.
   const stop = () => {
-    save(null);
-    setClock(null);
+    const stopped = { ...clock, stopped: true };
+    save(stopped);
+    setClock(stopped);
   };
   return (
     <div className="ui ui-clock" role="group" aria-label="Übungsuhr">

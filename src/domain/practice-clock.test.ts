@@ -5,6 +5,7 @@ import {
   parseClockParam,
   readClock,
   remainingMinutes,
+  shouldStartClock,
   startClock,
 } from "./practice-clock";
 
@@ -23,7 +24,7 @@ describe("Üben mit Uhr (L25-1)", () => {
   });
 
   it("zählt aufgerundete Minuten herunter und sagt am Ende, dass die Zeit um ist", () => {
-    const clock = startClock(10, 0);
+    const clock = startClock(10, 0, "/a?uhr=10");
     expect(remainingMinutes(clock, 0)).toBe(10);
     expect(clockText(clock, 0)).toBe("Noch 10 Minuten");
     expect(clockText(clock, 9 * 60_000 + 1)).toBe("Noch 1 Minute");
@@ -33,10 +34,29 @@ describe("Üben mit Uhr (L25-1)", () => {
     );
   });
 
+  it("startet dieselbe Adresse nicht noch einmal, eine neue erst nach dem Ende", () => {
+    const clock = startClock(10, 0, "/a?uhr=10");
+    expect(shouldStartClock(null, "/a?uhr=10", 0)).toBe(true);
+    // Neuladen: weder laufend noch nach dem Ende noch nach „Uhr beenden“.
+    expect(shouldStartClock(clock, "/a?uhr=10", 0)).toBe(false);
+    expect(shouldStartClock(clock, "/a?uhr=10", 11 * 60_000)).toBe(false);
+    expect(shouldStartClock({ ...clock, stopped: true }, "/a?uhr=10", 0)).toBe(
+      false,
+    );
+    // Neuer Startpunkt: läuft die alte Uhr noch, bleibt sie.
+    expect(shouldStartClock(clock, "/b?uhr=10", 0)).toBe(false);
+    expect(shouldStartClock(clock, "/b?uhr=10", 11 * 60_000)).toBe(true);
+    expect(shouldStartClock({ ...clock, stopped: true }, "/b?uhr=10", 0)).toBe(
+      true,
+    );
+  });
+
   it("verwirft gespeicherten Unsinn", () => {
-    expect(readClock(startClock(10, 5))).toEqual({
+    expect(readClock(startClock(10, 5, "/a?uhr=10"))).toEqual({
       minutes: 10,
       endsAt: 600_005,
+      source: "/a?uhr=10",
+      stopped: false,
     });
     for (const value of [
       null,

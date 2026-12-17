@@ -57,9 +57,24 @@ describe("Übungsuhr (L25-1)", () => {
   it("lässt sich beenden", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     visit("/frei/german/lernwoerter?sammlung=ck-tz&stufe=2&uhr=10");
-    const { container } = render(<PracticeClockBand />);
+    const view = render(<PracticeClockBand />);
     await user.click(screen.getByRole("button", { name: "Uhr beenden" }));
-    expect(container).toBeEmptyDOMElement();
-    expect(sessionStorage.length).toBe(0);
+    expect(view.container).toBeEmptyDOMElement();
+
+    // Neuladen derselben Adresse startet die Uhr nicht wieder.
+    view.unmount();
+    const again = render(<PracticeClockBand />);
+    expect(again.container).toBeEmptyDOMElement();
+  });
+
+  it("startet nach dem Ende beim Neuladen nicht von vorn", async () => {
+    visit("/frei/mathematics?rechnen=plus,minus&bis=20&uhr=10");
+    const view = render(<PracticeClockBand />);
+    await act(async () => {
+      vi.advanceTimersByTime(10 * 60_000);
+    });
+    view.unmount();
+    render(<PracticeClockBand />);
+    expect(screen.getByRole("status")).toHaveTextContent(/sind um/);
   });
 });
