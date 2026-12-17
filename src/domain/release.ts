@@ -188,6 +188,14 @@ export const RELEASE_AREAS = {
     routes: ["/frei/german/saetze"],
     stage: "vorschau",
   },
+  kernwoerter: {
+    label: "Kernwörter: Kontrastrunde und Beweiswort",
+    // R20-6/R20-7 (docs/umsetzungsplan-vision-etappe-3.md, 2.5): Übungen mit
+    // geprüften Kernwörtern, zunächst als Vorschau. Freies Üben, nichts wird
+    // gespeichert.
+    routes: ["/frei/german/kernwoerter"],
+    stage: "vorschau",
+  },
   gastmodus: {
     label: "Gastmodus (geteilte Geräte)",
     // Schaltet die Einstiegsseite /gast und den Knopf „Gast-QR“ der Lehrkraft.
