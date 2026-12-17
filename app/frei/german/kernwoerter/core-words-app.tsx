@@ -80,6 +80,8 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
     if (position === undefined) return;
     if (feedbackShown) document.getElementById("core-words-next")?.focus();
     else if (inputRef.current) inputRef.current.focus();
+    // Kontrastrunde ohne Eingabefeld: Fokus auf die erste Wahl.
+    else document.getElementById("core-words-option-0")?.focus();
   }, [position, step, feedbackShown]);
 
   const view = round ? "round" : done ? "done" : "list";
@@ -223,9 +225,10 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
                 role="group"
                 aria-label="Was gehört in die Lücke?"
               >
-                {contrastOptions(task.spot).map((option) => (
+                {contrastOptions(task.spot).map((option, index) => (
                   <Button
                     key={option}
+                    id={`core-words-option-${index}`}
                     variant="ghost"
                     disabled={Boolean(round.feedback)}
                     onClick={() => choose(option)}

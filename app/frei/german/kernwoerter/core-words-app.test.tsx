@@ -101,12 +101,14 @@ describe("CoreWordsApp", () => {
     );
     expect(screen.getByText("Noch 2 Wörter")).toBeInTheDocument();
     expect(screen.getByText("Lücke")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "d" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "d" }));
     expect(
       screen.getByText("Verlängern: bunte. Darum schreibst du t."),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Weiter" }));
     expect(screen.getByText("Noch 2 Wörter")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "d" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "d" }));
     expect(screen.getByText("Richtig! der Hund.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Weiter" }));
