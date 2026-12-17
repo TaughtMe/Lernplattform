@@ -10,13 +10,26 @@ vi.mock("../ui/read-aloud-button", () => ({
   ),
 }));
 
+const voice = vi.hoisted(() => ({
+  available: false,
+  consent: null as "ja" | "nein" | null,
+  choose: vi.fn(),
+}));
+vi.mock("../ui/use-model-voice-choice", () => ({
+  useModelVoiceChoice: () => voice,
+}));
+
 import {
   FirstVisitOnboarding,
   OnboardingReplayButton,
 } from "./onboarding-tour";
 import { ONBOARDING_KEYS } from "../ui/use-onboarding";
 
-afterEach(() => window.localStorage.clear());
+afterEach(() => {
+  window.localStorage.clear();
+  voice.available = false;
+  voice.choose.mockClear();
+});
 
 const dialog = () => document.querySelector("dialog");
 
@@ -52,7 +65,7 @@ describe("Rundgang beim ersten Besuch", () => {
     while (!screen.queryByRole("button", { name: "Los geht’s" }))
       await user.click(screen.getByRole("button", { name: "Weiter" }));
     await user.click(screen.getByRole("button", { name: "Los geht’s" }));
-    expect(window.localStorage.getItem(ONBOARDING_KEYS.schueler)).toBe("1");
+    expect(window.localStorage.getItem(ONBOARDING_KEYS.schueler)).toBe("2");
     expect(dialog()).not.toHaveAttribute("open");
   });
 
@@ -64,7 +77,7 @@ describe("Rundgang beim ersten Besuch", () => {
     });
     expect(screen.queryByRole("button", { name: "Vorlesen" })).toBeNull();
     await user.click(screen.getByRole("button", { name: "Überspringen" }));
-    expect(window.localStorage.getItem(ONBOARDING_KEYS.lehrkraft)).toBe("1");
+    expect(window.localStorage.getItem(ONBOARDING_KEYS.lehrkraft)).toBe("2");
     unmount();
 
     render(<FirstVisitOnboarding audience="lehrkraft" />);
@@ -73,7 +86,7 @@ describe("Rundgang beim ersten Besuch", () => {
   });
 
   it("merkt Kind und Lehrkraft getrennt", async () => {
-    window.localStorage.setItem(ONBOARDING_KEYS.lehrkraft, "1");
+    window.localStorage.setItem(ONBOARDING_KEYS.lehrkraft, "2");
     render(<FirstVisitOnboarding audience="schueler" />);
     expect(
       await screen.findByRole("heading", { name: "Willkommen im Lernraum!" }),
@@ -113,7 +126,7 @@ describe("Rundgang bei Speicherfehlern", () => {
 describe("Rundgang wieder ansehen", () => {
   it("öffnet den Rundgang auch nach dem ersten Besuch erneut", async () => {
     const user = userEvent.setup();
-    window.localStorage.setItem(ONBOARDING_KEYS.schueler, "1");
+    window.localStorage.setItem(ONBOARDING_KEYS.schueler, "2");
     render(<OnboardingReplayButton audience="schueler" />);
     expect(dialog()).not.toHaveAttribute("open");
     await user.click(screen.getByRole("button", { name: "Rundgang ansehen" }));
@@ -125,5 +138,43 @@ describe("Rundgang wieder ansehen", () => {
       screen.getByRole("button", { name: "Rundgang schließen" }),
     );
     expect(dialog()).not.toHaveAttribute("open");
+  });
+});
+
+describe("Frage nach der Lernraum-Stimme", () => {
+  it("zeigt nach dem alten Rundgang nur die Frage und merkt die Zustimmung", async () => {
+    const user = userEvent.setup();
+    voice.available = true;
+    window.localStorage.setItem(ONBOARDING_KEYS.schueler, "1");
+    render(<FirstVisitOnboarding audience="schueler" />);
+    expect(
+      await screen.findByRole("heading", { name: "Eine schönere Stimme" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Schritt 1 von 1$/, { selector: ".ui-tour__badge" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Weiter" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Ja, laden" }));
+    expect(voice.choose).toHaveBeenCalledWith(true);
+    expect(window.localStorage.getItem(ONBOARDING_KEYS.schueler)).toBe("2");
+    expect(dialog()).not.toHaveAttribute("open");
+  });
+
+  it("lässt Lehrkräfte ablehnen und blättert weiter", async () => {
+    const user = userEvent.setup();
+    voice.available = true;
+    window.localStorage.setItem(ONBOARDING_KEYS.lehrkraft, "1");
+    render(<FirstVisitOnboarding audience="lehrkraft" />);
+    await screen.findByRole("heading", { name: "Bessere Vorlesestimme" });
+    await user.click(screen.getByRole("button", { name: "Nein" }));
+    expect(voice.choose).toHaveBeenCalledWith(false);
+    expect(dialog()).not.toHaveAttribute("open");
+  });
+
+  it("fehlt, wenn der Browser die Lernraum-Stimme nicht kann", async () => {
+    window.localStorage.setItem(ONBOARDING_KEYS.schueler, "1");
+    render(<FirstVisitOnboarding audience="schueler" />);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(dialog()).toBeNull();
   });
 });

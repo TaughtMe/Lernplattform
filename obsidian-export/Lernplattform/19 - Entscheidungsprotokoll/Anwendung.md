@@ -1070,3 +1070,21 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Startpunkt, der nur vorschlägt und die Übung nicht einstellt. Eine Uhr, die eine laufende Runde abbricht.
 
 **Bekannte Grenzen:** Die Reihenfolge der Mathe-Stufen (Einmaleins vor Plus und Minus bis 1000) ist eine Setzung. Frühere Startpunkt-Antworten bleiben gewöhnliche Lernereignisse.
+
+## 95. Lernraum-Stimme erst nach Zustimmung im Rundgang, dann überall geladen – 17. Dezember 2026
+
+**Beschlossen:** Auf Wunsch der projektverantwortlichen Lehrkraft (17.12.2026: Beim ersten Besuch darauf hinweisen, dass für eine bessere Sprache lokale KI verwendet wird, und das im Rundgang bestätigen lassen) fragt der Rundgang nach der Lernraum-Stimme (KittenTTS), bei Kindern und Lehrkräften. Die Frage nennt, dass die KI nur auf dem Gerät läuft und einmal etwa 70 MB lädt.
+
+1. „Ja“ speichert die Zustimmung je Gerät (`lernraum:vorlesen-modell` = `1`) und lädt Deutsch sofort im Hintergrund. Mit Zustimmung lädt der Lernraum Deutsch auch im Browser-Tab nach dem Start nach (nicht nur als installierte App), außer im Datensparmodus. So liest schon das erste Vorlesen mit der Lernraum-Stimme.
+2. „Nein“ schaltet die Lernraum-Stimme auf dem Gerät aus (`0`); es liest die Gerätestimme.
+3. Ohne Antwort (Rundgang übersprungen) lädt der Lernraum nichts. Ist Deutsch schon installiert, spricht die Lernraum-Stimme weiter; sonst liest die Gerätestimme.
+4. Wer den Rundgang schon gesehen hat (Version 1), sieht beim nächsten Besuch nur diese Frage (Rundgang-Version 2, neue Schritte tragen `since`).
+5. Schalter und „Installieren“ in den Einstellungen „Vorlesen“ bleiben; der Schalter gilt als Antwort.
+
+**Zurückgenommen:** Aus Entscheidung 82 der Teil „Vorgabe: an; ist eine Sprache noch nicht installiert, installiert Lernraum sie beim ersten Vorlesen im Hintergrund“ ohne Nachfrage. Aus dem Plan 10.5 „Im Browser-Tab lädt eine Sprache beim ersten Vorlesen“.
+
+**Begründung:** Rund 70 MB auf einem Schulgerät zu laden, braucht eine bewusste Zustimmung; dafür soll die bessere Stimme danach überall und von Anfang an sprechen.
+
+**Nicht wieder einbauen:** Das Modell ohne Zustimmung laden.
+
+**Bekannte Grenzen:** Ohne Zustimmung, ohne installiertes Modell und ohne lokale Gerätestimme bleibt das Vorlesen bei einem Hinweis statt Ton.

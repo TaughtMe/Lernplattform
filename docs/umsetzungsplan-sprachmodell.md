@@ -368,6 +368,18 @@ KittenTTS 2 rechnet anders als KittenTTS 0.8. Nachgebaut nach `kittenml` 0.9.8
   schalten die Lernraum-Stimme aus bzw. laufen ohne Manifest. Ihre Erwartungen sind
   unverändert; von der Lehrkraft bestätigt.
 
+### 10.6a Zustimmung im Rundgang (17.12.2026, Entscheidung 95)
+
+- Der Rundgang (`src/domain/onboarding.ts`, Schritt `stimme`, Version 2) fragt Kinder und
+  Lehrkräfte nach der Lernraum-Stimme. „Ja“ setzt `lernraum:vorlesen-modell` auf `1` und lädt
+  Deutsch sofort; „Nein“ setzt `0`. Wer Version 1 gesehen hat, bekommt nur diese Frage.
+- Nur mit Zustimmung (`modelSpeechConsent()` = `ja`) lädt der Lernraum das Modell ungefragt:
+  beim ersten Vorlesen, in Stufe 6 und über `SpeechModelAutoInstall`, jetzt auch im
+  Browser-Tab. Ohne Antwort spricht das Modell nur, wenn die Sprache schon installiert ist.
+- Abschnitt 10.5 und 10.6 („Vorgabe an“, „lädt beim ersten Vorlesen“) gelten damit nur noch mit
+  Zustimmung. Browser-Tests markieren den Rundgang als Version 2 gesehen und lassen die Frage
+  offen; `e2e/sprachmodell.spec.ts` stimmt für Stufe 6 selbst zu.
+
 ### 10.7 Vorab erzeugen gegen Wartezeit (24.11.2026)
 
 Gemessen (Browser, ein Rechenkern): Lautschrift 0,15 ms je Satz, Modell laden 2,6 s einmal je

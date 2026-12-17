@@ -60,3 +60,31 @@ test("Lehrkräfte sehen beim ersten Besuch den Überblick", async ({
   ).toBeVisible();
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+test("Nach dem alten Rundgang fragt der Lernraum nur nach der Stimme", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("lernraum-rundgang-schueler") === null)
+      localStorage.setItem("lernraum-rundgang-schueler", "1");
+  });
+  await page.goto("/lernen");
+  const tour = page.getByRole("dialog", { name: "Eine schönere Stimme" });
+  await expect(tour).toBeVisible();
+  await expect(tour.locator(".ui-tour__badge")).toContainText(
+    /Schritt 1 von 1$/,
+  );
+  expect((await analyzeAccessibility(page)).violations).toEqual([]);
+  // „Nein“ lädt nichts und schaltet die Lernraum-Stimme auf dem Gerät aus.
+  await tour.getByRole("button", { name: "Nein", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  expect(
+    await page.evaluate(() => localStorage.getItem("lernraum:vorlesen-modell")),
+  ).toBe("0");
+
+  await page.reload();
+  await expect(
+    page.getByRole("link", { name: "Profil-Einstellungen" }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
+});

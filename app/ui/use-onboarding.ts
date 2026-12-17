@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import {
   isOnboardingSeen,
+  onboardingSeenVersion,
   ONBOARDING_VERSION,
   type OnboardingRole,
 } from "../../src/domain/onboarding";
@@ -23,6 +24,17 @@ export function readOnboardingSeen(role: OnboardingRole): boolean {
     return isOnboardingSeen(window.localStorage.getItem(ONBOARDING_KEYS[role]));
   } catch {
     return true;
+  }
+}
+
+/** Zuletzt gesehene Rundgang-Version (0: nie); bei gesperrtem Speicher die aktuelle. */
+export function readOnboardingSeenVersion(role: OnboardingRole): number {
+  try {
+    return onboardingSeenVersion(
+      window.localStorage.getItem(ONBOARDING_KEYS[role]),
+    );
+  } catch {
+    return ONBOARDING_VERSION;
   }
 }
 
@@ -60,4 +72,13 @@ export function useOnboardingSeen(role: OnboardingRole) {
   );
   const markSeen = useCallback(() => writeOnboardingSeen(role), [role]);
   return [seen, markSeen] as const;
+}
+
+/** Zuletzt gesehene Version; vor dem Hydrieren die aktuelle (nichts blitzt auf). */
+export function useOnboardingSeenVersion(role: OnboardingRole): number {
+  return useSyncExternalStore(
+    subscribe,
+    () => readOnboardingSeenVersion(role),
+    () => ONBOARDING_VERSION,
+  );
 }

@@ -11,6 +11,7 @@ import {
 } from "./model/model-speaker";
 import { unlockAudio } from "./model/player";
 import { speechRoutes } from "./model/route";
+import { modelSpeechConsent } from "./model/voice-preferences";
 import {
   missingVoiceMessage,
   normalizeSpeechLang,
@@ -306,14 +307,17 @@ async function speakPreferringModel(
   if (!isModelAvailable(lang)) return speak(text, lang, systemOptions(options));
   // Sprache noch nicht installiert: Mit Gerätestimme gleich vorlesen und die
   // Sprache im Hintergrund installieren; ohne Gerätestimme auf das Modell warten.
+  // Ohne Zustimmung (Rundgang, Einstellungen) wird nichts geladen: Dann liest
+  // nur die Gerätestimme.
   if ((await languageStatus(lang)) !== "installed") {
     if (mine !== generation) return "replaced";
-    void installLanguage(lang);
+    const consented = modelSpeechConsent() === "ja";
+    if (consented) void installLanguage(lang);
     if (readVoices().length === 0) {
       await Promise.race([preloadVoices(), delay(VOICE_WAIT_MS)]);
     }
     if (mine !== generation) return "replaced";
-    if (hasLocalVoiceFor(lang)) {
+    if (!consented || hasLocalVoiceFor(lang)) {
       return speak(text, lang, systemOptions(options));
     }
   }
@@ -389,7 +393,12 @@ export async function prepareSpeech(
     // Ton noch in der Geste freigeben, vor dem ersten `await` (iOS).
     unlockAudio();
     await loadModelManifest();
-    if (isModelAvailable(lang)) {
+    // Ohne Zustimmung nur ein schon installiertes Modell, nichts laden.
+    const allowed =
+      isModelAvailable(lang) &&
+      (modelSpeechConsent() === "ja" ||
+        (await languageStatus(lang)) === "installed");
+    if (allowed) {
       if (await prepareModel(lang)) return "ready";
       // Rückfall: nur Stimmen, die auf dem Gerät laufen (B-012).
       modelFailed = true;

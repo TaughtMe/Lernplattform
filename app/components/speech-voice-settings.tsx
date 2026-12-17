@@ -7,6 +7,7 @@ import {
 } from "../../src/speech/model/model-speaker";
 import { useAreaVisible } from "../release/release-context";
 import { useModelSpeech } from "../ui/use-model-speech";
+import { useModelVoiceChoice } from "../ui/use-model-voice-choice";
 import { useSpeechVoiceSettings } from "../ui/use-speech-voice-settings";
 import { VoiceSettingsBody } from "../views/parts/voice-settings";
 import { SettingsGroup } from "../views/lehrer/settings-screen";
@@ -73,27 +74,26 @@ export function TeacherVoiceSettings() {
 const AUTO_INSTALL_DELAY_MS = 8000;
 
 /**
- * Installiert Deutsch im Hintergrund, wenn Lernraum als App installiert ist
- * (display-mode standalone) und kein Datensparmodus an ist. Im Browser-Tab
- * lädt eine Sprache beim ersten Vorlesen oder über „Installieren“.
+ * Installiert Deutsch im Hintergrund, wenn der Lernraum-Stimme zugestimmt
+ * wurde (Rundgang oder Einstellungen „Vorlesen“) und kein Datensparmodus an
+ * ist, als App wie im Browser-Tab. So liest schon das erste Vorlesen mit ihr,
+ * auch wenn ein früheres Laden abgebrochen war. Ohne Zustimmung lädt nichts.
  */
 export function SpeechModelAutoInstall() {
   const visible = useModelSpeech();
+  const { consent } = useModelVoiceChoice();
   useEffect(() => {
-    if (!visible || typeof window === "undefined") return;
-    const standalone =
-      window.matchMedia?.("(display-mode: standalone)").matches === true ||
-      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (!visible || consent !== "ja" || typeof window === "undefined") return;
     const connection = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
-    if (!standalone || connection?.saveData) return;
+    if (connection?.saveData) return;
     const timer = setTimeout(() => {
       void languageStatus("de").then((status) => {
         if (status === "missing") void installLanguage("de");
       });
     }, AUTO_INSTALL_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [visible]);
+  }, [visible, consent]);
   return null;
 }

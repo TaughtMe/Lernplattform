@@ -33,6 +33,13 @@ export interface OnboardingStep {
   text: readonly string[];
   /** Sichtbar, wenn einer dieser Bereiche freigegeben ist; leer heißt immer. */
   areas?: readonly ReleaseAreaId[];
+  /**
+   * Rundgang-Version, mit der der Schritt dazukam (Vorgabe 1). Wer eine
+   * ältere Version gesehen hat, sieht beim nächsten Besuch nur die neuen.
+   */
+  since?: number;
+  /** Der Schritt fragt nach einer Entscheidung (Knöpfe statt nur Text). */
+  choice?: "lernraum-stimme";
 }
 
 /** Freigabestand der Bereiche, wie ihn `useRelease()` liefert. */
@@ -42,7 +49,10 @@ export type AreaVisibility = Partial<Record<ReleaseAreaId, boolean>>;
  * Version des Rundgangs. Wird sie erhöht, sehen alle den Rundgang einmal neu
  * (z. B. nach einer großen Umgestaltung).
  */
-export const ONBOARDING_VERSION = 1;
+export const ONBOARDING_VERSION = 2;
+
+/** Rundgang-Version, mit der die Frage nach der Lernraum-Stimme kam. */
+const VOICE_CHOICE_SINCE = 2;
 
 /** Übungsbereiche unter „Üben“, in der Reihenfolge der Übersicht. */
 const PRACTICE_AREAS: ReadonlyArray<{
@@ -125,6 +135,18 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
       "Diesen Rundgang findest du immer wieder unter „Profil“.",
     ],
   },
+  {
+    id: "stimme",
+    symbol: "speaker",
+    title: "Eine schönere Stimme",
+    text: [
+      "Der Lernraum kann dir mit einer KI-Stimme vorlesen. Sie klingt besser.",
+      "Die KI läuft nur auf deinem Gerät. Sie wird einmal geladen (etwa 70 MB).",
+    ],
+    areas: ["sprachmodell"],
+    since: VOICE_CHOICE_SINCE,
+    choice: "lernraum-stimme",
+  },
 ];
 
 const TEACHER_STEPS: readonly OnboardingStep[] = [
@@ -185,6 +207,18 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
     areas: ["lernbox", "wortspeicher"],
   },
   {
+    id: "stimme",
+    symbol: "speaker",
+    title: "Bessere Vorlesestimme",
+    text: [
+      "Zum Vorlesen nutzt der Lernraum eine KI-Stimme (KittenTTS), die vollständig auf diesem Gerät läuft. Texte verlassen das Gerät dabei nicht.",
+      "Dafür lädt der Lernraum einmalig etwa 70 MB. Ohne Zustimmung liest die Stimme des Geräts. Ändern können Sie das unter „Einstellungen“ → „Vorlesen“.",
+    ],
+    areas: ["sprachmodell"],
+    since: VOICE_CHOICE_SINCE,
+    choice: "lernraum-stimme",
+  },
+  {
     id: "daten",
     symbol: "shield",
     title: "Daten bleiben auf dem Gerät",
@@ -200,14 +234,20 @@ function isShown(step: OnboardingStep, visibility: AreaVisibility) {
   return step.areas.some((area) => visibility[area] === true);
 }
 
-/** Schritte des Rundgangs; Schritte zu nicht freigegebenen Bereichen fallen weg. */
+/**
+ * Schritte des Rundgangs; Schritte zu nicht freigegebenen Bereichen fallen
+ * weg. Mit `seenVersion` (zuletzt gesehene Rundgang-Version) kommen nur die
+ * Schritte, die seitdem dazukamen.
+ */
 export function onboardingSteps(
   role: OnboardingRole,
   visibility: AreaVisibility,
+  seenVersion = 0,
 ): OnboardingStep[] {
   const steps = role === "schueler" ? STUDENT_STEPS : TEACHER_STEPS;
   return steps
     .filter((step) => isShown(step, visibility))
+    .filter((step) => (step.since ?? 1) > seenVersion)
     .map((step) => {
       if (step.id !== "ueben") return step;
       const names = PRACTICE_AREAS.filter((e) => visibility[e.area]).map(
@@ -234,9 +274,14 @@ export function onboardingSpeech(step: OnboardingStep): string {
   return [step.title, ...step.text].join(" ");
 }
 
+/** Zuletzt gesehene Rundgang-Version; nichts oder Kaputtes ergibt 0. */
+export function onboardingSeenVersion(stored: string | null): number {
+  if (stored === null) return 0;
+  const version = Number.parseInt(stored, 10);
+  return Number.isFinite(version) && version > 0 ? version : 0;
+}
+
 /** Gilt der gemerkte Wert als „Rundgang gesehen“? Kaputtes zählt als ungesehen. */
 export function isOnboardingSeen(stored: string | null): boolean {
-  if (stored === null) return false;
-  const version = Number.parseInt(stored, 10);
-  return Number.isFinite(version) && version >= ONBOARDING_VERSION;
+  return onboardingSeenVersion(stored) >= ONBOARDING_VERSION;
 }

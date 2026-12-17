@@ -169,7 +169,12 @@ describe("Ton-Freigabe in der Geste", () => {
   });
 });
 
-describe("Sprache noch nicht installiert", () => {
+describe("Sprache noch nicht installiert, Lernraum-Stimme zugestimmt", () => {
+  beforeEach(() =>
+    window.localStorage.setItem("lernraum:vorlesen-modell", "1"),
+  );
+  afterEach(() => window.localStorage.clear());
+
   it("liest mit der Gerätestimme und installiert im Hintergrund", async () => {
     model.available = true;
     model.installed = false;
@@ -195,5 +200,36 @@ describe("Sprache noch nicht installiert", () => {
     await run(speak("Rad", "de-DE", { model: true }));
     expect(spoken).toEqual([]);
     expect(model.speakWithModel).toHaveBeenCalled();
+  });
+});
+
+describe("Sprache noch nicht installiert, noch nicht gefragt", () => {
+  afterEach(() => window.localStorage.clear());
+
+  it("lädt nichts und liest mit der Gerätestimme", async () => {
+    model.available = true;
+    model.installed = false;
+    voices = [network, local];
+    await run(speak("Rad", "de-DE", { model: true }));
+    expect(model.installLanguage).not.toHaveBeenCalled();
+    expect(model.speakWithModel).not.toHaveBeenCalled();
+    expect(spoken.map((entry) => entry.text)).toEqual(["Rad"]);
+  });
+
+  it("wartet ohne Gerätestimme nicht auf das Modell", async () => {
+    model.available = true;
+    model.installed = false;
+    voices = [network];
+    expect(await run(speak("Rad", "de-DE", { model: true }))).toBe("no-voice");
+    expect(model.installLanguage).not.toHaveBeenCalled();
+    expect(model.speakWithModel).not.toHaveBeenCalled();
+  });
+
+  it("bereitet Stufe 6 ohne Modell vor", async () => {
+    model.available = true;
+    model.installed = false;
+    voices = [local];
+    expect(await run(prepareSpeech("de-DE", { model: true }))).toBe("ready");
+    expect(model.prepareModel).not.toHaveBeenCalled();
   });
 });

@@ -69,7 +69,9 @@ export function subscribeVoicePreferences(listener: () => void): () => void {
 
 /**
  * Liest die Lernraum-Stimme (KittenTTS) auf diesem Gerät vor? Vorgabe: ja.
- * Ausgeschaltet liest Lernraum mit den Stimmen des Geräts wie früher.
+ * Ausgeschaltet liest Lernraum mit den Stimmen des Geräts wie früher. Ohne
+ * Zustimmung (`modelSpeechConsent`) spricht sie nur, wenn die Sprache schon
+ * installiert ist; geladen wird dann nichts.
  */
 export function isModelSpeechEnabled(): boolean {
   try {
@@ -88,5 +90,23 @@ export function setModelSpeechEnabled(enabled: boolean): void {
   }
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event(CHANGE_EVENT));
+  }
+}
+
+/**
+ * Zustimmung zur Lernraum-Stimme (Rundgang oder Schalter in „Vorlesen“):
+ * `ja` erlaubt, das Modell ungefragt zu laden; `nein` schaltet sie aus;
+ * `null` heißt noch nicht gefragt.
+ */
+export type ModelSpeechConsent = "ja" | "nein" | null;
+
+export function modelSpeechConsent(): ModelSpeechConsent {
+  try {
+    const raw = storage()?.getItem(MODEL_KEY);
+    if (raw === "1") return "ja";
+    if (raw === "0") return "nein";
+    return null;
+  } catch {
+    return null;
   }
 }
