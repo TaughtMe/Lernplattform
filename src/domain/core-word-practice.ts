@@ -1,0 +1,185 @@
+import type { ContentPackage, CoreWordsPackage } from "./content-package";
+import type {
+  CoreWordEntry,
+  CoreWordSpot,
+  SpellingPhenomenon,
+} from "./core-word";
+import { SPELLING_STRATEGY_LABELS } from "./core-word";
+import { checkWord } from "./sentence-practice";
+
+/**
+ * Übungen mit Kernwörtern (R20-6, R20-7; Bericht 20, 4.3 Weg 1, Schritt 6).
+ *
+ * - Kontrastrunde (R20-6): Das Wort steht mit einer Lücke an der schwierigen
+ *   Stelle, das Kind entscheidet zwischen der richtigen Schreibung und der
+ *   erwarteten Verwechslung (Hun_: d oder t?). Etwa ein Drittel der Wörter
+ *   sind Kontrastwörter (Bericht 20, 7.2), damit die Regel nicht kippt.
+ * - Erst Beweiswort, dann Wort (R20-7, Red-Team-Kürzung): Das Kind hört und
+ *   schreibt zuerst das Beweiswort (Hunde), dann das Wort (Hund).
+ *
+ * Freies Üben wie die Satzformate: nichts wird gespeichert (W-1 bis W-8).
+ */
+
+/** Seite der Kernwortübungen (Freigabebereich `kernwoerter`). */
+export const CORE_WORDS_PATH = "/frei/german/kernwoerter";
+
+export type CoreWordFormat = "contrast" | "proof";
+
+export const CORE_WORD_FORMATS: readonly CoreWordFormat[] = [
+  "contrast",
+  "proof",
+];
+
+export const CORE_WORD_FORMAT_LABELS: Record<CoreWordFormat, string> = {
+  contrast: "Entscheide im Wort",
+  proof: "Erst Beweiswort, dann Wort",
+};
+
+export const CORE_WORD_FORMAT_HINTS: Record<CoreWordFormat, string> = {
+  contrast: "Welche Buchstaben gehören in die Lücke?",
+  proof: "Hör zu und schreib zuerst das Beweiswort, dann das Wort.",
+};
+
+/** Wörter je Runde. */
+export const CORE_WORD_ROUND_SIZE = 10;
+
+/** Anteil der Kontrastwörter in einer Runde (Bericht 20, 7.2: etwa ein Drittel). */
+export const CONTRAST_SHARE = 1 / 3;
+
+export function isCoreWordsPackage(
+  pkg: ContentPackage,
+): pkg is CoreWordsPackage {
+  return pkg.kind === "core-words";
+}
+
+/** Das Phänomen, das im Paket am häufigsten vorkommt (z. B. „auslaut“). */
+export function mainPhenomenon(
+  pkg: Pick<CoreWordsPackage, "entries">,
+): SpellingPhenomenon | undefined {
+  const counts = new Map<SpellingPhenomenon, number>();
+  for (const entry of pkg.entries) {
+    for (const spot of entry.spots) {
+      counts.set(spot.phenomenon, (counts.get(spot.phenomenon) ?? 0) + 1);
+    }
+  }
+  let best: SpellingPhenomenon | undefined;
+  for (const [phenomenon, count] of counts) {
+    if (best === undefined || count > counts.get(best)!) best = phenomenon;
+  }
+  return best;
+}
+
+/**
+ * Die geübte Stelle eines Wortes: die erste Stelle des Hauptphänomens, die
+ * das Format braucht (Verwechslung für die Kontrastrunde, Beweiswort für den
+ * Zweischritt). Ohne passende Stelle taugt das Wort nicht für das Format.
+ */
+export function practiceSpot(
+  entry: CoreWordEntry,
+  phenomenon: SpellingPhenomenon,
+  format: CoreWordFormat,
+): CoreWordSpot | undefined {
+  return entry.spots.find(
+    (spot) =>
+      spot.phenomenon === phenomenon &&
+      (format === "contrast" ? spot.confusion.length > 0 : Boolean(spot.proof)),
+  );
+}
+
+export type CoreWordTask = {
+  entry: CoreWordEntry;
+  spot: CoreWordSpot;
+};
+
+function shuffle<T>(items: readonly T[], random: () => number): T[] {
+  const pool = [...items];
+  for (let index = pool.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1));
+    [pool[index], pool[other]] = [pool[other]!, pool[index]!];
+  }
+  return pool;
+}
+
+/**
+ * Bis zu zehn Aufgaben: zwei Drittel Zielwörter, ein Drittel Kontrastwörter,
+ * gemischt. Reichen die Wörter einer Rolle nicht, füllt die andere auf.
+ */
+export function pickCoreWordRound(
+  pkg: Pick<CoreWordsPackage, "entries">,
+  format: CoreWordFormat,
+  random: () => number = Math.random,
+  size = CORE_WORD_ROUND_SIZE,
+): CoreWordTask[] {
+  const phenomenon = mainPhenomenon(pkg);
+  if (!phenomenon) return [];
+  const tasks = pkg.entries.flatMap((entry) => {
+    const spot = practiceSpot(entry, phenomenon, format);
+    return spot ? [{ entry, spot }] : [];
+  });
+  const targets = shuffle(
+    tasks.filter((task) => task.entry.role === "target"),
+    random,
+  );
+  const contrasts = shuffle(
+    tasks.filter((task) => task.entry.role === "contrast"),
+    random,
+  );
+  const wantContrasts = Math.min(
+    contrasts.length,
+    Math.max(size - targets.length, Math.round(size * CONTRAST_SHARE)),
+  );
+  const chosen = [
+    ...contrasts.slice(0, wantContrasts),
+    ...targets.slice(0, size - wantContrasts),
+  ];
+  return shuffle(chosen, random);
+}
+
+/** Wort mit Lücke an der Stelle, z. B. „Hun_“; die Lücke verrät die Länge nicht. */
+export function wordWithGap(
+  word: string,
+  spot: Pick<CoreWordSpot, "index" | "letters">,
+): { before: string; after: string } {
+  return {
+    before: word.slice(0, spot.index),
+    after: word.slice(spot.index + spot.letters.length),
+  };
+}
+
+/**
+ * Die zwei Wahlmöglichkeiten der Kontrastrunde, alphabetisch sortiert, damit
+ * die Reihenfolge nichts verrät. Eine leere Verwechslung (Buchstabe fehlt)
+ * kommt nicht in die Kontrastrunde.
+ */
+export function contrastOptions(spot: CoreWordSpot): [string, string] {
+  const options = [spot.letters, spot.confusion].sort((a, b) =>
+    a.localeCompare(b, "de-DE"),
+  );
+  return [options[0]!, options[1]!];
+}
+
+/** Ein Satz, der Strategie und Beweis nennt: „Verlängern: Hunde. Also d.“ */
+export function strategyHint(spot: CoreWordSpot): string {
+  const label = SPELLING_STRATEGY_LABELS[spot.strategy];
+  if (spot.proof) {
+    return `${label}: ${spot.proof}. Darum schreibst du ${spot.letters}.`;
+  }
+  return `${label}: Hier schreibst du ${spot.letters}.`;
+}
+
+/** Das Wort mit Artikel für die Anzeige („der Hund“). */
+export function wordWithArticle(entry: CoreWordEntry): string {
+  return entry.article ? `${entry.article} ${entry.word}` : entry.word;
+}
+
+export type ProofStep = "proof" | "word";
+
+/** Prüft einen Schritt des Zweischritts; Groß- und Kleinschreibung zählt. */
+export function checkProofStep(
+  task: CoreWordTask,
+  step: ProofStep,
+  answer: string,
+): boolean {
+  const expected = step === "proof" ? task.spot.proof! : task.entry.word;
+  return checkWord(expected, answer) === "richtig";
+}

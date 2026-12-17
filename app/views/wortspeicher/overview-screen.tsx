@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import type { LearningWordStage } from "../../../src/domain/learning-word";
+import { CORE_WORDS_PATH } from "../../../src/domain/core-word-practice";
 import { SENTENCES_PATH } from "../../../src/domain/sentence-practice";
 import { WORD_BOX_LIMITS } from "../../../src/domain/word-box";
 import { useAreaVisible } from "../../release/release-context";
@@ -90,6 +91,8 @@ export function OverviewScreen({
 }) {
   // Satzformate das/dass und Großschreibung (Entscheidung 91), nur mit Freigabe.
   const sentencesVisible = useAreaVisible("saetze");
+  // Kernwörter: Kontrastrunde und Beweiswort (R20-6/7), nur mit Freigabe.
+  const coreWordsVisible = useAreaVisible("kernwoerter");
   const [creating, setCreating] = useState(false);
   const [title, setTitle] = useState("");
   const [pending, setPending] = useState(false);
@@ -114,6 +117,11 @@ export function OverviewScreen({
         {sentencesVisible ? (
           <ButtonLink variant="ghost" href={SENTENCES_PATH}>
             Sätze üben
+          </ButtonLink>
+        ) : null}
+        {coreWordsVisible ? (
+          <ButtonLink variant="ghost" href={CORE_WORDS_PATH}>
+            Kernwörter üben
           </ButtonLink>
         ) : null}
         {worksheetHref ? (

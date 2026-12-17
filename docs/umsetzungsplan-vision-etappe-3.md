@@ -1,6 +1,6 @@
 # Umsetzungsplan: Vision – Etappe 3
 
-Stand: 16.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
+Stand: 17.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
 „Das LRS-Training – die Extras“; Bausteine aus `docs/vision/20-rechtschreibung-handschrift.md`,
 `30-foerderkreislauf.md` und `31-inklusion.md`, Urteile aus `docs/vision/40-red-team.md`.
 Etappe 2: `docs/umsetzungsplan-vision-etappe-2.md`.
@@ -25,7 +25,7 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
 | R20-2           | Kernwort mit Stelle, Strategie, Beweis- und Kontrastwort; Prüfansicht                       | nein             | umgesetzt              | siehe 2.4                                                                                                                         |
 | R20-3           | Kernbestand: zuerst 120, später 300 Kernwörter                                              | **ja, etwa 5 h** | begonnen               | erstes Paket `de-kern-auslaut` (30 Wörter, geprüft 16.12., Entwickler), siehe 2.4                                                 |
 | I31-6           | Wortbox „lautgetreu und Silbe“ als unterste Stufe                                           | ja               | offen                  |                                                                                                                                   |
-| R20-6, R20-7    | Kontrastrunde; erst Beweiswort, dann Wort                                                   | in R20-3         | offen                  |                                                                                                                                   |
+| R20-6, R20-7    | Kontrastrunde; erst Beweiswort, dann Wort                                                   | in R20-3         | umgesetzt (Vorschau)   | `/frei/german/kernwoerter`, Bereich `kernwoerter`, siehe 2.5                                                                      |
 | Satzformate     | Satz- und Lückensatzformate (Antwort vom 10.11.)                                            | ja               | umgesetzt (Vorschau)   | Entscheiden im Satz, Lückensatz, Hören und schreiben (`/frei/german/saetze`, E 91)                                                |
 | R20-11, R20-12  | Großschreibung und das/dass im Satz                                                         | ja               | umgesetzt (Vorschau)   | das/dass und Großschreibung als Vorschau (Komma, Stufe F, später); eigener Plan `docs/umsetzungsplan-grossschreibung-das-dass.md` |
 | R20-13          | Textbox-Texte prüfen                                                                        | ja, etwa 2 h     | offen                  |                                                                                                                                   |
@@ -86,3 +86,20 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
   10 Kontrastwörter mit t oder k, am 16.12.2026 vom Entwickler geprüft. Noch keine Oberfläche zeigt
   Kernwörter. Weitere Phänomene folgen (Bericht 20, 4.2).
 - Noch keine Übung nutzt die Kernwörter; R20-4 (Fehlerdeutung), R20-6 und R20-7 bauen darauf auf.
+
+### 2.5 R20-6 und R20-7: Kontrastrunde, erst Beweiswort, dann Wort
+
+- `src/domain/core-word-practice.ts`, Seite `/frei/german/kernwoerter` (Freigabebereich `kernwoerter`,
+  Stufe `vorschau`), Knopf „Kernwörter üben“ im Wortspeicher. Nur geprüfte Kernwortpakete.
+- Geübt wird die Stelle des Hauptphänomens eines Pakets (beim Paket Auslaut: d/t, g/k, b/p am Ende;
+  bei „Lied“ also das d, nicht das ie).
+- „Entscheide im Wort“ (R20-6): Wort mit Lücke an der Stelle, zwei Knöpfe (richtige Schreibung und
+  erwartete Verwechslung, alphabetisch). Eine Runde hat zehn Wörter, davon drei Kontrastwörter
+  (Bericht 20, 7.2: etwa ein Drittel). Nach jeder Antwort: Strategie und Beweiswort („Verlängern:
+  Hunde. Darum schreibst du d.“). Falsch Beantwortetes kommt am Ende der Runde noch einmal.
+- „Erst Beweiswort, dann Wort“ (R20-7, Red-Team-Kürzung ohne Zerlegen und Bauen): Die Stimme liest
+  das Beweiswort vor, das Kind schreibt es; dann liest sie das Wort vor, das Beweiswort bleibt
+  sichtbar. Ohne Stimme auf dem Gerät wird das Format nicht angeboten.
+- Freies Üben: nichts wird gespeichert, kein Lernstand, keine Box ändert sich.
+- Offen: Satzdiktat je Phänomen aus den Beispielsätzen (R20-11 für Kernwörter), Freigabe von
+  `vorschau` auf `frei` (entscheidet der Entwickler).
