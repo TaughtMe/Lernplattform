@@ -2,7 +2,9 @@ import { useState } from "react";
 import {
   exerciseCardTitle,
   parseMathCardParams,
+  presetSource,
   type MathCardPreset,
+  type PresetSource,
 } from "../../../src/domain/exercise-card";
 import type { MathKindId } from "../../../src/domain/mental-math-kinds";
 import type { MentalMathOperation } from "../../../src/domain/mental-math";
@@ -15,21 +17,34 @@ import { wantsDailyPlan } from "../../lernen/plan-today";
  */
 export function readCardPreset(
   params: URLSearchParams,
-): { preset: MathCardPreset; title: string } | undefined {
+): { preset: MathCardPreset; title: string; source: PresetSource } | undefined {
   if (params.get("round") || wantsDailyPlan(params)) return undefined;
   const preset = parseMathCardParams(params);
   return preset
-    ? { preset, title: exerciseCardTitle({ kind: "kopfrechnen", ...preset }) }
+    ? {
+        preset,
+        title: exerciseCardTitle({ kind: "kopfrechnen", ...preset }),
+        source: presetSource(params),
+      }
     : undefined;
 }
 
 /** Zeile im Einstellungsschritt; das Kind startet selbst (Entscheidung 86). */
-export function CardNote({ title }: { title: string | undefined }) {
+export function CardNote({
+  title,
+  source = "karte",
+}: {
+  title: string | undefined;
+  source?: PresetSource | undefined;
+}) {
   if (!title) return null;
   return (
     <p className="ui-small" data-testid="card-note">
-      Von deiner Übungskarte: <strong>{title}</strong>. Tippe auf „Runde
-      starten“, wenn du bereit bist.
+      {source === "startpunkt"
+        ? "Von deinem Startpunkt"
+        : "Von deiner Übungskarte"}
+      : <strong>{title}</strong>. Tippe auf „Runde starten“, wenn du bereit
+      bist.
     </p>
   );
 }
@@ -44,6 +59,7 @@ export function useCardPreset(
   setMax: (max: number) => void,
 ) {
   const [title, setTitle] = useState<string>();
+  const [source, setSource] = useState<PresetSource>();
   function apply(params: URLSearchParams) {
     const card = readCardPreset(params);
     if (!card) return;
@@ -53,6 +69,7 @@ export function useCardPreset(
       setMax(card.preset.max);
     }
     setTitle(card.title);
+    setSource(card.source);
   }
-  return { title, apply };
+  return { title, source, apply };
 }

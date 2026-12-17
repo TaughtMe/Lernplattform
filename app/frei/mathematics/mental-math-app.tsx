@@ -561,7 +561,7 @@ export function MentalMathApp({
             Kopfrechnen
           </h1>
           <p className="ui-small ui-muted">{SETUP_INTRO}</p>
-          <CardNote title={card.title} />
+          <CardNote title={card.title} source={card.source} />
         </div>
 
         {roundSnapshot.snapshot ? (

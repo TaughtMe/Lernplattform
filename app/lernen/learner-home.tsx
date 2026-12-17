@@ -17,8 +17,16 @@ import { useLearnerProfile } from "../ui/use-learner-profile";
 import { HomeScreen } from "../views/lernen/home-screen";
 import { planModuleHref, weekStates } from "./dashboard-data";
 import { useLearnerDashboard } from "./use-learner-dashboard";
+import { PRACTICE_CLOCK_MINUTES } from "../../src/domain/practice-clock";
 
 /** Lernen-Startseite (Design 3a/3b): verbindet Lernstand und Ansicht. */
+/** „Üben mit Uhr“ (L25-1): Fach wählen, Startpunkt stellt ein, dann 10 Minuten. */
+const CLOCK_LINK = {
+  href: `/lernen/startpunkt?uhr=${PRACTICE_CLOCK_MINUTES}`,
+  label: "Üben mit Uhr",
+  icon: "clock",
+} as const;
+
 export function LearnerHome() {
   const snapshot = useLearnerDashboard();
   const profile = useLearnerProfile();
@@ -103,9 +111,11 @@ export function LearnerHome() {
                     label: "Startpunkt",
                     icon: "pin",
                   },
+                  CLOCK_LINK,
                 ]
               : [
                   { href: "/lernen/training", label: "Training", icon: "run" },
+                  CLOCK_LINK,
                   {
                     href: "/lernen/profil",
                     label: "Mein Stand",

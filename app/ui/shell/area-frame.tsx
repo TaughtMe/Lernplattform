@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import type { LiveRoomConfig } from "../../../src/integrations/laufdiktat/live-room-client";
 import { BackgroundRoomPresence } from "../../components/background-room-presence";
+import { PracticeClockBand } from "../practice-clock";
 import { ButtonLink } from "../primitives";
 import { RoundGuardProvider } from "../round-guard";
 import { SiteFooter } from "../site-footer";
@@ -59,6 +60,7 @@ export function AreaFrame({
             hideNav={fullscreen === "all" ? true : fullscreen}
             footer={fullscreen === "all" ? null : <SiteFooter compact />}
           >
+            <PracticeClockBand />
             {children}
           </StudentShell>
         ) : area === "teacher" ? (

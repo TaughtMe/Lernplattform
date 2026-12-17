@@ -1052,3 +1052,21 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Kein Nano für Deutsch ohne neuen Hörvergleich. Keine Modelldatei über 25 MiB unter `public/`. Kein Laden von Hugging Face zur Laufzeit (gilt weiter aus 81).
 
 **Bekannte Grenzen:** Erstes Laden für Deutsch etwa 70 MB statt 34 MB. Mini rechnet etwa dreimal so lange wie Nano; das Vorab-Erzeugen (Plan 10.7) fängt das meist ab, auf schwachen Tablets kann das erste Vorlesen trotzdem spürbar warten. Eine gespeicherte Stimmenwahl (Anna, Mia, Lukas, Paul) fällt auf Jonas zurück.
+
+## 94. Startpunkt mit einer Regel und Üben mit Uhr – 17. Dezember 2026
+
+**Beschlossen:** Umsetzung von Entscheidung 90, E2-1 und E2-2 (Antwort des Entwicklers vom 16.12.2026: „continue“ auf das Angebot, L25-1 und L25-2 zu bauen).
+
+1. **Eine Regel für beide Fächer (F30-6):** Erst eine leichte Aufwärmaufgabe (I31-8), die nicht zählt. Dann Start in der Mitte der Stufen. Zwei richtige Aufgaben: eine Stufe höher. Die erste Aufgabe einer Stufe falsch: eine Stufe tiefer, bis eine Stufe ganz gelingt; vorgeschlagen wird die Stufe darüber. Erst die zweite Aufgabe falsch: Vorschlag ist diese Stufe.
+2. **Kopfrechnen (MA-4):** feste Aufgaben je Stufe statt Zufall, dazu drei Mittelschul-Stufen (Zehnereinmaleins, große Zahlen, Komma). Die Aufgaben sind ein Entwurf zur fachlichen Prüfung (`src/domain/start-point.ts`, `MATH_LEVELS`).
+3. **Startpunkt stellt ein (L25-2):** „Los geht's“ öffnet Wortbox und Stufe bzw. Rechenart und Zahlenraum oder Mittelschul-Art schon eingestellt (`?von=startpunkt`). Das Kind startet die Runde selbst (Entscheidung 86).
+4. **Üben mit Uhr (L25-1):** Link „Üben mit Uhr“ auf „Lernen“. Fach wählen, Startpunkt, dann eine Uhr mit 10 Minuten in der Übung. Die Uhr liegt nur im Tab (`sessionStorage`), unterbricht keine Runde und lässt sich beenden. Kein Wechsel in eine zweite Übung.
+5. Das Ergebnis nennt zuerst, wie viele Aufgaben gelangen (I31-8).
+
+**Zurückgenommen:** Die Folge des Startpunkts aus Welle 3, D2-1: Aufgaben in steigender Schwierigkeit ab der leichtesten Stufe, Ende nach zwei Fehlern auf einer Stufe, höchstens 12 Aufgaben, Rechenaufgaben aus dem Zufall.
+
+**Begründung:** Jugendliche starten nicht bei 3 + 4 (MA-4); ein Einstieg in der Mitte braucht weniger Aufgaben. Kinder erleben den Einstieg nicht als Test (I31-8).
+
+**Nicht wieder einbauen:** Startpunkt, der nur vorschlägt und die Übung nicht einstellt. Eine Uhr, die eine laufende Runde abbricht.
+
+**Bekannte Grenzen:** Die Reihenfolge der Mathe-Stufen (Einmaleins vor Plus und Minus bis 1000) ist eine Setzung. Frühere Startpunkt-Antworten bleiben gewöhnliche Lernereignisse.

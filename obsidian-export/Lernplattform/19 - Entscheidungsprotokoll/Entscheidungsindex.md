@@ -122,10 +122,11 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 87  | Inhalte zuerst: Startseite bleibt, ein Editor, Reiter „Für die Kinder“ | gültig | Implementiert | Aufgaben erst mit L25-5 |
 | 88  | Auftrag mit Übung: Rundenziel statt Material und Erledigt-Knopf | gültig; setzt 62 und 63 um | Implementiert | – |
 | 89  | Markenfiguren entfernt, Impressum freigegeben | gültig; erledigt den Prüfauftrag vom 12./15.11. | Implementiert | Anschrift im Impressum weiter auf Anfrage |
-| 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Teilweise | Figur, Bildherkunft und R23-2 umgesetzt; L25-1/L25-2 offen; E2-4 offen |
+| 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Implementiert | L25-1/L25-2 in 94; E2-4 in 92 |
 | 91  | Satzformate das/dass und Großschreibung als Vorschau | gültig; nimmt Zeitpunkt aus 61 zurück | Geplant (Vorschau) | – |
 | 92  | Mathe „sicher“ erst mit Aufgaben über den Zehner | gültig; entscheidet E2-4 (MA-5) | Implementiert | Bisher sichere Familien können zurückfallen |
 | 93  | Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen | gültig; nimmt Nano für Deutsch aus 81 zurück | Implementiert | Erstes Laden Deutsch etwa 70 MB; langsamer als Nano |
+| 94  | Startpunkt mit einer Regel und Üben mit Uhr | gültig; setzt 90 (E2-1, E2-2) um; nimmt die Folge aus Welle 3, D2-1 zurück | Implementiert | Mathe-Aufgaben des Startpunkts sind Entwurf zur Prüfung |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

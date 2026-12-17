@@ -100,6 +100,12 @@ const PATHS = {
       <rect x="16.5" y="14" width="4" height="6" rx="1.5" />
     </>
   ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
   pin: (
     <>
       <path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z" />

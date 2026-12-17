@@ -431,15 +431,19 @@ describe("LearnerHome", () => {
     expect(document.body).not.toHaveTextContent("Kompetenzprofil");
   });
 
-  it("zeigt beim Erstkontakt nur den Startpunkt und ohne Freigabe keinen Weg", async () => {
+  it("zeigt beim Erstkontakt nur Startpunkt und Üben mit Uhr, ohne Freigabe keinen Weg", async () => {
     const first = render(<LearnerHome />);
     const more = await screen.findByRole("navigation", {
       name: "Mehr für dich",
     });
-    expect(within(more).getAllByRole("link")).toHaveLength(1);
+    expect(within(more).getAllByRole("link")).toHaveLength(2);
     expect(
       within(more).getByRole("link", { name: "Startpunkt" }),
     ).toHaveAttribute("href", "/lernen/startpunkt");
+    // L25-1: Fach wählen, Startpunkt stellt ein, dann 10 Minuten mit Uhr.
+    expect(
+      within(more).getByRole("link", { name: "Üben mit Uhr" }),
+    ).toHaveAttribute("href", "/lernen/startpunkt?uhr=10");
     first.unmount();
 
     render(

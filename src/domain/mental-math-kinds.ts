@@ -78,7 +78,7 @@ export function groupedNumber(value: number) {
   return fraction === undefined ? grouped : `${grouped},${fraction}`;
 }
 
-function withKind(
+export function withKind(
   task: MentalMathTask,
   kind: MathKindId,
   skill: string,

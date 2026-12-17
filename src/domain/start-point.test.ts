@@ -1,52 +1,144 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { exerciseCardHref, parseMathCardParams } from "./exercise-card";
 import { getLearningWordCollection } from "./german-learning-content";
 import {
   MATH_LEVELS,
   SPELLING_LEVELS,
-  START_POINT_MAX_TASKS,
+  SPELLING_WARM_UP,
   buildMathStartPoint,
   buildSpellingStartPoint,
   mathSuggestion,
   spellingSuggestion,
   startPointProgress,
+  startPointStartLevel,
   type StartPointAnswer,
+  type StartPointProgress,
   type StartPointTask,
 } from "./start-point";
 import { checkMentalMathAnswer } from "./mental-math";
 
-/** Fester Zufall für die Mathe-Folge. */
-function seeded(seed = 7) {
-  let state = seed;
-  return () => {
-    state = (state * 1664525 + 1013904223) % 4294967296;
-    return state / 4294967296;
-  };
-}
-
-/** Antworten: pro Aufgabe richtig (true) oder falsch (false), der Reihe nach. */
-function answers(
-  tasks: readonly StartPointTask<unknown>[],
+/**
+ * Spielt den Einstieg durch: jede Antwort gehört zur Aufgabe, die gerade
+ * gezeigt wird. Liefert die Antworten und die gezeigten Aufgaben.
+ */
+function play<Payload>(
+  tasks: readonly StartPointTask<Payload>[],
   results: readonly boolean[],
-): StartPointAnswer[] {
-  return results.map((correct, index) => ({
-    taskId: tasks[index]!.id,
-    correct,
-  }));
+) {
+  const given: StartPointAnswer[] = [];
+  const shown: string[] = [];
+  for (const correct of results) {
+    const progress = startPointProgress(tasks, given);
+    if (progress.status !== "running") break;
+    shown.push(progress.next.id);
+    given.push({ taskId: progress.next.id, correct });
+  }
+  return { given, shown, progress: startPointProgress(tasks, given) };
 }
 
-describe("Startpunkt: Folge der Rechtschreibung", () => {
-  const tasks = buildSpellingStartPoint();
+function target(progress: StartPointProgress<unknown>) {
+  return progress.status === "finished" ? progress.target : null;
+}
 
-  it("hat höchstens 12 Aufgaben in steigender Stufe", () => {
-    expect(tasks).toHaveLength(12);
-    expect(tasks.length).toBeLessThanOrEqual(START_POINT_MAX_TASKS);
-    const levels = tasks.map((task) => task.level);
-    expect(levels).toEqual([...levels].sort((a, b) => a - b));
-    expect(new Set(tasks.map((task) => task.id)).size).toBe(tasks.length);
+describe("Startpunkt: gemeinsame Regel (F30-6)", () => {
+  const tasks = buildSpellingStartPoint();
+  const start = startPointStartLevel(SPELLING_LEVELS.length);
+
+  it("beginnt in der Mitte der Stufen", () => {
+    expect(startPointStartLevel(6)).toBe(2);
+    expect(startPointStartLevel(9)).toBe(4);
+    expect(startPointStartLevel(1)).toBe(0);
   });
 
-  it("nimmt jedes Wort aus der Wortbox seiner Stufe", () => {
+  it("zeigt zuerst die Aufwärmaufgabe, auch wenn sie misslingt (I31-8)", () => {
+    expect(startPointProgress(tasks, [])).toMatchObject({
+      status: "running",
+      next: { id: "spelling:warm-up" },
+    });
+    const { shown } = play(tasks, [false, true]);
+    expect(shown).toEqual(["spelling:warm-up", `spelling:${start}:0`]);
+  });
+
+  it("steigt nach zwei richtigen Aufgaben eine Stufe höher", () => {
+    const { shown, progress } = play(tasks, [true, true, true]);
+    expect(shown).toEqual(["spelling:warm-up", "spelling:2:0", "spelling:2:1"]);
+    expect(progress).toMatchObject({
+      status: "running",
+      next: { id: "spelling:3:0" },
+    });
+  });
+
+  it("geht nach einem Fehler bei der ersten Aufgabe abwärts und schlägt die Stufe darüber vor", () => {
+    const { shown, progress } = play(tasks, [true, false, true, true]);
+    expect(shown).toEqual([
+      "spelling:warm-up",
+      "spelling:2:0",
+      "spelling:1:0",
+      "spelling:1:1",
+    ]);
+    expect(target(progress)).toEqual({ level: 2, reason: "stopped" });
+  });
+
+  it("endet aufwärts beim ersten Fehler auf einer neuen Stufe", () => {
+    const { progress } = play(tasks, [true, true, true, false]);
+    expect(target(progress)).toEqual({ level: 3, reason: "stopped" });
+  });
+
+  it("schlägt bei einem Fehler in der zweiten Aufgabe diese Stufe vor", () => {
+    const { progress } = play(tasks, [true, true, false]);
+    expect(target(progress)).toEqual({ level: 2, reason: "single-error" });
+  });
+
+  it("endet auf der untersten Stufe, wenn auch dort die erste Aufgabe misslingt", () => {
+    const { progress } = play(tasks, [true, false, false, false]);
+    expect(target(progress)).toEqual({ level: 0, reason: "stopped" });
+  });
+
+  it("endet ohne Fehler auf der obersten Stufe", () => {
+    const { progress } = play(
+      tasks,
+      tasks.map(() => true),
+    );
+    expect(target(progress)).toEqual({
+      level: SPELLING_LEVELS.length - 1,
+      reason: "all-correct",
+    });
+  });
+
+  it("zählt richtige Antworten mit der Aufwärmaufgabe und ignoriert Antworten nach dem Ende", () => {
+    const { given, progress } = play(tasks, [true, true, false]);
+    expect(progress).toMatchObject({ answered: 3, correct: 2 });
+    const extra = [...given, { taskId: "extra", correct: true }];
+    expect(startPointProgress(tasks, extra)).toMatchObject({ answered: 3 });
+  });
+
+  it("endet für jede Antwortfolge nach höchstens elf Aufgaben mit einer gültigen Stufe", () => {
+    for (const subject of [tasks, buildMathStartPoint()] as const) {
+      const levels = new Set(subject.map((task) => task.level)).size - 1;
+      fc.assert(
+        fc.property(
+          fc.array(fc.boolean(), { minLength: 30, maxLength: 30 }),
+          (results) => {
+            const { progress } = play<unknown>(subject, results);
+            expect(progress.status).toBe("finished");
+            expect(progress.answered).toBeLessThanOrEqual(
+              1 + 2 * Math.max(levels - startPointStartLevel(levels), 0) + 1,
+            );
+            const found = target(progress)!;
+            expect(found.level).toBeGreaterThanOrEqual(0);
+            expect(found.level).toBeLessThan(levels);
+          },
+        ),
+      );
+    }
+  });
+});
+
+describe("Startpunkt: Rechtschreibung", () => {
+  const tasks = buildSpellingStartPoint();
+
+  it("nimmt jedes Wort aus der Wortbox seiner Stufe, auch das Aufwärmwort", () => {
     for (const level of SPELLING_LEVELS) {
       const collection = getLearningWordCollection(level.collectionId);
       expect(collection, level.collectionId).toBeDefined();
@@ -54,101 +146,48 @@ describe("Startpunkt: Folge der Rechtschreibung", () => {
         expect(collection!.words, word).toContain(word);
       }
     }
-    expect(tasks[0]!.payload).toEqual({
-      word: SPELLING_LEVELS[0]!.words[0],
-      collectionId: SPELLING_LEVELS[0]!.collectionId,
-    });
+    expect(
+      getLearningWordCollection(SPELLING_WARM_UP.collectionId)!.words,
+    ).toContain(SPELLING_WARM_UP.word);
+    expect(new Set(tasks.map((task) => task.id)).size).toBe(tasks.length);
   });
 
-  it("hat noch keinen Vorschlag ohne Antwort", () => {
+  it("hat noch keinen Vorschlag, solange der Einstieg läuft", () => {
     expect(spellingSuggestion(tasks, [])).toBeNull();
+    expect(spellingSuggestion(tasks, play(tasks, [true]).given)).toBeNull();
   });
 
-  it("endet mit zwei Fehlern auf einer Stufe und schlägt diese Wortbox vor", () => {
-    // Stufe 1 und 2 richtig, auf Stufe 3 beide falsch.
-    const given = answers(tasks, [true, true, true, true, false, false]);
-    const progress = startPointProgress(tasks, given);
-    expect(progress).toMatchObject({
-      status: "finished",
-      end: "two-errors",
-      stoppedLevel: 2,
-      answered: 6,
-    });
-    expect(spellingSuggestion(tasks, given)).toEqual({
+  it("schlägt Wortbox und Merkstufe nach dem Grund vor", () => {
+    expect(
+      spellingSuggestion(tasks, play(tasks, [true, false, true, true]).given),
+    ).toEqual({
       subject: "spelling",
       collectionId: "ck-tz",
       collectionTitle: "ck und tz",
       stage: 2,
       reason: "stopped",
     });
-  });
-
-  it("zählt zwei Fehler auf verschiedenen Stufen nicht als Ende", () => {
-    const given = answers(tasks, [true, false, true, false]);
-    expect(startPointProgress(tasks, given)).toMatchObject({
-      status: "running",
-      answered: 4,
-      errorsByLevel: [1, 1, 0, 0, 0, 0],
-    });
-  });
-
-  it("schlägt bei einem einzelnen Fehler die erste Stufe mit Fehler vor", () => {
-    const results = tasks.map(() => true);
-    results[5] = false;
-    results[8] = false;
-    const given = answers(tasks, results);
-    expect(startPointProgress(tasks, given)).toMatchObject({
-      status: "finished",
-      end: "all-answered",
-      answered: 12,
-    });
-    expect(spellingSuggestion(tasks, given)).toMatchObject({
-      collectionId: "ck-tz",
-      stage: 4,
-      reason: "single-error",
-    });
-  });
-
-  it("schlägt ohne Fehler die schwerste Wortbox mit freiem Abruf vor", () => {
-    const given = answers(
-      tasks,
-      tasks.map(() => true),
-    );
-    expect(spellingSuggestion(tasks, given)).toMatchObject({
-      collectionId: "s-ss-sz",
-      stage: 6,
-      reason: "all-correct",
-    });
-  });
-
-  it("endet schon bei zwei Fehlern auf der ersten Stufe", () => {
-    const given = answers(tasks, [false, false, true, true]);
-    expect(startPointProgress(tasks, given)).toMatchObject({
-      status: "finished",
-      answered: 2,
-      stoppedLevel: 0,
-    });
-    expect(spellingSuggestion(tasks, given)).toMatchObject({
-      collectionId: "long-i",
-      stage: 2,
-    });
-  });
-
-  it("zeigt die nächste Aufgabe und ignoriert Antworten nach dem Ende", () => {
-    const running = startPointProgress(tasks, answers(tasks, [true]));
-    expect(running).toMatchObject({ status: "running", answered: 1 });
-    if (running.status === "running")
-      expect(running.next.id).toBe(tasks[1]!.id);
-    const extra = answers(tasks, [false, false, true, true, true]);
-    expect(startPointProgress(tasks, extra)).toMatchObject({ answered: 2 });
+    expect(
+      spellingSuggestion(tasks, play(tasks, [true, true, false]).given),
+    ).toMatchObject({ collectionId: "ck-tz", stage: 4 });
+    expect(
+      spellingSuggestion(
+        tasks,
+        play(
+          tasks,
+          tasks.map(() => true),
+        ).given,
+      ),
+    ).toMatchObject({ collectionId: "s-ss-sz", stage: 6 });
   });
 });
 
-describe("Startpunkt: Folge des Kopfrechnens", () => {
-  it("hat zwei verschiedene Aufgaben je Stufe, höchstens 12", () => {
-    const tasks = buildMathStartPoint(seeded());
-    expect(tasks).toHaveLength(MATH_LEVELS.length * 2);
-    expect(tasks.length).toBeLessThanOrEqual(START_POINT_MAX_TASKS);
+describe("Startpunkt: Kopfrechnen (MA-4)", () => {
+  const tasks = buildMathStartPoint();
+
+  it("hat feste Aufgaben: eine Aufwärmaufgabe und zwei verschiedene je Stufe", () => {
+    expect(tasks).toHaveLength(1 + MATH_LEVELS.length * 2);
+    expect(tasks).toEqual(buildMathStartPoint());
     for (let level = 0; level < MATH_LEVELS.length; level += 1) {
       const own = tasks.filter((task) => task.level === level);
       expect(own).toHaveLength(2);
@@ -156,121 +195,87 @@ describe("Startpunkt: Folge des Kopfrechnens", () => {
     }
   });
 
-  it("hält jede Aufgabe in ihrem Zahlenraum und bei ihrer Rechenart", () => {
-    for (const seed of [1, 2, 3, 4, 5]) {
-      const tasks = buildMathStartPoint(seeded(seed));
-      for (const { level, payload } of tasks) {
-        const config = MATH_LEVELS[level]!;
-        expect(config.operations).toContain(payload.task.operation);
-        expect(payload.task.answer).toBeGreaterThanOrEqual(0);
-        expect(payload.task.answer).toBeLessThanOrEqual(config.maxValue);
-        expect(payload.levelId).toBe(config.id);
-        expect(
-          checkMentalMathAnswer(payload.task, String(payload.task.answer)),
-        ).toBe(true);
-      }
+  it("lässt jede Aufgabe mit ihrem Ergebnis gelten", () => {
+    for (const { payload } of tasks) {
+      expect(
+        checkMentalMathAnswer(
+          payload.task,
+          String(payload.task.answer).replace(".", ","),
+        ),
+      ).toBe(true);
     }
   });
 
-  it("ist mit festem Zufall reproduzierbar", () => {
-    expect(buildMathStartPoint(seeded(9))).toEqual(
-      buildMathStartPoint(seeded(9)),
-    );
+  it("hält Grundschulaufgaben im eingestellten Zahlenraum und bei der Rechenart", () => {
+    for (const { level, payload } of tasks) {
+      if (level < 0) continue;
+      const { practice, id } = MATH_LEVELS[level]!;
+      expect(payload.levelId).toBe(id);
+      if ("mathKinds" in practice) {
+        expect(payload.task.kind).toBe(practice.mathKinds[0]);
+        continue;
+      }
+      expect(practice.operations).toContain(payload.task.operation);
+      expect(payload.task.answer).toBeGreaterThanOrEqual(0);
+      expect(payload.task.answer).toBeLessThanOrEqual(practice.max);
+    }
   });
 
-  it("schlägt bei zwei Fehlern in Plus und Minus bis 100 genau diesen Zahlenraum vor", () => {
-    const tasks = buildMathStartPoint(seeded());
-    const given = answers(tasks, [true, true, true, true, false, false]);
+  it("geht beim Zehnerübergang wirklich über den Zehner", () => {
+    const bis20 = tasks.filter((task) => task.payload.levelId === "bis-20");
+    expect(bis20.map((task) => task.payload.task.prompt)).toEqual([
+      "8 + 7",
+      "13 − 6",
+    ]);
+  });
+
+  it("schreibt große Zahlen mit Tausenderabstand", () => {
+    const big = tasks.find((task) => task.payload.levelId === "grosse-zahlen");
+    expect(big!.payload.task.prompt).toMatch(/^3\s700 \+ 2\s500$/u);
+  });
+
+  it("stellt die vorgeschlagene Übung über die Adresse ein (L25-2)", () => {
+    for (const level of MATH_LEVELS) {
+      const href = exerciseCardHref(
+        { kind: "kopfrechnen", ...level.practice },
+        "startpunkt",
+      );
+      const preset = parseMathCardParams(
+        new URL(href, "https://lernraum.test").searchParams,
+      );
+      expect(preset, level.id).toEqual(
+        "mathKinds" in level.practice
+          ? { mathKinds: [...level.practice.mathKinds] }
+          : {
+              operations: [...level.practice.operations],
+              max: level.practice.max,
+            },
+      );
+    }
+  });
+
+  it("schlägt nach Fehlern in der Mitte die Stufe vor, an der es hakte", () => {
+    // Aufwärmen, Geteilt falsch, Mal falsch, bis 100 ganz richtig.
+    const { given } = play(tasks, [true, false, false, true, true]);
     expect(mathSuggestion(tasks, given)).toEqual({
       subject: "math",
-      levelId: "bis-100",
-      label: "Plus und Minus bis 100",
-      operations: ["add", "subtract"],
-      maxValue: 100,
+      levelId: "mal",
+      label: "Mal-Aufgaben (Einmaleins)",
+      practice: { operations: ["multiply"], max: 100 },
       reason: "stopped",
     });
   });
 
-  it("schlägt ohne Fehler die schwerste Stufe vor und ohne Antwort nichts", () => {
-    const tasks = buildMathStartPoint(seeded());
+  it("führt Jugendliche ohne Fehler bis zu den Mittelschul-Arten", () => {
     expect(mathSuggestion(tasks, [])).toBeNull();
-    const perfect = answers(
+    const { given } = play(
       tasks,
       tasks.map(() => true),
     );
-    expect(mathSuggestion(tasks, perfect)).toMatchObject({
-      levelId: "bis-1000",
+    expect(mathSuggestion(tasks, given)).toMatchObject({
+      levelId: "komma",
+      practice: { mathKinds: ["decimal"] },
       reason: "all-correct",
     });
-  });
-});
-
-describe("Startpunkt: Zusammentreffen von Fehlern", () => {
-  it("bevorzugt eine Stufe mit zwei Fehlern vor einem früheren Einzelfehler", () => {
-    const tasks = buildSpellingStartPoint();
-    // Ein Fehler auf Stufe 2, danach zwei Fehler auf Stufe 4.
-    const given = answers(tasks, [
-      true,
-      true,
-      true,
-      false,
-      true,
-      true,
-      false,
-      false,
-    ]);
-    expect(spellingSuggestion(tasks, given)).toMatchObject({
-      collectionId: "final-devoicing",
-      reason: "stopped",
-    });
-  });
-});
-
-describe("Startpunkt: Eigenschaften", () => {
-  const tasks = buildSpellingStartPoint();
-  const results = fc.array(fc.boolean(), { maxLength: 20 });
-
-  it("beantwortet nie mehr Aufgaben als 12 und nie mehr als eine Stufe mit zwei Fehlern", () => {
-    fc.assert(
-      fc.property(results, (given) => {
-        const progress = startPointProgress(
-          tasks,
-          given.map((correct, index) => ({
-            taskId: tasks[index]?.id ?? `extra-${index}`,
-            correct,
-          })),
-        );
-        expect(progress.answered).toBeLessThanOrEqual(START_POINT_MAX_TASKS);
-        expect(Math.max(...progress.errorsByLevel)).toBeLessThanOrEqual(2);
-        if (progress.status === "finished" && progress.end === "two-errors") {
-          expect(progress.errorsByLevel[progress.stoppedLevel!]).toBe(2);
-        }
-        // Läuft er noch, hat keine Stufe zwei Fehler.
-        if (progress.status === "running") {
-          expect(Math.max(...progress.errorsByLevel)).toBeLessThan(2);
-        }
-      }),
-    );
-  });
-
-  it("gibt für jede Antwortfolge mit mindestens einer Antwort einen Vorschlag", () => {
-    fc.assert(
-      fc.property(
-        fc.array(fc.boolean(), { minLength: 1, maxLength: 12 }),
-        (given) => {
-          const suggestion = spellingSuggestion(
-            tasks,
-            given.map((correct, index) => ({
-              taskId: tasks[index]!.id,
-              correct,
-            })),
-          );
-          expect(suggestion).not.toBeNull();
-          expect(SPELLING_LEVELS.map((level) => level.collectionId)).toContain(
-            suggestion!.collectionId,
-          );
-        },
-      ),
-    );
   });
 });

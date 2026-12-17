@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { parseStageParam } from "../../src/domain/exercise-card";
+import { parseStageParam, presetSource } from "../../src/domain/exercise-card";
 import type { LearningWordStage } from "../../src/domain/learning-word";
 
 /**
@@ -26,6 +26,11 @@ export function useCardStage({
   onStage: (stage: LearningWordStage) => void;
 }) {
   const [wanted] = useState(() => parseStageParam(search.get("stufe")));
+  const [owner] = useState(() =>
+    presetSource(search) === "startpunkt"
+      ? "deines Startpunkts"
+      : "deiner Übungskarte",
+  );
   const [shown, setShown] = useState<{ text: string; sheetId: string }>();
   const done = useRef(false);
   const latest = useRef({ blocked, waiting, onStage });
@@ -43,9 +48,9 @@ export function useCardStage({
     if (reason) {
       setShown({
         sheetId,
-        text: `Stufe ${wanted} deiner Übungskarte geht hier gerade nicht. ${reason}`,
+        text: `Stufe ${wanted} ${owner} geht hier gerade nicht. ${reason}`,
       });
     } else latest.current.onStage(wanted);
-  }, [wanted, sheetId, stillWaiting]);
+  }, [wanted, owner, sheetId, stillWaiting]);
   return { hint: shown?.sheetId === sheetId ? shown?.text : undefined };
 }

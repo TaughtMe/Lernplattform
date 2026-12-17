@@ -63,7 +63,7 @@ describe("Startpunkt: Vorlesen", () => {
 
   it("Kopfrechnen: liest Anleitung und Aufgabe, aber kein Ergebnis", async () => {
     const user = userEvent.setup();
-    render(<StartPointApp repository={repository()} random={() => 0.5} />);
+    render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
