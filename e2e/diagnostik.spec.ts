@@ -30,7 +30,15 @@ async function answerWrong(page: Page, text = "9999") {
   await page.getByRole("button", { name: "Weiter" }).click();
 }
 
-test("Startpunkt Kopfrechnen: zwei Fehler auf einer Stufe beenden ihn mit einem Vorschlag", async ({
+/**
+ * Kopfrechnen ganz falsch (Entscheidung 94): Aufwärmaufgabe, dann von der
+ * Mitte abwärts bis zur ersten Stufe, je eine Aufgabe.
+ */
+async function failMath(page: Page) {
+  for (let index = 0; index < 6; index += 1) await answerWrong(page);
+}
+
+test("Startpunkt Kopfrechnen: geht bei Fehlern abwärts und stellt die Übung ein", async ({
   page,
 }) => {
   await page.goto("/lernen/startpunkt");
@@ -49,17 +57,19 @@ test("Startpunkt Kopfrechnen: zwei Fehler auf einer Stufe beenden ihn mit einem 
 
   await answerWrong(page);
   await expect(page.getByText("Aufgabe 2", { exact: true })).toBeVisible();
-  await answerWrong(page);
+  for (let index = 1; index < 6; index += 1) await answerWrong(page);
 
-  // Erste Stufe (Zahlenraum bis 10) zweimal falsch: Der Vorschlag setzt dort an.
+  // Bis zur ersten Stufe (Zahlenraum bis 10) falsch: Der Vorschlag setzt dort an.
   await expect(
     page.getByRole("heading", { name: "Plus und Minus bis 10" }),
   ).toBeVisible();
   // Keine Prozentzahl, kein Etikett.
   await expect(page.locator("#inhalt")).not.toContainText("%");
-  await expect(
-    page.getByRole("link", { name: "Kopfrechnen öffnen" }),
-  ).toHaveAttribute("href", "/frei/mathematics");
+  // L25-2: „Los geht's“ öffnet die Übung eingestellt.
+  await expect(page.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
+    "href",
+    "/frei/mathematics?rechnen=plus,minus&bis=10&von=startpunkt",
+  );
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
   await expectNoHorizontalScroll(page);
 
@@ -80,14 +90,15 @@ test("Startpunkt Rechtschreibung: schlägt die Wortbox der Stufe mit den Fehlern
 
   await answerWrong(page, "xx");
   await expect(page.getByText("Aufgabe 2", { exact: true })).toBeVisible();
-  await answerWrong(page, "yy");
+  for (const text of ["yy", "zz", "ww"]) await answerWrong(page, text);
 
   await expect(
     page.getByRole("heading", { name: "Wortbox „Langes i“" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Wortbox öffnen" }),
-  ).toHaveAttribute("href", "/frei/german/lernwoerter?sammlung=long-i");
+  await expect(page.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
+    "href",
+    "/frei/german/lernwoerter?sammlung=long-i&stufe=2&von=startpunkt",
+  );
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
 });
 
@@ -96,8 +107,7 @@ test("Fehler aus dem Startpunkt erscheinen im Profil und im Tagestraining", asyn
 }) => {
   await page.goto("/lernen/startpunkt");
   await startSearch(page, 1);
-  await answerWrong(page);
-  await answerWrong(page);
+  await failMath(page);
   await expect(
     page.getByRole("heading", { name: "Plus und Minus bis 10" }),
   ).toBeVisible();
@@ -141,8 +151,7 @@ test("Tagestraining: Dauer wählen, starten, aktive Zeit läuft", async ({
   // Ohne Lernstand ist nichts dran; erst ein Fehler gibt dem Training Inhalt.
   await page.goto("/lernen/startpunkt");
   await startSearch(page, 1);
-  await answerWrong(page);
-  await answerWrong(page);
+  await failMath(page);
   await expect(
     page.getByRole("heading", { name: "Plus und Minus bis 10" }),
   ).toBeVisible();
@@ -185,11 +194,14 @@ test("Üben und Mein Lernraum führen zu Startpunkt, Training und „Mein Stand�
 }) => {
   await page.goto("/lernen");
   const home = page.getByRole("navigation", { name: "Mehr für dich" });
-  // Erstkontakt: nur der Startpunkt.
+  // Erstkontakt: Startpunkt und Üben mit Uhr (L25-1).
   await expect(home.getByRole("link", { name: "Startpunkt" })).toHaveAttribute(
     "href",
     "/lernen/startpunkt",
   );
+  await expect(
+    home.getByRole("link", { name: "Üben mit Uhr" }),
+  ).toHaveAttribute("href", "/lernen/startpunkt?uhr=10");
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
   await expectNoHorizontalScroll(page);
 
@@ -214,4 +226,27 @@ test("Üben und Mein Lernraum führen zu Startpunkt, Training und „Mein Stand�
     page.getByRole("heading", { level: 1, name: "Mein Stand" }),
   ).toBeVisible();
   await expect(page.locator("body")).not.toContainText("Kompetenzprofil");
+});
+
+test("Üben mit Uhr: Startpunkt stellt ein, dann läuft die Uhr in der Übung", async ({
+  page,
+}) => {
+  await page.goto("/lernen/startpunkt?uhr=10");
+  await startSearch(page, 1);
+  await failMath(page);
+  // Im Startpunkt läuft noch keine Uhr.
+  await expect(page.getByRole("group", { name: "Übungsuhr" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Los geht's" }).click();
+
+  await expect(page).toHaveURL(/\/frei\/mathematics\?.*uhr=10/);
+  const clock = page.getByRole("group", { name: "Übungsuhr" });
+  await expect(clock).toContainText("Noch 10 Minuten");
+  await expect(page.getByTestId("card-note")).toContainText(
+    "Von deinem Startpunkt: Plus und Minus bis 10",
+  );
+  expect((await analyzeAccessibility(page)).violations).toEqual([]);
+  await expectNoHorizontalScroll(page);
+
+  await clock.getByRole("button", { name: "Uhr beenden" }).click();
+  await expect(clock).toHaveCount(0);
 });

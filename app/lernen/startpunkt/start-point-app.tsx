@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSpeech } from "../../components/use-speech";
+import { exerciseCardHref } from "../../../src/domain/exercise-card";
 import { buildLearningWordPattern } from "../../../src/domain/learning-word";
 import { spokenMathTask } from "../../../src/domain/mental-math";
 import {
@@ -17,6 +18,7 @@ import {
   type StartPointAnswer,
   type StartPointTask,
 } from "../../../src/domain/start-point";
+import { parseClockParam } from "../../../src/domain/practice-clock";
 import { createStartPointRepository } from "../../../src/storage/start-point";
 import { NO_SPEECH_MESSAGE } from "../../../src/speech/speaker";
 import { missingVoiceMessage } from "../../../src/speech/voices";
@@ -69,6 +71,20 @@ type Repository = Pick<
   "recordSpelling" | "recordMath"
 >;
 
+/** Hängt `?uhr=` (Üben mit Uhr, L25-1) an die Adresse der Übung. */
+function withClock(href: string, minutes: number | undefined) {
+  if (minutes === undefined) return href;
+  return `${href}${href.includes("?") ? "&" : "?"}uhr=${minutes}`;
+}
+
+/** Was gelang, zuerst (I31-8). */
+function successLine(correct: number) {
+  if (correct === 0) return "Gut, dass du es probiert hast.";
+  return correct === 1
+    ? "Eine Aufgabe hast du richtig gelöst."
+    : `${correct} Aufgaben hast du richtig gelöst.`;
+}
+
 /** Das Lückenwort, vorlesbar: aus „H_nd“ wird „H, Lücke, n, d“. */
 function spokenPattern(pattern: string) {
   return Array.from(pattern)
@@ -79,20 +95,25 @@ function spokenPattern(pattern: string) {
 /**
  * Container für „Wir suchen deinen Startpunkt“: baut die Aufgabenfolge, nimmt
  * die Antworten an, speichert sie als gewöhnliche Lernereignisse und zeigt am
- * Ende den Vorschlag. `random` ist der Zufall der Rechenaufgaben.
+ * Ende den Vorschlag. „Los geht's“ öffnet die Übung schon eingestellt
+ * (L25-2); das Kind startet die Runde dort selbst.
  */
 export function StartPointApp({
   repository,
-  random = Math.random,
 }: {
   repository?: Repository | undefined;
-  random?: () => number;
 }) {
   const store = useMemo(
     () => repository ?? createStartPointRepository(),
     [repository],
   );
   const speech = useSpeech("de-DE");
+  // Üben mit Uhr: Die Uhr startet erst in der eingestellten Übung.
+  const [clockMinutes] = useState(() =>
+    typeof window === "undefined"
+      ? undefined
+      : parseClockParam(new URLSearchParams(window.location.search).get("uhr")),
+  );
   const [spelling, setSpelling] = useState<SpellingRun>();
   const [math, setMath] = useState<MathRun>();
   const [value, setValue] = useState("");
@@ -113,7 +134,7 @@ export function StartPointApp({
       setMath({
         subject: "math",
         roundId,
-        tasks: buildMathStartPoint(random),
+        tasks: buildMathStartPoint(),
         answers: [],
       });
       return;
@@ -196,18 +217,26 @@ export function StartPointApp({
         <StartPointScreen
           phase="result"
           title={`Wortbox „${suggestion?.collectionTitle ?? ""}“`}
-          detail={
+          detail={`${successLine(progress.correct)} ${
             suggestion
-              ? `Fang mit „${STAGE_COPY[suggestion.stage].title}“ an.`
+              ? `Wir stellen „${STAGE_COPY[suggestion.stage].title}“ für dich ein.`
               : ""
-          }
-          startHref={
+          }`.trim()}
+          startHref={withClock(
             suggestion
-              ? `/frei/german/lernwoerter?sammlung=${suggestion.collectionId}`
-              : "/frei/german/lernwoerter"
-          }
-          startLabel="Wortbox öffnen"
-          otherHref="/frei/german/lernwoerter"
+              ? exerciseCardHref(
+                  {
+                    kind: "wortbox",
+                    collectionId: suggestion.collectionId,
+                    stage: suggestion.stage,
+                  },
+                  "startpunkt",
+                )
+              : "/frei/german/lernwoerter",
+            clockMinutes,
+          )}
+          startLabel="Los geht's"
+          otherHref={withClock("/frei/german/lernwoerter", clockMinutes)}
           onRepeat={reset}
         />
       );
@@ -257,10 +286,18 @@ export function StartPointApp({
         <StartPointScreen
           phase="result"
           title={suggestion?.label ?? "Kopfrechnen"}
-          detail="Stelle das beim Kopfrechnen ein."
-          startHref="/frei/mathematics"
-          startLabel="Kopfrechnen öffnen"
-          otherHref="/frei/mathematics"
+          detail={`${successLine(progress.correct)} Wir stellen das beim Kopfrechnen für dich ein.`}
+          startHref={withClock(
+            suggestion
+              ? exerciseCardHref(
+                  { kind: "kopfrechnen", ...suggestion.practice },
+                  "startpunkt",
+                )
+              : "/frei/mathematics",
+            clockMinutes,
+          )}
+          startLabel="Los geht's"
+          otherHref={withClock("/frei/mathematics", clockMinutes)}
           onRepeat={reset}
         />
       );

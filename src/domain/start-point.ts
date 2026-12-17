@@ -3,33 +3,42 @@ import type { LearningWordStage } from "./learning-word";
 import { compareGaps } from "./text-compare";
 import {
   checkMentalMathAnswer,
-  generateMentalMathTasks,
+  parseMentalMathTask,
   type MentalMathOperation,
   type MentalMathTask,
 } from "./mental-math";
+import {
+  MATH_KIND_LABELS,
+  groupedNumber,
+  withKind,
+  type MathKindId,
+} from "./mental-math-kinds";
 
 /**
- * Startpunkt statt Test (Umsetzungsplan Welle 3, D2-1 und D2-2).
+ * Startpunkt statt Test (Umsetzungsplan Welle 3, D2-1 und D2-2; Vision
+ * Etappe 2: F30-6, I31-8, MA-4, L25-2; Entscheidung 90).
  *
- * Ein freiwilliger Einstieg je Kernbereich (Rechtschreibung, Kopfrechnen):
- * höchstens 12 Aufgaben in steigender Schwierigkeit, Stufe für Stufe. Zwei
- * Fehler auf einer Stufe beenden ihn. Das Ergebnis ist nur ein Startvorschlag
- * (Wortbox und Merkstufe bzw. Rechenart und Zahlenraum): keine Prozentzahl,
- * kein Etikett, keine Note.
+ * Ein freiwilliger Einstieg je Kernbereich (Rechtschreibung, Kopfrechnen) mit
+ * einer gemeinsamen Regel (F30-6):
+ *
+ * 1. Zuerst eine leichte Aufwärmaufgabe (I31-8). Sie zählt nicht für den
+ *    Vorschlag.
+ * 2. Dann beginnt der Einstieg in der Mitte der Stufen.
+ * 3. Zwei richtige Aufgaben auf einer Stufe: eine Stufe höher. Ist es die
+ *    oberste, endet der Einstieg dort.
+ * 4. Die erste Aufgabe einer Stufe falsch: eine Stufe tiefer, bis eine Stufe
+ *    ganz gelingt. Vorgeschlagen wird die Stufe darüber, an der es hakte.
+ * 5. Erst die zweite Aufgabe einer Stufe falsch: Vorschlag ist diese Stufe.
+ *
+ * Das Ergebnis ist nur ein Startvorschlag (Wortbox und Merkstufe bzw.
+ * Rechenart und Zahlenraum): keine Prozentzahl, kein Etikett, keine Note. Die
+ * Startseite stellt die Übung damit ein (L25-2); das Kind startet selbst.
  *
  * Die Antworten laufen als gewöhnliche Lernereignisse durch den
  * Wiederholungskern (Fehler werden fällig); diese Datei kennt nur die Folge der
  * Aufgaben und die Regel, wann sie endet.
- *
- * Die Stufenfolge ist ein fachlicher Vorschlag (kalibrierbar, mit der
- * Lehrkraft abzustimmen): Rechtschreibung vom lautnahen Schreiben über
- * Doppelkonsonanten und Ableiten bis zu s/ss/ß; Kopfrechnen nach dem Lehrplan
- * der Grundschule vom Zahlenraum bis 10 bis zum Zahlenraum bis 1000.
  */
 
-export const START_POINT_MAX_TASKS = 12;
-/** So viele Fehler auf einer Stufe beenden den Einstieg. */
-export const START_POINT_ERRORS_TO_STOP = 2;
 /** Aufgaben je Stufe. */
 export const START_POINT_TASKS_PER_LEVEL = 2;
 
@@ -38,7 +47,7 @@ export type StartPointSubject = "spelling" | "math";
 export type StartPointTask<Payload> = {
   /** Eindeutig in der Folge, z. B. `spelling:2:1`. */
   id: string;
-  /** Stufe, null-basiert, aufsteigend schwerer. */
+  /** Stufe, null-basiert, aufsteigend schwerer. Die Aufwärmaufgabe hat -1. */
   level: number;
   payload: Payload;
 };
@@ -48,96 +57,106 @@ export type StartPointAnswer = {
   correct: boolean;
 };
 
-export type StartPointEnd =
-  /** Zwei Fehler auf einer Stufe. */
-  | "two-errors"
-  /** Alle Aufgaben der Folge beantwortet (höchstens 12). */
-  | "all-answered";
+/**
+ * Warum der Vorschlag auf diese Stufe fällt:
+ * - `stopped`: die erste Aufgabe der Stufe ging schief (mit Hilfen anfangen),
+ * - `single-error`: eine von zwei Aufgaben ging schief,
+ * - `all-correct`: die oberste Stufe ging ganz.
+ */
+export type StartPointReason = "stopped" | "single-error" | "all-correct";
+
+export type StartPointTarget = { level: number; reason: StartPointReason };
 
 export type StartPointProgress<Payload> =
   | {
       status: "running";
+      /** Beantwortete Aufgaben, die Aufwärmaufgabe mitgezählt. */
       answered: number;
-      total: number;
+      /** Davon richtig. */
+      correct: number;
       /** Nächste Aufgabe. */
       next: StartPointTask<Payload>;
-      errorsByLevel: number[];
     }
   | {
       status: "finished";
       answered: number;
-      total: number;
-      end: StartPointEnd;
-      /** Stufe mit zwei Fehlern, falls der Einstieg dort endete. */
-      stoppedLevel?: number;
-      errorsByLevel: number[];
+      correct: number;
+      target: StartPointTarget;
     };
 
+/** Stufe, bei der der Einstieg beginnt: die Mitte (bei gerader Zahl die untere). */
+export function startPointStartLevel(levelCount: number) {
+  return Math.max(0, Math.floor((levelCount - 1) / 2));
+}
+
 /**
- * Stand des Einstiegs. Die Antworten gehören der Reihe nach zu den Aufgaben;
- * nach dem Ende zählen weitere Antworten nicht mehr.
+ * Stand des Einstiegs nach der gemeinsamen Regel (siehe oben). Die Antworten
+ * gehören der Reihe nach zu den gezeigten Aufgaben; nach dem Ende zählen
+ * weitere Antworten nicht mehr.
  */
 export function startPointProgress<Payload>(
   tasks: readonly StartPointTask<Payload>[],
   answers: readonly StartPointAnswer[],
 ): StartPointProgress<Payload> {
-  const sequence = tasks.slice(0, START_POINT_MAX_TASKS);
-  const levels = sequence.reduce((max, task) => Math.max(max, task.level), -1);
-  const errorsByLevel = Array.from({ length: levels + 1 }, () => 0);
-  let answered = 0;
-  for (const task of sequence) {
-    const answer = answers[answered];
-    if (!answer) break;
-    answered += 1;
-    if (answer.correct) continue;
-    errorsByLevel[task.level] = (errorsByLevel[task.level] ?? 0) + 1;
-    if ((errorsByLevel[task.level] ?? 0) >= START_POINT_ERRORS_TO_STOP) {
-      return {
-        status: "finished",
-        answered,
-        total: sequence.length,
-        end: "two-errors",
-        stoppedLevel: task.level,
-        errorsByLevel,
-      };
-    }
+  const warmUp = tasks.find((task) => task.level < 0);
+  const byLevel: StartPointTask<Payload>[][] = [];
+  for (const task of tasks) {
+    if (task.level < 0) continue;
+    (byLevel[task.level] ??= []).push(task);
   }
-  const next = sequence[answered];
-  return next
-    ? {
-        status: "running",
-        answered,
-        total: sequence.length,
-        next,
-        errorsByLevel,
+  const levelCount = byLevel.length;
+  let answered = 0;
+  let correct = 0;
+  const take = () => {
+    const answer = answers[answered];
+    if (answer) {
+      answered += 1;
+      if (answer.correct) correct += 1;
+    }
+    return answer;
+  };
+  const running = (next: StartPointTask<Payload>) =>
+    ({ status: "running", answered, correct, next }) as const;
+  const finished = (target: StartPointTarget) =>
+    ({ status: "finished", answered, correct, target }) as const;
+
+  if (warmUp && !take()) return running(warmUp);
+
+  let level = startPointStartLevel(levelCount);
+  let descending = false;
+  for (;;) {
+    const [first, second] = byLevel[level] ?? [];
+    if (!first || !second) return finished({ level, reason: "stopped" });
+    const a = take();
+    if (!a) return running(first);
+    if (!a.correct) {
+      // Abwärts, solange es tiefer geht; aufwärts endet der Einstieg hier.
+      if (
+        level === 0 ||
+        (level > startPointStartLevel(levelCount) && !descending)
+      ) {
+        return finished({ level, reason: "stopped" });
       }
-    : {
-        status: "finished",
-        answered,
-        total: sequence.length,
-        end: "all-answered",
-        errorsByLevel,
-      };
+      descending = true;
+      level -= 1;
+      continue;
+    }
+    const b = take();
+    if (!b) return running(second);
+    if (!b.correct) return finished({ level, reason: "single-error" });
+    if (descending) return finished({ level: level + 1, reason: "stopped" });
+    if (level === levelCount - 1) {
+      return finished({ level, reason: "all-correct" });
+    }
+    level += 1;
+  }
 }
 
-export type StartPointReason = "stopped" | "single-error" | "all-correct";
-
-/**
- * Stufe, bei der der Vorschlag ansetzt: dort, wo der Einstieg endete; sonst bei
- * der ersten Stufe mit einem Fehler; ohne Fehler bei der schwersten Stufe.
- * Ohne Antwort gibt es noch keinen Vorschlag.
- */
+/** Vorschlag-Stufe, sobald der Einstieg beendet ist; sonst null. */
 export function startPointLevel(
   progress: StartPointProgress<unknown>,
-  levelCount: number,
-): { level: number; reason: StartPointReason } | null {
-  if (progress.answered === 0) return null;
-  if (progress.status === "finished" && progress.stoppedLevel !== undefined) {
-    return { level: progress.stoppedLevel, reason: "stopped" };
-  }
-  const firstError = progress.errorsByLevel.findIndex((errors) => errors > 0);
-  if (firstError >= 0) return { level: firstError, reason: "single-error" };
-  return { level: Math.max(0, levelCount - 1), reason: "all-correct" };
+): StartPointTarget | null {
+  return progress.status === "finished" ? progress.target : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -166,15 +185,32 @@ export const SPELLING_LEVELS: readonly SpellingLevel[] = [
 
 export type SpellingTask = { word: string; collectionId: string };
 
-/** Die feste Folge der Rechtschreibung (12 Wörter, ohne Zufall). */
+/** Aufwärmwort (I31-8): kurz, lautgetreu bis auf das lange i, aus Stufe 1. */
+export const SPELLING_WARM_UP = {
+  collectionId: "long-i",
+  word: "Tier",
+} as const;
+
+/**
+ * Die Aufgaben der Rechtschreibung (ohne Zufall): zuerst das Aufwärmwort,
+ * dann zwei Wörter je Stufe. Welche davon gezeigt werden, regelt
+ * `startPointProgress`.
+ */
 export function buildSpellingStartPoint(): StartPointTask<SpellingTask>[] {
-  return SPELLING_LEVELS.flatMap((level, levelIndex) =>
-    level.words.map((word, index) => ({
-      id: `spelling:${levelIndex}:${index}`,
-      level: levelIndex,
-      payload: { word, collectionId: level.collectionId },
-    })),
-  );
+  return [
+    {
+      id: "spelling:warm-up",
+      level: -1,
+      payload: { ...SPELLING_WARM_UP },
+    },
+    ...SPELLING_LEVELS.flatMap((level, levelIndex) =>
+      level.words.map((word, index) => ({
+        id: `spelling:${levelIndex}:${index}`,
+        level: levelIndex,
+        payload: { word, collectionId: level.collectionId },
+      })),
+    ),
+  ];
 }
 
 /** Richtig ist genau das Wort, mit Groß- und Kleinschreibung (wie im Wortspeicher). */
@@ -202,10 +238,7 @@ export function spellingSuggestion(
   tasks: readonly StartPointTask<SpellingTask>[],
   answers: readonly StartPointAnswer[],
 ): SpellingSuggestion | null {
-  const target = startPointLevel(
-    startPointProgress(tasks, answers),
-    SPELLING_LEVELS.length,
-  );
+  const target = startPointLevel(startPointProgress(tasks, answers));
   const level = target && SPELLING_LEVELS[target.level];
   if (!target || !level) return null;
   return {
@@ -226,87 +259,132 @@ export type MathLevel = {
   id: string;
   /** Kurzer Name für das Kind, z. B. „Plus und Minus bis 100“. */
   label: string;
-  operations: readonly MentalMathOperation[];
-  maxValue: number;
-  /** Ohne Angabe gelten alle Reihen. */
-  tables?: readonly number[];
+  /**
+   * Zwei feste, fachlich gewählte Aufgaben (MA-4), die leichtere zuerst.
+   * Große Zahlen ohne Tausenderleerzeichen; die Anzeige ergänzt es.
+   */
+  tasks: readonly [string, string];
+  /** Was die Startseite einstellt (L25-2). */
+  practice:
+    | {
+        operations: readonly MentalMathOperation[];
+        max: 10 | 20 | 100 | 1000;
+      }
+    | { mathKinds: readonly MathKindId[] };
 };
 
-/** Stufen des Kopfrechnens, aufsteigend (Zahlenraum, dann Einmaleins, dann Tausender). */
+/** Aufwärmaufgabe (I31-8): für alle sicher lösbar. */
+export const MATH_WARM_UP = "5 + 4";
+
+/**
+ * Stufen des Kopfrechnens, aufsteigend: Zahlenräume und Einmaleins der
+ * Grundschule, dann Arten der Mittelschule (MA-11). Die Aufgaben sind ein
+ * Entwurf zur fachlichen Prüfung.
+ */
 export const MATH_LEVELS: readonly MathLevel[] = [
   {
     id: "bis-10",
     label: "Plus und Minus bis 10",
-    operations: ["add", "subtract"],
-    maxValue: 10,
+    tasks: ["6 + 3", "9 − 4"],
+    practice: { operations: ["add", "subtract"], max: 10 },
   },
   {
     id: "bis-20",
     label: "Plus und Minus bis 20",
-    operations: ["add", "subtract"],
-    maxValue: 20,
+    tasks: ["8 + 7", "13 − 6"],
+    practice: { operations: ["add", "subtract"], max: 20 },
   },
   {
     id: "bis-100",
     label: "Plus und Minus bis 100",
-    operations: ["add", "subtract"],
-    maxValue: 100,
+    tasks: ["47 + 8", "63 − 27"],
+    practice: { operations: ["add", "subtract"], max: 100 },
   },
   {
     id: "mal",
     label: "Mal-Aufgaben (Einmaleins)",
-    operations: ["multiply"],
-    maxValue: 100,
+    tasks: ["6 · 7", "8 · 9"],
+    practice: { operations: ["multiply"], max: 100 },
   },
   {
     id: "geteilt",
     label: "Geteilt-Aufgaben (Einmaleins)",
-    operations: ["divide"],
-    maxValue: 100,
+    tasks: ["42 : 6", "56 : 8"],
+    practice: { operations: ["divide"], max: 100 },
   },
   {
     id: "bis-1000",
     label: "Plus und Minus bis 1000",
-    operations: ["add", "subtract"],
-    maxValue: 1000,
+    tasks: ["450 + 380", "702 − 98"],
+    practice: { operations: ["add", "subtract"], max: 1000 },
+  },
+  {
+    id: "zehnereinmaleins",
+    label: MATH_KIND_LABELS.tens,
+    tasks: ["30 · 4", "560 : 8"],
+    practice: { mathKinds: ["tens"] },
+  },
+  {
+    id: "grosse-zahlen",
+    label: MATH_KIND_LABELS.big,
+    tasks: ["3700 + 2500", "12000 − 4500"],
+    practice: { mathKinds: ["big"] },
+  },
+  {
+    id: "komma",
+    label: MATH_KIND_LABELS.decimal,
+    tasks: ["2,25 + 1,35", "7,5 − 2,8"],
+    practice: { mathKinds: ["decimal"] },
   },
 ];
 
 export type MathStartTask = { task: MentalMathTask; levelId: string };
 
+/** Feste Aufgabe als Rechenaufgabe; Mittelschul-Arten tragen ihre Art. */
+function fixedMathTask(source: string, index: number, level?: MathLevel) {
+  const task = parseMentalMathTask(source, index);
+  if (!task || task.operation === "mixed-expression") {
+    throw new Error(`Startpunkt: Aufgabe „${source}“ ist ungültig.`);
+  }
+  const kind =
+    level && "mathKinds" in level.practice
+      ? level.practice.mathKinds[0]
+      : undefined;
+  if (!kind) return task;
+  const prompt = task.prompt.replace(/\d{4,}/g, (digits) =>
+    groupedNumber(Number(digits)),
+  );
+  return withKind(
+    task,
+    kind,
+    kind === "decimal" ? "plain" : task.operation,
+    prompt,
+  );
+}
+
 /**
- * Die Folge des Kopfrechnens: zwei verschiedene Aufgaben je Stufe. Der Zufall
- * kommt von außen, damit Tests ihn festlegen können.
+ * Die Aufgaben des Kopfrechnens (ohne Zufall): zuerst die Aufwärmaufgabe,
+ * dann zwei feste Aufgaben je Stufe. Welche gezeigt werden, regelt
+ * `startPointProgress`.
  */
-export function buildMathStartPoint(
-  random: () => number = Math.random,
-): StartPointTask<MathStartTask>[] {
-  return MATH_LEVELS.flatMap((level, levelIndex) => {
-    // Etwas mehr erzeugen, damit zwei verschiedene Aufgaben übrig bleiben.
-    const candidates = generateMentalMathTasks(
-      {
-        operations: level.operations,
-        minValue: 0,
-        maxValue: level.maxValue,
-        count: START_POINT_TASKS_PER_LEVEL * 4,
-        allowNegativeResults: false,
-        excludeZeroOperand: true,
-        ...(level.tables ? { multiplicationTables: level.tables } : {}),
-      },
-      random,
-    );
-    const seen = new Set<string>();
-    const unique = candidates.filter((task) => {
-      if (seen.has(task.source)) return false;
-      seen.add(task.source);
-      return true;
-    });
-    return unique.slice(0, START_POINT_TASKS_PER_LEVEL).map((task, index) => ({
-      id: `math:${levelIndex}:${index}`,
-      level: levelIndex,
-      payload: { task, levelId: level.id },
-    }));
-  });
+export function buildMathStartPoint(): StartPointTask<MathStartTask>[] {
+  return [
+    {
+      id: "math:warm-up",
+      level: -1,
+      payload: { task: fixedMathTask(MATH_WARM_UP, 0), levelId: "warm-up" },
+    },
+    ...MATH_LEVELS.flatMap((level, levelIndex) =>
+      level.tasks.map((source, index) => ({
+        id: `math:${levelIndex}:${index}`,
+        level: levelIndex,
+        payload: {
+          task: fixedMathTask(source, levelIndex * 2 + index + 1, level),
+          levelId: level.id,
+        },
+      })),
+    ),
+  ];
 }
 
 export function isMathAnswerCorrect(task: MentalMathTask, input: string) {
@@ -317,8 +395,7 @@ export type MathSuggestion = {
   subject: "math";
   levelId: string;
   label: string;
-  operations: readonly MentalMathOperation[];
-  maxValue: number;
+  practice: MathLevel["practice"];
   reason: StartPointReason;
 };
 
@@ -326,18 +403,14 @@ export function mathSuggestion(
   tasks: readonly StartPointTask<MathStartTask>[],
   answers: readonly StartPointAnswer[],
 ): MathSuggestion | null {
-  const target = startPointLevel(
-    startPointProgress(tasks, answers),
-    MATH_LEVELS.length,
-  );
+  const target = startPointLevel(startPointProgress(tasks, answers));
   const level = target && MATH_LEVELS[target.level];
   if (!target || !level) return null;
   return {
     subject: "math",
     levelId: level.id,
     label: level.label,
-    operations: level.operations,
-    maxValue: level.maxValue,
+    practice: level.practice,
     reason: target.reason,
   };
 }

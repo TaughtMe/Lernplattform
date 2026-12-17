@@ -4590,6 +4590,39 @@ body:has(.ui-dictation.is-active-round) .ui-footer {
   color: var(--ink);
 }
 
+/* Übungsuhr im Schülerbereich (L25-1): ruhige Zeile über dem Inhalt. */
+.ui-clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 8px 16px 0;
+  padding: 6px 6px 6px 16px;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+.ui .ui-clock__text {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+.ui-clock__end {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ui-clock__end:hover {
+  color: var(--ink);
+}
+
 /* Countdown „3, 2, 1“ vor einer Live-Runde (M24-1). */
 .ui-room__countdown {
   display: grid;

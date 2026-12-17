@@ -29,6 +29,12 @@ export const MATH_CARD_OPERATIONS = [
 /** Zahlenräume einer Rechenkarte. */
 export const MATH_CARD_RANGES = [20, 100, 1000] as const;
 export type MathCardRange = (typeof MATH_CARD_RANGES)[number];
+/**
+ * Zahlenräume, die eine Adresse einstellen kann: die der Karte und „bis 10“
+ * für den Startpunkt (L25-2). Der Bogen der Lehrkraft bietet nur die Karte.
+ */
+export const MATH_PRESET_RANGES = [10, ...MATH_CARD_RANGES] as const;
+export type MathPresetRange = (typeof MATH_PRESET_RANGES)[number];
 
 export type WordBoxCard = {
   kind: "wortbox";
@@ -40,7 +46,7 @@ export type MathCard =
   | {
       kind: "kopfrechnen";
       operations: readonly MentalMathOperation[];
-      max: MathCardRange;
+      max: MathPresetRange;
     }
   | {
       /** Mittelschul-Arten (MA-11) statt Rechenart und Zahlenraum. */
@@ -71,22 +77,36 @@ function unique<T>(values: readonly T[]): T[] {
   return [...new Set(values)];
 }
 
+/** Wer die Übung einstellt: Übungskarte (Standard) oder Startpunkt (`?von=startpunkt`). */
+export type PresetSource = "karte" | "startpunkt";
+
 /** Relative Adresse der Übung, z. B. `/frei/mathematics?rechnen=plus,minus&bis=100`. */
-export function exerciseCardHref(card: ExerciseCard): string {
+export function exerciseCardHref(
+  card: ExerciseCard,
+  source: PresetSource = "karte",
+): string {
+  const from = source === "startpunkt" ? "&von=startpunkt" : "";
   if (card.kind === "wortbox") {
     const params = new URLSearchParams({
       sammlung: card.collectionId,
       stufe: String(card.stage),
     });
-    return `${WORD_PATH}?${params.toString()}`;
+    return `${WORD_PATH}?${params.toString()}${from}`;
   }
   if ("mathKinds" in card) {
-    return `${MATH_PATH}?arten=${unique(card.mathKinds).join(",")}`;
+    return `${MATH_PATH}?arten=${unique(card.mathKinds).join(",")}${from}`;
   }
   const operations = unique(card.operations)
     .map((operation) => OPERATION_PARAM[operation])
     .join(",");
-  return `${MATH_PATH}?rechnen=${operations}&bis=${card.max}`;
+  return `${MATH_PATH}?rechnen=${operations}&bis=${card.max}${from}`;
+}
+
+/** `?von=` der Adresse: Startpunkt oder (sonst) Übungskarte. */
+export function presetSource(
+  params: Pick<URLSearchParams, "get">,
+): PresetSource {
+  return params.get("von") === "startpunkt" ? "startpunkt" : "karte";
 }
 
 /** Überschrift der Karte in Kinderworten, z. B. „ck und tz · Stufe 3“. */
@@ -119,7 +139,7 @@ export function parseStageParam(
 
 /** Vorbelegung für Kopfrechnen aus der Adresse einer Rechenkarte. */
 export type MathCardPreset =
-  | { operations: MentalMathOperation[]; max: MathCardRange }
+  | { operations: MentalMathOperation[]; max: MathPresetRange }
   | { mathKinds: MathKindId[] };
 
 /**
@@ -150,11 +170,11 @@ export function parseMathCardParams(
   const max = Number(params.get("bis"));
   if (
     operations.length === 0 ||
-    !(MATH_CARD_RANGES as readonly number[]).includes(max)
+    !(MATH_PRESET_RANGES as readonly number[]).includes(max)
   ) {
     return undefined;
   }
-  return { operations, max: max as MathCardRange };
+  return { operations, max: max as MathPresetRange };
 }
 
 /**

@@ -3,15 +3,6 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { StartPointApp } from "./start-point-app";
 
-/** Fester Zufall, damit die Rechenaufgaben in jedem Lauf gleich sind. */
-function seeded(seed = 3) {
-  let state = seed;
-  return () => {
-    state = (state * 1664525 + 1013904223) % 4294967296;
-    return state / 4294967296;
-  };
-}
-
 function repository() {
   return {
     recordSpelling: vi.fn().mockResolvedValue(false),
@@ -38,7 +29,7 @@ async function answer(user: ReturnType<typeof userEvent.setup>, text: string) {
 
 describe("Startpunkt: Container", () => {
   it("fragt zuerst nach dem Bereich und verspricht keinen Test", () => {
-    render(<StartPointApp repository={repository()} random={seeded()} />);
+    render(<StartPointApp repository={repository()} />);
     expect(
       screen.getByRole("heading", { name: "Wir suchen deinen Startpunkt" }),
     ).toBeInTheDocument();
@@ -47,64 +38,81 @@ describe("Startpunkt: Container", () => {
     expect(screen.getByText("Kopfrechnen")).toBeInTheDocument();
   });
 
-  it("endet beim Kopfrechnen nach zwei Fehlern auf einer Stufe mit einem Vorschlag", async () => {
+  it("beginnt beim Kopfrechnen mit einer Aufwärmaufgabe, geht bei Fehlern abwärts und stellt die Übung ein", async () => {
     const user = userEvent.setup();
     const store = repository();
-    render(<StartPointApp repository={store} random={seeded()} />);
+    render(<StartPointApp repository={store} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
 
-    expect(screen.getByText("Aufgabe 1")).toBeInTheDocument();
+    // Aufwärmaufgabe, dann die Mitte (Geteilt), Mal, Plus und Minus bis 100.
+    expect(screen.getByText("5 + 4")).toBeInTheDocument();
+    await answer(user, "9");
+    expect(screen.getByText("42 : 6")).toBeInTheDocument();
     await answer(user, "9999");
-    expect(screen.getByText("Aufgabe 2")).toBeInTheDocument();
+    expect(screen.getByText("6 · 7")).toBeInTheDocument();
     await answer(user, "9999");
+    await answer(user, "55");
+    await answer(user, "36");
 
     expect(
-      await screen.findByRole("heading", { name: "Plus und Minus bis 10" }),
+      await screen.findByRole("heading", { name: "Mal-Aufgaben (Einmaleins)" }),
     ).toBeInTheDocument();
-    expect(store.recordMath).toHaveBeenCalledTimes(2);
+    // Was gelang, steht zuerst (I31-8).
+    expect(
+      screen.getByText(
+        "3 Aufgaben hast du richtig gelöst. Wir stellen das beim Kopfrechnen für dich ein.",
+      ),
+    ).toBeInTheDocument();
+    expect(store.recordMath).toHaveBeenCalledTimes(5);
     expect(store.recordMath.mock.calls[0]![0]).toMatchObject({
-      answer: "9999",
-      attemptId: "math:0:0",
+      answer: "9",
+      attemptId: "math:warm-up",
     });
     for (const word of FORBIDDEN) {
       expect(document.body).not.toHaveTextContent(word);
     }
-    expect(
-      screen.getByRole("link", { name: "Kopfrechnen öffnen" }),
-    ).toHaveAttribute("href", "/frei/mathematics");
+    expect(screen.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
+      "href",
+      "/frei/mathematics?rechnen=mal&bis=100&von=startpunkt",
+    );
   });
 
-  it("schlägt bei Rechtschreibung die Wortbox der Stufe mit den zwei Fehlern vor", async () => {
+  it("stellt bei Rechtschreibung die Wortbox und Stufe ein, an der es hakte", async () => {
     const user = userEvent.setup();
     const store = repository();
-    render(<StartPointApp repository={store} random={seeded()} />);
+    render(<StartPointApp repository={store} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
     );
 
-    // Ohne Stimme (Test) erscheint das Lückenwort: B_e_e.
+    // Ohne Stimme (Test) erscheint das Lückenwort.
     expect(await screen.findByText("Aufgabe 1")).toBeInTheDocument();
-    await answer(user, "Bine");
-    await answer(user, "Spigel");
+    await answer(user, "Tier");
+    await answer(user, "Jake");
+    await answer(user, "Sonne");
+    await answer(user, "Mutter");
 
     expect(
-      await screen.findByRole("heading", { name: "Wortbox „Langes i“" }),
+      await screen.findByRole("heading", { name: "Wortbox „ck und tz“" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Fang mit „Wenige Lücken“ an."),
+      screen.getByText(
+        "3 Aufgaben hast du richtig gelöst. Wir stellen „Wenige Lücken“ für dich ein.",
+      ),
     ).toBeInTheDocument();
-    expect(store.recordSpelling).toHaveBeenCalledTimes(2);
-    expect(store.recordSpelling.mock.calls[0]![0]).toMatchObject({
-      word: "Biene",
-      answer: "Bine",
+    expect(store.recordSpelling).toHaveBeenCalledTimes(4);
+    expect(store.recordSpelling.mock.calls[1]![0]).toMatchObject({
+      word: "Jacke",
+      answer: "Jake",
       stage: 3,
-      attemptId: "spelling:0:0",
+      attemptId: "spelling:2:0",
     });
-    expect(
-      screen.getByRole("link", { name: "Wortbox öffnen" }),
-    ).toHaveAttribute("href", "/frei/german/lernwoerter?sammlung=long-i");
+    expect(screen.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
+      "href",
+      "/frei/german/lernwoerter?sammlung=ck-tz&stufe=2&von=startpunkt",
+    );
     expect(
       screen.getByRole("link", { name: "Selbst wählen" }),
     ).toBeInTheDocument();
@@ -115,7 +123,7 @@ describe("Startpunkt: Container", () => {
 
   it("liest das Lückenwort für Screenreader vor", async () => {
     const user = userEvent.setup();
-    render(<StartPointApp repository={repository()} random={seeded()} />);
+    render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
     );
@@ -125,7 +133,7 @@ describe("Startpunkt: Container", () => {
 
   it("sagt ohne Sprachausgabe, warum statt des Anhörens Buchstaben fehlen", async () => {
     const user = userEvent.setup();
-    render(<StartPointApp repository={repository()} random={seeded()} />);
+    render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
     );
@@ -141,12 +149,11 @@ describe("Startpunkt: Container", () => {
 
   it("lässt sich wiederholen und beginnt dann wieder bei der Auswahl", async () => {
     const user = userEvent.setup();
-    render(<StartPointApp repository={repository()} random={seeded()} />);
+    render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
-    await answer(user, "9999");
-    await answer(user, "9999");
+    for (let index = 0; index < 6; index += 1) await answer(user, "9999");
     await user.click(
       await screen.findByRole("button", { name: "Noch einmal suchen" }),
     );
@@ -155,7 +162,7 @@ describe("Startpunkt: Container", () => {
 
   it("geht mit „Aufhören“ zurück zur Auswahl", async () => {
     const user = userEvent.setup();
-    render(<StartPointApp repository={repository()} random={seeded()} />);
+    render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
@@ -167,7 +174,7 @@ describe("Startpunkt: Container", () => {
     const user = userEvent.setup();
     const store = repository();
     store.recordMath.mockRejectedValue(new Error("voll"));
-    render(<StartPointApp repository={store} random={seeded()} />);
+    render(<StartPointApp repository={store} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
@@ -180,7 +187,7 @@ describe("Startpunkt: Container", () => {
 
   it("verlangt eine Eingabe, bevor es weitergeht", async () => {
     const user = userEvent.setup();
-    render(<StartPointApp repository={repository()} random={seeded()} />);
+    render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
