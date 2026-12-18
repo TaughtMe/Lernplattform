@@ -305,19 +305,15 @@ async function speakPreferringModel(
   await loadModelManifest();
   if (mine !== generation) return "replaced";
   if (!isModelAvailable(lang)) return speak(text, lang, systemOptions(options));
-  // Sprache noch nicht installiert: Mit Gerätestimme gleich vorlesen und die
-  // Sprache im Hintergrund installieren; ohne Gerätestimme auf das Modell warten.
-  // Ohne Zustimmung (Rundgang, Einstellungen) wird nichts geladen: Dann liest
-  // nur die Gerätestimme.
+  // Sprache noch nicht installiert: Mit Zustimmung (Rundgang, Einstellungen)
+  // installieren und auf das Modell warten, statt einmal mit der Gerätestimme
+  // zu lesen (Entscheidung 96). Ohne Zustimmung wird nichts geladen: Dann
+  // liest nur die Gerätestimme.
   if ((await languageStatus(lang)) !== "installed") {
     if (mine !== generation) return "replaced";
-    const consented = modelSpeechConsent() === "ja";
-    if (consented) void installLanguage(lang);
-    if (readVoices().length === 0) {
-      await Promise.race([preloadVoices(), delay(VOICE_WAIT_MS)]);
-    }
-    if (mine !== generation) return "replaced";
-    if (!consented || hasLocalVoiceFor(lang)) {
+    if (modelSpeechConsent() === "ja") {
+      void installLanguage(lang);
+    } else {
       return speak(text, lang, systemOptions(options));
     }
   }

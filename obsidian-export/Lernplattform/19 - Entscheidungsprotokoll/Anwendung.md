@@ -1088,3 +1088,20 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Das Modell ohne Zustimmung laden.
 
 **Bekannte Grenzen:** Ohne Zustimmung, ohne installiertes Modell und ohne lokale Gerätestimme bleibt das Vorlesen bei einem Hinweis statt Ton.
+
+## 96. Kein Knacklaut mehr, Anfangsgeräusch abschneiden, mit Zustimmung nie die Gerätestimme – 18. Dezember 2026
+
+**Beschlossen:** Auf Meldung der projektverantwortlichen Lehrkraft (18.12.2026: „hmpf“ vor jedem deutschen Wort, „Auto“ klingt schwer, beim ersten Drücken die Browserstimme, lange Wartezeit):
+
+1. **Anfang abschneiden:** KittenTTS 2 Mini erzeugt im Start-Token vor jedem Text etwa 0,2 s Stille, ein kurzes Geräusch, Nachhall und eine leise Lücke, zusammen etwa 0,6 s vor dem Wort. Lernraum schneidet das erste Stück an der leisesten Stelle dieser Lücke (`leadingNoiseEnd`, nach Lautstärke in 10-ms-Fenstern). Gemessen in Node für Jonas, Felix, Lena und Greta.
+2. **Kein Knacklaut:** Mit `ʔ` erzeugt Mini vor dem Vokal etwa 0,2 s Gemurmel („Auto“, „Abend“, „Eis“); ohne `ʔ` setzt der Vokal nach dem neuen Schnitt innerhalb von 10 bis 40 ms ein. `glottalOnsets` bleibt im Code, ist aber aus.
+3. **Mit Zustimmung nie die Gerätestimme:** Ist Deutsch noch nicht installiert, lädt Lernraum und wartet auf das Modell, statt einmal mit der Gerätestimme zu lesen.
+4. **Vorab erzeugen** jetzt auch bei Kernwörtern, Sätzen, Startpunkt und allen Vorlesen-Knöpfen.
+
+**Zurückgenommen:** Aus Entscheidung 93 der Knacklaut vor Vokalen. Aus Entscheidung 95 und Plan 10.6: „Mit Gerätestimme gleich vorlesen und die Sprache im Hintergrund installieren“ (gilt nur noch ohne Zustimmung nicht, dort lädt nichts).
+
+**Begründung:** Messung der Hüllkurven vorher/nachher; Hörproben in den Projektdateien (`aussprache/hmpf-vergleich/`).
+
+**Nicht wieder einbauen:** Das erste Stück ungekürzt abspielen. Knacklaut vor Vokalen mit Mini ohne neuen Hörvergleich.
+
+**Bekannte Grenzen:** Der Schnitt richtet sich nach der Lautstärke; die Länge des ersten Stücks schwankt darum leicht mit dem Rauschen des Modells. Mit Zustimmung, aber ohne fertigen Download wartet das erste Vorlesen, bis etwa 70 MB geladen sind.

@@ -380,6 +380,14 @@ KittenTTS 2 rechnet anders als KittenTTS 0.8. Nachgebaut nach `kittenml` 0.9.8
   Zustimmung. Browser-Tests markieren den Rundgang als Version 2 gesehen und lassen die Frage
   offen; `e2e/sprachmodell.spec.ts` stimmt für Stufe 6 selbst zu.
 
+### 10.6b Anfangsgeräusch, Knacklaut, erstes Vorlesen (18.12.2026, Entscheidung 96)
+
+- `trimChunk` schneidet beim ersten Stück Stille, Geräusch und Nachhall des Start-Tokens ab
+  (`leadingNoiseEnd`); spätere Stücke kürzt es weiter nach den Dauern.
+- Der Worker setzt keinen Knacklaut mehr (`glottalOnsets: false`).
+- Mit Zustimmung wartet das erste Vorlesen auf das Modell statt auf die Gerätestimme.
+- `useSpeechAhead` jetzt auch in Kernwörtern, Sätzen, Startpunkt und `ReadAloudButton`.
+
 ### 10.7 Vorab erzeugen gegen Wartezeit (24.11.2026)
 
 Gemessen (Browser, ein Rechenkern): Lautschrift 0,15 ms je Satz, Modell laden 2,6 s einmal je

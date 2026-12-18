@@ -233,7 +233,7 @@ async function synthesize(
           vocab: symbols,
           raw,
           lexicon: loaded.lexicon,
-          glottalOnsets: true,
+          glottalOnsets: false,
         }),
       run: async ({ ids, style, speed }) => {
         const output = await session.run({

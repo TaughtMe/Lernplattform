@@ -47,9 +47,46 @@ export function roundHalfEven(value: number): number {
   return floor % 2 === 0 ? floor : floor + 1;
 }
 
+/** Fensterlänge für die Lautstärke am Anfang (10 ms bei 24 kHz). */
+const WINDOW = 240;
+/** Ab hier gilt ein Fenster als hörbar (Effektivwert). */
+const AUDIBLE = 0.005;
+/** Leiser als das muss die Lücke vor dem Wort sein. */
+const GAP = 0.0015;
+
 /**
- * Ein Stück zuschneiden wie `_chunk`: begrenzen, Anfang (außer beim ersten
- * Stück) und Ende-Token nach den Dauern kürzen, 5-ms-Blenden.
+ * Wo das erste Wort beginnt. Das Modell erzeugt im Start-Token vor jedem
+ * Text erst Stille, dann ein kurzes Geräusch („hmpf“, etwa 0,23 s) mit
+ * Nachhall, eine leise Lücke und erst dann das Wort. Geschnitten wird an der
+ * leisesten Stelle zwischen Geräusch und Ende des Start-Tokens; ohne
+ * deutliche Lücke bleibt alles, wie es ist.
+ */
+export function leadingNoiseEnd(wave: Float32Array, padEnd: number): number {
+  const end = Math.min(wave.length, padEnd);
+  const levels: number[] = [];
+  for (let start = 0; start + WINDOW <= end; start += WINDOW) {
+    let energy = 0;
+    for (let index = start; index < start + WINDOW; index += 1) {
+      energy += (wave[index] ?? 0) ** 2;
+    }
+    levels.push(Math.sqrt(energy / WINDOW));
+  }
+  const first = levels.findIndex((level) => level > AUDIBLE);
+  if (first < 0) return 0;
+  let quietest = -1;
+  for (let index = first + 3; index < levels.length; index += 1) {
+    if (quietest < 0 || (levels[index] ?? 1) < (levels[quietest] ?? 1)) {
+      quietest = index;
+    }
+  }
+  if (quietest < 0 || (levels[quietest] ?? 1) > GAP) return first * WINDOW;
+  return quietest * WINDOW;
+}
+
+/**
+ * Ein Stück zuschneiden wie `_chunk`: begrenzen, Anfang nach den Dauern
+ * kürzen (beim ersten Stück nur Stille und Geräusch davor, siehe
+ * `leadingNoiseEnd`), Ende-Token kürzen, 5-ms-Blenden.
  */
 export function trimChunk(
   waveform: Float32Array,
@@ -61,7 +98,9 @@ export function trimChunk(
   );
   const total = durations.reduce((sum, value) => sum + value, 0);
   const perFrame = Math.max(1, roundHalfEven(wave.length / Math.max(total, 1)));
-  const lead = keepStart ? 0 : Math.max(0, (durations[0] ?? 0) - 1) * perFrame;
+  const lead = keepStart
+    ? leadingNoiseEnd(wave, (durations[0] ?? 0) * perFrame)
+    : Math.max(0, (durations[0] ?? 0) - 1) * perFrame;
   const trail = Math.max(0, (durations.at(-1) ?? 0) - 1) * perFrame;
   if (lead + trail + perFrame < wave.length) {
     wave = wave.slice(lead, wave.length - trail);

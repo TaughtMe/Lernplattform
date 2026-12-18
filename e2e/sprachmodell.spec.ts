@@ -14,6 +14,12 @@ import { createBox } from "./wortspeicher-helpers";
  * ergab für Nano mit Anna die 34 800 der Original-Pipeline).
  */
 const EXPECTED_SAMPLES = 40_200;
+/**
+ * Seit Entscheidung 96 schneidet Lernraum Stille und Geräusch vor dem ersten
+ * Wort ab (`leadingNoiseEnd`, nach Lautstärke). In Node bleiben von „Rad“
+ * 24 840 Samples; die Spanne lässt dem Rauschen des Modells Platz.
+ */
+const TRIMMED_SAMPLES = { min: 20_000, max: 30_000 };
 
 async function expectAccessible(page: Page) {
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
@@ -121,7 +127,9 @@ test("Stufe 6 liest mit dem Sprachmodell vor, ohne Gerätestimme", async ({
   const [played] = await page.evaluate(
     () => (window as unknown as { __played: number[][] }).__played,
   );
-  expect(played).toHaveLength(EXPECTED_SAMPLES);
+  expect(played?.length).toBeGreaterThanOrEqual(TRIMMED_SAMPLES.min);
+  expect(played?.length).toBeLessThanOrEqual(TRIMMED_SAMPLES.max);
+  expect(played?.length).toBeLessThan(EXPECTED_SAMPLES);
   const rms = Math.sqrt(
     (played ?? []).reduce((sum, value) => sum + value * value, 0) /
       Math.max(1, played?.length ?? 1),
