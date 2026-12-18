@@ -1,0 +1,600 @@
+{
+  "format": 1,
+  "id": "de-kern-ck",
+  "revision": 1,
+  "title": "ck oder k",
+  "kind": "core-words",
+  "subskill": "ck",
+  "stage": "B",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "jacke",
+      "word": "Jacke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Ja-cke",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "haken",
+      "sentence": "Zieh dir eine warme Jacke an."
+    },
+    {
+      "id": "decke",
+      "word": "Decke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "De-cke",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "pauke",
+      "sentence": "Die Decke im Flur ist frisch gestrichen."
+    },
+    {
+      "id": "ecke",
+      "word": "Ecke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "E-cke",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "onkel",
+      "sentence": "Der Laden ist gleich um die Ecke."
+    },
+    {
+      "id": "glocke",
+      "word": "Glocke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Glo-cke",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "pauke",
+      "sentence": "Die Glocke läutet zur Pause."
+    },
+    {
+      "id": "bruecke",
+      "word": "Brücke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Brü-cke",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "balkon",
+      "sentence": "Wir fahren mit dem Rad über die Brücke."
+    },
+    {
+      "id": "socke",
+      "word": "Socke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "So-cke",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "kekse",
+      "sentence": "Mir fehlt schon wieder eine Socke."
+    },
+    {
+      "id": "zucker",
+      "word": "Zucker",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Zu-cker",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "kekse",
+      "sentence": "In der Limo ist sehr viel Zucker."
+    },
+    {
+      "id": "ruecken",
+      "word": "Rücken",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Rü-cken",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "schaukel",
+      "sentence": "Nach dem Training tut mir der Rücken weh."
+    },
+    {
+      "id": "schnecke",
+      "word": "Schnecke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Schne-cke",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "schaukel",
+      "sentence": "Die Schnecke kriecht über den Weg."
+    },
+    {
+      "id": "wecker",
+      "word": "Wecker",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "We-cker",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "haken",
+      "sentence": "Mein Wecker klingelt um halb sieben."
+    },
+    {
+      "id": "luecke",
+      "word": "Lücke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Lü-cke",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "funke",
+      "sentence": "In der Hecke ist eine große Lücke."
+    },
+    {
+      "id": "hecke",
+      "word": "Hecke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "He-cke",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "funke",
+      "sentence": "Der Ball liegt hinter der Hecke."
+    },
+    {
+      "id": "packen",
+      "word": "packen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "pa-cken",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "marke",
+      "sentence": "Wir packen die Taschen für die Klassenfahrt."
+    },
+    {
+      "id": "schmecken",
+      "word": "schmecken",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "schme-cken",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "marke",
+      "sentence": "Die Nudeln schmecken heute gut."
+    },
+    {
+      "id": "druecken",
+      "word": "drücken",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "drü-cken",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "onkel",
+      "sentence": "Du musst den Knopf zweimal drücken."
+    },
+    {
+      "id": "lecker",
+      "word": "lecker",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "le-cker",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "balkon",
+      "sentence": "Die Pizza war richtig lecker."
+    },
+    {
+      "id": "dick",
+      "word": "dick",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "proof": "dicke",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "bank",
+      "sentence": "Das Buch ist ziemlich dick."
+    },
+    {
+      "id": "blick",
+      "word": "Blick",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "proof": "Blicke",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "schrank",
+      "sentence": "Vom Turm hat man einen tollen Blick."
+    },
+    {
+      "id": "stueck",
+      "word": "Stück",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "proof": "Stücke",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "schrank",
+      "sentence": "Möchtest du ein Stück Kuchen?"
+    },
+    {
+      "id": "rock",
+      "word": "Rock",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ck",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "proof": "Röcke",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "bank",
+      "sentence": "Sie trägt heute einen langen Rock."
+    },
+    {
+      "id": "haken",
+      "word": "Haken",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ha-ken",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Häng die Jacke an den Haken."
+    },
+    {
+      "id": "pauke",
+      "word": "Pauke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Pau-ke",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Im Orchester spielt er die Pauke."
+    },
+    {
+      "id": "schaukel",
+      "word": "Schaukel",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Schau-kel",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Die Schaukel quietscht laut."
+    },
+    {
+      "id": "onkel",
+      "word": "Onkel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "On-kel",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Mein Onkel wohnt in Hamburg."
+    },
+    {
+      "id": "funke",
+      "word": "Funke",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Fun-ke",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Ein Funke fliegt aus dem Feuer."
+    },
+    {
+      "id": "kekse",
+      "word": "Kekse",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Kek-se",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Wir backen Kekse für den Basar."
+    },
+    {
+      "id": "marke",
+      "word": "Marke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Mar-ke",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Welche Marke hat dein Handy?"
+    },
+    {
+      "id": "balkon",
+      "word": "Balkon",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Bal-kon",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Auf dem Balkon stehen zwei Stühle."
+    },
+    {
+      "id": "bank",
+      "word": "Bank",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "proof": "Bänke",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Wir sitzen auf einer Bank im Park."
+    },
+    {
+      "id": "schrank",
+      "word": "Schrank",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 6,
+          "letters": "k",
+          "phenomenon": "ck",
+          "strategy": "silbieren",
+          "proof": "Schränke",
+          "confusion": "ck"
+        }
+      ],
+      "sentence": "Die Teller stehen im Schrank."
+    }
+  ]
+}
