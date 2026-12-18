@@ -73,6 +73,7 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | Paket                            | Revision | Titel                                | Art        | Teilkompetenz                        | Stufe         | Einträge | Geprüft                |
 | -------------------------------- | -------- | ------------------------------------ | ---------- | ------------------------------------ | ------------- | -------- | ---------------------- |
 | `de-kern-auslaut`                | 1        | d oder t, g oder k, b oder p am Ende | Kernwörter | d/t, g/k, b/p am Ende                | C             | 30       | 2026-12-16, Entwickler |
+| `de-kern-doppelkonsonant`        | 1        | Doppelkonsonant oder nicht           | Kernwörter | Doppelkonsonant                      | B             | 30       | 2026-12-18, Entwickler |
 | `de-kern-langes-i`               | 1        | ie oder i                            | Kernwörter | langes i (ie)                        | B             | 30       | 2026-12-18, Entwickler |
 | `de-satz-das-dass`               | 1        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
 | `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |

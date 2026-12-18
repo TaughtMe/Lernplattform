@@ -1,0 +1,598 @@
+{
+  "format": 1,
+  "id": "de-kern-doppelkonsonant",
+  "revision": 1,
+  "title": "Doppelkonsonant oder nicht",
+  "kind": "core-words",
+  "subskill": "Doppelkonsonant",
+  "stage": "B",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": { "at": "2026-12-18", "by": "Entwickler" },
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "sonne",
+      "word": "Sonne",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Son-ne",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "nn",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "n"
+        }
+      ],
+      "contrast": "krone",
+      "sentence": "Die Sonne scheint durch das Fenster."
+    },
+    {
+      "id": "mutter",
+      "word": "Mutter",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Mut-ter",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tt",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "tuete",
+      "sentence": "Meine Mutter arbeitet im Krankenhaus."
+    },
+    {
+      "id": "himmel",
+      "word": "Himmel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Him-mel",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "mm",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "m"
+        }
+      ],
+      "contrast": "name",
+      "sentence": "Am Himmel ziehen dunkle Wolken auf."
+    },
+    {
+      "id": "teller",
+      "word": "Teller",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Tel-ler",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ll",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "l"
+        }
+      ],
+      "contrast": "schule",
+      "sentence": "Stell den Teller bitte in die Spüle."
+    },
+    {
+      "id": "wetter",
+      "word": "Wetter",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Wet-ter",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tt",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "tuete",
+      "sentence": "Bei schlechtem Wetter bleiben wir drinnen."
+    },
+    {
+      "id": "treppe",
+      "word": "Treppe",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Trep-pe",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "pp",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "p"
+        }
+      ],
+      "contrast": "leben",
+      "sentence": "Er läuft die Treppe hinauf."
+    },
+    {
+      "id": "gruppe",
+      "word": "Gruppe",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Grup-pe",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "pp",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "p"
+        }
+      ],
+      "contrast": "leben",
+      "sentence": "Wir arbeiten heute in der Gruppe."
+    },
+    {
+      "id": "zimmer",
+      "word": "Zimmer",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Zim-mer",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "mm",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "m"
+        }
+      ],
+      "contrast": "name",
+      "sentence": "Mein Zimmer ist ziemlich klein."
+    },
+    {
+      "id": "brille",
+      "word": "Brille",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Bril-le",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ll",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "l"
+        }
+      ],
+      "contrast": "schule",
+      "sentence": "Ohne Brille kann sie nichts lesen."
+    },
+    {
+      "id": "koffer",
+      "word": "Koffer",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Kof-fer",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ff",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "f"
+        }
+      ],
+      "contrast": "ofen",
+      "sentence": "Der Koffer ist für den Flug zu schwer."
+    },
+    {
+      "id": "sommer",
+      "word": "Sommer",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Som-mer",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "mm",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "m"
+        }
+      ],
+      "contrast": "name",
+      "sentence": "Im Sommer gehen wir oft an den See."
+    },
+    {
+      "id": "kommen",
+      "word": "kommen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "kom-men",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "mm",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "m"
+        }
+      ],
+      "contrast": "boden",
+      "sentence": "Wann kommen deine Freunde?"
+    },
+    {
+      "id": "rennen",
+      "word": "rennen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "ren-nen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "nn",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "n"
+        }
+      ],
+      "contrast": "krone",
+      "sentence": "Wir rennen zum Bus."
+    },
+    {
+      "id": "schwimmen",
+      "word": "schwimmen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "schwim-men",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "mm",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "m"
+        }
+      ],
+      "contrast": "holen",
+      "sentence": "Sie kann sehr schnell schwimmen."
+    },
+    {
+      "id": "ball",
+      "word": "Ball",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ll",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "proof": "Bälle",
+          "confusion": "l"
+        }
+      ],
+      "contrast": "malen",
+      "sentence": "Der Ball landet im Tor."
+    },
+    {
+      "id": "mann",
+      "word": "Mann",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "nn",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "proof": "Männer",
+          "confusion": "n"
+        }
+      ],
+      "contrast": "krone",
+      "sentence": "Der Mann wartet an der Haltestelle."
+    },
+    {
+      "id": "blatt",
+      "word": "Blatt",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tt",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "proof": "Blätter",
+          "confusion": "t"
+        }
+      ],
+      "contrast": "tuete",
+      "sentence": "Nimm ein neues Blatt Papier."
+    },
+    {
+      "id": "duenn",
+      "word": "dünn",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "nn",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "proof": "dünne",
+          "confusion": "n"
+        }
+      ],
+      "contrast": "boden",
+      "sentence": "Das Eis ist noch zu dünn."
+    },
+    {
+      "id": "hell",
+      "word": "hell",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ll",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "proof": "helle",
+          "confusion": "l"
+        }
+      ],
+      "contrast": "holen",
+      "sentence": "Im Juni ist es abends lange hell."
+    },
+    {
+      "id": "schiff",
+      "word": "Schiff",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ff",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "proof": "Schiffe",
+          "confusion": "f"
+        }
+      ],
+      "contrast": "hafen",
+      "sentence": "Das Schiff legt gleich an."
+    },
+    {
+      "id": "name",
+      "word": "Name",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Na-me",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "m",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "mm"
+        }
+      ],
+      "sentence": "Wie ist dein Name?"
+    },
+    {
+      "id": "schule",
+      "word": "Schule",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Schu-le",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "l",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "ll"
+        }
+      ],
+      "sentence": "Die Schule beginnt um acht Uhr."
+    },
+    {
+      "id": "ofen",
+      "word": "Ofen",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "O-fen",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "f",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "ff"
+        }
+      ],
+      "sentence": "Die Pizza ist noch im Ofen."
+    },
+    {
+      "id": "hafen",
+      "word": "Hafen",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ha-fen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "f",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "ff"
+        }
+      ],
+      "sentence": "Im Hafen liegen viele Boote."
+    },
+    {
+      "id": "leben",
+      "word": "Leben",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Le-ben",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "b",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "bb"
+        }
+      ],
+      "sentence": "Das Leben in der Stadt ist laut."
+    },
+    {
+      "id": "boden",
+      "word": "Boden",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Bo-den",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "d",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "dd"
+        }
+      ],
+      "sentence": "Die Jacke liegt auf dem Boden."
+    },
+    {
+      "id": "tuete",
+      "word": "Tüte",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Tü-te",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "t",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "tt"
+        }
+      ],
+      "sentence": "Die Tüte ist aus Papier."
+    },
+    {
+      "id": "krone",
+      "word": "Krone",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Kro-ne",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "n",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "nn"
+        }
+      ],
+      "sentence": "Der König trägt eine goldene Krone."
+    },
+    {
+      "id": "malen",
+      "word": "malen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "ma-len",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "l",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "ll"
+        }
+      ],
+      "sentence": "Wir malen ein Bild für die Ausstellung."
+    },
+    {
+      "id": "holen",
+      "word": "holen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "ho-len",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "l",
+          "phenomenon": "doppelkonsonant",
+          "strategy": "silbieren",
+          "confusion": "ll"
+        }
+      ],
+      "sentence": "Kannst du mir ein Glas Wasser holen?"
+    }
+  ]
+}
