@@ -45,7 +45,7 @@ const SOURCES: readonly unknown[] = [
   deSatzGrossNominalisierung,
   // R20-2/R20-3: erstes Kernwortpaket, Auslaut (Entwurf, Prüfzeit messen).
   deKernAuslaut,
-  // R20-3, zweites Paket: ie oder i (Entwurf, Prüfung offen).
+  // R20-3, zweites Paket: ie oder i (geprüft 18.12.).
   deKernLangesI,
 ];
 
