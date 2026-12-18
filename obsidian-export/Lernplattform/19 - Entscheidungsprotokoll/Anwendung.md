@@ -1088,3 +1088,12 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Das Modell ohne Zustimmung laden.
 
 **Bekannte Grenzen:** Ohne Zustimmung, ohne installiertes Modell und ohne lokale Gerätestimme bleibt das Vorlesen bei einem Hinweis statt Ton.
+
+## 96. Grundlagen-Wortbox „lautgetreu und Silbe“ als unterste Stufe – 18. Dezember 2026
+
+**Beschlossen:** Vorlage O4 (`docs/vision/31-inklusion.md`) mit Ja beantwortet (Entwickler, 18.12.2026: „Grundlagen Wortbox ein go“). Neue feste Wortbox `basics` „Grundlagen: lautgetreu und Silbe“ mit 40 zwei- und dreisilbigen Wörtern ohne Phänomen einer höheren Stufe (kein ie, kein Doppelkonsonant, kein ck oder tz, kein d/g/b am Ende, kein ä/äu, kein Dehnungs-h, kein ss oder ß, kein sp/st am Anfang, kein v), Strategie Silbieren. Sie ist die unterste Stufe des Startpunkts Rechtschreibung (Prüfwörter Tomate, Elefant). Der Startpunkt beginnt weiter bei „ck und tz“ (Mitte von jetzt sieben Stufen, Entscheidung 94). Umgesetzt als I31-6. Ergänzt Entscheidung 68: Die Box ist ein Kernbestand (`core`) und darf unter 100 Wörtern bleiben.
+
+**Begründung:** Ohne diese Stufe beginnt ein Kind mit großen Lücken bei „ie“ und damit mit Misserfolg (Bericht 31, P1).
+
+**Bekannte Grenzen:** Keine Anlautbilder und keine Handschrift, kein Lehrgang (Bericht 20, Stufe A bleibt sonst offen). Wer im Startpunkt schon bei „Langes i“ an der ersten Aufgabe scheitert, landet jetzt in „Grundlagen“ statt in „Langes i“.
+

@@ -46,6 +46,9 @@ describe("Startpunkt: gemeinsame Regel (F30-6)", () => {
   const start = startPointStartLevel(SPELLING_LEVELS.length);
 
   it("beginnt in der Mitte der Stufen", () => {
+    // Sieben Stufen ab „Grundlagen“ (I31-6): Start weiter bei ck und tz.
+    expect(SPELLING_LEVELS[start]?.collectionId).toBe("ck-tz");
+    expect(SPELLING_LEVELS[0]?.collectionId).toBe("basics");
     expect(startPointStartLevel(6)).toBe(2);
     expect(startPointStartLevel(9)).toBe(4);
     expect(startPointStartLevel(1)).toBe(0);
@@ -62,10 +65,14 @@ describe("Startpunkt: gemeinsame Regel (F30-6)", () => {
 
   it("steigt nach zwei richtigen Aufgaben eine Stufe höher", () => {
     const { shown, progress } = play(tasks, [true, true, true]);
-    expect(shown).toEqual(["spelling:warm-up", "spelling:2:0", "spelling:2:1"]);
+    expect(shown).toEqual([
+      "spelling:warm-up",
+      `spelling:${start}:0`,
+      `spelling:${start}:1`,
+    ]);
     expect(progress).toMatchObject({
       status: "running",
-      next: { id: "spelling:3:0" },
+      next: { id: `spelling:${start + 1}:0` },
     });
   });
 
@@ -73,25 +80,25 @@ describe("Startpunkt: gemeinsame Regel (F30-6)", () => {
     const { shown, progress } = play(tasks, [true, false, true, true]);
     expect(shown).toEqual([
       "spelling:warm-up",
-      "spelling:2:0",
-      "spelling:1:0",
-      "spelling:1:1",
+      `spelling:${start}:0`,
+      `spelling:${start - 1}:0`,
+      `spelling:${start - 1}:1`,
     ]);
-    expect(target(progress)).toEqual({ level: 2, reason: "stopped" });
+    expect(target(progress)).toEqual({ level: start, reason: "stopped" });
   });
 
   it("endet aufwärts beim ersten Fehler auf einer neuen Stufe", () => {
     const { progress } = play(tasks, [true, true, true, false]);
-    expect(target(progress)).toEqual({ level: 3, reason: "stopped" });
+    expect(target(progress)).toEqual({ level: start + 1, reason: "stopped" });
   });
 
   it("schlägt bei einem Fehler in der zweiten Aufgabe diese Stufe vor", () => {
     const { progress } = play(tasks, [true, true, false]);
-    expect(target(progress)).toEqual({ level: 2, reason: "single-error" });
+    expect(target(progress)).toEqual({ level: start, reason: "single-error" });
   });
 
   it("endet auf der untersten Stufe, wenn auch dort die erste Aufgabe misslingt", () => {
-    const { progress } = play(tasks, [true, false, false, false]);
+    const { progress } = play(tasks, [true, ...Array(start + 1).fill(false)]);
     expect(target(progress)).toEqual({ level: 0, reason: "stopped" });
   });
 
