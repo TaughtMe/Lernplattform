@@ -314,6 +314,31 @@ function DataSafe() {
   );
 }
 
+/** Frage nach der Lernraum-Stimme: was sie ist, wo sie läuft, was sie lädt. */
+function LocalVoice() {
+  return (
+    <div className="ui-tour-ill__panel ui-tour-ill__stack">
+      {(
+        [
+          ["speaker", "KI-Stimme", "Klingt natürlicher als die Gerätestimme"],
+          ["shield", "Nur auf diesem Gerät", "Texte verlassen das Gerät nicht"],
+          ["download", "Einmal laden", "Etwa 70 MB, danach auch offline"],
+        ] as const
+      ).map(([icon, title, hint]) => (
+        <div key={title} className="ui-tour-ill__row" data-tint="plain">
+          <span className="ui-tour-ill__icon">
+            <Icon name={icon} size={18} />
+          </span>
+          <span className="ui-tour-ill__stack-tight">
+            <strong>{title}</strong>
+            <span className="ui-tour-ill__muted">{hint}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const ILLUSTRATIONS: Record<string, (props: Props) => ReactNode> = {
   "schueler:willkommen": AnimalGrid,
   "schueler:tier": OwnAnimal,
@@ -321,11 +346,13 @@ const ILLUSTRATIONS: Record<string, (props: Props) => ReactNode> = {
   "schueler:ueben": PracticeGrid,
   "schueler:raum": RoomCode,
   "schueler:vorlesen": ReadAloud,
+  "schueler:stimme": LocalVoice,
   "lehrkraft:willkommen": TeacherNav,
   "lehrkraft:klassen": ClassList,
   "lehrkraft:vorbereiten": Prepare,
   "lehrkraft:raum": LiveRoom,
   "lehrkraft:freigabe": SharePackage,
   "lehrkraft:lernbox": Boxes,
+  "lehrkraft:stimme": LocalVoice,
   "lehrkraft:daten": DataSafe,
 };

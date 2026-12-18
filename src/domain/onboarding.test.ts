@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   isOnboardingSeen,
+  onboardingSeenVersion,
   listNames,
   onboardingSpeech,
   onboardingPracticeAreas,
@@ -71,6 +72,31 @@ describe("onboardingSteps", () => {
     }
   });
 
+  it("fragt mit Freigabe „sprachmodell“ nach der Lernraum-Stimme", () => {
+    const withVoice = { ...ALL, sprachmodell: true };
+    const child = onboardingSteps("schueler", withVoice);
+    expect(child.at(-1)?.id).toBe("stimme");
+    expect(child.at(-1)?.choice).toBe("lernraum-stimme");
+    const teacher = onboardingSteps("lehrkraft", withVoice).map((s) => s.id);
+    expect(teacher.slice(-2)).toEqual(["stimme", "daten"]);
+    expect(onboardingSteps("schueler", ALL).map((s) => s.id)).not.toContain(
+      "stimme",
+    );
+  });
+
+  it("zeigt nach einem älteren Rundgang nur die neuen Schritte", () => {
+    const withVoice = { ...ALL, sprachmodell: true };
+    expect(onboardingSteps("schueler", withVoice, 1).map((s) => s.id)).toEqual([
+      "stimme",
+    ]);
+    expect(onboardingSteps("lehrkraft", withVoice, 1).map((s) => s.id)).toEqual(
+      ["stimme"],
+    );
+    expect(onboardingSteps("schueler", withVoice, ONBOARDING_VERSION)).toEqual(
+      [],
+    );
+  });
+
   it("nennt die Rückstufung nach 14 Tagen bei der Lehrkraft", () => {
     const step = onboardingSteps("lehrkraft", ALL).find(
       (s) => s.id === "lernbox",
@@ -105,5 +131,8 @@ describe("Hilfen", () => {
     expect(isOnboardingSeen("kaputt")).toBe(false);
     expect(isOnboardingSeen(String(ONBOARDING_VERSION - 1))).toBe(false);
     expect(isOnboardingSeen(String(ONBOARDING_VERSION))).toBe(true);
+    expect(onboardingSeenVersion(null)).toBe(0);
+    expect(onboardingSeenVersion("kaputt")).toBe(0);
+    expect(onboardingSeenVersion("1")).toBe(1);
   });
 });

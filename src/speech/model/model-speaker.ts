@@ -69,6 +69,11 @@ export function resetModelSpeaker() {
   generation += 1;
 }
 
+/** Kann dieser Browser die Lernraum-Stimme überhaupt ausführen? */
+export function isModelSpeechSupported(): boolean {
+  return supported();
+}
+
 function supported(): boolean {
   return (
     typeof window !== "undefined" &&

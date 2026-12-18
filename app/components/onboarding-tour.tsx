@@ -14,7 +14,11 @@ import { Button } from "../ui/primitives";
 import { ReadAloudButton } from "../ui/read-aloud-button";
 import { useHydrated } from "../ui/use-hydrated";
 import { useLearnerProfile } from "../ui/use-learner-profile";
-import { useOnboardingSeen } from "../ui/use-onboarding";
+import { useModelVoiceChoice } from "../ui/use-model-voice-choice";
+import {
+  useOnboardingSeen,
+  useOnboardingSeenVersion,
+} from "../ui/use-onboarding";
 import { manageStyles as m } from "../views/lehrer/manage-parts";
 import { SettingsGroup } from "../views/lehrer/settings-screen";
 import { TourIllustration } from "./onboarding-illustrations";
@@ -24,22 +28,30 @@ import { TourIllustration } from "./onboarding-illustrations";
  * „Onboarding Lernplattform“: links ein Bild der Ansicht, rechts kurzer Text,
  * unten Punkte und Weiter. Jederzeit überspringbar, für Kinder vorlesbar.
  * Natives <dialog>: Fokusfalle, Escape und Hintergrund-Sperre kommen vom
- * Browser.
+ * Browser. Der Schritt „stimme“ fragt nach der Lernraum-Stimme (KittenTTS):
+ * Statt „Weiter“ stehen dort „Ja“ und „Nein“.
  */
 export function OnboardingTour({
   audience,
   open,
   onClose,
+  seenVersion = 0,
 }: {
   audience: OnboardingRole;
   open: boolean;
   onClose: () => void;
+  /** Zuletzt gesehene Version: Dann kommen nur die neuen Schritte. */
+  seenVersion?: number;
 }) {
   const visibility = useRelease();
   const profile = useLearnerProfile();
+  const voice = useModelVoiceChoice();
   const steps = useMemo(
-    () => onboardingSteps(audience, visibility),
-    [audience, visibility],
+    () =>
+      onboardingSteps(audience, visibility, seenVersion).filter(
+        (entry) => entry.choice !== "lernraum-stimme" || voice.available,
+      ),
+    [audience, visibility, seenVersion, voice.available],
   );
   const practice = useMemo(
     () => onboardingPracticeAreas(visibility),
@@ -62,7 +74,7 @@ export function OnboardingTour({
       if (typeof element.close === "function") element.close();
       else element.removeAttribute("open");
     }
-  }, [open]);
+  }, [open, step]);
 
   if (!step) return null;
   const last = current === steps.length - 1;
@@ -71,6 +83,11 @@ export function OnboardingTour({
   const close = () => {
     setIndex(0);
     onClose();
+  };
+  const next = () => (last ? close() : setIndex(current + 1));
+  const chooseVoice = (yes: boolean) => {
+    voice.choose(yes);
+    next();
   };
 
   return (
@@ -154,12 +171,30 @@ export function OnboardingTour({
             <Button variant="ghost" onClick={() => setIndex(current - 1)}>
               Zurück
             </Button>
-          ) : (
+          ) : step.choice ? null : (
+            // Bei der Frage reicht „Nein“ (oder das Schließen-Kreuz).
             <Button variant="ghost" onClick={close}>
               Überspringen
             </Button>
           )}
-          {last ? (
+          {step.choice === "lernraum-stimme" ? (
+            <>
+              <Button
+                variant="soft"
+                aria-pressed={voice.consent === "nein"}
+                onClick={() => chooseVoice(false)}
+              >
+                Nein
+              </Button>
+              <Button
+                variant="green"
+                aria-pressed={voice.consent === "ja"}
+                onClick={() => chooseVoice(true)}
+              >
+                {child ? "Ja, laden" : "Zustimmen"}
+              </Button>
+            </>
+          ) : last ? (
             <Button variant="green" onClick={close}>
               {child ? "Los geht’s" : "Fertig"}
             </Button>
@@ -182,12 +217,16 @@ export function FirstVisitOnboarding({
 }) {
   const hydrated = useHydrated();
   const [seen, markSeen] = useOnboardingSeen(audience);
+  const seenVersion = useOnboardingSeenVersion(audience);
   // Schlägt das Merken fehl (Speicher voll), schließt der Rundgang trotzdem.
   const [dismissed, setDismissed] = useState(false);
+  const open = hydrated && !seen && !dismissed;
   return (
     <OnboardingTour
       audience={audience}
-      open={hydrated && !seen && !dismissed}
+      open={open}
+      // Geschlossen bleibt der Dialog im Dokument, auch wenn nichts Neues kommt.
+      seenVersion={open ? seenVersion : 0}
       onClose={() => {
         setDismissed(true);
         markSeen();

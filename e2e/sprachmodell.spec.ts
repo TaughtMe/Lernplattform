@@ -84,6 +84,10 @@ test("Stufe 6 liest mit dem Sprachmodell vor, ohne Gerätestimme", async ({
     ),
   );
   await recordSpeech(page);
+  // Zustimmung wie im Rundgang: Erst dann lädt der Lernraum das Modell.
+  await page.addInitScript(() =>
+    localStorage.setItem("lernraum:vorlesen-modell", "1"),
+  );
   await createBox(page, "Modellbox", ["Rad"]);
 
   await page.getByRole("button", { name: /^Modellbox/ }).click();

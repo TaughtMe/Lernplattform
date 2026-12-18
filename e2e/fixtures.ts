@@ -81,8 +81,8 @@ export function alertMessage(page: Page) {
 
 /** Schlüssel aus `app/ui/use-onboarding.ts`; Wert ist die Rundgang-Version. */
 const ONBOARDING_SEEN = {
-  "lernraum-rundgang-schueler": "1",
-  "lernraum-rundgang-lehrkraft": "1",
+  "lernraum-rundgang-schueler": "2",
+  "lernraum-rundgang-lehrkraft": "2",
 };
 
 /**

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   isModelSpeechEnabled,
+  modelSpeechConsent,
   preferredVoice,
   readVoicePreferences,
   setModelSpeechEnabled,
@@ -61,5 +62,15 @@ describe("Lernraum-Stimme an oder aus", () => {
     setModelSpeechEnabled(true);
     expect(isModelSpeechEnabled()).toBe(true);
     unsubscribe();
+  });
+});
+
+describe("Zustimmung zur Lernraum-Stimme", () => {
+  it("ist ohne Wahl offen und folgt dem Schalter", () => {
+    expect(modelSpeechConsent()).toBeNull();
+    setModelSpeechEnabled(true);
+    expect(modelSpeechConsent()).toBe("ja");
+    setModelSpeechEnabled(false);
+    expect(modelSpeechConsent()).toBe("nein");
   });
 });
