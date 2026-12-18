@@ -139,4 +139,21 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     ).toEqual(["contrast"]);
     expect(availableCoreWordFormats({ entries: [] })).toEqual([]);
   });
+
+  it("übt Doppelkonsonant gegen einfachen Konsonanten", () => {
+    const pkg = CORE_CONTENT_PACKAGES.find(
+      (candidate) => candidate.id === "de-kern-doppelkonsonant",
+    ) as CoreWordsPackage;
+    expect(mainPhenomenon(pkg)).toBe("doppelkonsonant");
+    const name = entry("name", pkg);
+    const sonne = entry("sonne", pkg);
+    expect(
+      contrastOptions(practiceSpot(name, "doppelkonsonant", "contrast")!),
+    ).toEqual(["m", "mm"]);
+    const spot = practiceSpot(sonne, "doppelkonsonant", "contrast")!;
+    expect(strategyHint(spot, sonne)).toBe(
+      "Silbieren: Son-ne. Darum schreibst du nn.",
+    );
+    expect(pickCoreWordRound(pkg, "contrast", () => 0.4)).toHaveLength(10);
+  });
 });

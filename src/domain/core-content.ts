@@ -19,6 +19,7 @@ import deSatzGrossNomen from "../../content/pakete/de-satz-gross-nomen.json";
 import deSatzGrossNominalisierung from "../../content/pakete/de-satz-gross-nominalisierung.json";
 import deKernAuslaut from "../../content/pakete/de-kern-auslaut.json";
 import deKernLangesI from "../../content/pakete/de-kern-langes-i.json";
+import deKernDoppelkonsonant from "../../content/pakete/de-kern-doppelkonsonant.json";
 
 /**
  * Mitgelieferte Inhaltspakete (F30-1, R23-1). Jede Datei in `content/pakete/`
@@ -47,6 +48,8 @@ const SOURCES: readonly unknown[] = [
   deKernAuslaut,
   // R20-3, zweites Paket: ie oder i (geprüft 18.12.).
   deKernLangesI,
+  // R20-3, drittes Paket: Doppelkonsonant (geprüft 18.12.).
+  deKernDoppelkonsonant,
 ];
 
 export const CORE_CONTENT_PACKAGES: readonly ContentPackage[] = SOURCES.map(
