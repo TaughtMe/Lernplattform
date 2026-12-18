@@ -10,7 +10,7 @@ Grundlage: `docs/umsetzungsplan-wortspeicher.md`, Entscheidung 55.
   ck/tz, Auslautverhärtung, ä/äu, langes i, Dehnungs-h, **s, ss und ß**, Merkwörter
   & Fremdwörter, je mit über 100 Wörtern und Rechtschreibstrategie. Dazu
   „Grundlagen: lautgetreu und Silbe“ mit 40 Wörtern als unterste Stufe (I31-6,
-  Entscheidung 96). Nicht bearbeitbar,
+  Entscheidung 97). Nicht bearbeitbar,
   aber über ☰ als eigene Wortbox kopierbar („<Titel> (Kopie)“).
 - **Eigene Wortboxen** (`src/domain/word-box.ts`): vom Kind angelegt, benannt und
   gefüllt, lokal gespeichert (Dexie `wordBoxes`). Titel 1–60 Zeichen, Wort 1–60

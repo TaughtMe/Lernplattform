@@ -19,7 +19,7 @@ function wordList(source: string): readonly string[] {
 }
 
 /**
- * I31-6, Vorlage O4 (Entscheidung 96): unterste Stufe „lautgetreu und Silbe“.
+ * I31-6, Vorlage O4 (Entscheidung 97): unterste Stufe „lautgetreu und Silbe“.
  * Zwei- und dreisilbige Wörter, die man so schreibt, wie man sie in Silben
  * spricht: kein ie, kein Doppelkonsonant, kein ck oder tz, kein d/g/b am
  * Ende, kein ä/äu, kein Dehnungs-h, kein ss oder ß, kein sp/st am Anfang.
