@@ -70,19 +70,36 @@ export function mainPhenomenon(
 }
 
 /**
+ * Phänomene, die ein Kontrastwort an der geübten Stelle tragen darf, wenn es
+ * nicht das Hauptphänomen hat: Kino (i ohne e) steht neben Biene (ie).
+ */
+const CONTRAST_PHENOMENA: Partial<
+  Record<SpellingPhenomenon, readonly SpellingPhenomenon[]>
+> = {
+  "langes-i": ["i-ohne-e"],
+};
+
+/**
  * Die geübte Stelle eines Wortes: die erste Stelle des Hauptphänomens, die
  * das Format braucht (Verwechslung für die Kontrastrunde, Beweiswort für den
- * Zweischritt). Ohne passende Stelle taugt das Wort nicht für das Format.
+ * Zweischritt). Kontrastwörter dürfen stattdessen ein Gegenphänomen tragen
+ * (`CONTRAST_PHENOMENA`). Ohne passende Stelle taugt das Wort nicht für das
+ * Format.
  */
 export function practiceSpot(
   entry: CoreWordEntry,
   phenomenon: SpellingPhenomenon,
   format: CoreWordFormat,
 ): CoreWordSpot | undefined {
+  const suits = (spot: CoreWordSpot) =>
+    format === "contrast" ? spot.confusion.length > 0 : Boolean(spot.proof);
+  const main = entry.spots.find(
+    (spot) => spot.phenomenon === phenomenon && suits(spot),
+  );
+  if (main || entry.role !== "contrast") return main;
+  const counter = CONTRAST_PHENOMENA[phenomenon] ?? [];
   return entry.spots.find(
-    (spot) =>
-      spot.phenomenon === phenomenon &&
-      (format === "contrast" ? spot.confusion.length > 0 : Boolean(spot.proof)),
+    (spot) => counter.includes(spot.phenomenon) && suits(spot),
   );
 }
 
@@ -135,6 +152,17 @@ export function pickCoreWordRound(
   return shuffle(chosen, random);
 }
 
+/** Formate, für die das Paket mindestens eine Aufgabe hat. */
+export function availableCoreWordFormats(
+  pkg: Pick<CoreWordsPackage, "entries">,
+): CoreWordFormat[] {
+  const phenomenon = mainPhenomenon(pkg);
+  if (!phenomenon) return [];
+  return CORE_WORD_FORMATS.filter((format) =>
+    pkg.entries.some((entry) => practiceSpot(entry, phenomenon, format)),
+  );
+}
+
 /** Wort mit Lücke an der Stelle, z. B. „Hun_“; die Lücke verrät die Länge nicht. */
 export function wordWithGap(
   word: string,
@@ -158,11 +186,21 @@ export function contrastOptions(spot: CoreWordSpot): [string, string] {
   return [options[0]!, options[1]!];
 }
 
-/** Ein Satz, der Strategie und Beweis nennt: „Verlängern: Hunde. Also d.“ */
-export function strategyHint(spot: CoreWordSpot): string {
+/**
+ * Ein Satz, der Strategie und Beweis nennt: „Verlängern: Hunde. Darum
+ * schreibst du d.“ Beim Silbieren ohne Beweiswort zeigen die Silben den
+ * Beweis („Silbieren: Bie-ne.“), wenn das Wort mehr als eine hat.
+ */
+export function strategyHint(
+  spot: CoreWordSpot,
+  entry?: Pick<CoreWordEntry, "syllables">,
+): string {
   const label = SPELLING_STRATEGY_LABELS[spot.strategy];
   if (spot.proof) {
     return `${label}: ${spot.proof}. Darum schreibst du ${spot.letters}.`;
+  }
+  if (spot.strategy === "silbieren" && entry?.syllables?.includes("-")) {
+    return `${label}: ${entry.syllables}. Darum schreibst du ${spot.letters}.`;
   }
   return `${label}: Hier schreibst du ${spot.letters}.`;
 }

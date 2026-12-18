@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CoreWordsPackage } from "./content-package";
 import { CORE_CONTENT_PACKAGES } from "./core-content";
 import {
+  availableCoreWordFormats,
   checkProofStep,
   contrastOptions,
   CORE_WORDS_PATH,
@@ -19,8 +20,12 @@ const auslaut = CORE_CONTENT_PACKAGES.find(
   (pkg) => pkg.id === "de-kern-auslaut",
 ) as CoreWordsPackage;
 
-function entry(id: string) {
-  return auslaut.entries.find((candidate) => candidate.id === id)!;
+const langesI = CORE_CONTENT_PACKAGES.find(
+  (pkg) => pkg.id === "de-kern-langes-i",
+) as CoreWordsPackage;
+
+function entry(id: string, pkg: CoreWordsPackage = auslaut) {
+  return pkg.entries.find((candidate) => candidate.id === id)!;
 }
 
 describe("Kernwörter üben (R20-6, R20-7)", () => {
@@ -89,5 +94,49 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
   it("liegt im Freigabebereich kernwoerter, zunächst als Vorschau", () => {
     expect(areaForPath(CORE_WORDS_PATH)).toBe("kernwoerter");
     expect(RELEASE_AREAS.kernwoerter.stage).toBe("vorschau");
+  });
+
+  it("übt bei ie gegen i: Kino trägt i ohne e als Gegenstelle", () => {
+    expect(mainPhenomenon(langesI)).toBe("langes-i");
+    const kino = practiceSpot(entry("kino", langesI), "langes-i", "contrast")!;
+    expect(kino.letters).toBe("i");
+    expect(contrastOptions(kino)).toEqual(["i", "ie"]);
+    // Ein Zielwort ohne das Hauptphänomen bekommt keine Gegenstelle.
+    expect(
+      practiceSpot(
+        { ...entry("kino", langesI), role: "target" },
+        "langes-i",
+        "contrast",
+      ),
+    ).toBeUndefined();
+    const round = pickCoreWordRound(langesI, "contrast", () => 0.3);
+    expect(round).toHaveLength(10);
+    expect(round.filter((task) => task.entry.role === "contrast")).toHaveLength(
+      3,
+    );
+  });
+
+  it("zeigt beim Silbieren die Silben als Beweis", () => {
+    const biene = entry("biene", langesI);
+    const spot = practiceSpot(biene, "langes-i", "contrast")!;
+    expect(strategyHint(spot, biene)).toBe(
+      "Silbieren: Bie-ne. Darum schreibst du ie.",
+    );
+    const tier = entry("tier", langesI);
+    expect(strategyHint(practiceSpot(tier, "langes-i", "proof")!, tier)).toBe(
+      "Silbieren: Tiere. Darum schreibst du ie.",
+    );
+  });
+
+  it("bietet nur Formate mit Aufgaben an", () => {
+    expect(availableCoreWordFormats(auslaut)).toEqual(["contrast", "proof"]);
+    expect(
+      availableCoreWordFormats({
+        entries: langesI.entries.filter((candidate) =>
+          candidate.spots.every((spot) => !spot.proof),
+        ),
+      }),
+    ).toEqual(["contrast"]);
+    expect(availableCoreWordFormats({ entries: [] })).toEqual([]);
   });
 });

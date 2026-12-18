@@ -1,0 +1,612 @@
+{
+  "format": 1,
+  "id": "de-kern-langes-i",
+  "revision": 1,
+  "title": "ie oder i",
+  "kind": "core-words",
+  "subskill": "langes i (ie)",
+  "stage": "B",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "biene",
+      "word": "Biene",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Bie-ne",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "kino",
+      "sentence": "Eine Biene landet auf meinem Heft."
+    },
+    {
+      "id": "brief",
+      "word": "Brief",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "Briefe",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "kino",
+      "sentence": "Der Brief kam erst heute an."
+    },
+    {
+      "id": "tier",
+      "word": "Tier",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "Tiere",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "tiger",
+      "sentence": "Welches Tier magst du am meisten?"
+    },
+    {
+      "id": "ziel",
+      "word": "Ziel",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "Ziele",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "tiger",
+      "sentence": "Unser Ziel ist die Hütte am Berg."
+    },
+    {
+      "id": "spiel",
+      "word": "Spiel",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "Spiele",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "musik",
+      "sentence": "Das Spiel endet unentschieden."
+    },
+    {
+      "id": "wiese",
+      "word": "Wiese",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Wie-se",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "musik",
+      "sentence": "Auf der Wiese spielen wir Fußball."
+    },
+    {
+      "id": "fieber",
+      "word": "Fieber",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Fie-ber",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "medizin",
+      "sentence": "Mit Fieber bleibst du besser zu Hause."
+    },
+    {
+      "id": "spiegel",
+      "word": "Spiegel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Spie-gel",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "maschine",
+      "sentence": "Er schaut kurz in den Spiegel."
+    },
+    {
+      "id": "liebe",
+      "word": "Liebe",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Lie-be",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "kino",
+      "sentence": "In dem Film geht es um Liebe."
+    },
+    {
+      "id": "riese",
+      "word": "Riese",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Rie-se",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "liter",
+      "sentence": "Der Riese im Märchen ist freundlich."
+    },
+    {
+      "id": "stiefel",
+      "word": "Stiefel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Stie-fel",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "benzin",
+      "sentence": "Im Winter trage ich warme Stiefel."
+    },
+    {
+      "id": "dieb",
+      "word": "Dieb",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "Diebe",
+          "confusion": "i"
+        },
+        {
+          "index": 3,
+          "letters": "b",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "Diebe",
+          "confusion": "p"
+        }
+      ],
+      "contrast": "fabrik",
+      "sentence": "Der Dieb wurde schnell gefasst."
+    },
+    {
+      "id": "spielen",
+      "word": "spielen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "spie-len",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "termin",
+      "sentence": "Wir spielen nach der Schule Basketball."
+    },
+    {
+      "id": "fliegen",
+      "word": "fliegen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "flie-gen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "wir",
+      "sentence": "Im Sommer fliegen wir nach Italien."
+    },
+    {
+      "id": "liegen",
+      "word": "liegen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "lie-gen",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "liter",
+      "sentence": "Die Schlüssel liegen auf dem Tisch."
+    },
+    {
+      "id": "schieben",
+      "word": "schieben",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "schie-ben",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "maschine",
+      "sentence": "Wir schieben das Rad den Berg hoch."
+    },
+    {
+      "id": "frieren",
+      "word": "frieren",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "frie-ren",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "benzin",
+      "sentence": "Ohne Jacke frieren wir sofort."
+    },
+    {
+      "id": "schief",
+      "word": "schief",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "schiefe",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "termin",
+      "sentence": "Der Turm in Pisa steht schief."
+    },
+    {
+      "id": "tief",
+      "word": "tief",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "tiefe",
+          "confusion": "i"
+        }
+      ],
+      "contrast": "medizin",
+      "sentence": "Der See ist hier sehr tief."
+    },
+    {
+      "id": "niedrig",
+      "word": "niedrig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "nied-rig",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ie",
+          "phenomenon": "langes-i",
+          "strategy": "silbieren",
+          "proof": "niedrige",
+          "confusion": "i"
+        },
+        {
+          "index": 6,
+          "letters": "g",
+          "phenomenon": "auslaut",
+          "strategy": "verlaengern",
+          "proof": "niedrige",
+          "confusion": "k"
+        }
+      ],
+      "contrast": "fabrik",
+      "sentence": "Die Decke im Keller ist niedrig."
+    },
+    {
+      "id": "kino",
+      "word": "Kino",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ki-no",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Am Freitag gehen wir ins Kino."
+    },
+    {
+      "id": "tiger",
+      "word": "Tiger",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ti-ger",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Der Tiger schläft im Schatten."
+    },
+    {
+      "id": "musik",
+      "word": "Musik",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Mu-sik",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Beim Lernen höre ich leise Musik."
+    },
+    {
+      "id": "medizin",
+      "word": "Medizin",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Me-di-zin",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Die Medizin schmeckt bitter."
+    },
+    {
+      "id": "maschine",
+      "word": "Maschine",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ma-schi-ne",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Die Maschine macht laute Geräusche."
+    },
+    {
+      "id": "liter",
+      "word": "Liter",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Li-ter",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Ich trinke jeden Tag zwei Liter Wasser."
+    },
+    {
+      "id": "benzin",
+      "word": "Benzin",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ben-zin",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Das Auto braucht neues Benzin."
+    },
+    {
+      "id": "fabrik",
+      "word": "Fabrik",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Fa-brik",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Mein Onkel arbeitet in einer Fabrik."
+    },
+    {
+      "id": "termin",
+      "word": "Termin",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ter-min",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Der Termin beim Arzt ist morgen."
+    },
+    {
+      "id": "wir",
+      "word": "wir",
+      "partOfSpeech": "other",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "i",
+          "phenomenon": "i-ohne-e",
+          "strategy": "merken",
+          "confusion": "ie"
+        }
+      ],
+      "sentence": "Morgen fahren wir ans Meer."
+    }
+  ]
+}
