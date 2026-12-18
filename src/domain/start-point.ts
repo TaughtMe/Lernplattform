@@ -175,6 +175,8 @@ export type SpellingLevel = {
  * Fehler dort sagt nichts über die Startstufe.
  */
 export const SPELLING_LEVELS: readonly SpellingLevel[] = [
+  // I31-6 (Entscheidung 97): unterste Stufe „lautgetreu und Silbe“.
+  { collectionId: "basics", words: ["Tomate", "Elefant"] },
   { collectionId: "long-i", words: ["Biene", "Spiegel"] },
   { collectionId: "double-consonants", words: ["Sonne", "Mutter"] },
   { collectionId: "ck-tz", words: ["Jacke", "Katze"] },

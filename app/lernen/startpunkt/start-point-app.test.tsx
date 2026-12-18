@@ -107,7 +107,7 @@ describe("Startpunkt: Container", () => {
       word: "Jacke",
       answer: "Jake",
       stage: 3,
-      attemptId: "spelling:2:0",
+      attemptId: "spelling:3:0",
     });
     expect(screen.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
       "href",

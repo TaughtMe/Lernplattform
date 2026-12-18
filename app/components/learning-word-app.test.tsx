@@ -245,7 +245,7 @@ describe("Übersicht", () => {
     expect(titles.slice(0, 3)).toEqual([
       "Aus dem Unterricht",
       "Eigene Box",
-      "Doppelkonsonanten",
+      "Grundlagen: lautgetreu und Silbe",
     ]);
     // „Hund“ ist sofort fällig.
     expect(await screen.findByText("1")).toBeInTheDocument();

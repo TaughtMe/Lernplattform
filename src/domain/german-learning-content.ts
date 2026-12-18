@@ -3,6 +3,11 @@ export type SpellingStrategy =
 
 export type LearningWordCollection = {
   id: string;
+  /**
+   * Kleiner Kernbestand statt Wortbank (Entscheidung 68): etwa 30 bis 60
+   * ausgewählte Wörter statt mindestens 100 (Entscheidung 30).
+   */
+  core?: true;
   title: string;
   detail: string;
   strategy: SpellingStrategy;
@@ -12,6 +17,19 @@ export type LearningWordCollection = {
 function wordList(source: string): readonly string[] {
   return source.trim().split(/\s+/u);
 }
+
+/**
+ * I31-6, Vorlage O4 (Entscheidung 97): unterste Stufe „lautgetreu und Silbe“.
+ * Zwei- und dreisilbige Wörter, die man so schreibt, wie man sie in Silben
+ * spricht: kein ie, kein Doppelkonsonant, kein ck oder tz, kein d/g/b am
+ * Ende, kein ä/äu, kein Dehnungs-h, kein ss oder ß, kein sp/st am Anfang.
+ */
+const basics = wordList(`
+  Tomate Salami Rakete Lama Kamel Planet Melone Kanu Paprika
+  Kakao Elefant Domino Gurke Monat Kanal Garten Winter Fenster Tante
+  Muskel Lampe Ampel Gabel Nudel Wolke Kerze Karte Farbe Wunder Kugel
+  Regen Tafel Wagen Name Note Mantel Kabel Hupe Kante Ufer
+`);
 
 const doubleConsonants = wordList(`
   Affe offen hoffen Löffel Stoff Koffer Kaffee schaffen treffen Griff
@@ -132,6 +150,15 @@ const memoryAndLoanWords = wordList(`
 `);
 
 export const LEARNING_WORD_COLLECTIONS: readonly LearningWordCollection[] = [
+  {
+    id: "basics",
+    core: true,
+    title: "Grundlagen: lautgetreu und Silbe",
+    detail:
+      "Sprich das Wort langsam in Silben und schreib jede Silbe so, wie du sie hörst: To-ma-te.",
+    strategy: "Silbieren",
+    words: basics,
+  },
   {
     id: "double-consonants",
     title: "Doppelkonsonanten",

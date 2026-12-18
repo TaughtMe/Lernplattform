@@ -90,14 +90,17 @@ test("Startpunkt Rechtschreibung: schlägt die Wortbox der Stufe mit den Fehlern
 
   await answerWrong(page, "xx");
   await expect(page.getByText("Aufgabe 2", { exact: true })).toBeVisible();
-  for (const text of ["yy", "zz", "ww"]) await answerWrong(page, text);
+  for (const text of ["yy", "zz", "ww", "vv"]) await answerWrong(page, text);
 
+  // Unterste Stufe seit I31-6: Grundlagen.
   await expect(
-    page.getByRole("heading", { name: "Wortbox „Langes i“" }),
+    page.getByRole("heading", {
+      name: "Wortbox „Grundlagen: lautgetreu und Silbe“",
+    }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
     "href",
-    "/frei/german/lernwoerter?sammlung=long-i&stufe=2&von=startpunkt",
+    "/frei/german/lernwoerter?sammlung=basics&stufe=2&von=startpunkt",
   );
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
 });

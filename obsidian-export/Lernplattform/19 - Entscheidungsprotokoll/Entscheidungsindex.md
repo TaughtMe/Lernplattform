@@ -128,6 +128,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 93  | Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen | gültig; nimmt Nano für Deutsch aus 81 zurück | Implementiert | Erstes Laden Deutsch etwa 70 MB; langsamer als Nano |
 | 94  | Startpunkt mit einer Regel und Üben mit Uhr | gültig; setzt 90 (E2-1, E2-2) um; nimmt die Folge aus Welle 3, D2-1 zurück | Implementiert | Mathe-Aufgaben des Startpunkts sind Entwurf zur Prüfung |
 | 95  | Lernraum-Stimme erst nach Zustimmung im Rundgang, dann überall geladen | gültig; nimmt „Vorgabe an, Laden beim ersten Vorlesen“ aus 82 zurück | Implementiert | Ohne Zustimmung und ohne Gerätestimme nur Hinweis |
+| 97  | Grundlagen-Wortbox „lautgetreu und Silbe“ als unterste Stufe | gültig; beantwortet O4; ergänzt 68 | Implementiert | Keine Anlautbilder, kein Lehrgang |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
