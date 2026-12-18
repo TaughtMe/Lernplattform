@@ -850,6 +850,9 @@
   max-height: 100%;
   min-height: 0;
   overflow: auto;
+  /* Platz für Knopfschatten und Fokusring: Der Scrollbereich schneidet sonst ab. */
+  margin: -6px;
+  padding: 6px;
 }
 .ui-tour__title {
   margin: 0;
