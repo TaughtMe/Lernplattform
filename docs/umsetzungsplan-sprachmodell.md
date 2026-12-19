@@ -422,3 +422,16 @@ Modell, nicht bei der Lautschrift.
   zweiten Teil unter `modelParts`, der Worker setzt die Teile in Reihenfolge zusammen.
 - Gemessen (Node, onnxruntime-web, ein Kern): Mini int4 braucht etwa 3,5-mal so lange wie Nano.
   Erstes Laden Deutsch etwa 70 MB statt 34 MB.
+
+## 12. Deutsch mit Piper Thorsten (19.12.2026, Entscheidung 97)
+
+- Ersetzt Abschnitt 11 für Deutsch. Modell `de_DE-thorsten-medium` aus `rhasspy/piper-voices`
+  (Revision `f91ed70ea42ea6cd64ed84e69e1d005dade0b9d7`), in drei Teilen unter
+  `public/speech/piper/de/`, dazu `config.json` (`phoneme_id_map`, `vowel_clusters`).
+- Manifest: Sprache mit `engine: "piper"`, eigener `sampleRate` (22 050) und `config` statt
+  `voices`; KittenTTS-Sprachen bleiben unverändert (`src/speech/model/manifest.ts`).
+- Worker: `synthesizePiper` (`src/speech/model/piper.ts`) mit Eingaben `input`, `input_lengths`,
+  `scales` = [0,5; Länge; 0,333]. Länge = 1,0 · 0,9 / Tempo, also Originaltempo bei 0,9.
+- Je Satz ein Modellaufruf, 0,15 s Pause, 5-ms-Blenden, Spitze auf 0,7. Kein Bassfilter.
+- Einzelwort ohne Satzzeichen → „!“ angehängt (`emphasizeSingleWord`).
+- Erstes Laden Deutsch etwa 80 MB (davon 63 MB Modell). In Node etwa zehnmal schneller als Mini.

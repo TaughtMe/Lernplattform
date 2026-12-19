@@ -141,7 +141,7 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
     title: "Eine schönere Stimme",
     text: [
       "Der Lernraum kann dir mit einer KI-Stimme vorlesen. Sie klingt besser.",
-      "Die KI läuft nur auf deinem Gerät. Sie wird einmal geladen (etwa 70 MB).",
+      "Die KI läuft nur auf deinem Gerät. Sie wird einmal geladen (etwa 80 MB).",
     ],
     areas: ["sprachmodell"],
     since: VOICE_CHOICE_SINCE,
@@ -212,7 +212,7 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
     title: "Bessere Vorlesestimme",
     text: [
       "Zum Vorlesen nutzt der Lernraum eine KI-Stimme (KittenTTS), die vollständig auf diesem Gerät läuft. Texte verlassen das Gerät dabei nicht.",
-      "Dafür lädt der Lernraum einmalig etwa 70 MB. Ohne Zustimmung liest die Stimme des Geräts. Ändern können Sie das unter „Einstellungen“ → „Vorlesen“.",
+      "Dafür lädt der Lernraum einmalig etwa 80 MB. Ohne Zustimmung liest die Stimme des Geräts. Ändern können Sie das unter „Einstellungen“ → „Vorlesen“.",
     ],
     areas: ["sprachmodell"],
     since: VOICE_CHOICE_SINCE,

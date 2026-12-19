@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 /**
- * Sprachmodell-Worker (Plan 3.3): KittenTTS 2 Nano über ONNX Runtime Web und
- * der Lernraum-Phonemizer (eSpeak NG, GPL-3, als eigene Datei aus dem Cache
+ * Sprachmodell-Worker (Plan 3.3): KittenTTS 2 Nano (Englisch) bzw. Piper
+ * Thorsten (Deutsch, Entscheidung 97) über ONNX Runtime Web und der
+ * Lernraum-Phonemizer (eSpeak NG, GPL-3, als eigene Datei aus dem Cache
  * geladen). Der Text verlässt das Gerät nicht: Der Worker lädt nur Dateien vom
  * eigenen Ursprung, alle mit Lernraum ausgeliefert.
  */
@@ -11,12 +12,15 @@ import { phonemeChunks, type Lexicon } from "./frontend";
 import {
   assetsFor,
   baseLanguage,
+  isPiperLanguage,
   languageEntry,
+  languageSampleRate,
   type SpeechAsset,
   type SpeechLanguage,
   type SpeechManifest,
 } from "./manifest";
 import { parseNpz, type VoiceTable } from "./npz";
+import { synthesizePiper, type PiperConfig } from "./piper";
 import type { WorkerRequest, WorkerResponse } from "./protocol";
 import { synthesizeText } from "./synthesis";
 
@@ -38,8 +42,11 @@ type Loaded = {
   language: string;
   entry: SpeechLanguage;
   session: ort.InferenceSession;
+  /** KittenTTS: Stimmen und (Englisch) Wörterbuch. */
   voices: VoiceTable;
   lexicon: Lexicon | undefined;
+  /** Piper: Konfiguration mit `phoneme_id_map`. */
+  piper: PiperConfig | undefined;
 };
 
 type Progress = (bytes: number) => void;
@@ -165,24 +172,28 @@ function loadLanguage(
     if (previous) {
       await previous.then((loaded) => loaded.session.release()).catch(() => {});
     }
+    const piper = isPiperLanguage(entry);
     await Promise.all([
       prepareOrt(manifest, onBytes),
       loadPhonemizer(manifest, onBytes),
-      loadVocab(manifest, onBytes),
+      piper ? undefined : loadVocab(manifest, onBytes),
     ]);
-    const [model, voicesFile, lexicon] = await Promise.all([
+    const [model, voicesFile, lexicon, config] = await Promise.all([
       Promise.all(
         [entry.model, ...(entry.modelParts ?? [])].map((part) =>
           loadAsset(part, onBytes),
         ),
       ).then(joinParts),
-      loadAsset(entry.voices, onBytes),
-      entry.lexicon ? json<Lexicon>(entry.lexicon, onBytes) : undefined,
+      piper ? undefined : loadAsset(entry.voices, onBytes),
+      !piper && entry.lexicon
+        ? json<Lexicon>(entry.lexicon, onBytes)
+        : undefined,
+      piper ? json<PiperConfig>(entry.config, onBytes) : undefined,
     ]);
     const session = await ort.InferenceSession.create(model, {
       executionProviders: ["wasm"],
     });
-    const voices = await parseNpz(voicesFile, inflateRaw);
+    const voices = voicesFile ? await parseNpz(voicesFile, inflateRaw) : {};
     return {
       code,
       language: baseLanguage(lang),
@@ -190,6 +201,7 @@ function loadLanguage(
       session,
       voices,
       lexicon,
+      piper: config,
     };
   })();
   current.catch(() => {
@@ -205,10 +217,7 @@ async function synthesize(
   request: Extract<WorkerRequest, { type: "synthesize" }>,
 ) {
   const loaded = await loadLanguage(request.manifest, request.lang);
-  const [instance, symbols] = await Promise.all([
-    loadPhonemizer(request.manifest),
-    loadVocab(request.manifest),
-  ]);
+  const instance = await loadPhonemizer(request.manifest);
   if (
     instance.ccall("lr_set_voice", "number", ["string"], [loaded.code]) !== 0
   ) {
@@ -219,6 +228,36 @@ async function synthesize(
       instance.ccall("lr_phonemize_tie", "string", ["string"], [words]) ?? "",
     ).replaceAll("͡", "^");
   const { session } = loaded;
+  if (loaded.piper) {
+    return synthesizePiper(
+      request.text,
+      { speed: request.speed },
+      {
+        config: loaded.piper,
+        raw,
+        run: async ({ ids, scales }) => {
+          const output = await session.run({
+            input: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [
+              1,
+              ids.length,
+            ]),
+            input_lengths: new ort.Tensor(
+              "int64",
+              BigInt64Array.of(BigInt(ids.length)),
+              [1],
+            ),
+            scales: new ort.Tensor("float32", Float32Array.from(scales), [3]),
+          });
+          const audio = output[session.outputNames[0] ?? "output"]?.data;
+          if (!(audio instanceof Float32Array)) {
+            throw new Error("Sprachmodell: keine Audiodaten");
+          }
+          return audio;
+        },
+      },
+    );
+  }
+  const symbols = await loadVocab(request.manifest);
   return synthesizeText(
     request.text,
     { voice: request.voice, speed: request.speed },
@@ -306,12 +345,15 @@ self.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
         reply({ type: "loaded", id: request.id });
       } else {
         const samples = await synthesize(request);
+        const entry = languageEntry(request.manifest, request.lang);
         reply(
           {
             type: "audio",
             id: request.id,
             samples,
-            sampleRate: request.manifest.model.sampleRate,
+            sampleRate: entry
+              ? languageSampleRate(request.manifest, entry)
+              : request.manifest.model.sampleRate,
           },
           [samples.buffer],
         );

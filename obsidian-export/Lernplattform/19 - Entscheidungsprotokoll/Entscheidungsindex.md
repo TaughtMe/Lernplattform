@@ -125,10 +125,11 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Implementiert | L25-1/L25-2 in 94; E2-4 in 92 |
 | 91  | Satzformate das/dass und Großschreibung als Vorschau | gültig; nimmt Zeitpunkt aus 61 zurück | Geplant (Vorschau) | – |
 | 92  | Mathe „sicher“ erst mit Aufgaben über den Zehner | gültig; entscheidet E2-4 (MA-5) | Implementiert | Bisher sichere Familien können zurückfallen |
-| 93  | Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen | gültig; nimmt Nano für Deutsch aus 81 zurück | Implementiert | Erstes Laden Deutsch etwa 70 MB; langsamer als Nano |
+| 93  | Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen | zurückgenommen durch 97 | Implementiert | Erstes Laden Deutsch etwa 70 MB; langsamer als Nano |
 | 94  | Startpunkt mit einer Regel und Üben mit Uhr | gültig; setzt 90 (E2-1, E2-2) um; nimmt die Folge aus Welle 3, D2-1 zurück | Implementiert | Mathe-Aufgaben des Startpunkts sind Entwurf zur Prüfung |
 | 95  | Lernraum-Stimme erst nach Zustimmung im Rundgang, dann überall geladen | gültig; nimmt „Vorgabe an, Laden beim ersten Vorlesen“ aus 82 zurück | Implementiert | Ohne Zustimmung und ohne Gerätestimme nur Hinweis |
 | 96  | Kein Knacklaut, Anfangsgeräusch abschneiden, mit Zustimmung nie die Gerätestimme | gültig; nimmt Knacklaut aus 93 und „Gerätestimme beim ersten Vorlesen“ aus 95 zurück | Implementiert | Erstes Vorlesen ohne fertigen Download wartet |
+| 97  | Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern | gültig; nimmt 93 zurück, Anfangsschnitt aus 96 nur noch Englisch | Implementiert | Eine deutsche Stimme; etwa 80 MB |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

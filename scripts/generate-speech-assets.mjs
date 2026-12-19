@@ -1,7 +1,7 @@
 // Erzeugt die Dateien für das Vorlesen mit dem Sprachmodell
 // (docs/umsetzungsplan-sprachmodell.md, 3.2):
 // - kopiert Lade-Code und WASM von onnxruntime-web nach public/speech/ort/<version>/
-// - prüft die Modelldateien unter public/speech/kitten2/ gegen die SHA-256-Werte
+// - prüft die Modelldateien unter public/speech/kitten2/ und public/speech/piper/ gegen die SHA-256-Werte
 //   aus src/speech/model/sources.json (Revision von Hugging Face)
 // - schreibt public/speech/manifest.json mit Größe und SHA-256 jeder Datei
 // ONNX-Kopie und Manifest sind erzeugt und nicht eingecheckt (.gitignore).
@@ -65,7 +65,7 @@ const sources = JSON.parse(
 
 const languages = {};
 for (const [code, entry] of Object.entries(sources.languages)) {
-  languages[code] = {
+  const common = {
     label: entry.label,
     espeak: entry.espeak,
     model: await asset(entry.model.path, entry.model.sha256),
@@ -76,13 +76,26 @@ for (const [code, entry] of Object.entries(sources.languages)) {
           ),
         }
       : {}),
-    voices: await asset(entry.voices.path, entry.voices.sha256),
-    ...(entry.lexicon
-      ? { lexicon: await asset(entry.lexicon.path, entry.lexicon.sha256) }
-      : {}),
     defaultVoice: entry.defaultVoice,
     voiceList: entry.voiceList,
   };
+  languages[code] =
+    entry.engine === "piper"
+      ? {
+          ...common,
+          engine: "piper",
+          config: await asset(entry.config.path, entry.config.sha256),
+          sampleRate: entry.sampleRate,
+        }
+      : {
+          ...common,
+          voices: await asset(entry.voices.path, entry.voices.sha256),
+          ...(entry.lexicon
+            ? {
+                lexicon: await asset(entry.lexicon.path, entry.lexicon.sha256),
+              }
+            : {}),
+        };
 }
 
 const manifest = {

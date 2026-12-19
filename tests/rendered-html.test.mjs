@@ -256,7 +256,7 @@ test("ships the update-aware service worker", async () => {
   assert.deepEqual(JSON.parse(version).version, APP_VERSION);
 });
 
-test("ships a valid speech manifest with the bundled KittenTTS 2 model", async () => {
+test("ships a valid speech manifest with the bundled speech models", async () => {
   const manifest = JSON.parse(
     await readFile(
       new URL("../public/speech/manifest.json", import.meta.url),
@@ -264,8 +264,11 @@ test("ships a valid speech manifest with the bundled KittenTTS 2 model", async (
     ),
   );
   assert.equal(manifest.version, 2);
-  // KittenTTS 2 Nano wird mit Lernraum ausgeliefert (Entscheidung 81).
+  // Mit Lernraum ausgeliefert: KittenTTS 2 Nano für Englisch (Entscheidung 81),
+  // Piper Thorsten für Deutsch (Entscheidung 97).
   assert.deepEqual(Object.keys(manifest.languages).sort(), ["de", "en"]);
+  assert.equal(manifest.languages.de.engine, "piper");
+  assert.equal(manifest.languages.de.sampleRate, 22050);
   for (const asset of [
     manifest.ort.wasm,
     manifest.ort.mjs,
@@ -274,7 +277,8 @@ test("ships a valid speech manifest with the bundled KittenTTS 2 model", async (
     manifest.phonemizer.data,
     manifest.model.vocab,
     manifest.languages.de.model,
-    manifest.languages.de.voices,
+    ...manifest.languages.de.modelParts,
+    manifest.languages.de.config,
     manifest.languages.en.model,
     manifest.languages.en.voices,
     manifest.languages.en.lexicon,
