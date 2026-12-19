@@ -51,7 +51,7 @@ const SOURCES: readonly unknown[] = [
   deKernLangesI,
   // R20-3, drittes Paket: Doppelkonsonant (geprüft 18.12.).
   deKernDoppelkonsonant,
-  // R20-3, viertes Paket: ck (Entwurf, Prüfung offen).
+  // R20-3, viertes Paket: ck (geprüft 19.12.).
   deKernCk,
 ];
 

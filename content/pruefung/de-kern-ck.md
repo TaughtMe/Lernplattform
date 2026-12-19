@@ -1,6 +1,6 @@
 # Prüftabelle: ck oder k
 
-Paket `de-kern-ck`, Revision 1. Geprüft: offen.
+Paket `de-kern-ck`, Revision 1. Geprüft: 2026-12-19, Entwickler.
 
 Erzeugt aus `content/pakete/` mit `coreWordReviewMarkdown()`; nicht von Hand ändern.
 In eckigen Klammern steht die schwierige Stelle. Je Zeile prüfen: Stelle, Strategie, Beweiswort,
