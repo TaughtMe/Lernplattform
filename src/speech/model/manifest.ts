@@ -46,7 +46,7 @@ const kittenLanguageSchema = z.object({
   lexicon: assetSchema.optional(),
 });
 
-/** Piper (Deutsch, Thorsten; Entscheidung 97): eine Stimme je Modell. */
+/** Piper (Deutsch, Thorsten; Entscheidung 98): eine Stimme je Modell. */
 const piperLanguageSchema = z.object({
   ...commonLanguage,
   engine: z.literal("piper"),

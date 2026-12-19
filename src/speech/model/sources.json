@@ -1,5 +1,5 @@
 {
-  "hinweis": "Herkunft der Sprachmodelle (docs/umsetzungsplan-sprachmodell.md, 3.2; Deutsch: Entscheidung 97). Die Dateien liegen fest im Repository unter public/speech/ und werden mit Lernraum ausgeliefert; zur Laufzeit wird nichts von Hugging Face geladen. scripts/generate-speech-assets.mjs prüft jede Datei gegen sha256 und schreibt public/speech/manifest.json.",
+  "hinweis": "Herkunft der Sprachmodelle (docs/umsetzungsplan-sprachmodell.md, 3.2; Deutsch: Entscheidung 98). Die Dateien liegen fest im Repository unter public/speech/ und werden mit Lernraum ausgeliefert; zur Laufzeit wird nichts von Hugging Face geladen. scripts/generate-speech-assets.mjs prüft jede Datei gegen sha256 und schreibt public/speech/manifest.json.",
   "model": {
     "name": "Kitten TTS 2 Nano",
     "repo": "https://huggingface.co/KittenML/kitten-tts-2-nano",

@@ -1041,7 +1041,7 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Hinweis:** Die Regel wird beim Lesen aus den gespeicherten Übungen berechnet. Familien, die bisher „sicher“ waren, können deshalb wieder auf „im Aufbau“ fallen.
 
-## 93. Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen – 16. Dezember 2026 (zurückgenommen durch 97)
+## 93. Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen – 16. Dezember 2026 (zurückgenommen durch 98)
 
 **Beschlossen:** Auf Wunsch der projektverantwortlichen Lehrkraft (Hörvergleich am 16.12.2026: „Mini ist deutlich besser als Nano“, Wahl int4) liest Deutsch mit KittenTTS 2 Mini (int4, Revision `8e89ae2…` von `KittenML/kitten-tts-2-mini`, Apache-2.0). Standardstimme ist Jonas; zur Wahl stehen Jonas, Felix, Lena und Greta. Englisch bleibt bei KittenTTS 2 Nano. Die Modelldatei (47,5 MB) liegt in zwei Teilen im Repository, weil Cloudflare höchstens 25 MiB je Datei ausliefert; der Worker setzt sie zusammen. Vor jedes deutsche Wort, das mit einem Vokal beginnt, setzt die Textaufbereitung einen Knacklaut (`ʔ`), weil eSpeak NG ihn nicht liefert und das Modell den Vokal sonst leise und gerundet einblendet („Auto“ klang wie „Wauto“). Plan: `docs/umsetzungsplan-sprachmodell.md`, Abschnitt 11.
 
@@ -1106,7 +1106,15 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Der Schnitt richtet sich nach der Lautstärke; die Länge des ersten Stücks schwankt darum leicht mit dem Rauschen des Modells. Mit Zustimmung, aber ohne fertigen Download wartet das erste Vorlesen, bis etwa 70 MB geladen sind.
 
-## 97. Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern – 19. Dezember 2026
+## 97. Grundlagen-Wortbox „lautgetreu und Silbe“ als unterste Stufe – 18. Dezember 2026
+
+**Beschlossen:** Vorlage O4 (`docs/vision/31-inklusion.md`) mit Ja beantwortet (Entwickler, 18.12.2026: „Grundlagen Wortbox ein go“). Neue feste Wortbox `basics` „Grundlagen: lautgetreu und Silbe“ mit 40 zwei- und dreisilbigen Wörtern ohne Phänomen einer höheren Stufe (kein ie, kein Doppelkonsonant, kein ck oder tz, kein d/g/b am Ende, kein ä/äu, kein Dehnungs-h, kein ss oder ß, kein sp/st am Anfang, kein v), Strategie Silbieren. Sie ist die unterste Stufe des Startpunkts Rechtschreibung (Prüfwörter Tomate, Elefant). Der Startpunkt beginnt weiter bei „ck und tz“ (Mitte von jetzt sieben Stufen, Entscheidung 94). Umgesetzt als I31-6. Ergänzt Entscheidung 68: Die Box ist ein Kernbestand (`core`) und darf unter 100 Wörtern bleiben.
+
+**Begründung:** Ohne diese Stufe beginnt ein Kind mit großen Lücken bei „ie“ und damit mit Misserfolg (Bericht 31, P1).
+
+**Bekannte Grenzen:** Keine Anlautbilder und keine Handschrift, kein Lehrgang (Bericht 20, Stufe A bleibt sonst offen). Wer im Startpunkt schon bei „Langes i“ an der ersten Aufgabe scheitert, landet jetzt in „Grundlagen“ statt in „Langes i“.
+
+## 98. Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern – 19. Dezember 2026
 
 **Beschlossen:** Nach dem Hörtest der projektverantwortlichen Lehrkraft (18./19.12.2026: Mini-Stimmen nicht freigabefähig, „Hund“ → „Hunte“, „Eis“ → „Eise“, „rot“ → „rote“, Jonas mit „Äh-“ vor Wörtern; im Vergleich „Thorsten ist mit Abstand das Beste“) liest Deutsch mit Piper Thorsten, Qualität mittel (`rhasspy/piper-voices`, Revision `f91ed70…`, Modell MIT, Aufnahmen CC0, 22,05 kHz, 63 MB in drei Teilen). Es gibt eine deutsche Stimme (Thorsten). Englisch bleibt bei KittenTTS 2 Nano.
 

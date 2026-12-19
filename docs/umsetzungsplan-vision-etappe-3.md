@@ -1,6 +1,6 @@
 # Umsetzungsplan: Vision – Etappe 3
 
-Stand: 17.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
+Stand: 18.12.2026 · Quelle: Roadmap `obsidian-export/Lernplattform/25 - Vision/Roadmap.md`, Etappe 3
 „Das LRS-Training – die Extras“; Bausteine aus `docs/vision/20-rechtschreibung-handschrift.md`,
 `30-foerderkreislauf.md` und `31-inklusion.md`, Urteile aus `docs/vision/40-red-team.md`.
 Etappe 2: `docs/umsetzungsplan-vision-etappe-2.md`.
@@ -17,19 +17,19 @@ Anteile ohne neue Inhalte vor: R20-5, F30-3 und F30-7. Sie stehen zuerst.
 
 Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `entfällt`.
 
-| Baustein        | Was                                                                                         | Inhaltsprüfung   | Stand                  | Wie / Commit                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------- | ---------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| F30-3           | Nachweisstufe im Lernereignis; Abschreiben zählt nicht mehr für „sicher“                    | nein             | umgesetzt              | siehe 2.1                                                                                                                         |
-| F30-7 (gekürzt) | Zählung in Wörtern mit Herleitung; „mündlich gewusst“ (Entscheidung 64); „gefestigt“ später | nein             | umgesetzt              | siehe 2.2                                                                                                                         |
-| R20-5           | Strategie am Fehlerort                                                                      | ja (15 Sätze)    | umgesetzt              | siehe 2.3; 15 Sätze geprüft 16.12. (Entwickler)                                                                                   |
-| R20-2           | Kernwort mit Stelle, Strategie, Beweis- und Kontrastwort; Prüfansicht                       | nein             | umgesetzt              | siehe 2.4                                                                                                                         |
-| R20-3           | Kernbestand: zuerst 120, später 300 Kernwörter                                              | **ja, etwa 5 h** | begonnen               | erstes Paket `de-kern-auslaut` (30 Wörter, geprüft 16.12., Entwickler), siehe 2.4                                                 |
-| I31-6           | Wortbox „lautgetreu und Silbe“ als unterste Stufe                                           | ja               | offen                  |                                                                                                                                   |
-| R20-6, R20-7    | Kontrastrunde; erst Beweiswort, dann Wort                                                   | in R20-3         | umgesetzt (Vorschau)   | `/frei/german/kernwoerter`, Bereich `kernwoerter`, siehe 2.5                                                                      |
-| Satzformate     | Satz- und Lückensatzformate (Antwort vom 10.11.)                                            | ja               | umgesetzt (Vorschau)   | Entscheiden im Satz, Lückensatz, Hören und schreiben (`/frei/german/saetze`, E 91)                                                |
-| R20-11, R20-12  | Großschreibung und das/dass im Satz                                                         | ja               | umgesetzt (Vorschau)   | das/dass und Großschreibung als Vorschau (Komma, Stufe F, später); eigener Plan `docs/umsetzungsplan-grossschreibung-das-dass.md` |
-| R20-13          | Textbox-Texte prüfen                                                                        | ja, etwa 2 h     | offen                  |                                                                                                                                   |
-| R20-8, F30-4    | Übung aus dem eigenen Fehlermuster; nur nach Probe an 100 echten Falschschreibungen         | –                | offen (nur nach Probe) |                                                                                                                                   |
+| Baustein        | Was                                                                                         | Inhaltsprüfung   | Stand                  | Wie / Commit                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------- | ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| F30-3           | Nachweisstufe im Lernereignis; Abschreiben zählt nicht mehr für „sicher“                    | nein             | umgesetzt              | siehe 2.1                                                                                                                                   |
+| F30-7 (gekürzt) | Zählung in Wörtern mit Herleitung; „mündlich gewusst“ (Entscheidung 64); „gefestigt“ später | nein             | umgesetzt              | siehe 2.2                                                                                                                                   |
+| R20-5           | Strategie am Fehlerort                                                                      | ja (15 Sätze)    | umgesetzt              | siehe 2.3; 15 Sätze geprüft 16.12. (Entwickler)                                                                                             |
+| R20-2           | Kernwort mit Stelle, Strategie, Beweis- und Kontrastwort; Prüfansicht                       | nein             | umgesetzt              | siehe 2.4                                                                                                                                   |
+| R20-3           | Kernbestand: zuerst 120, später 300 Kernwörter                                              | **ja, etwa 5 h** | begonnen               | `de-kern-auslaut` (geprüft 16.12., Entwickler); `de-kern-langes-i`, `de-kern-doppelkonsonant` (beide geprüft 18.12., Entwickler), siehe 2.4 |
+| I31-6           | Wortbox „lautgetreu und Silbe“ als unterste Stufe                                           | ja               | umgesetzt              | Wortbox `basics` (40 Wörter), unterste Stufe des Startpunkts, Entscheidung 97; Wörter geprüft 18.12. (Entwickler)                           |
+| R20-6, R20-7    | Kontrastrunde; erst Beweiswort, dann Wort                                                   | in R20-3         | umgesetzt (Vorschau)   | `/frei/german/kernwoerter`, Bereich `kernwoerter`, siehe 2.5                                                                                |
+| Satzformate     | Satz- und Lückensatzformate (Antwort vom 10.11.)                                            | ja               | umgesetzt (Vorschau)   | Entscheiden im Satz, Lückensatz, Hören und schreiben (`/frei/german/saetze`, E 91)                                                          |
+| R20-11, R20-12  | Großschreibung und das/dass im Satz                                                         | ja               | umgesetzt (Vorschau)   | das/dass und Großschreibung als Vorschau (Komma, Stufe F, später); eigener Plan `docs/umsetzungsplan-grossschreibung-das-dass.md`           |
+| R20-13          | Textbox-Texte prüfen                                                                        | ja, etwa 2 h     | offen                  |                                                                                                                                             |
+| R20-8, F30-4    | Übung aus dem eigenen Fehlermuster; nur nach Probe an 100 echten Falschschreibungen         | –                | offen (nur nach Probe) |                                                                                                                                             |
 
 ## 2. Umsetzung
 
@@ -85,6 +85,15 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
 - R20-3 begonnen: `content/pakete/de-kern-auslaut.json`, 20 Zielwörter mit d, g oder b am Ende und
   10 Kontrastwörter mit t oder k, am 16.12.2026 vom Entwickler geprüft. Noch keine Oberfläche zeigt
   Kernwörter. Weitere Phänomene folgen (Bericht 20, 4.2).
+- Zweites Paket `content/pakete/de-kern-langes-i.json` (Stufe B): 20 Zielwörter mit ie und 10
+  Kontrastwörter mit langem i ohne e (Kino, Tiger, wir). Kontrastwörter tragen das Phänomen
+  `i-ohne-e`; die Kontrastrunde nimmt es als Gegenstelle (`CONTRAST_PHENOMENA` in
+  `core-word-practice.ts`). Einsilber haben ein Beweiswort zum Silbieren (Tier → Tiere), Mehrsilber
+  zeigen die Silben („Silbieren: Bie-ne.“). Formate ohne Aufgabe im Paket bietet die Seite nicht an.
+  Am 18.12.2026 vom Entwickler geprüft.
+- Drittes Paket `content/pakete/de-kern-doppelkonsonant.json` (Stufe B): 20 Zielwörter mit
+  Doppelkonsonant (Sonne, Ball, schwimmen) und 10 Kontrastwörter mit langem Vokal und einfachem
+  Konsonanten (Name, Schule, Ofen). Am 18.12.2026 vom Entwickler geprüft.
 - Noch keine Übung nutzt die Kernwörter; R20-4 (Fehlerdeutung), R20-6 und R20-7 bauen darauf auf.
 
 ### 2.5 R20-6 und R20-7: Kontrastrunde, erst Beweiswort, dann Wort

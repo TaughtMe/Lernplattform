@@ -423,7 +423,7 @@ Modell, nicht bei der Lautschrift.
 - Gemessen (Node, onnxruntime-web, ein Kern): Mini int4 braucht etwa 3,5-mal so lange wie Nano.
   Erstes Laden Deutsch etwa 70 MB statt 34 MB.
 
-## 12. Deutsch mit Piper Thorsten (19.12.2026, Entscheidung 97)
+## 12. Deutsch mit Piper Thorsten (19.12.2026, Entscheidung 98)
 
 - Ersetzt Abschnitt 11 für Deutsch. Modell `de_DE-thorsten-medium` aus `rhasspy/piper-voices`
   (Revision `f91ed70ea42ea6cd64ed84e69e1d005dade0b9d7`), in drei Teilen unter

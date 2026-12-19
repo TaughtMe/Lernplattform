@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 /**
  * Sprachmodell-Worker (Plan 3.3): KittenTTS 2 Nano (Englisch) bzw. Piper
- * Thorsten (Deutsch, Entscheidung 97) über ONNX Runtime Web und der
+ * Thorsten (Deutsch, Entscheidung 98) über ONNX Runtime Web und der
  * Lernraum-Phonemizer (eSpeak NG, GPL-3, als eigene Datei aus dem Cache
  * geladen). Der Text verlässt das Gerät nicht: Der Worker lädt nur Dateien vom
  * eigenen Ursprung, alle mit Lernraum ausgeliefert.

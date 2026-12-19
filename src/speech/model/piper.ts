@@ -1,5 +1,5 @@
 /**
- * Deutsch mit Piper (Thorsten, mittel, CC0; Entscheidung 97). Rein: eSpeak NG
+ * Deutsch mit Piper (Thorsten, mittel, CC0; Entscheidung 98). Rein: eSpeak NG
  * und der Modellaufruf kommen als Funktionen herein (im Worker der
  * Lernraum-Phonemizer und ONNX Runtime Web).
  *

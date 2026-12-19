@@ -37,7 +37,7 @@ describe("Kompetenzprofil aus dem Speicher", () => {
       local(25).getTime(),
     );
     const boxes = profile.entries.filter((entry) => entry.kind === "wortbox");
-    expect(boxes).toHaveLength(8);
+    expect(boxes).toHaveLength(9);
     expect(boxes.every((entry) => entry.level === "neu")).toBe(true);
     expect(await database.learningEvents.count()).toBe(0);
     expect(await database.dailyPlans.count()).toBe(0);

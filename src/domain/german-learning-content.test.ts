@@ -11,7 +11,11 @@ describe("German learning content", () => {
     );
     expect(
       LEARNING_WORD_COLLECTIONS.every(
-        ({ strategy, words }) => Boolean(strategy) && words.length >= 100,
+        ({ strategy, words, core }) =>
+          Boolean(strategy) &&
+          (core
+            ? words.length >= 30 && words.length <= 60
+            : words.length >= 100),
       ),
     ).toBe(true);
     for (const collection of LEARNING_WORD_COLLECTIONS) {
@@ -20,6 +24,22 @@ describe("German learning content", () => {
           .size,
       ).toBe(collection.words.length);
       expect(collection.words.every((word) => !word.includes("?"))).toBe(true);
+    }
+  });
+
+  it("hält die Grundlagen-Wortbox lautgetreu (I31-6)", () => {
+    const basics = getLearningWordCollection("basics")!;
+    for (const word of basics.words) {
+      const lower = word.toLocaleLowerCase("de-DE");
+      // Kein Phänomen einer höheren Stufe: ie, Doppelkonsonant, ck, tz,
+      // Auslaut, Umlaut, Dehnungs-h, ss/ß und s am Ende, sp/st am Anfang, v.
+      expect(lower).not.toMatch(
+        /ie|([bdfgklmnprtz])\1|ck|tz|[dgb]$|ä|äu|[aeiouöü]h[lmnr]|ss|ß|s$|^s[pt]|v/u,
+      );
+      // Zwei oder drei Silben (Vokalgruppen gezählt).
+      const syllables = lower.match(/[aeiouäöü]+/gu)?.length ?? 0;
+      expect(syllables, word).toBeGreaterThanOrEqual(2);
+      expect(syllables, word).toBeLessThanOrEqual(3);
     }
   });
 

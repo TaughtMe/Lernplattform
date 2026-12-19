@@ -24,7 +24,7 @@ describe("Stimmen-Datei (voices.npz)", () => {
       file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength),
       noInflate,
     );
-    // Kitten TTS 2 Nano Englisch; Deutsch spricht Piper Thorsten (Entscheidung 97).
+    // Kitten TTS 2 Nano Englisch; Deutsch spricht Piper Thorsten (Entscheidung 98).
     expect(Object.keys(table).slice(0, 4)).toEqual([
       "eleanor",
       "martha",

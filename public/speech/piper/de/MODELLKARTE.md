@@ -12,7 +12,7 @@
 - Ein Sprecher, 22 050 Hz, Vorgaben `noise_scale` 0,5, `length_scale` 1,0, `noise_w` 0,333.
 - Eingabe wie Piper 1.5: eSpeak-NG-Lautschrift (Lernraum-Phonemizer, Stimme `de`), Unicode-NFD,
   Doppelvokale aus `vowel_clusters` als ein Zeichen. Umsetzung: `src/speech/model/piper.ts`.
-- Lernraum hängt an einzeln vorgelesene Wörter ein „!“ an (Entscheidung 97).
+- Lernraum hängt an einzeln vorgelesene Wörter ein „!“ an (Entscheidung 98).
 
 ## Modellkarte des Originals
 

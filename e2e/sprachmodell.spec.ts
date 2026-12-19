@@ -5,7 +5,7 @@ import { createBox } from "./wortspeicher-helpers";
 /**
  * Vorlesen mit dem Sprachmodell (docs/umsetzungsplan-sprachmodell.md, 5) mit
  * den echten Modellen aus public/speech (Deutsch: Piper Thorsten mittel in drei
- * Teilen, Entscheidung 97; Englisch: KittenTTS 2 Nano). Geprüft wird die
+ * Teilen, Entscheidung 98; Englisch: KittenTTS 2 Nano). Geprüft wird die
  * ganze Kette im Browser: Manifest, Cache mit Prüfsumme, eSpeak NG,
  * Frontend, ONNX Runtime im Worker und Wiedergabe. Die Gerätestimme hat keine
  * deutsche Stimme. Thorsten würfelt die Lautdauern (noise_w), die Länge

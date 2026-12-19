@@ -160,7 +160,7 @@ describe("Manifest des Sprachmodells", () => {
       >;
     };
     expect(sources.model.license).toBe("Apache-2.0");
-    // Deutsch: Piper Thorsten (Entscheidung 97).
+    // Deutsch: Piper Thorsten (Entscheidung 98).
     expect(sources.languages["de"]?.defaultVoice).toBe("thorsten");
     expect(sources.model.revision).toMatch(/^[0-9a-f]{40}$/);
     for (const entry of Object.values(sources.languages)) {

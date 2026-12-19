@@ -265,7 +265,7 @@ test("ships a valid speech manifest with the bundled speech models", async () =>
   );
   assert.equal(manifest.version, 2);
   // Mit Lernraum ausgeliefert: KittenTTS 2 Nano für Englisch (Entscheidung 81),
-  // Piper Thorsten für Deutsch (Entscheidung 97).
+  // Piper Thorsten für Deutsch (Entscheidung 98).
   assert.deepEqual(Object.keys(manifest.languages).sort(), ["de", "en"]);
   assert.equal(manifest.languages.de.engine, "piper");
   assert.equal(manifest.languages.de.sampleRate, 22050);

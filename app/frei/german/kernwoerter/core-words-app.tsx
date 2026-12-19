@@ -7,7 +7,7 @@ import {
   contrastOptions,
   CORE_WORD_FORMAT_HINTS,
   CORE_WORD_FORMAT_LABELS,
-  CORE_WORD_FORMATS,
+  availableCoreWordFormats,
   pickCoreWordRound,
   strategyHint,
   wordWithArticle,
@@ -152,7 +152,11 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
     setRound({
       ...current,
       missed,
-      feedback: { correct, hint: strategyHint(task.spot), solution },
+      feedback: {
+        correct,
+        hint: strategyHint(task.spot, task.entry),
+        solution,
+      },
     });
   }
 
@@ -381,7 +385,7 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
               <Card className="ui-stack">
                 <h2 className="ui-h-section">{pkg.title}</h2>
                 <div className="ui-grid2">
-                  {CORE_WORD_FORMATS.map((format) =>
+                  {availableCoreWordFormats(pkg).map((format) =>
                     format === "proof" && speech.hasVoice === false ? (
                       <p key={format} className="ui-small ui-muted">
                         „Erst Beweiswort, dann Wort“ braucht eine Stimme auf
