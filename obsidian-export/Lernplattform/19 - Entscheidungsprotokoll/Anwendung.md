@@ -1041,7 +1041,7 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Hinweis:** Die Regel wird beim Lesen aus den gespeicherten Übungen berechnet. Familien, die bisher „sicher“ waren, können deshalb wieder auf „im Aufbau“ fallen.
 
-## 93. Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen – 16. Dezember 2026
+## 93. Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen – 16. Dezember 2026 (zurückgenommen durch 98)
 
 **Beschlossen:** Auf Wunsch der projektverantwortlichen Lehrkraft (Hörvergleich am 16.12.2026: „Mini ist deutlich besser als Nano“, Wahl int4) liest Deutsch mit KittenTTS 2 Mini (int4, Revision `8e89ae2…` von `KittenML/kitten-tts-2-mini`, Apache-2.0). Standardstimme ist Jonas; zur Wahl stehen Jonas, Felix, Lena und Greta. Englisch bleibt bei KittenTTS 2 Nano. Die Modelldatei (47,5 MB) liegt in zwei Teilen im Repository, weil Cloudflare höchstens 25 MiB je Datei ausliefert; der Worker setzt sie zusammen. Vor jedes deutsche Wort, das mit einem Vokal beginnt, setzt die Textaufbereitung einen Knacklaut (`ʔ`), weil eSpeak NG ihn nicht liefert und das Modell den Vokal sonst leise und gerundet einblendet („Auto“ klang wie „Wauto“). Plan: `docs/umsetzungsplan-sprachmodell.md`, Abschnitt 11.
 
@@ -1089,6 +1089,23 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Ohne Zustimmung, ohne installiertes Modell und ohne lokale Gerätestimme bleibt das Vorlesen bei einem Hinweis statt Ton.
 
+## 96. Kein Knacklaut mehr, Anfangsgeräusch abschneiden, mit Zustimmung nie die Gerätestimme – 18. Dezember 2026
+
+**Beschlossen:** Auf Meldung der projektverantwortlichen Lehrkraft (18.12.2026: „hmpf“ vor jedem deutschen Wort, „Auto“ klingt schwer, beim ersten Drücken die Browserstimme, lange Wartezeit):
+
+1. **Anfang abschneiden:** KittenTTS 2 Mini erzeugt im Start-Token vor jedem Text etwa 0,2 s Stille, ein kurzes Geräusch, Nachhall und eine leise Lücke, zusammen etwa 0,6 s vor dem Wort. Lernraum schneidet das erste Stück an der leisesten Stelle dieser Lücke (`leadingNoiseEnd`, nach Lautstärke in 10-ms-Fenstern). Gemessen in Node für Jonas, Felix, Lena und Greta.
+2. **Kein Knacklaut:** Mit `ʔ` erzeugt Mini vor dem Vokal etwa 0,2 s Gemurmel („Auto“, „Abend“, „Eis“); ohne `ʔ` setzt der Vokal nach dem neuen Schnitt innerhalb von 10 bis 40 ms ein. `glottalOnsets` bleibt im Code, ist aber aus.
+3. **Mit Zustimmung nie die Gerätestimme:** Ist Deutsch noch nicht installiert, lädt Lernraum und wartet auf das Modell, statt einmal mit der Gerätestimme zu lesen.
+4. **Vorab erzeugen** jetzt auch bei Kernwörtern, Sätzen, Startpunkt und allen Vorlesen-Knöpfen.
+
+**Zurückgenommen:** Aus Entscheidung 93 der Knacklaut vor Vokalen. Aus Entscheidung 95 und Plan 10.6: „Mit Gerätestimme gleich vorlesen und die Sprache im Hintergrund installieren“ (gilt nur noch ohne Zustimmung nicht, dort lädt nichts).
+
+**Begründung:** Messung der Hüllkurven vorher/nachher; Hörproben in den Projektdateien (`aussprache/hmpf-vergleich/`).
+
+**Nicht wieder einbauen:** Das erste Stück ungekürzt abspielen. Knacklaut vor Vokalen mit Mini ohne neuen Hörvergleich.
+
+**Bekannte Grenzen:** Der Schnitt richtet sich nach der Lautstärke; die Länge des ersten Stücks schwankt darum leicht mit dem Rauschen des Modells. Mit Zustimmung, aber ohne fertigen Download wartet das erste Vorlesen, bis etwa 70 MB geladen sind.
+
 ## 97. Grundlagen-Wortbox „lautgetreu und Silbe“ als unterste Stufe – 18. Dezember 2026
 
 **Beschlossen:** Vorlage O4 (`docs/vision/31-inklusion.md`) mit Ja beantwortet (Entwickler, 18.12.2026: „Grundlagen Wortbox ein go“). Neue feste Wortbox `basics` „Grundlagen: lautgetreu und Silbe“ mit 40 zwei- und dreisilbigen Wörtern ohne Phänomen einer höheren Stufe (kein ie, kein Doppelkonsonant, kein ck oder tz, kein d/g/b am Ende, kein ä/äu, kein Dehnungs-h, kein ss oder ß, kein sp/st am Anfang, kein v), Strategie Silbieren. Sie ist die unterste Stufe des Startpunkts Rechtschreibung (Prüfwörter Tomate, Elefant). Der Startpunkt beginnt weiter bei „ck und tz“ (Mitte von jetzt sieben Stufen, Entscheidung 94). Umgesetzt als I31-6. Ergänzt Entscheidung 68: Die Box ist ein Kernbestand (`core`) und darf unter 100 Wörtern bleiben.
@@ -1097,3 +1114,19 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Keine Anlautbilder und keine Handschrift, kein Lehrgang (Bericht 20, Stufe A bleibt sonst offen). Wer im Startpunkt schon bei „Langes i“ an der ersten Aufgabe scheitert, landet jetzt in „Grundlagen“ statt in „Langes i“.
 
+## 98. Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern – 19. Dezember 2026
+
+**Beschlossen:** Nach dem Hörtest der projektverantwortlichen Lehrkraft (18./19.12.2026: Mini-Stimmen nicht freigabefähig, „Hund“ → „Hunte“, „Eis“ → „Eise“, „rot“ → „rote“, Jonas mit „Äh-“ vor Wörtern; im Vergleich „Thorsten ist mit Abstand das Beste“) liest Deutsch mit Piper Thorsten, Qualität mittel (`rhasspy/piper-voices`, Revision `f91ed70…`, Modell MIT, Aufnahmen CC0, 22,05 kHz, 63 MB in drei Teilen). Es gibt eine deutsche Stimme (Thorsten). Englisch bleibt bei KittenTTS 2 Nano.
+
+1. **Eingabe wie Piper 1.5:** eSpeak-NG-Lautschrift ohne Verbindungszeichen, Satzzeichen bleiben, Unicode-NFD, Doppelvokale (`aɪ`, `aʊ`, `ɔɪ`) als ein Zeichen. Die Hörproben vom 19.12. nutzten noch die alte Zerlegung (`ç` am Stück, `a`+`ɪ` getrennt); die Konfiguration des Modells zeigt, dass es mit der neuen trainiert ist.
+2. **„!“ an Einzelwörtern:** Ein einzeln vorgelesenes Wort ohne Satzzeichen am Ende bekommt ein „!“ (Hörvergleich 19.12.: „zwei ist besser, vor allem sch-Laute“). Knacklaut-Varianten für „Eis“ klangen schlechter.
+3. **Klang original:** Keine Bassabsenkung (Wahl der Lehrkraft am 19.12. zwischen Original, −4 dB und −8 dB: „original“). Lautstärke auf Spitze 0,7 angehoben.
+4. Für Piper kein Zuschnitt nach `leadingNoiseEnd`; der gilt nur für KittenTTS (Englisch).
+
+**Zurückgenommen:** Entscheidung 93 (Deutsch mit KittenTTS 2 Mini, Stimmen Jonas, Felix, Lena, Greta). Aus Entscheidung 96 gilt der Anfangsschnitt nur noch für Englisch.
+
+**Begründung:** Hörproben in den Projektdateien (`aussprache/stimmenvergleich/`, `aussprache/thorsten-app/`); Mini erzeugt Schwa nach Endkonsonanten auch in voller Genauigkeit, also im Modell selbst. Canora German und Thorsten emotional/lebhafter klangen schlechter, Pavoque ist nicht frei (CC BY-NC-SA).
+
+**Nicht wieder einbauen:** KittenTTS 2 Mini oder Nano für Deutsch ohne neuen Hörtest der Lehrkraft. Knacklaut vor Vokalen mit Thorsten.
+
+**Bekannte Grenzen:** Thorsten würfelt Lautdauern, die Länge schwankt leicht. Erstes Laden Deutsch etwa 80 MB. Eine weibliche Alternative (Kerstin, mittel, CC0) ist möglich, aber nicht eingebaut.

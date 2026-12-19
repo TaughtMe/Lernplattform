@@ -4,16 +4,15 @@ import { createBox } from "./wortspeicher-helpers";
 
 /**
  * Vorlesen mit dem Sprachmodell (docs/umsetzungsplan-sprachmodell.md, 5) mit
- * den echten KittenTTS-2-Modellen aus public/speech/kitten2 (Deutsch: Mini
- * int4 in zwei Teilen, Englisch: Nano). Geprüft wird die
+ * den echten Modellen aus public/speech (Deutsch: Piper Thorsten mittel in drei
+ * Teilen, Entscheidung 98; Englisch: KittenTTS 2 Nano). Geprüft wird die
  * ganze Kette im Browser: Manifest, Cache mit Prüfsumme, eSpeak NG,
  * Frontend, ONNX Runtime im Worker und Wiedergabe. Die Gerätestimme hat keine
- * deutsche Stimme. Das Modell rauscht (RandomNormalLike), die Länge ist aber
- * fest: „Rad“ mit Jonas und Tempo 0,9 ergibt 40 200 Samples, gemessen mit
- * onnxruntime-web in Node und dem Zuschnitt von `_chunk` (dieselbe Messung
- * ergab für Nano mit Anna die 34 800 der Original-Pipeline).
+ * deutsche Stimme. Thorsten würfelt die Lautdauern (noise_w), die Länge
+ * schwankt darum: „Rad“ (als Einzelwort „Rad!“) bei Tempo 0,9 ergab in Node
+ * mit onnxruntime-node in 20 Läufen 11 264 bis 14 336 Samples bei 22,05 kHz.
  */
-const EXPECTED_SAMPLES = 40_200;
+const PLAYED_SAMPLES = { min: 8_000, max: 20_000 };
 
 async function expectAccessible(page: Page) {
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
@@ -121,7 +120,8 @@ test("Stufe 6 liest mit dem Sprachmodell vor, ohne Gerätestimme", async ({
   const [played] = await page.evaluate(
     () => (window as unknown as { __played: number[][] }).__played,
   );
-  expect(played).toHaveLength(EXPECTED_SAMPLES);
+  expect(played?.length).toBeGreaterThanOrEqual(PLAYED_SAMPLES.min);
+  expect(played?.length).toBeLessThanOrEqual(PLAYED_SAMPLES.max);
   const rms = Math.sqrt(
     (played ?? []).reduce((sum, value) => sum + value * value, 0) /
       Math.max(1, played?.length ?? 1),

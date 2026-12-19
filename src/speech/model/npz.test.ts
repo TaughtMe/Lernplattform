@@ -16,23 +16,23 @@ function npy(header: string, values: Float32Array) {
 }
 
 describe("Stimmen-Datei (voices.npz)", () => {
-  it("liest die mitgelieferte deutsche Stimmen-Datei", async () => {
+  it("liest die mitgelieferte englische Stimmen-Datei", async () => {
     const file = await readFile(
-      join(process.cwd(), "public/speech/kitten2/de/voices.npz"),
+      join(process.cwd(), "public/speech/kitten2/en/voices.npz"),
     );
     const table = await parseNpz(
       file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength),
       noInflate,
     );
-    // Kitten TTS 2 Mini: vier deutsche Stimmen, dazu die englischen Figuren.
+    // Kitten TTS 2 Nano Englisch; Deutsch spricht Piper Thorsten (Entscheidung 98).
     expect(Object.keys(table).slice(0, 4)).toEqual([
-      "lena",
-      "greta",
-      "jonas",
-      "felix",
+      "eleanor",
+      "martha",
+      "serena",
+      "iris",
     ]);
-    expect(table["jonas"]?.shape).toEqual([510, 256]);
-    expect(table["jonas"]?.data).toHaveLength(510 * 256);
+    expect(table["eleanor"]?.shape).toEqual([510, 256]);
+    expect(table["eleanor"]?.data).toHaveLength(510 * 256);
   });
 
   it("liest ein Float32-Array mit Form", () => {

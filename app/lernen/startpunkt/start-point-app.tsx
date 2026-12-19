@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSpeech } from "../../components/use-speech";
+import { useSpeechAhead } from "../../ui/use-speech-ahead";
 import { exerciseCardHref } from "../../../src/domain/exercise-card";
 import { buildLearningWordPattern } from "../../../src/domain/learning-word";
 import { spokenMathTask } from "../../../src/domain/mental-math";
@@ -119,6 +120,16 @@ export function StartPointApp({
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const [saveIssue, setSaveIssue] = useState<string>();
+  // Das aktuelle Wort vorab erzeugen: „Anhören“ spielt dann ohne Wartezeit.
+  const spellingNext = spelling
+    ? startPointProgress(spelling.tasks, spelling.answers)
+    : undefined;
+  useSpeechAhead(
+    spellingNext?.status === "running" && spelling?.listening
+      ? [spellingNext.next.payload.word]
+      : [],
+    "de-DE",
+  );
 
   function reset() {
     setSpelling(undefined);

@@ -5,8 +5,10 @@ import {
   allAssets,
   assetsFor,
   baseLanguage,
+  isPiperLanguage,
   languageAssets,
   languageEntry,
+  languageSampleRate,
   parseSpeechManifest,
   resolveVoice,
 } from "./manifest";
@@ -62,6 +64,57 @@ describe("Manifest des Sprachmodells", () => {
     ]);
   });
 
+  it("liest eine Piper-Sprache mit eigener Abtastrate und ohne Stimmen-Datei", () => {
+    const manifest = parseSpeechManifest({
+      ...testManifest,
+      languages: {
+        de: {
+          label: "Deutsch",
+          espeak: "de",
+          engine: "piper",
+          model: asset("/speech/piper/de/model.part1.onnx"),
+          modelParts: [asset("/speech/piper/de/model.part2.onnx")],
+          config: asset("/speech/piper/de/config.json"),
+          sampleRate: 22050,
+          defaultVoice: "thorsten",
+          voiceList: [{ id: "thorsten", label: "Thorsten" }],
+        },
+      },
+    });
+    const entry = languageEntry(manifest, "de");
+    if (!manifest || !entry) throw new Error("Manifest ungültig");
+    expect(isPiperLanguage(entry)).toBe(true);
+    expect(languageSampleRate(manifest, entry)).toBe(22050);
+    expect(languageAssets(entry).map((item) => item.path)).toEqual([
+      "/speech/piper/de/model.part1.onnx",
+      "/speech/piper/de/model.part2.onnx",
+      "/speech/piper/de/config.json",
+    ]);
+    const kitten = languageEntry(parseSpeechManifest(testManifest), "de");
+    if (!kitten) throw new Error("Manifest ungültig");
+    expect(isPiperLanguage(kitten)).toBe(false);
+    expect(languageSampleRate(manifest, kitten)).toBe(24000);
+  });
+
+  it("lehnt eine Piper-Sprache ohne Konfiguration ab", () => {
+    expect(
+      parseSpeechManifest({
+        ...testManifest,
+        languages: {
+          de: {
+            label: "Deutsch",
+            espeak: "de",
+            engine: "piper",
+            model: asset("/speech/piper/de/model.part1.onnx"),
+            sampleRate: 22050,
+            defaultVoice: "thorsten",
+            voiceList: [{ id: "thorsten", label: "Thorsten" }],
+          },
+        },
+      }),
+    ).toBeNull();
+  });
+
   it("findet die Sprache über den Grundcode", () => {
     const manifest = parseSpeechManifest(testManifest);
     expect(baseLanguage("de-AT")).toBe("de");
@@ -107,6 +160,8 @@ describe("Manifest des Sprachmodells", () => {
       >;
     };
     expect(sources.model.license).toBe("Apache-2.0");
+    // Deutsch: Piper Thorsten (Entscheidung 98).
+    expect(sources.languages["de"]?.defaultVoice).toBe("thorsten");
     expect(sources.model.revision).toMatch(/^[0-9a-f]{40}$/);
     for (const entry of Object.values(sources.languages)) {
       expect(entry.voiceList.map((voice) => voice.id)).toContain(

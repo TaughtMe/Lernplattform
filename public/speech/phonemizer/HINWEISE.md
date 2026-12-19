@@ -35,6 +35,10 @@ Diese Software wird ohne Gewährleistung bereitgestellt, siehe Abschnitt 15 und 
   `g2p/cmu_misaki_us.json`, `MODELLKARTE.md`): Apache-2.0, KittenML. Quelle
   `https://huggingface.co/KittenML/kitten-tts-2-nano`, Revision
   `0843ae614780b04e4260c91b601e374c4b81250d`; Prüfsummen in `src/speech/model/sources.json`.
+- **Piper Thorsten, mittel** (`/speech/piper/de/`: Modell in drei Teilen, `config.json`,
+  `MODELLKARTE.md`): Modell MIT (`rhasspy/piper-voices`), Sprachaufnahmen Thorsten-Voice von
+  Thorsten Müller, CC0. Quelle `https://huggingface.co/rhasspy/piper-voices`, Revision
+  `f91ed70ea42ea6cd64ed84e69e1d005dade0b9d7`; Prüfsummen in `src/speech/model/sources.json`.
 - **Textaufbereitung** (`src/speech/model/frontend.ts`): nachgebaut nach `kittenml` 0.9.8 und
   misaki 0.9.4 (beide Apache-2.0).
 

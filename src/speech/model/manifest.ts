@@ -23,7 +23,7 @@ const voiceSchema = z.object({
 });
 export type ModelVoice = z.infer<typeof voiceSchema>;
 
-const languageSchema = z.object({
+const commonLanguage = {
   /** Name der Sprache für Menschen, z. B. „Deutsch“. */
   label: z.string().min(1),
   /** Sprachwahl für eSpeak, z. B. `de` oder `en-us`. */
@@ -31,16 +31,46 @@ const languageSchema = z.object({
   model: assetSchema,
   /**
    * Weitere Teile des Modells in dieser Reihenfolge hinter `model`: Cloudflare
-   * liefert höchstens 25 MiB je Datei aus (Deutsch: Kitten TTS 2 Mini).
+   * liefert höchstens 25 MiB je Datei aus.
    */
   modelParts: z.array(assetSchema).optional(),
+  defaultVoice: z.string().min(1),
+  voiceList: z.array(voiceSchema).min(1),
+};
+
+/** KittenTTS 2 (Englisch): Stimmen als `voices.npz`, gemeinsames Vokabular. */
+const kittenLanguageSchema = z.object({
+  ...commonLanguage,
   voices: assetSchema,
   /** Nur Englisch: Aussprachewörterbuch im misaki-Alphabet. */
   lexicon: assetSchema.optional(),
-  defaultVoice: z.string().min(1),
-  voiceList: z.array(voiceSchema).min(1),
 });
+
+/** Piper (Deutsch, Thorsten; Entscheidung 98): eine Stimme je Modell. */
+const piperLanguageSchema = z.object({
+  ...commonLanguage,
+  engine: z.literal("piper"),
+  /** `*.onnx.json` mit `phoneme_id_map`, Abtastrate und Vorgaben. */
+  config: assetSchema,
+  sampleRate: z.number().int().positive(),
+});
+
+const languageSchema = z.union([piperLanguageSchema, kittenLanguageSchema]);
 export type SpeechLanguage = z.infer<typeof languageSchema>;
+export type KittenLanguage = z.infer<typeof kittenLanguageSchema>;
+export type PiperLanguage = z.infer<typeof piperLanguageSchema>;
+
+export function isPiperLanguage(entry: SpeechLanguage): entry is PiperLanguage {
+  return "engine" in entry && entry.engine === "piper";
+}
+
+/** Abtastrate der Ausgabe einer Sprache. */
+export function languageSampleRate(
+  manifest: SpeechManifest,
+  entry: SpeechLanguage,
+): number {
+  return isPiperLanguage(entry) ? entry.sampleRate : manifest.model.sampleRate;
+}
 
 export const speechManifestSchema = z.object({
   version: z.literal(2),
@@ -94,6 +124,9 @@ export function sharedAssets(manifest: SpeechManifest): SpeechAsset[] {
 
 /** Dateien, die nur zu einer Sprache gehören. */
 export function languageAssets(entry: SpeechLanguage): SpeechAsset[] {
+  if (isPiperLanguage(entry)) {
+    return [entry.model, ...(entry.modelParts ?? []), entry.config];
+  }
   return [
     entry.model,
     ...(entry.modelParts ?? []),

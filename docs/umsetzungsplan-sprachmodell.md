@@ -380,6 +380,14 @@ KittenTTS 2 rechnet anders als KittenTTS 0.8. Nachgebaut nach `kittenml` 0.9.8
   Zustimmung. Browser-Tests markieren den Rundgang als Version 2 gesehen und lassen die Frage
   offen; `e2e/sprachmodell.spec.ts` stimmt für Stufe 6 selbst zu.
 
+### 10.6b Anfangsgeräusch, Knacklaut, erstes Vorlesen (18.12.2026, Entscheidung 96)
+
+- `trimChunk` schneidet beim ersten Stück Stille, Geräusch und Nachhall des Start-Tokens ab
+  (`leadingNoiseEnd`); spätere Stücke kürzt es weiter nach den Dauern.
+- Der Worker setzt keinen Knacklaut mehr (`glottalOnsets: false`).
+- Mit Zustimmung wartet das erste Vorlesen auf das Modell statt auf die Gerätestimme.
+- `useSpeechAhead` jetzt auch in Kernwörtern, Sätzen, Startpunkt und `ReadAloudButton`.
+
 ### 10.7 Vorab erzeugen gegen Wartezeit (24.11.2026)
 
 Gemessen (Browser, ein Rechenkern): Lautschrift 0,15 ms je Satz, Modell laden 2,6 s einmal je
@@ -414,3 +422,16 @@ Modell, nicht bei der Lautschrift.
   zweiten Teil unter `modelParts`, der Worker setzt die Teile in Reihenfolge zusammen.
 - Gemessen (Node, onnxruntime-web, ein Kern): Mini int4 braucht etwa 3,5-mal so lange wie Nano.
   Erstes Laden Deutsch etwa 70 MB statt 34 MB.
+
+## 12. Deutsch mit Piper Thorsten (19.12.2026, Entscheidung 98)
+
+- Ersetzt Abschnitt 11 für Deutsch. Modell `de_DE-thorsten-medium` aus `rhasspy/piper-voices`
+  (Revision `f91ed70ea42ea6cd64ed84e69e1d005dade0b9d7`), in drei Teilen unter
+  `public/speech/piper/de/`, dazu `config.json` (`phoneme_id_map`, `vowel_clusters`).
+- Manifest: Sprache mit `engine: "piper"`, eigener `sampleRate` (22 050) und `config` statt
+  `voices`; KittenTTS-Sprachen bleiben unverändert (`src/speech/model/manifest.ts`).
+- Worker: `synthesizePiper` (`src/speech/model/piper.ts`) mit Eingaben `input`, `input_lengths`,
+  `scales` = [0,5; Länge; 0,333]. Länge = 1,0 · 0,9 / Tempo, also Originaltempo bei 0,9.
+- Je Satz ein Modellaufruf, 0,15 s Pause, 5-ms-Blenden, Spitze auf 0,7. Kein Bassfilter.
+- Einzelwort ohne Satzzeichen → „!“ angehängt (`emphasizeSingleWord`).
+- Erstes Laden Deutsch etwa 80 MB (davon 63 MB Modell). In Node etwa zehnmal schneller als Mini.

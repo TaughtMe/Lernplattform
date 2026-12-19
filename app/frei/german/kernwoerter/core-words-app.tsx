@@ -19,6 +19,7 @@ import {
 import { STRICT_RUNNING_DICTATION_INPUT_ATTRIBUTES } from "../../../../src/domain/running-dictation-input";
 import { advanceSentenceQueue } from "../../../../src/domain/sentence-practice";
 import { useSpeech } from "../../../components/use-speech";
+import { useSpeechAhead } from "../../../ui/use-speech-ahead";
 import { Icon } from "../../../ui/icons";
 import {
   Button,
@@ -73,6 +74,19 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
   const [speechProblem, setSpeechProblem] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const position = round?.queue[0];
+  // Die nächsten Wörter vorab erzeugen: „Anhören“ spielt dann ohne Wartezeit.
+  useSpeechAhead(
+    round
+      ? round.queue.slice(0, 3).flatMap((index) => {
+          const task = round.tasks[index];
+          if (!task) return [];
+          return round.format === "proof" && task.spot.proof
+            ? [task.spot.proof, task.entry.word]
+            : [task.entry.word];
+        })
+      : [],
+    "de-DE",
+  );
   const step = round?.step;
   const feedbackShown = Boolean(round?.feedback);
 

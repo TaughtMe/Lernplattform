@@ -9,6 +9,7 @@ import {
   stopSpeaking,
 } from "../../src/speech/speaker";
 import { useModelSpeech } from "./use-model-speech";
+import { useSpeechAhead } from "./use-speech-ahead";
 import { Icon } from "./icons";
 import { Button } from "./primitives";
 
@@ -39,6 +40,8 @@ export function ReadAloudButton({
   /** Nummer des laufenden Vorlesens, 0 wenn keines läuft. */
   const active = useRef(0);
   const counter = useRef(0);
+  // Den Text vorab erzeugen: Der erste Tipp spielt dann ohne Wartezeit.
+  useSpeechAhead([text], lang);
 
   useEffect(() => {
     let alive = true;

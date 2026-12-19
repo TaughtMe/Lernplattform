@@ -175,14 +175,14 @@ describe("Sprache noch nicht installiert, Lernraum-Stimme zugestimmt", () => {
   );
   afterEach(() => window.localStorage.clear());
 
-  it("liest mit der Gerätestimme und installiert im Hintergrund", async () => {
+  it("installiert und wartet auf das Modell, auch mit Gerätestimme", async () => {
     model.available = true;
     model.installed = false;
     voices = [network, local];
     await run(speak("Rad", "de-DE", { model: true }));
     expect(model.installLanguage).toHaveBeenCalledWith("de-DE");
-    expect(model.speakWithModel).not.toHaveBeenCalled();
-    expect(spoken.map((entry) => entry.text)).toEqual(["Rad"]);
+    expect(model.speakWithModel).toHaveBeenCalled();
+    expect(spoken).toEqual([]);
   });
 
   it("wartet ohne Gerätestimme auf das Modell", async () => {

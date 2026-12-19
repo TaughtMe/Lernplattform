@@ -24,6 +24,7 @@ import {
   type SentenceFormat,
 } from "../../../../src/domain/sentence-practice";
 import { useSpeech } from "../../../components/use-speech";
+import { useSpeechAhead } from "../../../ui/use-speech-ahead";
 import { Icon } from "../../../ui/icons";
 import {
   Button,
@@ -73,6 +74,13 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
   const [speechProblem, setSpeechProblem] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const position = round?.queue[0];
+  // Die nächsten Sätze vorab erzeugen: „Anhören“ spielt dann ohne Wartezeit.
+  useSpeechAhead(
+    round
+      ? round.queue.slice(0, 2).map((index) => round.entries[index]?.text ?? "")
+      : [],
+    "de-DE",
+  );
   const feedbackShown = Boolean(round?.feedback);
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 {
-  "hinweis": "Herkunft des Sprachmodells (docs/umsetzungsplan-sprachmodell.md, 3.2). Die Dateien liegen fest im Repository unter public/speech/kitten2/ und werden mit Lernraum ausgeliefert; zur Laufzeit wird nichts von Hugging Face geladen. scripts/generate-speech-assets.mjs prüft jede Datei gegen sha256 und schreibt public/speech/manifest.json.",
+  "hinweis": "Herkunft der Sprachmodelle (docs/umsetzungsplan-sprachmodell.md, 3.2; Deutsch: Entscheidung 98). Die Dateien liegen fest im Repository unter public/speech/ und werden mit Lernraum ausgeliefert; zur Laufzeit wird nichts von Hugging Face geladen. scripts/generate-speech-assets.mjs prüft jede Datei gegen sha256 und schreibt public/speech/manifest.json.",
   "model": {
     "name": "Kitten TTS 2 Nano",
     "repo": "https://huggingface.co/KittenML/kitten-tts-2-nano",
@@ -17,37 +17,44 @@
     "de": {
       "label": "Deutsch",
       "espeak": "de",
+      "engine": "piper",
       "source": {
-        "name": "Kitten TTS 2 Mini",
-        "repo": "https://huggingface.co/KittenML/kitten-tts-2-mini",
-        "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
-        "license": "Apache-2.0",
-        "weights": "int4",
-        "hinweis": "kitten_tts_2_mini_int4.onnx (47,5 MB, SHA-256 1b81e037d2381934d1c3d13dd63b5cbf7243cf78273d4135b5aa7288ff93d2a8) ist mit `split -n 2 -d -a 1` in zwei Teile geteilt: Cloudflare liefert höchstens 25 MiB je Datei aus. Der Worker setzt die Teile wieder zusammen."
+        "name": "Piper Thorsten (medium)",
+        "repo": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium",
+        "revision": "f91ed70ea42ea6cd64ed84e69e1d005dade0b9d7",
+        "license": "MIT (rhasspy/piper-voices); Datensatz Thorsten-Voice CC0",
+        "hinweis": "de_DE-thorsten-medium.onnx (63.221.984 Byte, SHA-256 fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f) ist mit `split -n 3 -d -a 1 --numeric-suffixes=1` in drei Teile geteilt: Cloudflare liefert höchstens 25 MiB je Datei aus. Der Worker setzt die Teile wieder zusammen."
       },
+      "sampleRate": 22050,
       "model": {
-        "path": "/speech/kitten2/de/model.part1.onnx",
-        "from": "kitten_tts_2_mini_int4.onnx (Teil 1)",
-        "sha256": "8789b9528ac24897af67903366efaf88642c537f2353717c6e877925a4c9c719"
+        "path": "/speech/piper/de/model.part1.onnx",
+        "from": "de_DE-thorsten-medium.onnx (Teil 1)",
+        "sha256": "b50467baa34deca39a13adfc958aa77462c1202722c6888b7fc7ceed01bba5f9"
       },
       "modelParts": [
         {
-          "path": "/speech/kitten2/de/model.part2.onnx",
-          "from": "kitten_tts_2_mini_int4.onnx (Teil 2)",
-          "sha256": "2d042ccef030e2b832235b1e8e944c0419be24d80183a4efb6c5951999893158"
+          "path": "/speech/piper/de/model.part2.onnx",
+          "from": "de_DE-thorsten-medium.onnx (Teil 2)",
+          "sha256": "66b310ca8d59004d0e71a7b4b3520b640c297b0dee59265a31eab5ebc49fd2e9"
+        },
+        {
+          "path": "/speech/piper/de/model.part3.onnx",
+          "from": "de_DE-thorsten-medium.onnx (Teil 3)",
+          "sha256": "afe8dcd33f9bb2dd9ce53053ce0d931ae7230af8b4ab158542dfeb7ad6cfbceb"
         }
       ],
-      "voices": {
-        "path": "/speech/kitten2/de/voices.npz",
-        "from": "voices_de.npz",
-        "sha256": "b33f8c44a7f3968ed53aca31666bed9110d5ab0023a75dc69125f3e3218e9a9d"
+      "config": {
+        "path": "/speech/piper/de/config.json",
+        "from": "de_DE-thorsten-medium.onnx.json",
+        "sha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9"
       },
-      "defaultVoice": "jonas",
+      "defaultVoice": "thorsten",
       "voiceList": [
-        { "id": "jonas", "label": "Jonas", "description": "männlich" },
-        { "id": "felix", "label": "Felix", "description": "männlich" },
-        { "id": "lena", "label": "Lena", "description": "weiblich" },
-        { "id": "greta", "label": "Greta", "description": "weiblich" }
+        {
+          "id": "thorsten",
+          "label": "Thorsten",
+          "description": "männlich"
+        }
       ]
     },
     "en": {
@@ -80,22 +87,46 @@
           "label": "Martha",
           "description": "weiblich, Radiostimme"
         },
-        { "id": "serena", "label": "Serena", "description": "weiblich, sanft" },
-        { "id": "iris", "label": "Iris", "description": "weiblich, leise" },
+        {
+          "id": "serena",
+          "label": "Serena",
+          "description": "weiblich, sanft"
+        },
+        {
+          "id": "iris",
+          "label": "Iris",
+          "description": "weiblich, leise"
+        },
         {
           "id": "grace",
           "label": "Grace",
           "description": "weiblich, beruhigend"
         },
-        { "id": "edith", "label": "Edith", "description": "weiblich, älter" },
-        { "id": "otis", "label": "Otis", "description": "männlich, tief" },
+        {
+          "id": "edith",
+          "label": "Edith",
+          "description": "weiblich, älter"
+        },
+        {
+          "id": "otis",
+          "label": "Otis",
+          "description": "männlich, tief"
+        },
         {
           "id": "vincent",
           "label": "Vincent",
           "description": "männlich, leise"
         },
-        { "id": "max", "label": "Max", "description": "männlich, lebhaft" },
-        { "id": "danny", "label": "Danny", "description": "männlich, fröhlich" }
+        {
+          "id": "max",
+          "label": "Max",
+          "description": "männlich, lebhaft"
+        },
+        {
+          "id": "danny",
+          "label": "Danny",
+          "description": "männlich, fröhlich"
+        }
       ]
     }
   }

@@ -6,6 +6,7 @@ import {
   roundHalfEven,
   styleRow,
   synthesizeText,
+  leadingNoiseEnd,
   trimChunk,
 } from "./synthesis";
 
@@ -42,6 +43,36 @@ describe("trimChunk wie kittenml _chunk", () => {
     expect(trimmed[0]).toBe(0);
     expect(trimmed.at(-1)).toBe(0);
     expect(trimmed[40]).toBe(1);
+  });
+});
+
+describe("leadingNoiseEnd", () => {
+  /** 10-ms-Fenster mit gleicher Lautstärke (Rechteck, Effektivwert = Wert). */
+  function windows(levels: number[]) {
+    const wave = new Float32Array(levels.length * 240);
+    levels.forEach((level, index) =>
+      wave.fill(level, index * 240, (index + 1) * 240),
+    );
+    return wave;
+  }
+
+  it("schneidet Stille, Geräusch und Nachhall vor dem Wort ab", () => {
+    // Stille, Geräusch, Nachhall, Lücke, Wort (wie KittenTTS 2 Mini).
+    const wave = windows([
+      0, 0, 0.03, 0.02, 0.005, 0.004, 0.0004, 0.002, 0.05, 0.08,
+    ]);
+    expect(leadingNoiseEnd(wave, wave.length)).toBe(6 * 240);
+  });
+
+  it("schneidet nur die Stille, wenn es keine leise Lücke gibt", () => {
+    const wave = windows([0, 0, 0.03, 0.02, 0.01, 0.02, 0.05]);
+    expect(leadingNoiseEnd(wave, wave.length)).toBe(2 * 240);
+  });
+
+  it("sucht nur im Start-Token und lässt reine Stille stehen", () => {
+    const wave = windows([0, 0, 0.03, 0.02, 0.01, 0.02, 0.0001, 0.05]);
+    expect(leadingNoiseEnd(wave, 5 * 240)).toBe(2 * 240);
+    expect(leadingNoiseEnd(new Float32Array(2400), 2400)).toBe(0);
   });
 });
 

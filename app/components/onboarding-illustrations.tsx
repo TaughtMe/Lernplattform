@@ -322,7 +322,7 @@ function LocalVoice() {
         [
           ["speaker", "KI-Stimme", "Klingt natürlicher als die Gerätestimme"],
           ["shield", "Nur auf diesem Gerät", "Texte verlassen das Gerät nicht"],
-          ["download", "Einmal laden", "Etwa 70 MB, danach auch offline"],
+          ["download", "Einmal laden", "Etwa 80 MB, danach auch offline"],
         ] as const
       ).map(([icon, title, hint]) => (
         <div key={title} className="ui-tour-ill__row" data-tint="plain">
