@@ -76,6 +76,7 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | `de-kern-ck`                     | 1        | ck oder k                            | Kernwörter | ck                                   | B             | 30       | 2026-12-19, Entwickler |
 | `de-kern-doppelkonsonant`        | 1        | Doppelkonsonant oder nicht           | Kernwörter | Doppelkonsonant                      | B             | 30       | 2026-12-18, Entwickler |
 | `de-kern-langes-i`               | 1        | ie oder i                            | Kernwörter | langes i (ie)                        | B             | 30       | 2026-12-18, Entwickler |
+| `de-kern-tz`                     | 1        | tz oder z                            | Kernwörter | tz                                   | B             | 30       | offen                  |
 | `de-satz-das-dass`               | 1        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
 | `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |
 | `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | 2026-12-16, Entwickler |

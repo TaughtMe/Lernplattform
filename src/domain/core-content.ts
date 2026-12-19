@@ -21,6 +21,7 @@ import deKernAuslaut from "../../content/pakete/de-kern-auslaut.json";
 import deKernLangesI from "../../content/pakete/de-kern-langes-i.json";
 import deKernDoppelkonsonant from "../../content/pakete/de-kern-doppelkonsonant.json";
 import deKernCk from "../../content/pakete/de-kern-ck.json";
+import deKernTz from "../../content/pakete/de-kern-tz.json";
 
 /**
  * Mitgelieferte Inhaltspakete (F30-1, R23-1). Jede Datei in `content/pakete/`
@@ -53,6 +54,8 @@ const SOURCES: readonly unknown[] = [
   deKernDoppelkonsonant,
   // R20-3, viertes Paket: ck (geprüft 19.12.).
   deKernCk,
+  // R20-3, fünftes Paket: tz (Entwurf, Prüfung offen).
+  deKernTz,
 ];
 
 export const CORE_CONTENT_PACKAGES: readonly ContentPackage[] = SOURCES.map(
