@@ -49,6 +49,9 @@ describe("Strategie am Fehlerort (R20-5)", () => {
     expect(kindOf("zählen", "zehlen")).toBe("ableiten");
     expect(kindOf("bärtig", "bertig")).toBe("ableiten");
     expect(kindOf("Träume", "Treume")).toBe("ableiten");
+    // Die Ausnahme gilt nur für den Wortteil mit dem Fehler.
+    expect(kindOf("Sägeblätter", "Sägebletter")).toBe("ableiten");
+    expect(kindOf("Sägeblätter", "Segeblätter")).toBe("merken");
   });
 
   it("unterscheidet ie fehlt und ie zu viel", () => {
