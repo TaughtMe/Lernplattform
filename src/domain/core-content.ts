@@ -58,9 +58,9 @@ const SOURCES: readonly unknown[] = [
   deKernDoppelkonsonant,
   // R20-3, viertes Paket: ck (geprüft 19.12.).
   deKernCk,
-  // R20-3, fünftes Paket: tz (Entwurf, Prüfung offen).
+  // R20-3, fünftes Paket: tz (geprüft 21.12.).
   deKernTz,
-  // R20-3, Pakete 6 bis 9: s-Laut, Dehnungs-h, ä/äu, -ig/-lich (Entwurf, Prüfung offen).
+  // R20-3, Pakete 6 bis 9: s-Laut, Dehnungs-h, ä/äu, -ig/-lich (geprüft 21.12.).
   deKernSLaut,
   deKernDehnungsH,
   deKernUmlaut,

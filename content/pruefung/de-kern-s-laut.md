@@ -1,6 +1,6 @@
 # Prüftabelle: ss, ß oder s
 
-Paket `de-kern-s-laut`, Revision 1. Geprüft: offen.
+Paket `de-kern-s-laut`, Revision 1. Geprüft: 2026-12-21, Entwickler.
 
 Erzeugt aus `content/pakete/` mit `coreWordReviewMarkdown()`; nicht von Hand ändern.
 In eckigen Klammern steht die schwierige Stelle. Je Zeile prüfen: Stelle, Strategie, Beweiswort,
