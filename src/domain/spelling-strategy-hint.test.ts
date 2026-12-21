@@ -30,6 +30,27 @@ describe("Strategie am Fehlerort (R20-5)", () => {
     expect(kindOf("Bett", "Bätt")).toBe("ableiten");
   });
 
+  it("rät bei ä ohne verwandtes Wort mit a zum Merken statt zum Ableiten", () => {
+    for (const [word, typed] of [
+      ["Käfer", "Kefer"],
+      ["Säge", "Sege"],
+      ["Mädchen", "Medchen"],
+      ["Käse", "Kese"],
+      ["Verspätung", "Verspetung"],
+      ["Marienkäfer", "Marienkefer"],
+      ["Säule", "Seule"],
+      ["Eisbär", "Eisber"],
+      ["zäh", "zeh"],
+      ["Universität", "Universitet"],
+    ] as const) {
+      expect(kindOf(word, typed)).toBe("merken");
+    }
+    // Hier hilft das verwandte Wort weiter (Zahl, Bart, Traum).
+    expect(kindOf("zählen", "zehlen")).toBe("ableiten");
+    expect(kindOf("bärtig", "bertig")).toBe("ableiten");
+    expect(kindOf("Träume", "Treume")).toBe("ableiten");
+  });
+
   it("unterscheidet ie fehlt und ie zu viel", () => {
     expect(spellingStrategyHint("Biene", "Bine")).toMatchObject({
       kind: "silbieren",

@@ -1130,3 +1130,19 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** KittenTTS 2 Mini oder Nano für Deutsch ohne neuen Hörtest der Lehrkraft. Knacklaut vor Vokalen mit Thorsten.
 
 **Bekannte Grenzen:** Thorsten würfelt Lautdauern, die Länge schwankt leicht. Erstes Laden Deutsch etwa 80 MB. Eine weibliche Alternative (Kerstin, mittel, CC0) ist möglich, aber nicht eingebaut.
+
+## 99. Wort erst ansehen, Lücke an der schwierigen Stelle, Startpunkt ohne Großschreibung – 22. Dezember 2026
+
+**Beschlossen:** Drei Korrekturen aus der pädagogischen Durchsicht vom 21.12.2026, vom Entwickler beauftragt („Ja“, 22.12.2026):
+
+1. **Merkstufen 2 und 3:** Das Kind sieht zuerst das ganze Wort, verdeckt es und ergänzt dann die Lücken. Nach einem Fehler sieht es das Wort wieder. Die Lücke sitzt an der schwierigen Stelle (ie, ck, tz, Doppelkonsonant, ß, ä/äu, Dehnungs-h, d/g/b am Wortende); ohne erkannte Stelle bleibt der feste Abstand. Das ist der Lücken-Teil von R20-10.
+2. **Startpunkt Rechtschreibung:** Groß- und Kleinschreibung zählt nicht für den Vorschlag. Das Ergebnis weist darauf hin. Gespeichert wird die Antwort weiter streng wie im Wortspeicher. Ohne deutsche Stimme sieht das Kind das Wort zuerst.
+3. **Strategie am Fehlerort:** Wörter mit ä oder äu ohne hilfreiches verwandtes Wort mit a (Käfer, Säge, Mädchen …) bekommen „Merken“ statt „Ableiten“ (`NO_DERIVATION`).
+
+**Zurückgenommen:** Das Lückenwort ohne vorher gezeigtes Wort. Der immer sichtbare letzte Buchstabe. Aus dem Startpunkt die Wertung „richtig nur mit Groß- und Kleinschreibung“. Das Red-Team-Urteil „Lücken an der Stelle erst mit Kernwörtern“ (R20-10): Eine nicht erkannte Stelle schadet nicht, dann gilt der feste Abstand.
+
+**Begründung:** „H__d“ passt auf Hund, Hand, Herd, Held und Hemd; „Hand“ galt als Fehler. Bei der Auslautverhärtung stand gerade der schwierige Buchstabe da. Wer „sonne“ schreibt, beherrscht den Doppelkonsonanten.
+
+**Nicht wieder einbauen:** Lückenwörter, die das Kind vorher weder gesehen noch gehört hat.
+
+**Offen:** Stufe 4 zeigt weiter Längenstriche (Rest von R20-10).

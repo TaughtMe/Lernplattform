@@ -215,7 +215,23 @@ export function buildSpellingStartPoint(): StartPointTask<SpellingTask>[] {
   ];
 }
 
-/** Richtig ist genau das Wort, mit Groß- und Kleinschreibung (wie im Wortspeicher). */
+/**
+ * Zählt die Antwort für den Startvorschlag? Groß- und Kleinschreibung bleibt
+ * außen vor: Wer „sonne“ schreibt, beherrscht den Doppelkonsonanten. Das
+ * Ergebnis weist nur darauf hin.
+ */
+export function rateSpellingAnswer(word: string, input: string) {
+  const kind = compareGaps([word], [input])[0]?.kind;
+  return {
+    correct: kind === "richtig" || kind === "gross-klein",
+    caseSlip: kind === "gross-klein",
+  };
+}
+
+/**
+ * Richtig ist genau das Wort, mit Groß- und Kleinschreibung. So speichert der
+ * Startpunkt das Lernereignis, wie im Wortspeicher.
+ */
 export function isSpellingAnswerCorrect(word: string, input: string) {
   return compareGaps([word], [input])[0]?.kind === "richtig";
 }

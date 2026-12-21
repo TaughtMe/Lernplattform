@@ -111,8 +111,12 @@ export type StartWordRoundInput = {
   random?: () => number;
 };
 
+/**
+ * Stufe 2 bis 5 zeigen das Wort zuerst: Ein Lückenwort allein ist oft mehrdeutig
+ * („H__d“: Hund oder Hand). Stufe 1 schreibt ab, Stufe 6 hört das Wort.
+ */
 function firstPhase(stage: LearningWordStage): WordRoundPhase {
-  return stage === 4 || stage === 5 ? "memorize" : "recall";
+  return stage === 1 || stage === 6 ? "recall" : "memorize";
 }
 
 function resetBlock(): Pick<
@@ -292,7 +296,7 @@ export function submitWordAnswer(
   };
 }
 
-/** Nach einem Fehler: Merkphase (Stufe 4, 5) bzw. erneut schreiben. */
+/** Nach einem Fehler: Merkphase (Stufe 2 bis 5) bzw. erneut schreiben. */
 export function continueAfterFeedback(state: WordRoundState): WordRoundState {
   expectPhase(state, "feedback");
   if (state.lastFeedback?.correct !== false) {

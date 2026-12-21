@@ -6,10 +6,13 @@ export const STAGE_COPY: Record<
   { title: string; detail: string }
 > = {
   1: { title: "Abschreiben", detail: "Das vollständige Wort bleibt sichtbar." },
-  2: { title: "Wenige Lücken", detail: "Ein Teil der Buchstaben fehlt." },
+  2: {
+    title: "Wenige Lücken",
+    detail: "Erst ansehen, dann fehlen schwierige Buchstaben.",
+  },
   3: {
     title: "Viele Lücken",
-    detail: "Du schreibst fast das ganze Wort selbst.",
+    detail: "Erst ansehen, dann schreibst du fast alles selbst.",
   },
   4: {
     title: "Ansehen & verdecken",

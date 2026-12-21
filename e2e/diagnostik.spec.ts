@@ -38,6 +38,16 @@ async function failMath(page: Page) {
   for (let index = 0; index < 6; index += 1) await answerWrong(page);
 }
 
+/** Ohne Stimme zeigt der Startpunkt das Wort zuerst, dann als Lückenwort. */
+async function answerHiddenWord(page: Page, text: string) {
+  const cover = page.getByRole("button", { name: "Wort verdecken" });
+  const listen = page.getByRole("button", { name: "Anhören" });
+  // Erst warten, bis die vorige Antwort gespeichert ist und das Wort da ist.
+  await expect(cover.or(listen)).toBeVisible();
+  if (await cover.isVisible()) await cover.click();
+  await answerWrong(page, text);
+}
+
 test("Startpunkt Kopfrechnen: geht bei Fehlern abwärts und stellt die Übung ein", async ({
   page,
 }) => {
@@ -88,9 +98,11 @@ test("Startpunkt Rechtschreibung: schlägt die Wortbox der Stufe mit den Fehlern
   await expect(page.getByText("Aufgabe 1", { exact: true })).toBeVisible();
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
 
-  await answerWrong(page, "xx");
+  await answerHiddenWord(page, "xx");
   await expect(page.getByText("Aufgabe 2", { exact: true })).toBeVisible();
-  for (const text of ["yy", "zz", "ww", "vv"]) await answerWrong(page, text);
+  for (const text of ["yy", "zz", "ww", "vv"]) {
+    await answerHiddenWord(page, text);
+  }
 
   // Unterste Stufe seit I31-6: Grundlagen.
   await expect(

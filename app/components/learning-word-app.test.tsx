@@ -448,6 +448,11 @@ describe("Runden", () => {
     const { rounds } = await oneWordBox();
     await openBox(user, "Test");
     await startRound(user, stage);
+    if (stage > 1) {
+      await user.click(
+        await screen.findByRole("button", { name: "Wörter verdecken" }),
+      );
+    }
     await answer(user, "Ball");
     expect(
       await screen.findByRole("heading", { name: "Geschafft!" }, SLOW),
@@ -603,6 +608,9 @@ describe("Runden", () => {
     await oneWordBox();
     await openBox(user, "Test");
     await startRound(user, 2);
+    await user.click(
+      await screen.findByRole("button", { name: "Wörter verdecken" }),
+    );
     await user.click(
       await screen.findByRole("button", { name: "Wort zeigen" }),
     );

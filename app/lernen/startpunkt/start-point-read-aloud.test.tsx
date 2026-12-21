@@ -47,6 +47,11 @@ describe("Startpunkt: Vorlesen", () => {
       await user.click(
         screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
       );
+      if (readiness === "no-voice") {
+        await user.click(
+          await screen.findByRole("button", { name: "Wort verdecken" }),
+        );
+      }
       await user.click(
         await screen.findByRole("button", { name: "Aufgabe vorlesen" }),
       );

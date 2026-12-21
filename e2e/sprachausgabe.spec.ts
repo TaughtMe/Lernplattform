@@ -53,7 +53,9 @@ test("Startpunkt: mit nur einer Netzstimme kein Anhören, aber ein Hinweis", asy
   await fakeSpeech(page, "network");
   await startSpelling(page);
   await expect(
-    page.getByText(`${NO_GERMAN} Darum fehlen Buchstaben.`),
+    page.getByText(
+      `${NO_GERMAN} Darum siehst du das Wort zuerst. Danach fehlen Buchstaben.`,
+    ),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Anhören" })).toHaveCount(0);
   expect(await spokenUtterances(page)).toEqual([]);
@@ -99,6 +101,7 @@ test("Wortspeicher: „Aufgabe vorlesen“ liest nur die Anleitung, nie das Wort
   await fakeSpeech(page, "local");
   await createBox(page, "Lesebox", ["Fahrrad"]);
   await startRound(page, "Lesebox", 3);
+  await page.getByRole("button", { name: "Wörter verdecken" }).click();
   const button = page.getByRole("button", { name: "Aufgabe vorlesen" });
   await (await hydrated(button)).click();
   await expect

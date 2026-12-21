@@ -46,10 +46,10 @@ function playPerfect(initial: WordRoundState) {
 }
 
 describe("startWordRound", () => {
-  it("starts stages 4 and 5 with the memorize phase, others with recall", () => {
+  it("starts stages 2 to 5 with the memorize phase, others with recall", () => {
     expect(start(1).phase).toBe("recall");
-    expect(start(2).phase).toBe("recall");
-    expect(start(3).phase).toBe("recall");
+    expect(start(2).phase).toBe("memorize");
+    expect(start(3).phase).toBe("memorize");
     expect(start(4).phase).toBe("memorize");
     expect(start(5).phase).toBe("memorize");
     expect(start(6).phase).toBe("recall");
@@ -188,7 +188,13 @@ describe("answers", () => {
     expect(wrong.state.lastFeedback?.words[0]?.result.kind).toBe("gross-klein");
   });
 
-  it("returns to the memorize phase after an error in stages 4 and 5", () => {
+  it("returns to the memorize phase after an error in stages 2 to 5", () => {
+    for (const stage of [2, 3] as const) {
+      const gaps = continueAfterFeedback(
+        submitWordAnswer(finishMemorize(start(stage)), "Son").state,
+      );
+      expect(gaps.phase).toBe("memorize");
+    }
     const four = continueAfterFeedback(
       submitWordAnswer(finishMemorize(start(4)), "Son").state,
     );

@@ -27,6 +27,17 @@ async function answer(user: ReturnType<typeof userEvent.setup>, text: string) {
   await user.click(screen.getByRole("button", { name: "Weiter" }));
 }
 
+/** Ohne Stimme: Wort ansehen, verdecken, dann schreiben. */
+async function coverAndAnswer(
+  user: ReturnType<typeof userEvent.setup>,
+  text: string,
+) {
+  await user.click(
+    await screen.findByRole("button", { name: "Wort verdecken" }),
+  );
+  await answer(user, text);
+}
+
 describe("Startpunkt: Container", () => {
   it("fragt zuerst nach dem Bereich und verspricht keinen Test", () => {
     render(<StartPointApp repository={repository()} />);
@@ -89,10 +100,9 @@ describe("Startpunkt: Container", () => {
 
     // Ohne Stimme (Test) erscheint das Lückenwort.
     expect(await screen.findByText("Aufgabe 1")).toBeInTheDocument();
-    await answer(user, "Tier");
-    await answer(user, "Jake");
-    await answer(user, "Sonne");
-    await answer(user, "Mutter");
+    for (const text of ["Tier", "Jake", "Sonne", "Mutter"]) {
+      await coverAndAnswer(user, text);
+    }
 
     expect(
       await screen.findByRole("heading", { name: "Wortbox „ck und tz“" }),
@@ -121,17 +131,42 @@ describe("Startpunkt: Container", () => {
     }
   });
 
+  it("wertet Kleinschreibung nicht als Rechtschreibfehler, weist aber darauf hin", async () => {
+    const user = userEvent.setup();
+    const store = repository();
+    render(<StartPointApp repository={store} />);
+    await user.click(
+      screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
+    );
+    const words = "tier jacke katze hund berg bäume wälder straße fluss";
+    for (const text of words.split(" ")) await coverAndAnswer(user, text);
+
+    expect(
+      await screen.findByRole("heading", { name: "Wortbox „s, ss und ß“" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Denke noch daran: Nomen schreibst du groß\./),
+    ).toBeInTheDocument();
+    expect(store.recordSpelling).toHaveBeenCalledTimes(9);
+  });
+
   it("liest das Lückenwort für Screenreader vor", async () => {
     const user = userEvent.setup();
     render(<StartPointApp repository={repository()} />);
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
     );
+    // Zuerst das Wort allein, dann nur noch das Lückenmuster (nie beides).
+    expect(await screen.findByText("Tier")).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Wort verdecken" }));
+    expect(screen.queryByText("Tier")).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toHaveFocus();
     const pattern = await screen.findByLabelText(/Lücke/, { selector: "p" });
     expect(pattern).toHaveTextContent("_");
   });
 
-  it("sagt ohne Sprachausgabe, warum statt des Anhörens Buchstaben fehlen", async () => {
+  it("sagt ohne Sprachausgabe, warum das Wort zu sehen statt zu hören ist", async () => {
     const user = userEvent.setup();
     render(<StartPointApp repository={repository()} />);
     await user.click(
@@ -139,7 +174,7 @@ describe("Startpunkt: Container", () => {
     );
     expect(
       await screen.findByText(
-        "Dieses Gerät kann nicht vorlesen. Darum fehlen Buchstaben.",
+        "Dieses Gerät kann nicht vorlesen. Darum siehst du das Wort zuerst. Danach fehlen Buchstaben.",
       ),
     ).toBeInTheDocument();
     expect(

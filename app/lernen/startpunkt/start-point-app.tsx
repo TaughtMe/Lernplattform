@@ -10,8 +10,8 @@ import {
   buildMathStartPoint,
   buildSpellingStartPoint,
   isMathAnswerCorrect,
-  isSpellingAnswerCorrect,
   mathSuggestion,
+  rateSpellingAnswer,
   spellingSuggestion,
   startPointProgress,
   type MathStartTask,
@@ -47,6 +47,10 @@ const CHOICES: readonly StartPointChoice[] = [
 const SAVE_ISSUE =
   "Deine Antwort konnte gerade nicht gespeichert werden. Du kannst trotzdem weitermachen.";
 
+const LOOK_FIRST = "Darum siehst du das Wort zuerst. Danach fehlen Buchstaben.";
+
+const CASE_HINT = "Denke noch daran: Nomen schreibst du groß.";
+
 const MATH_INSTRUCTION = "Rechne im Kopf und schreibe das Ergebnis auf.";
 
 type SpellingRun = {
@@ -56,6 +60,10 @@ type SpellingRun = {
   listening: boolean;
   /** Warum nicht gehört wird (keine lokale Stimme); sonst leer. */
   voiceNotice?: string | undefined;
+  /** Ohne Stimme: Das aktuelle Wort ist angesehen und verdeckt. */
+  covered: boolean;
+  /** Mindestens ein Wort war nur in der Groß- und Kleinschreibung anders. */
+  caseSlip: boolean;
   tasks: StartPointTask<SpellingTask>[];
   answers: StartPointAnswer[];
 };
@@ -161,8 +169,10 @@ export function StartPointApp({
           readiness === "ready"
             ? undefined
             : readiness === "no-voice"
-              ? `${missingVoiceMessage("de-DE")} Darum fehlen Buchstaben.`
-              : `${NO_SPEECH_MESSAGE} Darum fehlen Buchstaben.`,
+              ? `${missingVoiceMessage("de-DE")} ${LOOK_FIRST}`
+              : `${NO_SPEECH_MESSAGE} ${LOOK_FIRST}`,
+        covered: false,
+        caseSlip: false,
         tasks: buildSpellingStartPoint(),
         answers: [],
       }),
@@ -188,7 +198,7 @@ export function StartPointApp({
   ) {
     const { word } = task.payload;
     // Ob die Antwort stimmt, entscheidet die Domäne, nicht der Speicher.
-    const correct = isSpellingAnswerCorrect(word, value);
+    const { correct, caseSlip } = rateSpellingAnswer(word, value);
     await save(() =>
       store.recordSpelling({
         word,
@@ -200,6 +210,8 @@ export function StartPointApp({
     );
     setSpelling({
       ...run,
+      covered: false,
+      caseSlip: run.caseSlip || caseSlip,
       answers: [...run.answers, { taskId: task.id, correct }],
     });
   }
@@ -232,7 +244,7 @@ export function StartPointApp({
             suggestion
               ? `Wir stellen „${STAGE_COPY[suggestion.stage].title}“ für dich ein.`
               : ""
-          }`.trim()}
+          } ${spelling.caseSlip ? CASE_HINT : ""}`.trim()}
           startHref={withClock(
             suggestion
               ? exerciseCardHref(
@@ -253,11 +265,23 @@ export function StartPointApp({
       );
     }
     const { word } = progress.next.payload;
+    if (!spelling.listening && !spelling.covered) {
+      return (
+        <StartPointScreen
+          phase="memorize"
+          number={progress.answered + 1}
+          word={word}
+          voiceNotice={spelling.voiceNotice}
+          onCover={() => setSpelling({ ...spelling, covered: true })}
+          onStop={reset}
+        />
+      );
+    }
     const pattern = buildLearningWordPattern(word, 3);
     const listen = () => void speech.say(word);
     const instruction = spelling.listening
       ? "Höre das Wort und schreibe es auf."
-      : "Welches Wort fehlt? Schreibe das ganze Wort auf.";
+      : "Fülle die Lücken und schreibe das ganze Wort.";
     return (
       <StartPointScreen
         phase="task"
@@ -276,7 +300,7 @@ export function StartPointApp({
             </p>
           )
         }
-        voiceNotice={spelling.voiceNotice}
+        focusInput={!spelling.listening}
         value={value}
         speaking={speech.speaking}
         onListen={spelling.listening ? listen : undefined}
