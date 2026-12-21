@@ -156,4 +156,16 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     );
     expect(pickCoreWordRound(pkg, "contrast", () => 0.4)).toHaveLength(10);
   });
+
+  it.each(
+    CORE_CONTENT_PACKAGES.filter(isCoreWordsPackage).map(
+      (pkg) => [pkg.id, pkg] as const,
+    ),
+  )("%s ergibt eine Kontrastrunde mit zehn Wörtern", (_id, pkg) => {
+    const round = pickCoreWordRound(pkg, "contrast", () => 0.3);
+    expect(round).toHaveLength(10);
+    expect(
+      round.filter((task) => task.entry.role === "contrast").length,
+    ).toBeGreaterThanOrEqual(3);
+  });
 });

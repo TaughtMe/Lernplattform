@@ -1,0 +1,565 @@
+{
+  "format": 1,
+  "id": "de-kern-ig-lich",
+  "revision": 1,
+  "title": "-ig oder -lich",
+  "kind": "core-words",
+  "subskill": "Wortbausteine -ig und -lich",
+  "stage": "C",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "lustig",
+      "word": "lustig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "lustige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "endlich",
+      "sentence": "Der Film war richtig lustig."
+    },
+    {
+      "id": "wichtig",
+      "word": "wichtig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "wichtige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "deutlich",
+      "sentence": "Das Training morgen ist wichtig."
+    },
+    {
+      "id": "richtig",
+      "word": "richtig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "richtige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "natuerlich",
+      "sentence": "Deine Antwort ist richtig."
+    },
+    {
+      "id": "fertig",
+      "word": "fertig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "fertige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "endlich",
+      "sentence": "Bist du mit der Aufgabe fertig?"
+    },
+    {
+      "id": "ruhig",
+      "word": "ruhig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "ruhige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "peinlich",
+      "sentence": "In der Bibliothek ist es ruhig."
+    },
+    {
+      "id": "langweilig",
+      "word": "langweilig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 8,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "langweilige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "peinlich",
+      "sentence": "Ohne Handy ist mir langweilig."
+    },
+    {
+      "id": "eilig",
+      "word": "eilig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "eilige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "heimlich",
+      "sentence": "Am Morgen habe ich es immer eilig."
+    },
+    {
+      "id": "mutig",
+      "word": "mutig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "mutige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "freundlich",
+      "sentence": "Sie war mutig und hat gefragt."
+    },
+    {
+      "id": "durstig",
+      "word": "durstig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "durstige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "sportlich",
+      "sentence": "Nach dem Training bin ich durstig."
+    },
+    {
+      "id": "guenstig",
+      "word": "günstig",
+      "partOfSpeech": "adjective",
+      "level": "Aufbau",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "günstige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "persoenlich",
+      "sentence": "Die Schuhe waren im Angebot günstig."
+    },
+    {
+      "id": "traurig",
+      "word": "traurig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "traurige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "freundlich",
+      "sentence": "Das Ende vom Buch ist traurig."
+    },
+    {
+      "id": "hungrig",
+      "word": "hungrig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "hungrige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "wirklich",
+      "sentence": "Nach der Schule bin ich hungrig."
+    },
+    {
+      "id": "windig",
+      "word": "windig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "windige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "deutlich",
+      "sentence": "Am Strand ist es heute windig."
+    },
+    {
+      "id": "eisig",
+      "word": "eisig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "eisige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "heimlich",
+      "sentence": "Draußen ist es eisig kalt."
+    },
+    {
+      "id": "giftig",
+      "word": "giftig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "giftige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "natuerlich",
+      "sentence": "Manche Pilze sind giftig."
+    },
+    {
+      "id": "ewig",
+      "word": "ewig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "ewige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "wirklich",
+      "sentence": "Wir haben ewig auf den Bus gewartet."
+    },
+    {
+      "id": "vorsichtig",
+      "word": "vorsichtig",
+      "partOfSpeech": "adjective",
+      "level": "Aufbau",
+      "role": "target",
+      "spots": [
+        {
+          "index": 8,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "vorsichtige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "sportlich",
+      "sentence": "Sei auf dem Eis vorsichtig."
+    },
+    {
+      "id": "farbig",
+      "word": "farbig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "farbige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "persoenlich",
+      "sentence": "Die Bilder sind farbig gedruckt."
+    },
+    {
+      "id": "saftig",
+      "word": "saftig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "saftige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "endlich",
+      "sentence": "Die Wiese ist saftig grün."
+    },
+    {
+      "id": "heftig",
+      "word": "heftig",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ig",
+          "phenomenon": "wortbaustein",
+          "strategy": "verlaengern",
+          "proof": "heftige",
+          "confusion": "ich"
+        }
+      ],
+      "contrast": "deutlich",
+      "sentence": "Der Regen war heftig."
+    },
+    {
+      "id": "endlich",
+      "word": "endlich",
+      "partOfSpeech": "other",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Die Ferien beginnen endlich."
+    },
+    {
+      "id": "deutlich",
+      "word": "deutlich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Sprich bitte laut und deutlich."
+    },
+    {
+      "id": "natuerlich",
+      "word": "natürlich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Ich helfe dir natürlich gern."
+    },
+    {
+      "id": "persoenlich",
+      "word": "persönlich",
+      "partOfSpeech": "adjective",
+      "level": "Aufbau",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 6,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Das Gespräch war persönlich."
+    },
+    {
+      "id": "wirklich",
+      "word": "wirklich",
+      "partOfSpeech": "other",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Das ist wirklich gut gelungen."
+    },
+    {
+      "id": "peinlich",
+      "word": "peinlich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Das war mir echt peinlich."
+    },
+    {
+      "id": "freundlich",
+      "word": "freundlich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 6,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Die neue Lehrerin ist freundlich."
+    },
+    {
+      "id": "heimlich",
+      "word": "heimlich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Er isst heimlich Schokolade."
+    },
+    {
+      "id": "sportlich",
+      "word": "sportlich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Meine Schwester ist sehr sportlich."
+    },
+    {
+      "id": "gluecklich",
+      "word": "glücklich",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "lich",
+          "phenomenon": "wortbaustein",
+          "strategy": "zerlegen",
+          "confusion": "lig"
+        }
+      ],
+      "sentence": "Nach dem Sieg sind alle glücklich."
+    }
+  ]
+}

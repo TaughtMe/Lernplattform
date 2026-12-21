@@ -1,0 +1,581 @@
+{
+  "format": 1,
+  "id": "de-kern-dehnungs-h",
+  "revision": 1,
+  "title": "mit h oder ohne h",
+  "kind": "core-words",
+  "subskill": "Dehnungs-h",
+  "stage": "D",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "zahn",
+      "word": "Zahn",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ah",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "tal",
+      "sentence": "Mir wackelt ein Zahn."
+    },
+    {
+      "id": "uhr",
+      "word": "Uhr",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 0,
+          "letters": "Uh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "U"
+        }
+      ],
+      "contrast": "tuer",
+      "sentence": "Die Uhr im Klassenzimmer geht vor."
+    },
+    {
+      "id": "bahn",
+      "word": "Bahn",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ah",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "plan",
+      "sentence": "Wir fahren mit der Bahn zum Spiel."
+    },
+    {
+      "id": "stuhl",
+      "word": "Stuhl",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "uh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "u"
+        }
+      ],
+      "contrast": "spur",
+      "sentence": "Stell den Stuhl nach der Stunde hoch."
+    },
+    {
+      "id": "sohn",
+      "word": "Sohn",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "ton",
+      "sentence": "Der Sohn meiner Tante ist mein Cousin."
+    },
+    {
+      "id": "zahl",
+      "word": "Zahl",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ah",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "schal",
+      "sentence": "Denk dir eine Zahl zwischen eins und zehn."
+    },
+    {
+      "id": "ohr",
+      "word": "Ohr",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 0,
+          "letters": "Oh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "O"
+        }
+      ],
+      "contrast": "tor",
+      "sentence": "Er hat einen Stöpsel im Ohr."
+    },
+    {
+      "id": "jahr",
+      "word": "Jahr",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ah",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "tal",
+      "sentence": "Nächstes Jahr komme ich in die achte Klasse."
+    },
+    {
+      "id": "lehrer",
+      "word": "Lehrer",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Leh-rer",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "schere",
+      "sentence": "Unser Lehrer erklärt die Aufgabe noch einmal."
+    },
+    {
+      "id": "fehler",
+      "word": "Fehler",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Feh-ler",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "schere",
+      "sentence": "Jeder macht mal einen Fehler."
+    },
+    {
+      "id": "bohne",
+      "word": "Bohne",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Boh-ne",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "ton",
+      "sentence": "In der Suppe schwimmt eine Bohne."
+    },
+    {
+      "id": "kohle",
+      "word": "Kohle",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Koh-le",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "ton",
+      "sentence": "Auf dem Grill glüht die Kohle."
+    },
+    {
+      "id": "buehne",
+      "word": "Bühne",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Büh-ne",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "üh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ü"
+        }
+      ],
+      "contrast": "tuer",
+      "sentence": "Die Band steht schon auf der Bühne."
+    },
+    {
+      "id": "sahne",
+      "word": "Sahne",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Sah-ne",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ah",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "plan",
+      "sentence": "Auf dem Kakao ist Sahne."
+    },
+    {
+      "id": "huhn",
+      "word": "Huhn",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "uh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "u"
+        }
+      ],
+      "contrast": "blume",
+      "sentence": "Das Huhn legt jeden Tag ein Ei."
+    },
+    {
+      "id": "fahren",
+      "word": "fahren",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "fah-ren",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ah",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "wal",
+      "sentence": "Wir fahren mit dem Rad zur Schule."
+    },
+    {
+      "id": "wohnen",
+      "word": "wohnen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "woh-nen",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "tor",
+      "sentence": "Wir wohnen im dritten Stock."
+    },
+    {
+      "id": "fuehlen",
+      "word": "fühlen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "füh-len",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "üh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ü"
+        }
+      ],
+      "contrast": "spur",
+      "sentence": "Nach dem Spiel fühlen sich alle müde."
+    },
+    {
+      "id": "kuehl",
+      "word": "kühl",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "üh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ü"
+        }
+      ],
+      "contrast": "blume",
+      "sentence": "Am Abend wird es kühl."
+    },
+    {
+      "id": "mehr",
+      "word": "mehr",
+      "partOfSpeech": "other",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eh",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "wal",
+      "sentence": "Ich habe keine Lust mehr."
+    },
+    {
+      "id": "tal",
+      "word": "Tal",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "a",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ah"
+        }
+      ],
+      "sentence": "Unten im Tal liegt ein Dorf."
+    },
+    {
+      "id": "plan",
+      "word": "Plan",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "a",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ah"
+        }
+      ],
+      "sentence": "Wir haben einen guten Plan."
+    },
+    {
+      "id": "ton",
+      "word": "Ton",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "o",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "oh"
+        }
+      ],
+      "sentence": "Der Ton am Handy ist aus."
+    },
+    {
+      "id": "tuer",
+      "word": "Tür",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ü",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "üh"
+        }
+      ],
+      "sentence": "Mach bitte die Tür zu."
+    },
+    {
+      "id": "tor",
+      "word": "Tor",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "o",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "oh"
+        }
+      ],
+      "sentence": "Sie schießt ein Tor."
+    },
+    {
+      "id": "wal",
+      "word": "Wal",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "a",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ah"
+        }
+      ],
+      "sentence": "Der Wal taucht wieder auf."
+    },
+    {
+      "id": "spur",
+      "word": "Spur",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "u",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "uh"
+        }
+      ],
+      "sentence": "Im Schnee sieht man eine Spur."
+    },
+    {
+      "id": "blume",
+      "word": "Blume",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Blu-me",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "u",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "uh"
+        }
+      ],
+      "sentence": "Auf dem Tisch steht eine Blume."
+    },
+    {
+      "id": "schere",
+      "word": "Schere",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Sche-re",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "e",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "eh"
+        }
+      ],
+      "sentence": "Gib mir mal die Schere."
+    },
+    {
+      "id": "schal",
+      "word": "Schal",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "a",
+          "phenomenon": "dehnungs-h",
+          "strategy": "merken",
+          "confusion": "ah"
+        }
+      ],
+      "sentence": "Im Winter trage ich einen Schal."
+    }
+  ]
+}
