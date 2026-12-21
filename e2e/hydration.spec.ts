@@ -80,7 +80,7 @@ test("Startpunkt: ein früher Tipp auf „Startpunkt suchen“ verpufft erkennba
   await expectHydrated(page);
   await expect(search).toHaveCSS("pointer-events", "auto");
   await search.click();
-  await expect(page.getByRole("textbox")).toBeVisible();
+  await expect(page.getByText("Aufgabe 1", { exact: true })).toBeVisible();
 });
 
 test("Kopfrechnen: „Eigene Aufgaben“ reagiert vor der Hydration nicht, danach schon", async ({
