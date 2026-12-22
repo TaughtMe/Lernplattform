@@ -62,7 +62,7 @@ export const SENTENCE_PROBES: Record<SentenceSkill, string> = {
   "GS-4":
     "Begleiterprobe: Gehört ein Begleiter wie beim, zum, das, etwas oder nichts zu diesem Wort? Dann wird es großgeschrieben.",
   "GS-5":
-    "Begleiterprobe: Gehört kein Begleiter wie der, die, das oder beim zu diesem Wort? Dann ist es kein Nomen und wird kleingeschrieben.",
+    "Probe: Sagt das Wort, was jemand tut, wie etwas ist oder wann etwas passiert, und gehört kein Begleiter dazu? Dann schreibst du es klein.",
   "GS-6":
     "Begleiterprobe: Der Begleiter gehört zum Nomen dahinter, zum Beispiel: das neue Trikot. Das Wort dazwischen wird kleingeschrieben.",
   "DD-1":
