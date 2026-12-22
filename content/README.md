@@ -74,8 +74,13 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | -------------------------------- | -------- | ------------------------------------ | ---------- | ------------------------------------ | ------------- | -------- | ---------------------- |
 | `de-kern-auslaut`                | 1        | d oder t, g oder k, b oder p am Ende | Kernwörter | d/t, g/k, b/p am Ende                | C             | 30       | 2026-12-16, Entwickler |
 | `de-kern-ck`                     | 1        | ck oder k                            | Kernwörter | ck                                   | B             | 30       | 2026-12-19, Entwickler |
+| `de-kern-dehnungs-h`             | 1        | mit h oder ohne h                    | Kernwörter | Dehnungs-h                           | D             | 30       | 2026-12-21, Entwickler |
 | `de-kern-doppelkonsonant`        | 1        | Doppelkonsonant oder nicht           | Kernwörter | Doppelkonsonant                      | B             | 30       | 2026-12-18, Entwickler |
+| `de-kern-ig-lich`                | 1        | -ig oder -lich                       | Kernwörter | Wortbausteine -ig und -lich          | C             | 30       | 2026-12-21, Entwickler |
 | `de-kern-langes-i`               | 1        | ie oder i                            | Kernwörter | langes i (ie)                        | B             | 30       | 2026-12-18, Entwickler |
+| `de-kern-s-laut`                 | 1        | ss, ß oder s                         | Kernwörter | s, ss, ß                             | C             | 30       | 2026-12-21, Entwickler |
+| `de-kern-tz`                     | 1        | tz oder z                            | Kernwörter | tz                                   | B             | 30       | 2026-12-21, Entwickler |
+| `de-kern-umlaut`                 | 1        | ä oder e, äu oder eu                 | Kernwörter | ä/äu                                 | C             | 30       | 2026-12-21, Entwickler |
 | `de-satz-das-dass`               | 1        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
 | `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |
 | `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | 2026-12-16, Entwickler |

@@ -1,0 +1,598 @@
+{
+  "format": 1,
+  "id": "de-kern-tz",
+  "revision": 1,
+  "title": "tz oder z",
+  "kind": "core-words",
+  "subskill": "tz",
+  "stage": "B",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": { "at": "2026-12-21", "by": "Entwickler" },
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "katze",
+      "word": "Katze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Kat-ze",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "kerze",
+      "sentence": "Die Katze schläft auf dem Sofa."
+    },
+    {
+      "id": "muetze",
+      "word": "Mütze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Müt-ze",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "kerze",
+      "sentence": "Im Winter trägt er eine Mütze."
+    },
+    {
+      "id": "pfuetze",
+      "word": "Pfütze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Pfüt-ze",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "weizen",
+      "sentence": "Das Auto fährt durch eine Pfütze."
+    },
+    {
+      "id": "spitze",
+      "word": "Spitze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Spit-ze",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "brezel",
+      "sentence": "Unser Team steht an der Spitze der Tabelle."
+    },
+    {
+      "id": "hitze",
+      "word": "Hitze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Hit-ze",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "salz",
+      "sentence": "Bei der Hitze trinken wir viel Wasser."
+    },
+    {
+      "id": "matratze",
+      "word": "Matratze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Ma-trat-ze",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "holz",
+      "sentence": "Die neue Matratze ist sehr bequem."
+    },
+    {
+      "id": "sitzen",
+      "word": "sitzen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "sit-zen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "tanzen",
+      "sentence": "Wir sitzen in der letzten Reihe."
+    },
+    {
+      "id": "schwitzen",
+      "word": "schwitzen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "schwit-zen",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "tanzen",
+      "sentence": "Beim Laufen schwitzen alle."
+    },
+    {
+      "id": "putzen",
+      "word": "putzen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "put-zen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "weizen",
+      "sentence": "Heute putzen wir die Tafel."
+    },
+    {
+      "id": "setzen",
+      "word": "setzen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "set-zen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "herz",
+      "sentence": "Bitte setzen Sie sich."
+    },
+    {
+      "id": "kratzen",
+      "word": "kratzen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "krat-zen",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "brezel",
+      "sentence": "Mückenstiche jucken, aber du sollst nicht kratzen."
+    },
+    {
+      "id": "schuetzen",
+      "word": "schützen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "schüt-zen",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "kreuz",
+      "sentence": "Ein Helm kann deinen Kopf schützen."
+    },
+    {
+      "id": "platz",
+      "word": "Platz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Plätze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "pilz",
+      "sentence": "Ist hier noch ein Platz frei?"
+    },
+    {
+      "id": "satz",
+      "word": "Satz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Sätze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "salz",
+      "sentence": "Schreib den Satz in dein Heft."
+    },
+    {
+      "id": "netz",
+      "word": "Netz",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Netze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "herz",
+      "sentence": "Der Ball landet im Netz."
+    },
+    {
+      "id": "witz",
+      "word": "Witz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Witze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "pilz",
+      "sentence": "Über den Witz lacht die ganze Klasse."
+    },
+    {
+      "id": "blitz",
+      "word": "Blitz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Blitze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "schmerz",
+      "sentence": "Nach dem Blitz kommt der Donner."
+    },
+    {
+      "id": "schatz",
+      "word": "Schatz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Schätze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "kreuz",
+      "sentence": "Im Film suchen sie einen Schatz."
+    },
+    {
+      "id": "spatz",
+      "word": "Spatz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Spatzen",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "holz",
+      "sentence": "Ein Spatz pickt die Krümel auf."
+    },
+    {
+      "id": "klotz",
+      "word": "Klotz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "tz",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Klötze",
+          "confusion": "z"
+        }
+      ],
+      "contrast": "schmerz",
+      "sentence": "Der Klotz aus Holz ist schwer."
+    },
+    {
+      "id": "kerze",
+      "word": "Kerze",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ker-ze",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Auf dem Tisch brennt eine Kerze."
+    },
+    {
+      "id": "weizen",
+      "word": "Weizen",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Wei-zen",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Aus Weizen backt man Brot."
+    },
+    {
+      "id": "brezel",
+      "word": "Brezel",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Bre-zel",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "In der Pause esse ich eine Brezel."
+    },
+    {
+      "id": "tanzen",
+      "word": "tanzen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "tan-zen",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Auf der Party tanzen alle."
+    },
+    {
+      "id": "pilz",
+      "word": "Pilz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Pilze",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Im Wald wächst ein großer Pilz."
+    },
+    {
+      "id": "holz",
+      "word": "Holz",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Hölzer",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Der Tisch ist aus Holz."
+    },
+    {
+      "id": "salz",
+      "word": "Salz",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Salze",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "In der Suppe fehlt noch Salz."
+    },
+    {
+      "id": "kreuz",
+      "word": "Kreuz",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Kreuze",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Mach ein Kreuz bei der richtigen Antwort."
+    },
+    {
+      "id": "schmerz",
+      "word": "Schmerz",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 6,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Schmerzen",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Der Schmerz im Knie ist weg."
+    },
+    {
+      "id": "herz",
+      "word": "Herz",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "z",
+          "phenomenon": "tz",
+          "strategy": "silbieren",
+          "proof": "Herzen",
+          "confusion": "tz"
+        }
+      ],
+      "sentence": "Mein Herz klopft vor dem Test."
+    }
+  ]
+}

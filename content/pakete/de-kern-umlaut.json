@@ -1,0 +1,617 @@
+{
+  "format": 1,
+  "id": "de-kern-umlaut",
+  "revision": 1,
+  "title": "ä oder e, äu oder eu",
+  "kind": "core-words",
+  "subskill": "ä/äu",
+  "stage": "C",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": { "at": "2026-12-21", "by": "Entwickler" },
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "haende",
+      "word": "Hände",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Hän-de",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Hand",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "herbst",
+      "sentence": "Vor dem Essen waschen wir die Hände."
+    },
+    {
+      "id": "schraenke",
+      "word": "Schränke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Schrän-ke",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Schrank",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "mensch",
+      "sentence": "Die Schränke im Klassenzimmer sind voll."
+    },
+    {
+      "id": "glaeser",
+      "word": "Gläser",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Glä-ser",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Glas",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "becher",
+      "sentence": "Stell die Gläser in die Spülmaschine."
+    },
+    {
+      "id": "laender",
+      "word": "Länder",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Län-der",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Land",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "herbst",
+      "sentence": "Wir lernen die Länder Europas."
+    },
+    {
+      "id": "waende",
+      "word": "Wände",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Wän-de",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Wand",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "nebel",
+      "sentence": "Die Wände sind frisch gestrichen."
+    },
+    {
+      "id": "kaelte",
+      "word": "Kälte",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Käl-te",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "kalt",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "nebel",
+      "sentence": "Bei der Kälte bleibe ich lieber drinnen."
+    },
+    {
+      "id": "gaeste",
+      "word": "Gäste",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Gäs-te",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Gast",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "schwester",
+      "sentence": "Zur Feier kommen viele Gäste."
+    },
+    {
+      "id": "saefte",
+      "word": "Säfte",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Säf-te",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Saft",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "becher",
+      "sentence": "Im Kühlschrank stehen zwei Säfte."
+    },
+    {
+      "id": "laenger",
+      "word": "länger",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "län-ger",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "lang",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "schwester",
+      "sentence": "Die Pause dauert heute länger."
+    },
+    {
+      "id": "staerke",
+      "word": "Stärke",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Stär-ke",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "stark",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "mensch",
+      "sentence": "Ihre Stärke ist Mathe."
+    },
+    {
+      "id": "jaeger",
+      "word": "Jäger",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Jä-ger",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "jagen",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "becher",
+      "sentence": "Der Jäger sitzt auf dem Hochstand."
+    },
+    {
+      "id": "aelter",
+      "word": "älter",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "äl-ter",
+      "spots": [
+        {
+          "index": 0,
+          "letters": "ä",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "alt",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "herbst",
+      "sentence": "Meine Schwester ist zwei Jahre älter."
+    },
+    {
+      "id": "haeuser",
+      "word": "Häuser",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Häu-ser",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Haus",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "leute",
+      "sentence": "In der Straße stehen alte Häuser."
+    },
+    {
+      "id": "baeume",
+      "word": "Bäume",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Bäu-me",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Baum",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "feuer",
+      "sentence": "Im Herbst verlieren die Bäume ihre Blätter."
+    },
+    {
+      "id": "maeuse",
+      "word": "Mäuse",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Mäu-se",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Maus",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "beutel",
+      "sentence": "Im Keller wohnen Mäuse."
+    },
+    {
+      "id": "traeume",
+      "word": "Träume",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Träu-me",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Traum",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "heute",
+      "sentence": "Hast du heute schöne Träume gehabt?"
+    },
+    {
+      "id": "laeuft",
+      "word": "läuft",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "laufen",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "teuer",
+      "sentence": "Sie läuft jeden Morgen eine Runde."
+    },
+    {
+      "id": "raeume",
+      "word": "Räume",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Räu-me",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Raum",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "leute",
+      "sentence": "Die Räume der Schule werden renoviert."
+    },
+    {
+      "id": "zaeune",
+      "word": "Zäune",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Zäu-ne",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "Zaun",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "feuer",
+      "sentence": "Hohe Zäune trennen die Gärten."
+    },
+    {
+      "id": "laeufer",
+      "word": "Läufer",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Läu-fer",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "äu",
+          "phenomenon": "umlaut",
+          "strategy": "ableiten",
+          "proof": "laufen",
+          "confusion": "eu"
+        }
+      ],
+      "contrast": "teuer",
+      "sentence": "Der Läufer kommt als Erster ins Ziel."
+    },
+    {
+      "id": "herbst",
+      "word": "Herbst",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "e",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "ä"
+        }
+      ],
+      "sentence": "Im Herbst wird es früh dunkel."
+    },
+    {
+      "id": "mensch",
+      "word": "Mensch",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "e",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "ä"
+        }
+      ],
+      "sentence": "Jeder Mensch ist anders."
+    },
+    {
+      "id": "becher",
+      "word": "Becher",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Be-cher",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "e",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "ä"
+        }
+      ],
+      "sentence": "Mein Becher ist aus Glas."
+    },
+    {
+      "id": "nebel",
+      "word": "Nebel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ne-bel",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "e",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "ä"
+        }
+      ],
+      "sentence": "Am Morgen liegt Nebel über dem Feld."
+    },
+    {
+      "id": "schwester",
+      "word": "Schwester",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Schwes-ter",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "e",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "ä"
+        }
+      ],
+      "sentence": "Meine Schwester spielt Handball."
+    },
+    {
+      "id": "leute",
+      "word": "Leute",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Leu-te",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eu",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "äu"
+        }
+      ],
+      "sentence": "Viele Leute warten auf den Bus."
+    },
+    {
+      "id": "heute",
+      "word": "heute",
+      "partOfSpeech": "other",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "heu-te",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eu",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "äu"
+        }
+      ],
+      "sentence": "Wir schreiben heute einen Test."
+    },
+    {
+      "id": "feuer",
+      "word": "Feuer",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Feu-er",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eu",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "äu"
+        }
+      ],
+      "sentence": "Das Feuer wärmt uns am Abend."
+    },
+    {
+      "id": "beutel",
+      "word": "Beutel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Beu-tel",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eu",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "äu"
+        }
+      ],
+      "sentence": "Das Turnzeug ist im Beutel."
+    },
+    {
+      "id": "teuer",
+      "word": "teuer",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "teu-er",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "eu",
+          "phenomenon": "umlaut",
+          "strategy": "merken",
+          "confusion": "äu"
+        }
+      ],
+      "sentence": "Das neue Handy ist sehr teuer."
+    }
+  ]
+}
