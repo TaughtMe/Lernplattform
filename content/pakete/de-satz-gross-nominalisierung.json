@@ -1,14 +1,14 @@
 {
   "format": 1,
   "id": "de-satz-gross-nominalisierung",
-  "revision": 1,
+  "revision": 2,
   "title": "Verben und Adjektive als Nomen",
   "kind": "sentences",
   "subskill": "Großschreibung: Nominalisierung",
   "stage": "Sekundarstufe",
   "source": "core",
   "license": "CC BY-SA 4.0",
-  "review": { "at": "2026-12-16", "by": "Entwickler" },
+  "review": { "at": "2026-12-22", "by": "Entwickler" },
   "locale": "de-DE",
   "entries": [
     {
@@ -308,6 +308,206 @@
         {
           "index": 4,
           "skill": "GS-4"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-01",
+      "text": "Wir laufen zum Bus.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-02",
+      "text": "Abends lesen wir oft.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-03",
+      "text": "Kannst du gut schwimmen?",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-04",
+      "text": "Heute essen wir früher.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-05",
+      "text": "Ich muss noch lernen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-06",
+      "text": "Wir warten auf den Bus.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-07",
+      "text": "Hier darf niemand rauchen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-08",
+      "text": "Ich will jetzt nicht reden.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-09",
+      "text": "Er versucht, schnell zu rechnen.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-10",
+      "text": "Sie hat keine Lust aufzuräumen.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-11",
+      "text": "Hier ist es dunkel.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-12",
+      "text": "Das ist mir wichtig.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-13",
+      "text": "Das schmeckt mir gut.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-verb-14",
+      "text": "Das klingt gut.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-adjektiv-01",
+      "text": "Das neue Handy war teuer.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-adjektiv-02",
+      "text": "Er erzählt einen lustigen Witz.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-adjektiv-03",
+      "text": "Ich nehme das warme Brot.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-adjektiv-04",
+      "text": "Zum leckeren Essen gibt es Saft.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-adjektiv-05",
+      "text": "Beim letzten Spiel habe ich gefehlt.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-adjektiv-06",
+      "text": "Im dunklen Keller sehe ich wenig.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
         }
       ]
     }

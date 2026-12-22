@@ -166,13 +166,17 @@ const coreWordsPackageSchema = z
 
 /**
  * Teilkompetenzen der Satzpakete (docs/umsetzungsplan-grossschreibung-das-dass.md,
- * Abschnitt 4): GS = Großschreibung, DD = das/dass.
+ * Abschnitt 4): GS = Großschreibung, DD = das/dass. GS-5 und GS-6 sind die
+ * Gegenbeispiele, bei denen klein richtig ist (Verb, Adjektiv, Adverb; Adjektiv
+ * zwischen Begleiter und Nomen).
  */
 export const SENTENCE_SKILLS = [
   "GS-1",
   "GS-2",
   "GS-3",
   "GS-4",
+  "GS-5",
+  "GS-6",
   "DD-1",
   "DD-2",
 ] as const;
@@ -257,6 +261,12 @@ function focusProblem(
       return index === 0 && startsUpper(word)
         ? null
         : "GS-1 steht auf dem großen ersten Wort.";
+    case "GS-5":
+    case "GS-6":
+      if (index === 0) return `${skill} steht nicht auf dem ersten Wort.`;
+      return startsUpper(word)
+        ? `${skill} steht nur auf kleingeschriebenen Wörtern.`
+        : null;
     default:
       // Am Satzanfang prüfte die Stelle den Satzanfang, nicht das Nomen.
       if (index === 0) return `${skill} steht nicht auf dem ersten Wort.`;

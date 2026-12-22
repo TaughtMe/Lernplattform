@@ -61,14 +61,16 @@ Kernwörter (R20-3) aufhebt; dann folgt ein Eintrag im Entscheidungsprotokoll.
 
 ## 4. Fachlicher Zuschnitt
 
-| Teilkompetenz | Inhalt                                                      | Probe, die Lernraum nennt                                          |
-| ------------- | ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| GS-1          | Satzanfang und Eigennamen                                   | „Am Satzanfang schreibst du groß.“                                 |
-| GS-2          | Nomen mit Begleiter                                         | Artikelprobe: „Kannst du der, die oder das davorsetzen?“           |
-| GS-3          | Nomen an Endungen (-ung, -heit, -keit, -nis, -schaft, -tum) | „Wörter auf -ung, -heit, -keit … sind Nomen.“                      |
-| GS-4          | Nominalisierung: Verben und Adjektive mit Begleiter         | Begleiterprobe: „Steht beim, zum, das, etwas, viel, nichts davor?“ |
-| DD-1          | das als Artikel oder Pronomen                               | Ersatzprobe: „Passt dieses, jenes oder welches? Dann das.“         |
-| DD-2          | dass als Bindewort                                          | „Passt keines davon? Dann dass.“                                   |
+| Teilkompetenz | Inhalt                                                            | Probe, die Lernraum nennt                                                       |
+| ------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| GS-1          | Satzanfang und Eigennamen                                         | „Am Satzanfang schreibst du groß.“                                              |
+| GS-2          | Nomen mit Begleiter                                               | Artikelprobe: „Kannst du der, die oder das davorsetzen?“                        |
+| GS-3          | Nomen an Endungen (-ung, -heit, -keit, -nis, -schaft, -tum)       | „Wörter auf -ung, -heit, -keit … sind Nomen.“                                   |
+| GS-4          | Nominalisierung: Verben und Adjektive mit Begleiter               | Begleiterprobe: „Gehört ein Begleiter zu diesem Wort?“ (E 101)                  |
+| GS-5          | Gegenbeispiel: Verb, Adjektiv, Adverb ohne Begleiter bleibt klein | „Sagt es, was jemand tut, wie etwas ist oder wann, ohne Begleiter? Dann klein.“ |
+| GS-6          | Gegenbeispiel: Adjektiv zwischen Begleiter und Nomen bleibt klein | „Der Begleiter gehört zum Nomen dahinter.“                                      |
+| DD-1          | das als Artikel oder Pronomen                                     | Ersatzprobe: „Passt dieses, jenes oder welches? Dann das.“                      |
+| DD-2          | dass als Bindewort                                                | „Passt keines davon? Dann dass.“                                                |
 
 Fachquelle: KMK-Bildungsstandards Sekundarstufe I und LehrplanPLUS Mittelschule, beide nur sinngemäß
 (Wortlaut ungeprüft, wie in Bericht 20). Die Probentexte prüft der Entwickler mit den Sätzen.
@@ -127,6 +129,7 @@ Prüfungen über das Schema hinaus (Unit-Tests, wie bei R23-1):
 
 - Jede `index`-Stelle existiert im Satz.
 - DD-1 steht nur auf „das“/„Das“, DD-2 nur auf „dass“/„Dass“.
+- GS-5 und GS-6 nur auf kleingeschriebenen Wörtern (Ergänzung 22.12.2026, siehe Abschnitt 8).
 - GS-2 bis GS-4 nur auf Wörtern mit großem Anfangsbuchstaben; kein Fokus auf dem ersten Wort, außer GS-1
   (sonst prüft die Stelle den Satzanfang statt des Nomens).
 - S3-Eignung ergibt sich aus der Wortzahl (≤ 6), kein eigenes Feld.
@@ -150,6 +153,10 @@ Wirkung auf Schülerdaten (`AGENTS.md`).
 | `de-satz-das-dass`              | DD-1, DD-2      | 40    | 20               |
 | `de-satz-gross-nomen`           | GS-1 bis GS-3   | 40    | 20               |
 | `de-satz-gross-nominalisierung` | GS-4            | 30    | 15               |
+
+Ergänzung vom 22.12.2026 nach der pädagogischen Durchsicht (Revision 2, geprüft 22.12., Entwickler; E 101): je 20 Sätze in den beiden
+Großschreibungspaketen, in denen klein richtig ist (vorher war groß immer richtig), und 24 Sätze zu das/dass
+(„das“ nach dem Komma, „Dass“ am Satzanfang; vorher löste das Komma 34 von 40 Sätzen).
 
 Zusammen 110 Sätze mit Themen für Jugendliche (Schule, Freizeit, Handy, Sport, Arbeit), ohne
 Markenfiguren und ohne echte Namen. Entwurf durch Claude, `review: null`.
