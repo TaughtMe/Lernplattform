@@ -82,9 +82,9 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | `de-kern-s-laut`                 | 1        | ss, ß oder s                         | Kernwörter | s, ss, ß                             | C             | 30       | 2026-12-21, Entwickler |
 | `de-kern-tz`                     | 1        | tz oder z                            | Kernwörter | tz                                   | B             | 30       | 2026-12-21, Entwickler |
 | `de-kern-umlaut`                 | 1        | ä oder e, äu oder eu                 | Kernwörter | ä/äu                                 | C             | 30       | 2026-12-21, Entwickler |
-| `de-satz-das-dass`               | 2        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 64       | offen                  |
-| `de-satz-gross-nomen`            | 2        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 60       | offen                  |
-| `de-satz-gross-nominalisierung`  | 2        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 50       | offen                  |
+| `de-satz-das-dass`               | 2        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 64       | 2026-12-22, Entwickler |
+| `de-satz-gross-nomen`            | 2        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 60       | 2026-12-22, Entwickler |
+| `de-satz-gross-nominalisierung`  | 2        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 50       | 2026-12-22, Entwickler |
 | `en-grundlagen-essen`            | 1        | Essen und Trinken                    | Wortpaare  | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde                  | Wortpaare  | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-freizeit`         | 1        | Freizeit                             | Wortpaare  | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |
