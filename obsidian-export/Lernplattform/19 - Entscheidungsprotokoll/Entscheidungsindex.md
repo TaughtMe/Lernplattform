@@ -123,7 +123,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 88  | Auftrag mit Übung: Rundenziel statt Material und Erledigt-Knopf | gültig; setzt 62 und 63 um | Implementiert | – |
 | 89  | Markenfiguren entfernt, Impressum freigegeben | gültig; erledigt den Prüfauftrag vom 12./15.11. | Implementiert | Anschrift im Impressum weiter auf Anfrage |
 | 90  | Königin entfernt, Bildherkunft genannt, Schnellstart für das Kind, Englisch-Grundlagen frei | gültig; ergänzt 86 für das Kindgerät; E2-1 bis E2-3 | Implementiert | L25-1/L25-2 in 94; E2-4 in 92 |
-| 91  | Satzformate das/dass und Großschreibung als Vorschau | gültig; nimmt Zeitpunkt aus 61 zurück | Geplant (Vorschau) | – |
+| 91  | Satzformate das/dass und Großschreibung als Vorschau | gültig; nimmt Zeitpunkt aus 61 zurück; Vorschau durch 104 beendet | Implementiert | – |
 | 92  | Mathe „sicher“ erst mit Aufgaben über den Zehner | gültig; entscheidet E2-4 (MA-5) | Implementiert | Bisher sichere Familien können zurückfallen |
 | 93  | Deutsch mit KittenTTS 2 Mini, Knacklaut vor Vokalen | zurückgenommen durch 98 | Implementiert | Erstes Laden Deutsch etwa 70 MB; langsamer als Nano |
 | 94  | Startpunkt mit einer Regel und Üben mit Uhr | gültig; setzt 90 (E2-1, E2-2) um; nimmt die Folge aus Welle 3, D2-1 zurück | Implementiert | Mathe-Aufgaben des Startpunkts sind Entwurf zur Prüfung |
@@ -133,8 +133,9 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 98  | Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern | gültig; nimmt 93 zurück, Anfangsschnitt aus 96 nur noch Englisch | Implementiert | Eine deutsche Stimme; etwa 80 MB |
 | 99  | Stufe 2 und 3: Wort erst ansehen, Lücke an der schwierigen Stelle; Startpunkt ohne Großschreibung; „Merken“ bei Käfer, Säge … | gültig | Implementiert | Längenstriche in Stufe 4 bleiben offen (Rest von R20-10) |
 | 100 | Kernwörter: Tipp nennt bei ck, tz und Doppelkonsonant den Vokal davor | gültig; Durchsicht 21.12., Punkt 4 | Implementiert | Nicht bei s/ss/ß, nicht im Wortspeicher |
-| 101 | Satzübungen mit Gegenbeispielen (klein richtig, „das“ nach Komma), Begleiterprobe neu | gültig; Durchsicht 21.12., Punkte 5 und 6; nimmt die Begleiterprobe aus 91 zurück | Implementiert | Bereich `saetze` bleibt Vorschau |
+| 101 | Satzübungen mit Gegenbeispielen (klein richtig, „das“ nach Komma), Begleiterprobe neu | gültig; Durchsicht 21.12., Punkte 5 und 6; nimmt die Begleiterprobe aus 91 zurück | Implementiert | Freigabe siehe 104 |
 | 102 | Kernwörter sind die Mitte der Rechtschreibung: eigene Wortboxen, Startpunkt, „Mein Stand“, Speichern; `kernwoerter` frei | gültig; ändert 94 und 97 (Stufen des Startpunkts) | Implementiert | Große Wortboxen bleiben zum Weiterüben |
+| 104 | Satzübungen (`saetze`) für alle frei | gültig; nimmt die Vorschau aus 91 zurück | Implementiert | Satzrunden werden nicht gespeichert |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
