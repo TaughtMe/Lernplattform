@@ -21,6 +21,11 @@ import deKernAuslaut from "../../content/pakete/de-kern-auslaut.json";
 import deKernLangesI from "../../content/pakete/de-kern-langes-i.json";
 import deKernDoppelkonsonant from "../../content/pakete/de-kern-doppelkonsonant.json";
 import deKernCk from "../../content/pakete/de-kern-ck.json";
+import deKernTz from "../../content/pakete/de-kern-tz.json";
+import deKernSLaut from "../../content/pakete/de-kern-s-laut.json";
+import deKernDehnungsH from "../../content/pakete/de-kern-dehnungs-h.json";
+import deKernUmlaut from "../../content/pakete/de-kern-umlaut.json";
+import deKernIgLich from "../../content/pakete/de-kern-ig-lich.json";
 
 /**
  * Mitgelieferte Inhaltspakete (F30-1, R23-1). Jede Datei in `content/pakete/`
@@ -53,6 +58,13 @@ const SOURCES: readonly unknown[] = [
   deKernDoppelkonsonant,
   // R20-3, viertes Paket: ck (geprüft 19.12.).
   deKernCk,
+  // R20-3, fünftes Paket: tz (geprüft 21.12.).
+  deKernTz,
+  // R20-3, Pakete 6 bis 9: s-Laut, Dehnungs-h, ä/äu, -ig/-lich (geprüft 21.12.).
+  deKernSLaut,
+  deKernDehnungsH,
+  deKernUmlaut,
+  deKernIgLich,
 ];
 
 export const CORE_CONTENT_PACKAGES: readonly ContentPackage[] = SOURCES.map(

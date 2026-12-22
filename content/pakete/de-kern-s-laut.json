@@ -1,0 +1,596 @@
+{
+  "format": 1,
+  "id": "de-kern-s-laut",
+  "revision": 1,
+  "title": "ss, ß oder s",
+  "kind": "core-words",
+  "subskill": "s, ss, ß",
+  "stage": "C",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": { "at": "2026-12-21", "by": "Entwickler" },
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "wasser",
+      "word": "Wasser",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Was-ser",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "gras",
+      "sentence": "Nach dem Sport trinke ich viel Wasser."
+    },
+    {
+      "id": "tasse",
+      "word": "Tasse",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Tas-se",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "hose",
+      "sentence": "Die Tasse ist noch heiß."
+    },
+    {
+      "id": "klasse",
+      "word": "Klasse",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Klas-se",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "reise",
+      "sentence": "Unsere Klasse fährt nach Berlin."
+    },
+    {
+      "id": "schluessel",
+      "word": "Schlüssel",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Schlüs-sel",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "haus",
+      "sentence": "Ich finde meinen Schlüssel nicht."
+    },
+    {
+      "id": "kissen",
+      "word": "Kissen",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Kis-sen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "rasen",
+      "sentence": "Das Kissen liegt auf dem Bett."
+    },
+    {
+      "id": "essen",
+      "word": "essen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "es-sen",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "lesen",
+      "sentence": "Wir essen heute in der Mensa."
+    },
+    {
+      "id": "wissen",
+      "word": "wissen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "wis-sen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "lesen",
+      "sentence": "Wir wissen die Antwort schon."
+    },
+    {
+      "id": "besser",
+      "word": "besser",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "bes-ser",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "nase",
+      "sentence": "Heute geht es mir besser."
+    },
+    {
+      "id": "fluss",
+      "word": "Fluss",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Flüsse",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "glas",
+      "sentence": "Der Fluss fließt durch die Stadt."
+    },
+    {
+      "id": "schloss",
+      "word": "Schloss",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 5,
+          "letters": "ss",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Schlösser",
+          "confusion": "ß"
+        }
+      ],
+      "contrast": "maus",
+      "sentence": "Das Schloss steht auf einem Berg."
+    },
+    {
+      "id": "fuss",
+      "word": "Fuß",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Füße",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "glas",
+      "sentence": "Mein linker Fuß tut weh."
+    },
+    {
+      "id": "gruss",
+      "word": "Gruß",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Grüße",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "preis",
+      "sentence": "Am Ende steht ein lieber Gruß."
+    },
+    {
+      "id": "gross",
+      "word": "groß",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "große",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "haus",
+      "sentence": "Mein Bruder ist schon sehr groß."
+    },
+    {
+      "id": "strasse",
+      "word": "Straße",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Stra-ße",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "rasen",
+      "sentence": "Die Straße ist frisch geteert."
+    },
+    {
+      "id": "sosse",
+      "word": "Soße",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "So-ße",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "hose",
+      "sentence": "Zu den Nudeln gibt es eine rote Soße."
+    },
+    {
+      "id": "heissen",
+      "word": "heißen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "hei-ßen",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "reise",
+      "sentence": "Wie heißen deine Eltern?"
+    },
+    {
+      "id": "draussen",
+      "word": "draußen",
+      "partOfSpeech": "other",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "drau-ßen",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "maus",
+      "sentence": "In der Pause spielen wir draußen."
+    },
+    {
+      "id": "suess",
+      "word": "süß",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "süße",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "nase",
+      "sentence": "Der Kuchen ist mir zu süß."
+    },
+    {
+      "id": "spass",
+      "word": "Spaß",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Späße",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "gras",
+      "sentence": "Das Turnier hat viel Spaß gemacht."
+    },
+    {
+      "id": "weiss",
+      "word": "weiß",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "ß",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "weiße",
+          "confusion": "ss"
+        }
+      ],
+      "contrast": "preis",
+      "sentence": "Die Wand im Flur ist weiß."
+    },
+    {
+      "id": "gras",
+      "word": "Gras",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Gräser",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Das Gras ist noch nass."
+    },
+    {
+      "id": "haus",
+      "word": "Haus",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Häuser",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Unser Haus hat einen Garten."
+    },
+    {
+      "id": "glas",
+      "word": "Glas",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Gläser",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Das Glas ist leer."
+    },
+    {
+      "id": "maus",
+      "word": "Maus",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Mäuse",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Die Maus läuft unter den Schrank."
+    },
+    {
+      "id": "preis",
+      "word": "Preis",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "proof": "Preise",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Der Preis für das Ticket ist hoch."
+    },
+    {
+      "id": "hose",
+      "word": "Hose",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ho-se",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Die Hose ist mir zu kurz."
+    },
+    {
+      "id": "reise",
+      "word": "Reise",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Rei-se",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Die Reise dauert drei Stunden."
+    },
+    {
+      "id": "nase",
+      "word": "Nase",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Na-se",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Meine Nase läuft."
+    },
+    {
+      "id": "rasen",
+      "word": "Rasen",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ra-sen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Auf dem Rasen spielen wir Fußball."
+    },
+    {
+      "id": "lesen",
+      "word": "lesen",
+      "partOfSpeech": "verb",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "le-sen",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "s",
+          "phenomenon": "s-laut",
+          "strategy": "silbieren",
+          "confusion": "ß"
+        }
+      ],
+      "sentence": "Wir lesen ein Buch über Piraten."
+    }
+  ]
+}

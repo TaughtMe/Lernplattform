@@ -8,6 +8,8 @@ test("completion survives failed delivery, retry and reload", async ({
   const roomId = "11111111-1111-4111-8111-111111111111";
   const sessionId = "22222222-2222-4222-8222-222222222222";
   let writes = 0;
+  // Bis zum Knopfdruck gestört: Die App sendet inzwischen selbst nach.
+  let outage = true;
   let saved: Record<string, unknown> | null = null;
   await page.route("**/rest/v1/rpc/*", async (route) => {
     const name = new URL(route.request().url()).pathname.split("/").pop();
@@ -42,7 +44,7 @@ test("completion survives failed delivery, retry and reload", async ({
       body = { peers: [], attacks: [] };
     } else if (name === "upsert_progress_secure") {
       writes++;
-      if (writes === 1) {
+      if (outage) {
         await route.fulfill({
           status: 503,
           json: { message: "Temporary outage" },
@@ -95,13 +97,15 @@ test("completion survives failed delivery, retry and reload", async ({
     path: test.info().outputPath("completion-retry.png"),
     fullPage: true,
   });
+  outage = false;
+  writes = 0;
   await retry.press("Enter");
   await expect(page.getByText(/wurde an diese Unterrichtsrunde/)).toBeVisible();
-  expect(writes).toBe(2);
+  expect(writes).toBe(1);
   await page.reload();
 
   await expect(
     page.getByRole("heading", { name: "Geschafft, Mia!" }),
   ).toBeVisible();
-  expect(writes).toBe(2);
+  expect(writes).toBe(1);
 });

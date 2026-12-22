@@ -65,7 +65,7 @@ export function DeliveryNotice({
           ? "Dein Ergebnis wird an die Lehrkraft gesendet …"
           : status === "saved"
             ? "Dein Ergebnis wurde an diese Unterrichtsrunde zurückgegeben."
-            : "Dein Ergebnis konnte nicht gesendet werden. Lass diese Seite geöffnet und versuche es erneut."}
+            : "Dein Ergebnis konnte nicht gesendet werden. Lass diese Seite geöffnet, es wird gleich noch einmal versucht."}
       </p>
       {status === "error" && onRetry ? (
         <Button size="sm" onClick={onRetry}>
