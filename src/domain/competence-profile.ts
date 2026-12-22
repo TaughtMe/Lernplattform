@@ -131,6 +131,8 @@ export type CompetenceWordBox = {
   kind: "fest" | "eigen" | "unterricht";
   title: string;
   words: readonly string[];
+  /** Große Wortbank neben den Kernwörtern (Entscheidung 101). */
+  bank?: true | undefined;
 };
 
 export type CompetenceSources = {
@@ -527,16 +529,31 @@ function wordBoxEntries(
   areas: Map<string, string[]>,
 ): CompetenceEntry[] {
   const progress = new Map(sources.words.map((word) => [word.id, word]));
+  // Kernwörter stehen für ihr Phänomen (Entscheidung 101). Eine große Wortbank
+  // erscheint erst, wenn das Kind dort weitere Wörter geübt hat.
+  const coreIds = new Set(
+    sources.wordBoxes
+      .filter((box) => box.kind === "fest" && !box.bank)
+      .flatMap((box) => box.words.map(learningWordId)),
+  );
   return sources.wordBoxes.flatMap((box) => {
     const ids = [...new Set(box.words.map(learningWordId))];
     if (ids.length === 0) return [];
+    if (
+      box.bank &&
+      !ids.some(
+        (id) => !coreIds.has(id) && (evidence.has(id) || progress.has(id)),
+      )
+    ) {
+      return [];
+    }
     const areaId = `wortbox:${box.id}`;
     const days = new Set<string>();
     let started = 0;
     let safe = 0;
     let open = 0;
     for (const id of ids) {
-      addArea(areas, id, areaId);
+      if (!box.bank || !coreIds.has(id)) addArea(areas, id, areaId);
       const own = evidence.get(id);
       const stored = progress.get(id);
       if (own || stored) started += 1;

@@ -138,7 +138,7 @@ test("Fehler aus dem Startpunkt erscheinen im Profil und im Tagestraining", asyn
   await expect(
     page
       .getByRole("region", { name: "Rechtschreibung" })
-      .getByRole("link", { name: "Üben Doppelkonsonanten" }),
+      .getByRole("link", { name: "Üben Doppelkonsonant oder nicht" }),
   ).toBeVisible();
   await expect(page.locator("#inhalt")).not.toContainText("%");
   expect((await analyzeAccessibility(page)).violations).toEqual([]);

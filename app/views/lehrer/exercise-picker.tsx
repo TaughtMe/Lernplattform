@@ -24,6 +24,18 @@ const OPERATION_LABEL: Record<MentalMathOperation, string> = {
   divide: "Geteilt",
 };
 
+/** Kernwörter zuerst, die großen Wortbanken danach (Entscheidung 101). */
+const COLLECTION_GROUPS = [
+  {
+    label: "Kernwörter",
+    collections: LEARNING_WORD_COLLECTIONS.filter(({ core }) => core),
+  },
+  {
+    label: "Große Wortboxen",
+    collections: LEARNING_WORD_COLLECTIONS.filter(({ core }) => !core),
+  },
+];
+
 function toggle<T>(list: readonly T[], value: T): T[] {
   return list.includes(value)
     ? list.filter((item) => item !== value)
@@ -81,10 +93,14 @@ export function ExercisePicker({
               onChange={(event) => setCollectionId(event.target.value)}
             >
               <option value="">Wortbox wählen</option>
-              {LEARNING_WORD_COLLECTIONS.map((collection) => (
-                <option key={collection.id} value={collection.id}>
-                  {collection.title}
-                </option>
+              {COLLECTION_GROUPS.map(({ label, collections }) => (
+                <optgroup key={label} label={label}>
+                  {collections.map((collection) => (
+                    <option key={collection.id} value={collection.id}>
+                      {collection.title}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>

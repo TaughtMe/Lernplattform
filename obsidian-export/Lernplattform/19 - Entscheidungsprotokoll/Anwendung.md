@@ -1154,3 +1154,21 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** Ohne Grund sahen die Tipps bei Jacke und Haken gleich aus; erst kurzer oder langer Vokal erklärt die Schreibung.
 
 **Bekannte Grenzen:** Gilt nur für die Kernwortübungen, nicht für die Strategie am Fehlerort im Wortspeicher (R20-5). Bei s, ss und ß nennt der Tipp den Vokal noch nicht.
+
+## 101. Kernwörter sind die Mitte der Rechtschreibung – 22. Dezember 2026
+
+**Beschlossen:** Auf die Frage „Sollen die Kernwörter ins Zentrum der Rechtschreibung rücken?“ hat der Entwickler am 22.12.2026 zugestimmt und die Umsetzung sofort beauftragt („kannst auch sofort einbauen“), nicht erst nach einem Klassentest.
+
+1. **Wortboxen:** Jedes geprüfte Kernwortpaket ist eine Wortbox mit etwa 30 Wörtern (`kern-…`, `src/domain/german-learning-content.ts`) mit allen Merkstufen. Sie stehen nach den Grundlagen vorn; die großen Boxen folgen als „Große Wortboxen“.
+2. **Startpunkt:** Die Stufen zeigen auf die Kernwörter: Grundlagen, ie, Doppelkonsonant, ck, tz, Auslaut, Umlaut, s-Laut. Er beginnt bei „ck oder k“. Der Startpunkt fragt keine Jahrgangsstufe ab.
+3. **„Mein Stand“:** Die Kernwörter stehen für ihr Phänomen. Eine große Wortbox erscheint erst, wenn das Kind dort ein Wort geübt hat, das kein Kernwort ist.
+4. **Speichern:** Kontrastrunde und Beweiswort zählen für den Lernstand des Wortes, als freies Üben (Regeln W-1 bis W-3): Die Box steigt nicht, ein geübtes Wort kommt in die Wiederholung, ein Fehler macht es am nächsten Tag fällig. Nachweisstufe `recognition`; „sicher“ entsteht nur in der Wiederholung. Ein Fehler im Beweiswort wird nicht auf das Wort gebucht.
+5. **Freigabe:** Der Bereich `kernwoerter` steht auf `frei`.
+
+**Zurückgenommen:** „Freies Üben, nichts wird gespeichert“ für die Kernwörter (Plan Etappe 3, 2.5). Die Vorschau für `kernwoerter`. Aus Entscheidung 94 und 97 die großen Wortboxen als Stufen des Startpunkts und die Stufe „ck und tz“ (jetzt zwei Stufen).
+
+**Begründung:** Die Kernwörter tragen Stelle, Strategie, Beweis- und Kontrastwort, zählten aber nirgends. In einer großen Box mit über 100 Wörtern ist „sicher“ (80 Prozent) kaum erreichbar, bei 30 Wörtern schon. Der Lernstand hängt am Wort; schon geübte Wörter zählen deshalb ohne Migration weiter.
+
+**Nicht wieder einbauen:** Kernwortübungen ohne Lernstand. Große Wortboxen als Grundlage von Startpunkt oder „sicher“.
+
+**Bekannte Grenzen:** „Dieb“ steht im Paket „ie oder i“, aber nicht in der Wortbox (Befund E-005). „-ig oder -lich“, Dehnungs-h und Doppelvokal prüft der Startpunkt nicht. Im Gastmodus endet der Lernstand mit dem Gastmodus; die Wiederholung über mehrere Tage braucht ein festes Gerät. Lernwirkung im Unterricht noch nicht erprobt.

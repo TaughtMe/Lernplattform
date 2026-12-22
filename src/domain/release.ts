@@ -190,11 +190,11 @@ export const RELEASE_AREAS = {
   },
   kernwoerter: {
     label: "Kernwörter: Kontrastrunde und Beweiswort",
-    // R20-6/R20-7 (docs/umsetzungsplan-vision-etappe-3.md, 2.5): Übungen mit
-    // geprüften Kernwörtern, zunächst als Vorschau. Freies Üben, nichts wird
-    // gespeichert.
+    // R20-6/R20-7 (docs/umsetzungsplan-vision-etappe-3.md, 2.5). Frei seit
+    // Entscheidung 101: Kernwörter sind die Mitte der Rechtschreibung, die
+    // Antworten zählen für den Lernstand.
     routes: ["/frei/german/kernwoerter"],
-    stage: "vorschau",
+    stage: "frei",
   },
   gastmodus: {
     label: "Gastmodus (geteilte Geräte)",

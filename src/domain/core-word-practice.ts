@@ -17,7 +17,8 @@ import { checkWord } from "./sentence-practice";
  * - Erst Beweiswort, dann Wort (R20-7, Red-Team-Kürzung): Das Kind hört und
  *   schreibt zuerst das Beweiswort (Hunde), dann das Wort (Hund).
  *
- * Freies Üben wie die Satzformate: nichts wird gespeichert (W-1 bis W-8).
+ * Freies Üben: Die Antworten zählen für den Lernstand der Wörter, heben die
+ * Box aber nie (W-1 bis W-8, Entscheidung 101).
  */
 
 /** Seite der Kernwortübungen (Freigabebereich `kernwoerter`). */

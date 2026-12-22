@@ -28,6 +28,8 @@ export type WordBoxTile = {
   examples: string[];
   total: number;
   secure: number;
+  /** Große Wortbank: steht unter den Kernwörtern (Entscheidung 101). */
+  bank?: true | undefined;
   /**
    * Stufe der zuletzt abgeschlossenen Runde mit dem Box-Fortschritt (W-10).
    * Ohne `coverage` steht „n Wörter geübt“ (Fehlerwörter, W-12).
@@ -108,6 +110,50 @@ export function OverviewScreen({
     }
   }
 
+  const banks = tiles.filter((tile) => tile.bank);
+
+  function renderTile(tile: WordBoxTile) {
+    return (
+      <li key={tile.id} className={styles.tile}>
+        <button
+          type="button"
+          className={styles.tileMain}
+          disabled={!ready}
+          onClick={() => onStart(tile.id)}
+        >
+          <span className={styles.tileTitle}>{tile.title}</span>
+          <span className={styles.tileExamples}>
+            {tile.examples.length > 0
+              ? tile.examples.join(", ")
+              : "Noch keine Wörter"}
+          </span>
+          <span className={styles.tileProgress}>
+            <ProgressBar
+              value={tile.secure}
+              max={Math.max(1, tile.total)}
+              label={`${tile.title}: ${wordCount(tile.secure)} sicher`}
+              tone="green"
+            />
+            <span className={styles.tileCount}>
+              {wordCount(tile.secure)} sicher
+            </span>
+          </span>
+          <span className={styles.tileBest}>
+            {tile.headline ? headlineText(tile.headline) : "Noch nicht geübt"}
+          </span>
+        </button>
+        <IconButton
+          className={styles.tileMenu}
+          label={`Wortliste von ${tile.title}`}
+          disabled={!ready}
+          onClick={() => onMenu(tile.id)}
+        >
+          <Icon name="list" size={18} />
+        </IconButton>
+      </li>
+    );
+  }
+
   return (
     <section className={styles.screen} aria-labelledby="wortspeicher-title">
       <header className={styles.head}>
@@ -168,47 +214,7 @@ export function OverviewScreen({
         </h2>
       </div>
       <ul className={styles.tiles} aria-labelledby="wortboxen-title">
-        {tiles.map((tile) => (
-          <li key={tile.id} className={styles.tile}>
-            <button
-              type="button"
-              className={styles.tileMain}
-              disabled={!ready}
-              onClick={() => onStart(tile.id)}
-            >
-              <span className={styles.tileTitle}>{tile.title}</span>
-              <span className={styles.tileExamples}>
-                {tile.examples.length > 0
-                  ? tile.examples.join(", ")
-                  : "Noch keine Wörter"}
-              </span>
-              <span className={styles.tileProgress}>
-                <ProgressBar
-                  value={tile.secure}
-                  max={Math.max(1, tile.total)}
-                  label={`${tile.title}: ${wordCount(tile.secure)} sicher`}
-                  tone="green"
-                />
-                <span className={styles.tileCount}>
-                  {wordCount(tile.secure)} sicher
-                </span>
-              </span>
-              <span className={styles.tileBest}>
-                {tile.headline
-                  ? headlineText(tile.headline)
-                  : "Noch nicht geübt"}
-              </span>
-            </button>
-            <IconButton
-              className={styles.tileMenu}
-              label={`Wortliste von ${tile.title}`}
-              disabled={!ready}
-              onClick={() => onMenu(tile.id)}
-            >
-              <Icon name="list" size={18} />
-            </IconButton>
-          </li>
-        ))}
+        {tiles.filter((tile) => !tile.bank).map(renderTile)}
         <li className={`${styles.tile} ${styles.tileNew}`}>
           <button
             type="button"
@@ -224,6 +230,19 @@ export function OverviewScreen({
           </button>
         </li>
       </ul>
+
+      {banks.length > 0 ? (
+        <>
+          <div className={styles.sectionHead}>
+            <h2 id="wortbanken-title" className="ui-label">
+              Große Wortboxen · noch mehr Wörter zum Weiterüben
+            </h2>
+          </div>
+          <ul className={styles.tiles} aria-labelledby="wortbanken-title">
+            {banks.map(renderTile)}
+          </ul>
+        </>
+      ) : null}
 
       <Sheet
         open={creating}

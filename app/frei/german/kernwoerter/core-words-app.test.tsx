@@ -76,7 +76,10 @@ const pkg = contentPackageSchema.parse({
 // Mit random() = 0.99 bleibt die Reihenfolge erhalten: erst bunt, dann Hund.
 const keepOrder = () => 0.99;
 
+const store = { recordAttempt: vi.fn() };
+
 beforeEach(() => {
+  store.recordAttempt.mockReset().mockResolvedValue(undefined);
   speech.hasVoice = true;
   speech.prepare.mockReset().mockResolvedValue("ready");
   speech.say.mockReset().mockResolvedValue(undefined);
@@ -85,7 +88,7 @@ beforeEach(() => {
 
 describe("CoreWordsApp", () => {
   it("zeigt ohne geprüfte Kernwörter den Leerzustand", () => {
-    render(<CoreWordsApp packages={[]} />);
+    render(<CoreWordsApp repository={store} packages={[]} />);
     expect(
       screen.getByText(
         "Die Kernwörter werden gerade geprüft. Bald kannst du hier üben.",
@@ -95,7 +98,9 @@ describe("CoreWordsApp", () => {
 
   it("Kontrastrunde: nennt bei Fehler Strategie und Beweiswort und wiederholt", async () => {
     const user = userEvent.setup();
-    render(<CoreWordsApp packages={[pkg]} random={keepOrder} />);
+    render(
+      <CoreWordsApp repository={store} packages={[pkg]} random={keepOrder} />,
+    );
     await user.click(
       screen.getByRole("button", { name: "Entscheide im Wort: Auslaut" }),
     );
@@ -117,11 +122,28 @@ describe("CoreWordsApp", () => {
     expect(
       screen.getByText("Beim ersten Mal richtig: 1 von 2 Wörtern."),
     ).toBeInTheDocument();
+    // Jede Antwort zählt für das Wort: Auswahl, freies Üben (Entscheidung 101).
+    const saved = store.recordAttempt.mock.calls.map(([input]) => input);
+    expect(saved).toMatchObject([
+      { words: ["bunt"], correct: false, firstAttempt: true },
+      { words: ["Hund"], correct: true, firstAttempt: true },
+      { words: ["bunt"], correct: true, firstAttempt: false },
+    ]);
+    for (const input of saved) {
+      expect(input).toMatchObject({
+        stage: 2,
+        answerMode: "choice",
+        mode: "free",
+        roundId: saved[0].roundId,
+      });
+    }
   });
 
   it("Zweischritt: erst Beweiswort, dann Wort, beides vorgelesen", async () => {
     const user = userEvent.setup();
-    render(<CoreWordsApp packages={[pkg]} random={keepOrder} />);
+    render(
+      <CoreWordsApp repository={store} packages={[pkg]} random={keepOrder} />,
+    );
     await user.click(
       screen.getByRole("button", {
         name: "Erst Beweiswort, dann Wort: Auslaut",
@@ -144,9 +166,51 @@ describe("CoreWordsApp", () => {
     expect(screen.getByLabelText("Schritt 1: das Beweiswort")).toHaveValue("");
   });
 
+  it("Zweischritt: bucht einen Fehler im Beweiswort nicht auf das Wort", async () => {
+    const user = userEvent.setup();
+    render(
+      <CoreWordsApp repository={store} packages={[pkg]} random={keepOrder} />,
+    );
+    await user.click(
+      screen.getByRole("button", {
+        name: "Erst Beweiswort, dann Wort: Auslaut",
+      }),
+    );
+    await user.type(screen.getByRole("textbox"), "bunde");
+    await user.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(store.recordAttempt).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Weiter" }));
+    await user.type(screen.getByRole("textbox"), "Hunde");
+    await user.click(screen.getByRole("button", { name: "Prüfen" }));
+    await user.type(screen.getByRole("textbox"), "Hund");
+    await user.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(store.recordAttempt).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        words: ["Hund"],
+        correct: true,
+        stage: 3,
+        answerMode: "typed",
+      }),
+    );
+  });
+
+  it("macht bei einem Speicherfehler weiter und sagt es kurz", async () => {
+    store.recordAttempt.mockRejectedValue(new Error("voll"));
+    const user = userEvent.setup();
+    render(
+      <CoreWordsApp repository={store} packages={[pkg]} random={keepOrder} />,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Entscheide im Wort: Auslaut" }),
+    );
+    await user.click(screen.getByRole("button", { name: "t" }));
+    expect(await screen.findByText(/nicht gespeichert/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Weiter" })).toBeEnabled();
+  });
+
   it("bietet ohne Stimme keinen Zweischritt an", () => {
     speech.hasVoice = false;
-    render(<CoreWordsApp packages={[pkg]} />);
+    render(<CoreWordsApp repository={store} packages={[pkg]} />);
     expect(
       screen.queryByRole("button", {
         name: "Erst Beweiswort, dann Wort: Auslaut",

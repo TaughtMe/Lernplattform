@@ -827,6 +827,8 @@ export function createLearningWordProgressRepository(
       mode?: LearningWordMode;
       /** Erster Versuch an dem Wort in dieser Runde; ohne Angabe: ja. */
       firstAttempt?: boolean;
+      /** „choice“ für die Auswahl in der Kontrastrunde; sonst geschrieben. */
+      answerMode?: "typed" | "choice";
       now?: string;
     }) => {
       const now = input.now ?? new Date().toISOString();
@@ -876,12 +878,17 @@ export function createLearningWordProgressRepository(
                 learningArea: "german",
                 roundId: input.roundId,
                 direction: "prompt-to-answer",
-                answerMode: "typed",
+                answerMode: input.answerMode ?? "typed",
                 help: input.usedHelp ? "hint" : "none",
                 evidence: learningWordEvidence(current, attempt),
                 assessment: {
                   knowledge: input.correct ? "correct" : "incorrect",
-                  writing: input.correct ? "correct" : "incorrect",
+                  writing:
+                    input.answerMode === "choice"
+                      ? "not-assessed"
+                      : input.correct
+                        ? "correct"
+                        : "incorrect",
                   selfCorrected: input.selfCorrected,
                 },
               }),
