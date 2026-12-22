@@ -104,7 +104,8 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
   `de-kern-umlaut` (ä/äu mit Ableitungswort; Kontrast e/eu als Merkstelle) und `de-kern-ig-lich`
   (Wortbaustein -ig mit Verlängern gegen -lich). Ein Test prüft, dass jedes Paket eine Kontrastrunde
   mit zehn Wörtern ergibt. Damit stehen neun Phänomene mit 270 Wörtern; das zehnte (Fuge oder
-  Doppelvokal) folgt.
+  Doppelvokal) folgt. Seit Entscheidung 100 nennt der Tipp bei ck, tz und Doppelkonsonant den Vokal
+  davor („Ja-cke. Kurzes a, darum ck.“).
 - Noch keine Übung nutzt die Kernwörter; R20-4 (Fehlerdeutung), R20-6 und R20-7 bauen darauf auf.
 
 ### 2.5 R20-6 und R20-7: Kontrastrunde, erst Beweiswort, dann Wort

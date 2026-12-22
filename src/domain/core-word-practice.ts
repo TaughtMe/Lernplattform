@@ -186,22 +186,66 @@ export function contrastOptions(spot: CoreWordSpot): [string, string] {
   return [options[0]!, options[1]!];
 }
 
+/** Phänomene, bei denen der Vokal davor die Schreibung entscheidet. */
+const VOWEL_LENGTH_PHENOMENA: ReadonlySet<SpellingPhenomenon> = new Set([
+  "ck",
+  "tz",
+  "doppelkonsonant",
+]);
+
+const DIPHTHONGS = ["au", "äu", "eu", "ei", "ai"];
+
+/**
+ * Der Grund bei ck, tz und Doppelkonsonant (Entscheidung 100): kurzer Vokal
+ * davor, dann ck, tz oder doppelt; langer Vokal, Zwielaut oder l, m, n, r
+ * davor, dann k, z oder einfach. Ohne erkennbaren Vokal kein Grund.
+ */
+export function vowelLengthReason(
+  word: string,
+  spot: Pick<CoreWordSpot, "index" | "letters" | "phenomenon">,
+): string | undefined {
+  if (!VOWEL_LENGTH_PHENOMENA.has(spot.phenomenon) || spot.index < 1) {
+    return undefined;
+  }
+  const before = word.slice(0, spot.index).toLocaleLowerCase("de-DE");
+  const last = before.at(-1)!;
+  const doubled = spot.letters.length > 1;
+  if ("lmnr".includes(last)) {
+    return `Nach ${last} steht nie ${
+      spot.phenomenon === "doppelkonsonant"
+        ? "ein doppelter Buchstabe"
+        : spot.phenomenon
+    }.`;
+  }
+  const diphthong = DIPHTHONGS.find((pair) => before.endsWith(pair));
+  if (diphthong) return `Nach ${diphthong} schreibst du ${spot.letters}.`;
+  if (!"aeiouäöü".includes(last)) return undefined;
+  return doubled
+    ? `Kurzes ${last}, darum ${spot.letters}.`
+    : `Langes ${last}, darum ${spot.letters}.`;
+}
+
 /**
  * Ein Satz, der Strategie und Beweis nennt: „Verlängern: Hunde. Darum
  * schreibst du d.“ Beim Silbieren ohne Beweiswort zeigen die Silben den
- * Beweis („Silbieren: Bie-ne.“), wenn das Wort mehr als eine hat.
+ * Beweis („Silbieren: Bie-ne.“), wenn das Wort mehr als eine hat. Bei ck, tz
+ * und Doppelkonsonant nennt er den Vokal davor („Ja-cke. Kurzes a, darum ck.“).
  */
 export function strategyHint(
   spot: CoreWordSpot,
-  entry?: Pick<CoreWordEntry, "syllables">,
+  entry?: Pick<CoreWordEntry, "syllables" | "word">,
 ): string {
   const label = SPELLING_STRATEGY_LABELS[spot.strategy];
-  if (spot.proof) {
-    return `${label}: ${spot.proof}. Darum schreibst du ${spot.letters}.`;
+  const reason = entry ? vowelLengthReason(entry.word, spot) : undefined;
+  const evidence =
+    spot.proof ??
+    (spot.strategy === "silbieren" && entry?.syllables?.includes("-")
+      ? entry.syllables
+      : undefined);
+  if (evidence) {
+    return `${label}: ${evidence}. ${reason ?? `Darum schreibst du ${spot.letters}.`}`;
   }
-  if (spot.strategy === "silbieren" && entry?.syllables?.includes("-")) {
-    return `${label}: ${entry.syllables}. Darum schreibst du ${spot.letters}.`;
-  }
+  if (reason) return `${label}: ${reason}`;
   return `${label}: Hier schreibst du ${spot.letters}.`;
 }
 

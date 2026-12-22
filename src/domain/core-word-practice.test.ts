@@ -152,7 +152,7 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     ).toEqual(["m", "mm"]);
     const spot = practiceSpot(sonne, "doppelkonsonant", "contrast")!;
     expect(strategyHint(spot, sonne)).toBe(
-      "Silbieren: Son-ne. Darum schreibst du nn.",
+      "Silbieren: Son-ne. Kurzes o, darum nn.",
     );
     expect(pickCoreWordRound(pkg, "contrast", () => 0.4)).toHaveLength(10);
   });
@@ -167,5 +167,41 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     expect(
       round.filter((task) => task.entry.role === "contrast").length,
     ).toBeGreaterThanOrEqual(3);
+  });
+
+  it("nennt bei ck, tz und Doppelkonsonant den Vokal davor (Entscheidung 100)", () => {
+    const pkg = (id: string) =>
+      CORE_CONTENT_PACKAGES.find(
+        (candidate) => candidate.id === id,
+      ) as CoreWordsPackage;
+    const hint = (id: string, word: string) => {
+      const target = entry(word, pkg(id));
+      return strategyHint(target.spots[0]!, target);
+    };
+    expect(hint("de-kern-ck", "jacke")).toBe(
+      "Silbieren: Ja-cke. Kurzes a, darum ck.",
+    );
+    expect(hint("de-kern-ck", "haken")).toBe(
+      "Silbieren: Ha-ken. Langes a, darum k.",
+    );
+    expect(hint("de-kern-ck", "pauke")).toBe(
+      "Silbieren: Pau-ke. Nach au schreibst du k.",
+    );
+    expect(hint("de-kern-ck", "schrank")).toBe(
+      "Silbieren: Schränke. Nach n steht nie ck.",
+    );
+    expect(hint("de-kern-tz", "platz")).toBe(
+      "Silbieren: Plätze. Kurzes a, darum tz.",
+    );
+    expect(hint("de-kern-tz", "weizen")).toBe(
+      "Silbieren: Wei-zen. Nach ei schreibst du z.",
+    );
+    expect(hint("de-kern-doppelkonsonant", "name")).toBe(
+      "Silbieren: Na-me. Langes a, darum m.",
+    );
+    // Andere Phänomene bleiben ohne Vokalgrund.
+    expect(hint("de-kern-auslaut", "hund")).toBe(
+      "Verlängern: Hunde. Darum schreibst du d.",
+    );
   });
 });

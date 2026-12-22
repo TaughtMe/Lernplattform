@@ -1130,3 +1130,12 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** KittenTTS 2 Mini oder Nano für Deutsch ohne neuen Hörtest der Lehrkraft. Knacklaut vor Vokalen mit Thorsten.
 
 **Bekannte Grenzen:** Thorsten würfelt Lautdauern, die Länge schwankt leicht. Erstes Laden Deutsch etwa 80 MB. Eine weibliche Alternative (Kerstin, mittel, CC0) ist möglich, aber nicht eingebaut.
+
+## 100. Kernwörter: Tipp nennt bei ck, tz und Doppelkonsonant den Vokal davor – 22. Dezember 2026
+
+**Beschlossen:** Auf Frage nach der pädagogischen Durchsicht (21.12.2026, Punkt 4) hat der Entwickler am 22.12.2026 „Ja, Grund nennen“ gewählt. In der Kontrastrunde und im Zweischritt der Kernwörter nennt der Tipp bei ck, tz und Doppelkonsonant den Grund: „Silbieren: Ja-cke. Kurzes a, darum ck.“, „Silbieren: Ha-ken. Langes a, darum k.“, „Nach au schreibst du k.“, „Nach n steht nie ck.“ Umgesetzt in `vowelLengthReason()` (`src/domain/core-word-practice.ts`); die Kernwortpakete bleiben unverändert.
+
+**Begründung:** Ohne Grund sahen die Tipps bei Jacke und Haken gleich aus; erst kurzer oder langer Vokal erklärt die Schreibung.
+
+**Bekannte Grenzen:** Gilt nur für die Kernwortübungen, nicht für die Strategie am Fehlerort im Wortspeicher (R20-5). Bei s, ss und ß nennt der Tipp den Vokal noch nicht.
+
