@@ -83,6 +83,14 @@ type LiveRunningDictationGameProps = {
   animal?: string | null;
 };
 
+/** Bisherige Dauer der Runde; `startedAt` ist 0, solange nichts begonnen hat. */
+function roundDuration(earlier: number | undefined, startedAt: number) {
+  return Math.min(
+    86_400_000,
+    (earlier ?? 0) + (startedAt ? Date.now() - startedAt : 0),
+  );
+}
+
 export function LiveRunningDictationGame({
   code,
   studentName,
@@ -252,7 +260,18 @@ export function LiveRunningDictationGame({
       peeks,
       attempts,
       errors,
-      ...(phase === "complete" ? { durationMs: finalDuration } : {}),
+      // Schon mit der letzten richtigen Antwort: Lädt die Seite während der
+      // Rückmeldung neu, gilt die Runde als fertig und braucht ihre Dauer.
+      ...(phase === "complete"
+        ? { durationMs: finalDuration }
+        : phase === "correct" && index + 1 >= session.words.length
+          ? {
+              durationMs: roundDuration(
+                initialProgress?.durationMs,
+                startedAt.current,
+              ),
+            }
+          : {}),
       wordErrors,
       firstWrongAnswers,
       wordHelps,
@@ -263,6 +282,8 @@ export function LiveRunningDictationGame({
     index,
     phase,
     session.sessionId,
+    session.words.length,
+    initialProgress?.durationMs,
     studentName,
     peeks,
     attempts,
@@ -283,11 +304,7 @@ export function LiveRunningDictationGame({
     const timer = window.setTimeout(() => {
       if (index + 1 >= session.words.length) {
         setFinalDuration(
-          Math.min(
-            86_400_000,
-            (initialProgress?.durationMs ?? 0) +
-              (startedAt.current ? Date.now() - startedAt.current : 0),
-          ),
+          roundDuration(initialProgress?.durationMs, startedAt.current),
         );
         setPhase("complete");
         onProgress({
@@ -296,10 +313,9 @@ export function LiveRunningDictationGame({
           attempts,
           errors,
           finished: true,
-          durationMs: Math.min(
-            86_400_000,
-            (initialProgress?.durationMs ?? 0) +
-              (startedAt.current ? Date.now() - startedAt.current : 0),
+          durationMs: roundDuration(
+            initialProgress?.durationMs,
+            startedAt.current,
           ),
           wordErrors,
           ...firstWrongAnswersField(firstWrongAnswers),
