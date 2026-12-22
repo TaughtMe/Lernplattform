@@ -1,6 +1,5 @@
 "use client";
 
-import { currentStreak } from "../../src/domain/practice-streak";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ZodError } from "zod";
@@ -43,6 +42,7 @@ import {
   startWordRound,
   submitWordAnswer,
   wordRoundPercent,
+  wordRoundStreak,
   type WordRoundState,
 } from "../../src/domain/word-round";
 import {
@@ -827,7 +827,7 @@ export function LearningWordApp({
         phase={roundPhase}
         block={currentBlock(state)}
         usedHelp={state.usedHelp}
-        streak={currentStreak(state.results.map((entry) => entry.firstTry))}
+        streak={wordRoundStreak(state)}
         feedback={state.lastFeedback}
         listen={
           state.stage === 6 ? (

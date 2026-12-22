@@ -5,6 +5,7 @@ import {
   type LearningWordBlockSize,
   type LearningWordStage,
 } from "./learning-word";
+import { currentStreak } from "./practice-streak";
 import {
   compareGaps,
   type WordResult,
@@ -332,4 +333,13 @@ export function wordRoundPercent(
   if (results.length === 0) return 0;
   const right = results.filter((entry) => entry.firstTry).length;
   return Math.round((right / results.length) * 100);
+}
+
+/**
+ * Richtig-Serie der Runde (Entscheidung 103). `results` kennt nur fertige
+ * Blöcke; ein Fehler oder eine Hilfe im laufenden Block beendet die Serie sofort.
+ */
+export function wordRoundStreak(state: WordRoundState): number {
+  if (state.usedHelp || state.failedWords.length > 0) return 0;
+  return currentStreak(state.results.map((entry) => entry.firstTry));
 }
