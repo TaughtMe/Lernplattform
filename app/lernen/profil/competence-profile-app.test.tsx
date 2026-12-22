@@ -48,9 +48,11 @@ describe("Kompetenzprofil: Container", () => {
 
   it("liest ohne eingespeiste Funktion aus dem lokalen Speicher", async () => {
     render(<CompetenceProfileApp />);
-    // Leerer Speicher: feste Wortboxen sind „neu“.
+    // Leerer Speicher: die Kernwörter sind „neu“.
     expect(
-      await screen.findByRole("link", { name: "Üben Doppelkonsonanten" }),
+      await screen.findByRole("link", {
+        name: "Üben Doppelkonsonant oder nicht",
+      }),
     ).toBeInTheDocument();
   });
 });

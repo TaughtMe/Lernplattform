@@ -14,7 +14,8 @@ describe("German learning content", () => {
         ({ strategy, words, core }) =>
           Boolean(strategy) &&
           (core
-            ? words.length >= 30 && words.length <= 60
+            ? // „etwa 30“ (Entscheidung 68); kern-langes-i hat 29 ohne „Dieb“.
+              words.length >= 29 && words.length <= 60
             : words.length >= 100),
       ),
     ).toBe(true);

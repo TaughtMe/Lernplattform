@@ -751,17 +751,16 @@ export function LearningWordApp({
   // ---- Darstellung ----
   /** Letzte Runde der Wortbox; bei Fehlerwörtern ohne Prozentwert (W-10, W-12). */
   function headlineOf(view: WordBoxView): WordBoxTile["headline"] {
-    const boxId = view.id;
-    const headline = headlineForBox(summarizeWordBox(boxId, store.rounds));
+    const headline = headlineForBox(summarizeWordBox(view.id, store.rounds));
     if (!headline) return undefined;
     const { stage, practicedWords } = headline;
-    if (showsPracticedWordsOnly(boxId) || !view || !hasBoxCoverage(view)) {
+    if (showsPracticedWordsOnly(view.id) || !hasBoxCoverage(view)) {
       return { stage, practicedWords };
     }
     return {
       stage,
       practicedWords,
-      coverage: boxCoverage(view.words, store.rounds, boxId, stage),
+      coverage: boxCoverage(view.words, store.rounds, view.id, stage),
     };
   }
 
@@ -779,6 +778,7 @@ export function LearningWordApp({
       examples: view.words.slice(0, 3),
       total: view.words.length,
       secure,
+      bank: view.bank,
       headline: headlineOf(view),
     };
   });

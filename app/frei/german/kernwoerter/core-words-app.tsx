@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { CoreWordsPackage } from "../../../../src/domain/content-package";
 import {
   checkProofStep,
@@ -18,6 +18,7 @@ import {
 } from "../../../../src/domain/core-word-practice";
 import { STRICT_RUNNING_DICTATION_INPUT_ATTRIBUTES } from "../../../../src/domain/running-dictation-input";
 import { advanceSentenceQueue } from "../../../../src/domain/sentence-practice";
+import { createLearningWordProgressRepository } from "../../../../src/storage/personal-learning-events";
 import { useSpeech } from "../../../components/use-speech";
 import { useSpeechAhead } from "../../../ui/use-speech-ahead";
 import { Icon } from "../../../ui/icons";
@@ -31,7 +32,13 @@ import {
 
 type Feedback = { correct: boolean; hint: string; solution: string };
 
+type Repository = Pick<
+  ReturnType<typeof createLearningWordProgressRepository>,
+  "recordAttempt"
+>;
+
 type Round = {
+  id: string;
   pkg: CoreWordsPackage;
   format: CoreWordFormat;
   tasks: CoreWordTask[];
@@ -54,7 +61,12 @@ type Props = {
   packages: readonly CoreWordsPackage[];
   /** Für Tests: feste Reihenfolge statt Zufall. */
   random?: () => number;
+  /** Für Tests: Lernstand der Wörter. */
+  repository?: Repository | undefined;
 };
+
+const SAVE_ISSUE =
+  "Deine Antwort konnte gerade nicht gespeichert werden. Du kannst trotzdem weitermachen.";
 
 const EYEBROW = "Deutsch · Kernwörter üben";
 
@@ -64,14 +76,27 @@ function spokenFor(task: CoreWordTask, step: ProofStep) {
 
 /**
  * Kontrastrunde (R20-6) und „erst Beweiswort, dann Wort“ (R20-7) mit
- * geprüften Kernwörtern. Freies Üben ohne Speichern, wie die Satzformate.
+ * geprüften Kernwörtern. Die Antworten zählen für den Lernstand der Wörter
+ * (Entscheidung 102), als freies Üben mit Hilfe: Die Box steigt hier nie, ein
+ * geübtes Wort kommt in die Wiederholung und ein Fehler macht es morgen fällig.
  */
-export function CoreWordsApp({ packages, random = Math.random }: Props) {
+export function CoreWordsApp({
+  packages,
+  random = Math.random,
+  repository,
+}: Props) {
+  const store = useMemo(
+    () => repository ?? createLearningWordProgressRepository(),
+    [repository],
+  );
   const speech = useSpeech("de-DE");
   const [round, setRound] = useState<Round | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const [answer, setAnswer] = useState("");
   const [speechProblem, setSpeechProblem] = useState("");
+  const [saveIssue, setSaveIssue] = useState(false);
+  /** Wörter dieser Runde, zu denen schon eine Antwort gespeichert wurde. */
+  const answered = useRef(new Set<number>());
   const inputRef = useRef<HTMLInputElement>(null);
   const position = round?.queue[0];
   // Die nächsten Wörter vorab erzeugen: „Anhören“ spielt dann ohne Wartezeit.
@@ -124,7 +149,10 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
     }
     setDone(null);
     setAnswer("");
+    setSaveIssue(false);
+    answered.current = new Set();
     setRound({
+      id: `kernwoerter-${crypto.randomUUID()}`,
       pkg,
       format,
       tasks,
@@ -142,6 +170,32 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
     setRound(null);
     setDone(null);
     setAnswer("");
+  }
+
+  /** Speichert die Antwort zum Wort; ein Fehler dabei hält die Runde nicht auf. */
+  function save(current: Round, correct: boolean) {
+    const index = current.queue[0]!;
+    const contrast = current.format === "contrast";
+    const firstAttempt = !answered.current.has(index);
+    answered.current.add(index);
+    store
+      .recordAttempt({
+        words: [current.tasks[index]!.entry.word],
+        correct,
+        usedHelp: false,
+        selfCorrected: false,
+        // Ein Teil des Wortbilds ist vorgegeben, wie in Merkstufe 2 und 3.
+        stage: contrast ? 2 : 3,
+        answerMode: contrast ? "choice" : "typed",
+        mode: "free",
+        firstAttempt,
+        roundId: current.id,
+        attemptId: crypto.randomUUID(),
+      })
+      .then(
+        () => setSaveIssue(false),
+        () => setSaveIssue(true),
+      );
   }
 
   function settle(current: Round, correct: boolean, solution: string) {
@@ -163,7 +217,9 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
   function choose(option: string) {
     if (!round || round.feedback) return;
     const task = round.tasks[round.queue[0]!]!;
-    settle(round, option === task.spot.letters, task.entry.word);
+    const correct = option === task.spot.letters;
+    save(round, correct);
+    settle(round, correct, task.entry.word);
   }
 
   function check(event: FormEvent) {
@@ -178,6 +234,8 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
       void speech.say(task.entry.word);
       return;
     }
+    // Ein Fehler im Beweiswort sagt nichts über das Wort selbst.
+    if (round.step === "word") save(round, correct);
     settle(round, correct, spokenFor(task, round.step));
   }
 
@@ -310,6 +368,11 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
               </Notice>
             ) : null}
           </div>
+          {saveIssue ? (
+            <Notice tone="bad" role="status">
+              {SAVE_ISSUE}
+            </Notice>
+          ) : null}
           <div className="ui-grid2">
             {round.feedback ? (
               <Button id="core-words-next" onClick={next}>
@@ -369,7 +432,8 @@ export function CoreWordsApp({ packages, random = Math.random }: Props) {
         id="core-words-title"
       >
         Übe die schwierige Stelle im Wort. Bei einem Fehler zeigt dir Lernraum,
-        welche Strategie hilft. Beim Üben wird nichts gespeichert.
+        welche Strategie hilft. Geübte Wörter kommen später im Wortspeicher zur
+        Wiederholung.
       </PageHeader>
       <div aria-live="polite">
         {speechProblem ? <Notice tone="bad">{speechProblem}</Notice> : null}

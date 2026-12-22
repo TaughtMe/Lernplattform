@@ -105,7 +105,7 @@ describe("Startpunkt: Container", () => {
     }
 
     expect(
-      await screen.findByRole("heading", { name: "Wortbox „ck und tz“" }),
+      await screen.findByRole("heading", { name: "Wortbox „ck oder k“" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -121,7 +121,7 @@ describe("Startpunkt: Container", () => {
     });
     expect(screen.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
       "href",
-      "/frei/german/lernwoerter?sammlung=ck-tz&stufe=2&von=startpunkt",
+      "/frei/german/lernwoerter?sammlung=kern-ck&stufe=2&von=startpunkt",
     );
     expect(
       screen.getByRole("link", { name: "Selbst wählen" }),
@@ -138,16 +138,17 @@ describe("Startpunkt: Container", () => {
     await user.click(
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[0]!,
     );
-    const words = "tier jacke katze hund berg bäume wälder straße fluss";
+    const words =
+      "tier jacke zucker katze mütze hund berg bäume hände straße fluss";
     for (const text of words.split(" ")) await coverAndAnswer(user, text);
 
     expect(
-      await screen.findByRole("heading", { name: "Wortbox „s, ss und ß“" }),
+      await screen.findByRole("heading", { name: "Wortbox „ss, ß oder s“" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/Denke noch daran: Nomen schreibst du groß\./),
     ).toBeInTheDocument();
-    expect(store.recordSpelling).toHaveBeenCalledTimes(9);
+    expect(store.recordSpelling).toHaveBeenCalledTimes(11);
   });
 
   it("liest das Lückenwort für Screenreader vor", async () => {
