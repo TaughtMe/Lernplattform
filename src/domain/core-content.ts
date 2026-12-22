@@ -26,6 +26,7 @@ import deKernSLaut from "../../content/pakete/de-kern-s-laut.json";
 import deKernDehnungsH from "../../content/pakete/de-kern-dehnungs-h.json";
 import deKernUmlaut from "../../content/pakete/de-kern-umlaut.json";
 import deKernIgLich from "../../content/pakete/de-kern-ig-lich.json";
+import deKernDoppelvokal from "../../content/pakete/de-kern-doppelvokal.json";
 
 /**
  * Mitgelieferte Inhaltspakete (F30-1, R23-1). Jede Datei in `content/pakete/`
@@ -65,6 +66,8 @@ const SOURCES: readonly unknown[] = [
   deKernDehnungsH,
   deKernUmlaut,
   deKernIgLich,
+  // R20-3: zehntes Paket aa/ee/oo (geprüft 22.12.).
+  deKernDoppelvokal,
 ];
 
 export const CORE_CONTENT_PACKAGES: readonly ContentPackage[] = SOURCES.map(
