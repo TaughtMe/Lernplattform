@@ -1169,7 +1169,7 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Nicht wieder einbauen:** Großschreibungspakete ohne Sätze, in denen klein richtig ist.
 
-**Offen:** Der Bereich `saetze` bleibt Vorschau.
+**Offen:** Der Bereich `saetze` bleibt Vorschau (seit Entscheidung 104 frei).
 
 ## 102. Kernwörter sind die Mitte der Rechtschreibung – 22. Dezember 2026
 
@@ -1188,3 +1188,13 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Kernwortübungen ohne Lernstand. Große Wortboxen als Grundlage von Startpunkt oder „sicher“.
 
 **Bekannte Grenzen:** „Dieb“ steht im Paket „ie oder i“, aber nicht in der Wortbox (Befund E-005). „-ig oder -lich“, Dehnungs-h und Doppelvokal prüft der Startpunkt nicht. Im Gastmodus endet der Lernstand mit dem Gastmodus; die Wiederholung über mehrere Tage braucht ein festes Gerät. Lernwirkung im Unterricht noch nicht erprobt.
+
+## 104. Satzübungen für alle frei – 22. Dezember 2026
+
+**Beschlossen:** Auf die Frage „Soll ich die Satzübungen für alle freigeben?“ hat der Entwickler am 22.12.2026 mit „ja“ geantwortet. Der Bereich `saetze` („das oder dass“ und Großschreibung, `/frei/german/saetze`) steht auf `frei`; der Knopf „Sätze üben“ im Wortspeicher ist für alle sichtbar.
+
+**Zurückgenommen:** Die Vorschau aus Entscheidung 91 und die Folge von G-1 „frei erst nach Erprobung“.
+
+**Begründung:** Alle Sätze und Hinweise sind geprüft, die Gegenbeispiele fehlen nicht mehr (Entscheidung 101).
+
+**Bekannte Grenzen:** Satzrunden werden weiterhin nicht gespeichert (G-3). Komma (Stufe F) fehlt.
