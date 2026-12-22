@@ -182,11 +182,11 @@ export const RELEASE_AREAS = {
   },
   saetze: {
     label: "Sätze: das oder dass, Großschreibung",
-    // Entscheidung 91: Satzformate im Wortspeicher, zunächst als Vorschau.
-    // Freies Üben, nichts wird gespeichert
+    // Entscheidung 91: Satzformate im Wortspeicher. Seit 22.12.2026 für alle
+    // frei (Entscheidung 104). Freies Üben, nichts wird gespeichert
     // (docs/umsetzungsplan-grossschreibung-das-dass.md).
     routes: ["/frei/german/saetze"],
-    stage: "vorschau",
+    stage: "frei",
   },
   kernwoerter: {
     label: "Kernwörter: Kontrastrunde und Beweiswort",
