@@ -76,7 +76,7 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | `de-kern-ck`                     | 1        | ck oder k                            | Kernwörter | ck                                   | B             | 30       | 2026-12-19, Entwickler |
 | `de-kern-dehnungs-h`             | 1        | mit h oder ohne h                    | Kernwörter | Dehnungs-h                           | D             | 30       | 2026-12-21, Entwickler |
 | `de-kern-doppelkonsonant`        | 1        | Doppelkonsonant oder nicht           | Kernwörter | Doppelkonsonant                      | B             | 30       | 2026-12-18, Entwickler |
-| `de-kern-doppelvokal`            | 1        | aa, ee, oo                           | Kernwörter | Doppelvokal                          | D             | 30       | offen                  |
+| `de-kern-doppelvokal`            | 1        | aa, ee, oo                           | Kernwörter | Doppelvokal                          | D             | 30       | 2026-12-22, Entwickler |
 | `de-kern-ig-lich`                | 1        | -ig oder -lich                       | Kernwörter | Wortbausteine -ig und -lich          | C             | 30       | 2026-12-21, Entwickler |
 | `de-kern-langes-i`               | 1        | ie oder i                            | Kernwörter | langes i (ie)                        | B             | 30       | 2026-12-18, Entwickler |
 | `de-kern-s-laut`                 | 1        | ss, ß oder s                         | Kernwörter | s, ss, ß                             | C             | 30       | 2026-12-21, Entwickler |

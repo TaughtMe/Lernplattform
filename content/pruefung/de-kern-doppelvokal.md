@@ -1,6 +1,6 @@
 # Prüftabelle: aa, ee, oo
 
-Paket `de-kern-doppelvokal`, Revision 1. Geprüft: offen.
+Paket `de-kern-doppelvokal`, Revision 1. Geprüft: 2026-12-22, Entwickler.
 
 Erzeugt aus `content/pakete/` mit `coreWordReviewMarkdown()`; nicht von Hand ändern.
 In eckigen Klammern steht die schwierige Stelle. Je Zeile prüfen: Stelle, Strategie, Beweiswort,

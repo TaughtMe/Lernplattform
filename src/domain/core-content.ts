@@ -66,7 +66,7 @@ const SOURCES: readonly unknown[] = [
   deKernDehnungsH,
   deKernUmlaut,
   deKernIgLich,
-  // R20-3: zehntes Paket aa/ee/oo (Entwurf, wartet auf Prüfung).
+  // R20-3: zehntes Paket aa/ee/oo (geprüft 22.12.).
   deKernDoppelvokal,
 ];
 
