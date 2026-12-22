@@ -1,0 +1,584 @@
+{
+  "format": 1,
+  "id": "de-kern-doppelvokal",
+  "revision": 1,
+  "title": "aa, ee, oo",
+  "kind": "core-words",
+  "subskill": "Doppelvokal",
+  "stage": "D",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "haar",
+      "word": "Haar",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "aa",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "hase",
+      "sentence": "Sie bindet ihr Haar zu einem Zopf."
+    },
+    {
+      "id": "paar",
+      "word": "Paar",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "aa",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "rabe",
+      "sentence": "Ich brauche ein neues Paar Schuhe."
+    },
+    {
+      "id": "saal",
+      "word": "Saal",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "aa",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "schaf",
+      "sentence": "Der Saal ist für das Konzert schon voll."
+    },
+    {
+      "id": "waage",
+      "word": "Waage",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Waa-ge",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "aa",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "a"
+        }
+      ],
+      "contrast": "kran",
+      "sentence": "Leg die Äpfel auf die Waage."
+    },
+    {
+      "id": "aal",
+      "word": "Aal",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 0,
+          "letters": "Aa",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "A"
+        }
+      ],
+      "contrast": "hase",
+      "sentence": "Im Fluss schwimmt ein Aal."
+    },
+    {
+      "id": "meer",
+      "word": "Meer",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "besen",
+      "sentence": "In den Ferien fahren wir ans Meer."
+    },
+    {
+      "id": "tee",
+      "word": "Tee",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "kamel",
+      "sentence": "Bei Halsweh trinke ich Tee mit Honig."
+    },
+    {
+      "id": "see",
+      "word": "See",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "regen",
+      "sentence": "Im Sommer baden wir im See."
+    },
+    {
+      "id": "schnee",
+      "word": "Schnee",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 4,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "besen",
+      "sentence": "Über Nacht ist viel Schnee gefallen."
+    },
+    {
+      "id": "klee",
+      "word": "Klee",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "kamel",
+      "sentence": "Er sucht ein vierblättriges Blatt im Klee."
+    },
+    {
+      "id": "beet",
+      "word": "Beet",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "regen",
+      "sentence": "Im Schulgarten gießen wir das Beet."
+    },
+    {
+      "id": "beere",
+      "word": "Beere",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "Bee-re",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "besen",
+      "sentence": "Die Beere ist noch nicht reif."
+    },
+    {
+      "id": "fee",
+      "word": "Fee",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "kamel",
+      "sentence": "In dem Märchen erfüllt eine Fee drei Wünsche."
+    },
+    {
+      "id": "idee",
+      "word": "Idee",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "target",
+      "syllables": "I-dee",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "regen",
+      "sentence": "Ich habe eine gute Idee."
+    },
+    {
+      "id": "speer",
+      "word": "Speer",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "besen",
+      "sentence": "Im Sport werfen wir heute den Speer."
+    },
+    {
+      "id": "leer",
+      "word": "leer",
+      "partOfSpeech": "adjective",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "ee",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "e"
+        }
+      ],
+      "contrast": "kamel",
+      "sentence": "Meine Flasche ist schon leer."
+    },
+    {
+      "id": "boot",
+      "word": "Boot",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oo",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "rose",
+      "sentence": "Wir fahren mit dem Boot über den See."
+    },
+    {
+      "id": "zoo",
+      "word": "Zoo",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oo",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "dose",
+      "sentence": "Am Wandertag gehen wir in den Zoo."
+    },
+    {
+      "id": "moos",
+      "word": "Moos",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oo",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "hof",
+      "sentence": "Auf dem Stein wächst grünes Moos."
+    },
+    {
+      "id": "moor",
+      "word": "Moor",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "target",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "oo",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "o"
+        }
+      ],
+      "contrast": "rose",
+      "sentence": "Im Moor ist der Boden weich und nass."
+    },
+    {
+      "id": "hase",
+      "word": "Hase",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ha-se",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "a",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "aa"
+        }
+      ],
+      "sentence": "Der Hase hoppelt über die Wiese."
+    },
+    {
+      "id": "rabe",
+      "word": "Rabe",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ra-be",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "a",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "aa"
+        }
+      ],
+      "sentence": "Ein Rabe sitzt auf dem Dach."
+    },
+    {
+      "id": "schaf",
+      "word": "Schaf",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "a",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "aa"
+        }
+      ],
+      "sentence": "Das Schaf frisst Gras."
+    },
+    {
+      "id": "kran",
+      "word": "Kran",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 2,
+          "letters": "a",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "aa"
+        }
+      ],
+      "sentence": "Auf der Baustelle steht ein Kran."
+    },
+    {
+      "id": "besen",
+      "word": "Besen",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Be-sen",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "e",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "ee"
+        }
+      ],
+      "sentence": "Hol bitte den Besen aus der Ecke."
+    },
+    {
+      "id": "kamel",
+      "word": "Kamel",
+      "partOfSpeech": "noun",
+      "article": "das",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ka-mel",
+      "spots": [
+        {
+          "index": 3,
+          "letters": "e",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "ee"
+        }
+      ],
+      "sentence": "Das Kamel kann lange ohne Wasser laufen."
+    },
+    {
+      "id": "regen",
+      "word": "Regen",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Re-gen",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "e",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "ee"
+        }
+      ],
+      "sentence": "Im Regen werden wir nass."
+    },
+    {
+      "id": "rose",
+      "word": "Rose",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Ro-se",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "o",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "oo"
+        }
+      ],
+      "sentence": "Im Garten blüht eine Rose."
+    },
+    {
+      "id": "dose",
+      "word": "Dose",
+      "partOfSpeech": "noun",
+      "article": "die",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "syllables": "Do-se",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "o",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "oo"
+        }
+      ],
+      "sentence": "Die Kekse sind in der Dose."
+    },
+    {
+      "id": "hof",
+      "word": "Hof",
+      "partOfSpeech": "noun",
+      "article": "der",
+      "level": "Grundlagen",
+      "role": "contrast",
+      "spots": [
+        {
+          "index": 1,
+          "letters": "o",
+          "phenomenon": "doppelvokal",
+          "strategy": "merken",
+          "confusion": "oo"
+        }
+      ],
+      "sentence": "In der Pause spielen wir auf dem Hof."
+    }
+  ]
+}

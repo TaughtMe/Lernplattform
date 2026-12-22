@@ -103,8 +103,12 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
   Kontrastrunde zwei sichtbare Wahlen hat; Kontrast: langer Vokal ohne h vor l, m, n, r),
   `de-kern-umlaut` (ä/äu mit Ableitungswort; Kontrast e/eu als Merkstelle) und `de-kern-ig-lich`
   (Wortbaustein -ig mit Verlängern gegen -lich). Ein Test prüft, dass jedes Paket eine Kontrastrunde
-  mit zehn Wörtern ergibt. Damit stehen neun Phänomene mit 270 Wörtern; das zehnte (Fuge oder
-  Doppelvokal) folgt. Seit Entscheidung 100 nennt der Tipp bei ck, tz und Doppelkonsonant den Vokal
+  mit zehn Wörtern ergibt. Damit stehen neun Phänomene mit 270 Wörtern.
+- Zehntes Paket `content/pakete/de-kern-doppelvokal.json` (Stufe D, Entwurf): 20 Zielwörter mit aa,
+  ee, oo (Haar, Meer, Boot) und 10 Kontrastwörter mit langem Vokal ohne Verdopplung (Hase, Besen,
+  Rose). Doppelvokal statt Fuge, weil aa/ee/oo eine kleine, abgeschlossene Merkwortgruppe ist, die
+  Schülerinnen und Schüler sonst nirgends üben; die Fuge betrifft Zusammensetzungen und gehört eher
+  zur Wortbildung. Damit stehen zehn Phänomene mit 300 Wörtern. Seit Entscheidung 100 nennt der Tipp bei ck, tz und Doppelkonsonant den Vokal
   davor („Ja-cke. Kurzes a, darum ck.“).
 - Noch keine Übung nutzt die Kernwörter; R20-4 (Fehlerdeutung), R20-6 und R20-7 bauen darauf auf.
 
