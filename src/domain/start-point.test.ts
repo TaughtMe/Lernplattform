@@ -8,7 +8,9 @@ import {
   SPELLING_WARM_UP,
   buildMathStartPoint,
   buildSpellingStartPoint,
+  isSpellingAnswerCorrect,
   mathSuggestion,
+  rateSpellingAnswer,
   spellingSuggestion,
   startPointProgress,
   startPointStartLevel,
@@ -157,6 +159,20 @@ describe("Startpunkt: Rechtschreibung", () => {
       getLearningWordCollection(SPELLING_WARM_UP.collectionId)!.words,
     ).toContain(SPELLING_WARM_UP.word);
     expect(new Set(tasks.map((task) => task.id)).size).toBe(tasks.length);
+  });
+
+  it("zählt Kleinschreibung für den Vorschlag als richtig", () => {
+    expect(rateSpellingAnswer("Sonne", "Sonne")).toEqual({
+      correct: true,
+      caseSlip: false,
+    });
+    expect(rateSpellingAnswer("Sonne", "sonne")).toEqual({
+      correct: true,
+      caseSlip: true,
+    });
+    expect(rateSpellingAnswer("Sonne", "sone").correct).toBe(false);
+    // Gespeichert wird weiter streng, wie im Wortspeicher.
+    expect(isSpellingAnswerCorrect("Sonne", "sonne")).toBe(false);
   });
 
   it("hat noch keinen Vorschlag, solange der Einstieg läuft", () => {

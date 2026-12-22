@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { Button, ButtonLink, Card, PageHeader } from "../../ui/primitives";
 import { ReadAloudButton } from "../../ui/read-aloud-button";
 
@@ -28,8 +28,8 @@ export type StartPointScreenProps =
       readAloud?: string | undefined;
       /** Das Gezeigte: Lückenwort, Rechenaufgabe oder der Knopf zum Anhören. */
       prompt: ReactNode;
-      /** Hinweis, warum das Wort nicht gesprochen wird (keine lokale Stimme). */
-      voiceNotice?: string | undefined;
+      /** Eingabe gleich aktivieren: nach dem Verdecken geht es ohne Tippen weiter. */
+      focusInput?: boolean | undefined;
       value: string;
       speaking: boolean;
       /** Nur bei „Hören und schreiben“. */
@@ -38,6 +38,16 @@ export type StartPointScreenProps =
       saveIssue?: string | undefined;
       onChange: (value: string) => void;
       onSubmit: () => void;
+      onStop: () => void;
+    }
+  | {
+      /** Ohne Stimme: erst das Wort ansehen, dann als Lückenwort schreiben. */
+      phase: "memorize";
+      number: number;
+      word: string;
+      /** Hinweis, warum das Wort nicht gesprochen wird (keine lokale Stimme). */
+      voiceNotice?: string | undefined;
+      onCover: () => void;
       onStop: () => void;
     }
   | {
@@ -56,6 +66,16 @@ export type StartPointScreenProps =
  * liegen im Container.
  */
 export function StartPointScreen(props: StartPointScreenProps) {
+  const cover = useRef<HTMLButtonElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const { phase } = props;
+  const focusInput = props.phase === "task" && props.focusInput === true;
+  // Wort und Eingabe wechseln sich ab; ohne das ginge der Tastaturfokus verloren.
+  useEffect(() => {
+    if (phase === "memorize") cover.current?.focus();
+    if (focusInput) input.current?.focus();
+  }, [phase, focusInput]);
+
   if (props.phase === "choose") {
     return (
       <div className="ui-page">
@@ -76,6 +96,37 @@ export function StartPointScreen(props: StartPointScreenProps) {
             </Card>
           ))}
         </div>
+      </div>
+    );
+  }
+
+  if (props.phase === "memorize") {
+    return (
+      <div className="ui-page">
+        <PageHeader
+          eyebrow={`Aufgabe ${props.number}`}
+          title="Wir suchen deinen Startpunkt"
+        />
+        <Card look="pop" className="ui-stack">
+          <p className="ui-label">Präge dir das Wort ein.</p>
+          {props.voiceNotice ? (
+            <p className="ui-notice">{props.voiceNotice}</p>
+          ) : null}
+          <p className="ui-big-num ui-center">{props.word}</p>
+          <div className="ui-row ui-wrap">
+            <button
+              ref={cover}
+              type="button"
+              className="ui-btn ui-btn--primary"
+              onClick={props.onCover}
+            >
+              Wort verdecken
+            </button>
+            <Button variant="ghost" onClick={props.onStop}>
+              Aufhören
+            </Button>
+          </div>
+        </Card>
       </div>
     );
   }
@@ -104,9 +155,6 @@ export function StartPointScreen(props: StartPointScreenProps) {
                 />
               ) : null}
             </div>
-            {props.voiceNotice ? (
-              <p className="ui-notice">{props.voiceNotice}</p>
-            ) : null}
             <div className="ui-center">{props.prompt}</div>
             {props.onListen ? (
               <p className="ui-sr-only" role="status">
@@ -115,6 +163,7 @@ export function StartPointScreen(props: StartPointScreenProps) {
             ) : null}
             <input
               id="startpunkt-antwort"
+              ref={input}
               className="ui-field"
               value={props.value}
               onChange={(event) => props.onChange(event.target.value)}

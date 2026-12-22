@@ -535,6 +535,9 @@ test("the learning-word path can be tried without an account", async ({
   await stageTwo.click();
   await expect(stageTwo).toHaveAttribute("aria-pressed", "true");
   await sheet.getByRole("button", { name: "Starten" }).click();
+  // Auch die Lückenstufen zeigen das Wort zuerst (Entscheidung 99).
+  await expect(reveal).toBeFocused();
+  await page.keyboard.press("Enter");
   const directAnswer = page.getByRole("textbox", { name: "Deine Lösung" });
   await expect(directAnswer).toBeFocused();
   await directAnswer.fill("Schulweg");

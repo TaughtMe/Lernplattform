@@ -35,6 +35,7 @@ export type SpellingStrategyHint = {
 type Rule =
   | "auslaut"
   | "ae-statt-e"
+  | "ae-merkwort"
   | "e-statt-ae"
   | "ie-fehlt"
   | "ie-zuviel"
@@ -62,6 +63,11 @@ export const SPELLING_STRATEGY_TEXTS: Readonly<
     kind: "ableiten",
     title: "Ableiten",
     text: "Suche ein verwandtes Wort mit {b}, zum Beispiel Hände – Hand oder Bäume – Baum. Gibt es eins, schreibst du {a}.",
+  },
+  "ae-merkwort": {
+    kind: "merken",
+    title: "Merken",
+    text: "Zu diesem Wort findest du kein verwandtes Wort mit {b}, das dir hilft. Merke dir das Wortbild mit {a}.",
   },
   "e-statt-ae": {
     kind: "ableiten",
@@ -182,6 +188,14 @@ const NO_EXTENSION = new Set([
   "weg",
 ]);
 
+/**
+ * Wörter mit ä oder äu ohne hilfreiches verwandtes Wort mit a oder au. Dort
+ * führte „Ableiten“ zum falschen e („Kefer“). Gilt auch in Zusammensetzungen
+ * („Marienkäfer“, „Verspätung“).
+ */
+const NO_DERIVATION =
+  /käfer|käfig|käse|säge|mädchen|märchen|märz|känguru|spät|kapitän|lärm|träne|während|gähn|dämmer|mähne|gerät|krähe|schräg|fähig|ähnlich|allmählich|erwähn|schädel|säule|knäuel|sträub|präsen|tät$|bär(?:en)?$|^zäh(?:e[mnrs]?)?$/gu;
+
 function letters(value: string) {
   return Array.from(value.normalize("NFC").trim());
 }
@@ -266,10 +280,21 @@ function matchRule(
   }
 
   // ä/e und äu/eu.
-  if (oneReplacement(word, typed, "äu", "eu"))
-    return { rule: "ae-statt-e", a: "äu", b: "au" };
-  if (oneReplacement(word, typed, "ä", "e"))
-    return { rule: "ae-statt-e", a: "ä", b: "a" };
+  // Die Ausnahme gilt nur für ihren Wortteil: In „Sägeblätter“ hilft bei
+  // „-bletter“ weiter das Blatt.
+  const underivable = (at: number) =>
+    [...lower.matchAll(NO_DERIVATION)].some(
+      (match) => at >= match.index && at < match.index + match[0].length,
+    );
+  for (const [from, to, related] of [
+    ["äu", "eu", "au"],
+    ["ä", "e", "a"],
+  ] as const) {
+    if (oneReplacement(word, typed, from, to, underivable))
+      return { rule: "ae-merkwort", a: from, b: related };
+    if (oneReplacement(word, typed, from, to))
+      return { rule: "ae-statt-e", a: from, b: related };
+  }
   if (oneReplacement(word, typed, "eu", "äu"))
     return { rule: "e-statt-ae", a: "eu" };
   if (oneReplacement(word, typed, "e", "ä"))

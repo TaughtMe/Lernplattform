@@ -43,8 +43,8 @@ Die App wählt Hilfen und Verzögerungen anhand bisheriger Fehler. Erfolgreiche 
 | Stufe | Darstellung | Lernhandlung |
 |---|---|---|
 | 1 | vollständiges Wort sichtbar | fehlerfrei abschreiben |
-| 2 | wenige Buchstaben fehlen | Lücken ergänzen |
-| 3 | viele Buchstaben fehlen | Wort weitgehend rekonstruieren |
+| 2 | Wort ansehen, dann fehlen die schwierigen Buchstaben | Lücken ergänzen |
+| 3 | Wort ansehen, dann fehlen fast alle Buchstaben | Wort weitgehend rekonstruieren |
 | 4 | Wort kurz ansehen, dann verdecken; Striche zeigen die Wortlänge | vollständiges Wort aus dem Gedächtnis tippen |
 | 5 | mehrere Wörter gleichzeitig ansehen | Wörter merken und anschließend ohne feste Reihenfolge tippen |
 | 6 | nur das gesprochene Wort, kein Schriftbild, keine Längenstriche | gehörtes Wort schreiben |

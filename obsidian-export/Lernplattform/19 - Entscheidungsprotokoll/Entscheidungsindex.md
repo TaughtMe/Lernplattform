@@ -131,6 +131,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 96  | Kein Knacklaut, Anfangsgeräusch abschneiden, mit Zustimmung nie die Gerätestimme | gültig; nimmt Knacklaut aus 93 und „Gerätestimme beim ersten Vorlesen“ aus 95 zurück | Implementiert | Erstes Vorlesen ohne fertigen Download wartet |
 | 97  | Grundlagen-Wortbox „lautgetreu und Silbe“ als unterste Stufe | gültig; beantwortet O4; ergänzt 68 | Implementiert | Keine Anlautbilder, kein Lehrgang |
 | 98  | Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern | gültig; nimmt 93 zurück, Anfangsschnitt aus 96 nur noch Englisch | Implementiert | Eine deutsche Stimme; etwa 80 MB |
+| 99  | Stufe 2 und 3: Wort erst ansehen, Lücke an der schwierigen Stelle; Startpunkt ohne Großschreibung; „Merken“ bei Käfer, Säge … | gültig | Implementiert | Längenstriche in Stufe 4 bleiben offen (Rest von R20-10) |
 | 100 | Kernwörter: Tipp nennt bei ck, tz und Doppelkonsonant den Vokal davor | gültig; Durchsicht 21.12., Punkt 4 | Implementiert | Nicht bei s/ss/ß, nicht im Wortspeicher |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen

@@ -37,11 +37,14 @@ export const RECALL_INSTRUCTIONS: Record<LearningWordStage, string> = {
   6: "Höre das Wort und schreibe es auf.",
 };
 
-/** Anleitung beim Merken (Stufe 4 und 5), ebenfalls ohne Wort. */
-export function memorizeInstruction(isBlock: boolean) {
-  return isBlock
-    ? "Merke dir alle Wörter. Beim Eingeben ist die Reihenfolge egal."
-    : "Präge dir das Wort ein. Danach bleibt nur seine Länge sichtbar.";
+/** Anleitung beim Merken (Stufe 2 bis 5), ebenfalls ohne Wort. */
+export function memorizeInstruction(stage: LearningWordStage) {
+  if (stage === 5) {
+    return "Merke dir alle Wörter. Beim Eingeben ist die Reihenfolge egal.";
+  }
+  return stage === 4
+    ? "Präge dir das Wort ein. Danach bleibt nur seine Länge sichtbar."
+    : "Präge dir das Wort ein. Danach fehlen Buchstaben.";
 }
 
 /**
@@ -144,10 +147,8 @@ export function RoundScreen({
               ))}
             </div>
             <div className={styles.instruction}>
-              <p className="ui-small ui-muted">
-                {memorizeInstruction(isBlock)}
-              </p>
-              <ReadAloudButton text={memorizeInstruction(isBlock)} />
+              <p className="ui-small ui-muted">{memorizeInstruction(stage)}</p>
+              <ReadAloudButton text={memorizeInstruction(stage)} />
             </div>
             <div className={styles.actions}>
               <button
@@ -229,7 +230,7 @@ export function RoundScreen({
             feedback={feedback}
             homophoneHints={stage === 6}
             retryHint={
-              stage === 4 || isBlock
+              stage !== 1 && stage !== 6
                 ? "Du siehst die Wörter noch einmal, danach schreibst du sie neu."
                 : "Schau noch einmal genau hin und schreibe das Wort neu."
             }

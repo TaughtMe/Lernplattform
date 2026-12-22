@@ -168,8 +168,8 @@ Die Merkstufe wird **weiterhin von Hand gewählt**. Neu ist die Stufe 6.
 | Stufe | Titel               | Darstellung                                                         | Lernhandlung                              |
 | ----- | ------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
 | 1     | Abschreiben         | vollständiges Wort sichtbar                                         | fehlerfrei abschreiben                    |
-| 2     | Wenige Lücken       | wenige Buchstaben fehlen                                            | Lücken ergänzen                           |
-| 3     | Viele Lücken        | viele Buchstaben fehlen                                             | Wort weitgehend rekonstruieren            |
+| 2     | Wenige Lücken       | Wort ansehen, dann fehlen die schwierigen Buchstaben (E 99)         | Lücken ergänzen                           |
+| 3     | Viele Lücken        | Wort ansehen, dann fehlen fast alle Buchstaben (E 99)               | Wort weitgehend rekonstruieren            |
 | 4     | Ansehen & verdecken | Wort ansehen, dann verdecken, Striche zeigen die Länge              | Wort aus dem Gedächtnis auf den Strichen  |
 | 5     | Wörter merken       | mehrere Wörter ansehen (Blockgröße 1, 2, 3 oder 5)                  | ohne feste Reihenfolge aus dem Gedächtnis |
 | 6     | Hören und schreiben | **nur** das gesprochene Wort, kein Schriftbild, keine Längenstriche | gehörtes Wort schreiben                   |

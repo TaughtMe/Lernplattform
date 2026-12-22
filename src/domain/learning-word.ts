@@ -122,23 +122,51 @@ export function parseLearningWordAnswer(
   ];
 }
 
+/**
+ * Stellen, an denen sich ein Wort nicht einfach mitsprechen lässt: ie, ck, tz,
+ * Doppelkonsonant, ß, ä und äu, Dehnungs-h sowie d, g oder b am Wortende.
+ */
+const DIFFICULT_SPOTS =
+  /ie|ck|tz|([bdfglmnprst])\1|ß|äu|ä|(?<=[aeiouäöü])h(?=[lmnr])|[dgb](?!\p{L})/gu;
+
+function difficultPositions(letters: readonly string[]): Set<number> {
+  // Buchstabenweise klein, damit die Positionen zum Wort passen.
+  const lower = letters.map((letter) => {
+    const small = letter.toLocaleLowerCase("de-DE");
+    return small.length === 1 ? small : "?";
+  });
+  const found = new Set<number>();
+  for (const match of lower.join("").matchAll(DIFFICULT_SPOTS)) {
+    for (let offset = 0; offset < match[0].length; offset += 1) {
+      found.add(match.index + offset);
+    }
+  }
+  return found;
+}
+
+/**
+ * Lückenmuster der Stufen 2 und 3. Die Lücken sitzen an der schwierigen Stelle
+ * (R20-10): „Hun_“, „So__e“. Stufe 3 lässt zusätzlich fast alle anderen
+ * Buchstaben weg. Ohne erkannte Stelle fehlen Buchstaben in festem Abstand. Der
+ * erste Buchstabe jedes Wortes bleibt immer stehen, auch bei „das Essen“.
+ */
 export function buildLearningWordPattern(word: string, stage: 2 | 3): string {
   const letters = Array.from(word);
+  const isWordStart = (index: number) =>
+    index === 0 || /\s/u.test(letters[index - 1]!);
+  const isWordEnd = (index: number) =>
+    index === letters.length - 1 || /\s/u.test(letters[index + 1]!);
+  const difficult = [...difficultPositions(letters)].filter(
+    (index) => !isWordStart(index),
+  );
   const visibleEvery = stage === 2 ? 3 : 4;
+  const spaced = stage === 3 || difficult.length === 0;
 
   return letters
     .map((letter, index) => {
-      if (!letterPattern.test(letter)) return letter;
-      // Erster und letzter Buchstabe jedes Wortes bleiben sichtbar, auch bei
-      // „das Essen“ (Artikel + Nomen).
-      if (
-        index === 0 ||
-        index === letters.length - 1 ||
-        /\s/u.test(letters[index - 1]!) ||
-        /\s/u.test(letters[index + 1]!)
-      ) {
-        return letter;
-      }
+      if (!letterPattern.test(letter) || isWordStart(index)) return letter;
+      if (difficult.includes(index)) return "_";
+      if (!spaced || isWordEnd(index)) return letter;
       return index % visibleEvery === 0 ? letter : "_";
     })
     .join("");

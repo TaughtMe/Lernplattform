@@ -80,7 +80,7 @@ describe("Wortspeicher: Vorlesen verrät das Wort nie", () => {
     },
   );
 
-  it.each([4, 5] as const)(
+  it.each([2, 3, 4, 5] as const)(
     "Stufe %i: liest beim Merken nur die Anleitung",
     async (stage) => {
       const user = userEvent.setup();

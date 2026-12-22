@@ -31,6 +31,29 @@ describe("learning-word domain", () => {
     expect(buildLearningWordLengthPattern("Eis-bär")).toBe("_ _ _ - _ _ _");
   });
 
+  it("setzt die Lücke an die schwierige Stelle (R20-10)", () => {
+    const patterns = {
+      Hund: "Hun_",
+      Berg: "Ber_",
+      Biene: "B__ne",
+      Sonne: "So__e",
+      Jacke: "Ja__e",
+      Katze: "Ka__e",
+      Straße: "Stra_e",
+      Bäume: "B__me",
+      Käse: "K_se",
+      Fahrrad: "Fa___a_",
+      sehen: "s__en",
+      Äpfel: "Ä__el",
+      Tomate: "T__a_e",
+    };
+    for (const [word, pattern] of Object.entries(patterns)) {
+      expect(buildLearningWordPattern(word, 2)).toBe(pattern);
+    }
+    expect(buildLearningWordPattern("Hund", 3)).toBe("H___");
+    expect(buildLearningWordPattern("Sonne", 3)).toBe("S___e");
+  });
+
   it("advances only a clean retrieval and lowers a stage after repeated errors", () => {
     expect(
       updateLearningWordStage(3, {
@@ -224,8 +247,9 @@ describe("evaluateLearningWordBlock", () => {
     ).toThrow(LearningWordInputFormatError);
   });
 
-  it("lässt bei „das Essen“ den ersten und letzten Buchstaben jedes Wortes stehen", () => {
-    expect(buildLearningWordPattern("das Essen", 2)).toBe("d_s E_s_n");
+  it("lässt bei „das Essen“ den ersten Buchstaben jedes Wortes stehen", () => {
+    expect(buildLearningWordPattern("das Essen", 2)).toBe("das E__en");
+    expect(buildLearningWordPattern("das Essen", 3)).toBe("d_s E___n");
     expect(buildLearningWordLengthPattern("das Essen")).toBe(
       "_ _ _   _ _ _ _ _",
     );
