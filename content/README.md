@@ -30,7 +30,7 @@ Wortpaare haben `promptLocale`, `answerLocale` und `entries` mit `id`, `prompt`,
 `spots`: ein bis vier schwierige Stellen mit `index` (Buchstabe ab 0), `letters`, `phenomenon`, `strategy`,
 `proof` (Beweiswort, Pflicht bei Verlängern und Ableiten) und `confusion` (erwartete Falschschreibung, leer =
 Buchstabe fehlt). Sätze haben `locale` und `entries` mit `id`, `text` (höchstens 12 Wörter) und
-`focus`: ein bis drei Stellen mit `index` (Wortnummer ab 0) und `skill` (`GS-1` bis `GS-4`, `DD-1`, `DD-2`;
+`focus`: ein bis drei Stellen mit `index` (Wortnummer ab 0) und `skill` (`GS-1` bis `GS-6`, `DD-1`, `DD-2`;
 siehe `docs/umsetzungsplan-grossschreibung-das-dass.md`, Abschnitt 4 und 6).
 
 Die `id` eines Eintrags bleibt über alle Revisionen gleich, denn an ihr hängt später der Lernstand. Ein
@@ -81,9 +81,9 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | `de-kern-s-laut`                 | 1        | ss, ß oder s                         | Kernwörter | s, ss, ß                             | C             | 30       | 2026-12-21, Entwickler |
 | `de-kern-tz`                     | 1        | tz oder z                            | Kernwörter | tz                                   | B             | 30       | 2026-12-21, Entwickler |
 | `de-kern-umlaut`                 | 1        | ä oder e, äu oder eu                 | Kernwörter | ä/äu                                 | C             | 30       | 2026-12-21, Entwickler |
-| `de-satz-das-dass`               | 1        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 40       | 2026-12-09, Entwickler |
-| `de-satz-gross-nomen`            | 1        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 40       | 2026-12-16, Entwickler |
-| `de-satz-gross-nominalisierung`  | 1        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 30       | 2026-12-16, Entwickler |
+| `de-satz-das-dass`               | 2        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 64       | offen                  |
+| `de-satz-gross-nomen`            | 2        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 60       | offen                  |
+| `de-satz-gross-nominalisierung`  | 2        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 50       | offen                  |
 | `en-grundlagen-essen`            | 1        | Essen und Trinken                    | Wortpaare  | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde                  | Wortpaare  | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-freizeit`         | 1        | Freizeit                             | Wortpaare  | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |

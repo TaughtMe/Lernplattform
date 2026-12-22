@@ -60,7 +60,11 @@ export const SENTENCE_PROBES: Record<SentenceSkill, string> = {
   "GS-3":
     "Wörter auf -ung, -heit, -keit, -nis, -schaft und -tum sind Nomen. Sie werden großgeschrieben.",
   "GS-4":
-    "Begleiterprobe: Steht beim, zum, das, etwas, viel oder nichts davor? Dann wird das Wort großgeschrieben.",
+    "Begleiterprobe: Gehört ein Begleiter wie beim, zum, das, etwas oder nichts zu diesem Wort? Dann wird es großgeschrieben.",
+  "GS-5":
+    "Begleiterprobe: Gehört kein Begleiter wie der, die, das oder beim zu diesem Wort? Dann ist es kein Nomen und wird kleingeschrieben.",
+  "GS-6":
+    "Begleiterprobe: Der Begleiter gehört zum Nomen dahinter, zum Beispiel: das neue Trikot. Das Wort dazwischen wird kleingeschrieben.",
   "DD-1":
     "Ersatzprobe: Passt dieses, jenes oder welches? Dann schreibst du das.",
   "DD-2":
