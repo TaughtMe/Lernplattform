@@ -63,6 +63,8 @@ export type WordBoxView = {
   title: string;
   words: string[];
   strategy?: SpellingStrategy;
+  /** Große Wortbank zum Weiterüben; steht hinter den Kernwörtern. */
+  bank?: true;
   editable: boolean;
 };
 
@@ -228,6 +230,7 @@ export function allWordBoxViews(
     title: collection.title,
     words: [...collection.words],
     strategy: collection.strategy,
+    ...(collection.core ? {} : { bank: true as const }),
     editable: false,
   }));
   return [...lesson, ...mine, ...fixed];

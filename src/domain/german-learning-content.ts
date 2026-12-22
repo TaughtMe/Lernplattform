@@ -149,16 +149,8 @@ const memoryAndLoanWords = wordList(`
   Training Universität Video Vitamin Vulkan gähnen spät zäh Zirkus Zoo
 `);
 
-export const LEARNING_WORD_COLLECTIONS: readonly LearningWordCollection[] = [
-  {
-    id: "basics",
-    core: true,
-    title: "Grundlagen: lautgetreu und Silbe",
-    detail:
-      "Sprich das Wort langsam in Silben und schreib jede Silbe so, wie du sie hörst: To-ma-te.",
-    strategy: "Silbieren",
-    words: basics,
-  },
+/** Große Wortbanken je Phänomen (Entscheidung 30), zum Weiterüben. */
+const WORD_BANKS: readonly LearningWordCollection[] = [
   {
     id: "double-consonants",
     title: "Doppelkonsonanten",
@@ -219,7 +211,162 @@ export const LEARNING_WORD_COLLECTIONS: readonly LearningWordCollection[] = [
     strategy: "Merkwort",
     words: memoryAndLoanWords,
   },
-] as const;
+];
+
+function bankDetail(id: string) {
+  return WORD_BANKS.find((bank) => bank.id === id)!.detail;
+}
+
+/**
+ * Kernwörter als Wortboxen (Entscheidung 102): die geprüften Kernwortpakete
+ * aus `content/pakete/de-kern-*.json`, je 20 Ziel- und 10 Kontrastwörter. Die
+ * Wörter stehen hier noch einmal, damit nicht jede Seite die ganzen Pakete
+ * lädt; `core-word-boxes.test.ts` hält beide Listen gleich.
+ */
+const CORE_WORD_BOXES: readonly LearningWordCollection[] = [
+  {
+    id: "kern-langes-i",
+    core: true,
+    title: "ie oder i",
+    detail: bankDetail("long-i"),
+    strategy: "Silbieren",
+    // Ohne „Dieb“: in den Wortboxen ausgeschlossen (Befund E-005).
+    words: wordList(`
+  Biene Brief Tier Ziel Spiel Wiese Fieber Spiegel Liebe Riese Stiefel
+  spielen fliegen liegen schieben frieren schief tief niedrig Kino Tiger
+  Musik Medizin Maschine Liter Benzin Fabrik Termin wir
+`),
+  },
+  {
+    id: "kern-doppelkonsonant",
+    core: true,
+    title: "Doppelkonsonant oder nicht",
+    detail: bankDetail("double-consonants"),
+    strategy: "Silbieren",
+    words: wordList(`
+  Sonne Mutter Himmel Teller Wetter Treppe Gruppe Zimmer Brille Koffer
+  Sommer kommen rennen schwimmen Ball Mann Blatt dünn hell Schiff Name
+  Schule Ofen Hafen Leben Boden Tüte Krone malen holen
+`),
+  },
+  {
+    id: "kern-ck",
+    core: true,
+    title: "ck oder k",
+    detail: bankDetail("ck-tz"),
+    strategy: "Silbieren",
+    words: wordList(`
+  Jacke Decke Ecke Glocke Brücke Socke Zucker Rücken Schnecke Wecker Lücke
+  Hecke packen schmecken drücken lecker dick Blick Stück Rock Haken Pauke
+  Schaukel Onkel Funke Kekse Marke Balkon Bank Schrank
+`),
+  },
+  {
+    id: "kern-tz",
+    core: true,
+    title: "tz oder z",
+    detail: bankDetail("ck-tz"),
+    strategy: "Silbieren",
+    words: wordList(`
+  Katze Mütze Pfütze Spitze Hitze Matratze sitzen schwitzen putzen setzen
+  kratzen schützen Platz Satz Netz Witz Blitz Schatz Spatz Klotz Kerze
+  Weizen Brezel tanzen Pilz Holz Salz Kreuz Schmerz Herz
+`),
+  },
+  {
+    id: "kern-auslaut",
+    core: true,
+    title: "d oder t, g oder k, b oder p am Ende",
+    detail: bankDetail("final-devoicing"),
+    strategy: "Verlängern",
+    words: wordList(`
+  Hund Wald Kind Bild Freund Hand Mund Pferd Rad Lied Tag Zug Berg Weg
+  Flug Sieg Korb Staub gelb gesund bunt Hut Welt Brot Zelt Werk stark Volk
+  Rat Wort
+`),
+  },
+  {
+    id: "kern-umlaut",
+    core: true,
+    title: "ä oder e, äu oder eu",
+    detail: bankDetail("umlaut"),
+    strategy: "Ableiten",
+    words: wordList(`
+  Hände Schränke Gläser Länder Wände Kälte Gäste Säfte länger Stärke Jäger
+  älter Häuser Bäume Mäuse Träume läuft Räume Zäune Läufer Herbst Mensch
+  Becher Nebel Schwester Leute heute Feuer Beutel teuer
+`),
+  },
+  {
+    id: "kern-s-laut",
+    core: true,
+    title: "ss, ß oder s",
+    detail: bankDetail("s-ss-sz"),
+    strategy: "Silbieren",
+    words: wordList(`
+  Wasser Tasse Klasse Schlüssel Kissen essen wissen besser Fluss Schloss
+  Fuß Gruß groß Straße Soße heißen draußen süß Spaß weiß Gras Haus Glas
+  Maus Preis Hose Reise Nase Rasen lesen
+`),
+  },
+  {
+    id: "kern-ig-lich",
+    core: true,
+    title: "-ig oder -lich",
+    detail:
+      "Verlängere das Wort: lustig – lustige, freundlich – freundliche. Dann hörst du, ob am Ende g oder ch steht.",
+    strategy: "Verlängern",
+    words: wordList(`
+  lustig wichtig richtig fertig ruhig langweilig eilig mutig durstig
+  günstig traurig hungrig windig eisig giftig ewig vorsichtig farbig
+  saftig heftig endlich deutlich natürlich persönlich wirklich peinlich
+  freundlich heimlich sportlich glücklich
+`),
+  },
+  {
+    id: "kern-dehnungs-h",
+    core: true,
+    title: "mit h oder ohne h",
+    detail: bankDetail("silent-h"),
+    strategy: "Merken",
+    words: wordList(`
+  Zahn Uhr Bahn Stuhl Sohn Zahl Ohr Jahr Lehrer Fehler Bohne Kohle Bühne
+  Sahne Huhn fahren wohnen fühlen kühl mehr Tal Plan Ton Tür Tor Wal Spur
+  Blume Schere Schal
+`),
+  },
+  {
+    id: "kern-doppelvokal",
+    core: true,
+    title: "aa, ee, oo",
+    detail:
+      "Nur wenige Wörter schreibst du mit aa, ee oder oo. Merke dir ihr Wortbild.",
+    strategy: "Merken",
+    words: wordList(`
+  Haar Paar Saal Waage Aal Meer Tee See Schnee Klee Beet Beere Fee Idee
+  Speer leer Boot Zoo Moos Moor Hase Rabe Schaf Kran Besen Kamel Regen
+  Rose Dose Hof
+`),
+  },
+];
+
+/**
+ * Reihenfolge im Wortspeicher: Grundlagen, Kernwörter, dann die großen
+ * Wortbanken (Entscheidung 102).
+ */
+export const LEARNING_WORD_COLLECTIONS: readonly LearningWordCollection[] = [
+  {
+    id: "basics",
+    core: true,
+    title: "Grundlagen: lautgetreu und Silbe",
+    detail:
+      "Sprich das Wort langsam in Silben und schreib jede Silbe so, wie du sie hörst: To-ma-te.",
+    strategy: "Silbieren",
+    words: basics,
+  },
+  ...CORE_WORD_BOXES,
+  ...WORD_BANKS,
+];
 
 export function getLearningWordCollection(id: string) {
   return LEARNING_WORD_COLLECTIONS.find((collection) => collection.id === id);

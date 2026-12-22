@@ -48,8 +48,8 @@ describe("Startpunkt: gemeinsame Regel (F30-6)", () => {
   const start = startPointStartLevel(SPELLING_LEVELS.length);
 
   it("beginnt in der Mitte der Stufen", () => {
-    // Sieben Stufen ab „Grundlagen“ (I31-6): Start weiter bei ck und tz.
-    expect(SPELLING_LEVELS[start]?.collectionId).toBe("ck-tz");
+    // Acht Stufen ab „Grundlagen“ (I31-6): Start bei „ck oder k“.
+    expect(SPELLING_LEVELS[start]?.collectionId).toBe("kern-ck");
     expect(SPELLING_LEVELS[0]?.collectionId).toBe("basics");
     expect(startPointStartLevel(6)).toBe(2);
     expect(startPointStartLevel(9)).toBe(4);
@@ -185,14 +185,14 @@ describe("Startpunkt: Rechtschreibung", () => {
       spellingSuggestion(tasks, play(tasks, [true, false, true, true]).given),
     ).toEqual({
       subject: "spelling",
-      collectionId: "ck-tz",
-      collectionTitle: "ck und tz",
+      collectionId: "kern-ck",
+      collectionTitle: "ck oder k",
       stage: 2,
       reason: "stopped",
     });
     expect(
       spellingSuggestion(tasks, play(tasks, [true, true, false]).given),
-    ).toMatchObject({ collectionId: "ck-tz", stage: 4 });
+    ).toMatchObject({ collectionId: "kern-ck", stage: 4 });
     expect(
       spellingSuggestion(
         tasks,
@@ -201,7 +201,7 @@ describe("Startpunkt: Rechtschreibung", () => {
           tasks.map(() => true),
         ).given,
       ),
-    ).toMatchObject({ collectionId: "s-ss-sz", stage: 6 });
+    ).toMatchObject({ collectionId: "kern-s-laut", stage: 6 });
   });
 });
 

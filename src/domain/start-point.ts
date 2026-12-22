@@ -170,26 +170,27 @@ export type SpellingLevel = {
 };
 
 /**
- * Stufen der Rechtschreibung, aufsteigend. „Dehnungs-h“ und „Merkwörter“
- * fehlen bewusst: Für sie gibt es keine Regel, die man ableiten kann; ein
+ * Stufen der Rechtschreibung, aufsteigend, auf den Kernwörtern (Entscheidung
+ * 102). „Dehnungs-h“, „aa, ee, oo“ und „Merkwörter“ fehlen bewusst: Für sie gibt es keine Regel, die man ableiten kann; ein
  * Fehler dort sagt nichts über die Startstufe.
  */
 export const SPELLING_LEVELS: readonly SpellingLevel[] = [
   // I31-6 (Entscheidung 97): unterste Stufe „lautgetreu und Silbe“.
   { collectionId: "basics", words: ["Tomate", "Elefant"] },
-  { collectionId: "long-i", words: ["Biene", "Spiegel"] },
-  { collectionId: "double-consonants", words: ["Sonne", "Mutter"] },
-  { collectionId: "ck-tz", words: ["Jacke", "Katze"] },
-  { collectionId: "final-devoicing", words: ["Hund", "Berg"] },
-  { collectionId: "umlaut", words: ["Bäume", "Wälder"] },
-  { collectionId: "s-ss-sz", words: ["Straße", "Fluss"] },
+  { collectionId: "kern-langes-i", words: ["Biene", "Spiegel"] },
+  { collectionId: "kern-doppelkonsonant", words: ["Sonne", "Mutter"] },
+  { collectionId: "kern-ck", words: ["Jacke", "Zucker"] },
+  { collectionId: "kern-tz", words: ["Katze", "Mütze"] },
+  { collectionId: "kern-auslaut", words: ["Hund", "Berg"] },
+  { collectionId: "kern-umlaut", words: ["Bäume", "Hände"] },
+  { collectionId: "kern-s-laut", words: ["Straße", "Fluss"] },
 ];
 
 export type SpellingTask = { word: string; collectionId: string };
 
 /** Aufwärmwort (I31-8): kurz, lautgetreu bis auf das lange i, aus Stufe 1. */
 export const SPELLING_WARM_UP = {
-  collectionId: "long-i",
+  collectionId: "kern-langes-i",
   word: "Tier",
 } as const;
 

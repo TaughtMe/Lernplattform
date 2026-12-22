@@ -1,18 +1,24 @@
 import { expect, test } from "./fixtures";
 import { analyzeAccessibility } from "./accessibility-helpers";
 
-// R20-6/7: Kernwortübungen als Vorschau. Die Runden im Detail prüft
+// R20-6/7 und Entscheidung 102: Kernwörter sind frei und zählen für den
+// Lernstand. Die Runden im Detail prüft
 // `app/frei/german/kernwoerter/core-words-app.test.tsx`.
 
-test("mit Vorschau: vom Wortspeicher zur Kontrastrunde und eine Antwort ohne Barrieren", async ({
+test("vom Wortspeicher zur Kontrastrunde: eine Antwort ohne Barrieren zählt in „Mein Stand“", async ({
   page,
-  context,
-  baseURL,
 }) => {
-  await context.addCookies([
-    { name: "lernraum-vorschau", value: "1", url: baseURL! },
-  ]);
   await page.goto("/frei/german/lernwoerter");
+  await expect(
+    page
+      .getByRole("list", { name: /^Wortboxen/ })
+      .getByRole("button", { name: /^ck oder k/ }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: /^Große Wortboxen/ })
+      .getByRole("button", { name: /^ck und tz/ }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Kernwörter üben" }).click();
   await expect(page).toHaveURL(/\/frei\/german\/kernwoerter$/);
   await expect(
@@ -40,4 +46,12 @@ test("mit Vorschau: vom Wortspeicher zur Kontrastrunde und eine Antwort ohne Bar
         document.documentElement.clientWidth + 1,
     ),
   ).toBe(true);
+
+  await page.goto("/lernen/profil");
+  await expect(
+    page
+      .getByRole("listitem")
+      .filter({ hasText: "d oder t, g oder k, b oder p am Ende" })
+      .getByText("im Aufbau"),
+  ).toBeVisible();
 });

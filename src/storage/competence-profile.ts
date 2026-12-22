@@ -49,6 +49,7 @@ export function createCompetenceProfileRepository(
               : "eigen",
           title: view.title,
           words: view.words,
+          ...(view.bank ? { bank: true as const } : {}),
         }),
       ),
     };

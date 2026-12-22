@@ -66,7 +66,7 @@ describe("Tagestraining aus dem Speicher", () => {
     expect(plan.steps).toHaveLength(2);
     expect(plan.steps.every((step) => step.item.kind === "error")).toBe(true);
     const labels = plan.steps.map((step) => step.area?.label);
-    expect(labels).toContain("Auslautverhärtung");
+    expect(labels).toContain("d oder t, g oder k, b oder p am Ende");
     expect(labels).toContain("Mal: Reihe 7");
     expect(trainingSegments(plan.steps)).toHaveLength(2);
   });
