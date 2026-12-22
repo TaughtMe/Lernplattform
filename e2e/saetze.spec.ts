@@ -1,19 +1,13 @@
 import { expect, test } from "./fixtures";
 import { analyzeAccessibility } from "./accessibility-helpers";
 
-// Entscheidung 91: Satzformate als Vorschau. Die Runden im Detail prüft
-// `app/frei/german/saetze/sentences-app.test.tsx`. Ohne Vorschau ist der
-// Bereich aus (`src/domain/sentence-practice.test.ts`); im Entwicklungsmodus
-// gilt die Vorschau immer, deshalb lässt sich das hier nicht zeigen.
+// Entscheidungen 91 und 104: Satzformate, für alle frei. Die Runden im Detail
+// prüft `app/frei/german/saetze/sentences-app.test.tsx`, die Freigabestufe
+// `src/domain/sentence-practice.test.ts`.
 
-test("mit Vorschau: vom Wortspeicher zu „das oder dass“ und eine Antwort ohne Barrieren", async ({
+test("vom Wortspeicher zu „das oder dass“ und eine Antwort ohne Barrieren", async ({
   page,
-  context,
-  baseURL,
 }) => {
-  await context.addCookies([
-    { name: "lernraum-vorschau", value: "1", url: baseURL! },
-  ]);
   await page.goto("/frei/german/lernwoerter");
   await page.getByRole("link", { name: "Sätze üben" }).click();
   await expect(page).toHaveURL(/\/frei\/german\/saetze$/);

@@ -192,7 +192,7 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
 | GD-1     | Paketart `sentences` mit Prüfungen (Abschnitt 6)                              | nein           | umgesetzt | `content-package.ts`: Paketart `sentences`, Stellenprüfung je Teilkompetenz, höchstens 12 Wörter, keine doppelten Sätze                                      |
 | GD-2     | Drei Satzpakete als Entwurf (Abschnitt 8)                                     | **ja, 2–3 h**  | umgesetzt | `de-satz-das-dass` (40, geprüft 9.12.); `de-satz-gross-nomen` (40: GS-1 10, GS-2 15, GS-3 15) und `de-satz-gross-nominalisierung` (30, GS-4), geprüft 16.12. |
 | GD-3     | Satzrunde in der Domäne: S1, S2, S3, Wertung, Probentexte                     | nein           | umgesetzt | `src/domain/sentence-practice.ts`: Formate, Auswahl, Lücke, Wortprüfung, Satzdiktat ohne Satzzeichen, Probentexte                                            |
-| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | umgesetzt | `/frei/german/saetze` (`app/frei/german/saetze/`), Link „Sätze üben“ im Wortspeicher; Bereich `saetze` auf `vorschau`                                        |
+| GD-4     | Ansichten im Wortspeicher, Abschnitt „Sätze“, Freigabe `vorschau`             | nein           | umgesetzt | `/frei/german/saetze` (`app/frei/german/saetze/`), Link „Sätze üben“ im Wortspeicher; Bereich `saetze` seit 22.12.2026 auf `frei` (Entscheidung 104)         |
 | GD-5     | Satzdiktat S3 mit Stimme, satzweise wiederhören, Hinweis ohne Stimme (R20-11) | nein           | umgesetzt | Vorbereiten im Klick, Satz bei jedem neuen Satz und über „Anhören“; ohne Stimme Hinweis statt Knopf                                                          |
 | GD-6     | Browser-, Barrierefreiheits- und Designtests                                  | nein           | umgesetzt | Unit `sentence-practice.test.ts`, `sentences-app.test.tsx`; Browser `e2e/saetze.spec.ts` (Leerzustand, axe, kein Überlauf)                                   |
 | GD-7     | Runden speichern, „Mein Stand“ (Abschnitt 7, Schritt 2)                       | nein           | später    | G-3: erst nach Erprobung, eigener Plan                                                                                                                       |
@@ -202,7 +202,8 @@ GD-2 kann der Entwickler prüfen, während GD-3 bis GD-5 entstehen; ausgeliefert
 
 ## 12. Fragen an den Entwickler
 
-Beantwortet am 9.12.2026: alle fünf wie empfohlen (Entscheidung 91).
+Beantwortet am 9.12.2026: alle fünf wie empfohlen (Entscheidung 91). Freigegeben am 22.12.2026, vor einer Erprobung im
+Unterricht (Entscheidung 104); G-3 gilt weiter, gespeichert wird nichts.
 
 | Nr. | Frage                                                                           | Empfehlung                                                                                                          | Folge der Empfehlung                                                                 |
 | --- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

@@ -305,8 +305,8 @@ describe("Satzrunde", () => {
 });
 
 describe("Freigabe", () => {
-  it("die Seite gehört zum Bereich saetze, der nur mit Vorschau sichtbar ist", () => {
+  it("die Seite gehört zum Bereich saetze, der für alle frei ist (Entscheidung 104)", () => {
     expect(areaForPath(SENTENCES_PATH)).toBe("saetze");
-    expect(RELEASE_AREAS.saetze.stage).toBe("vorschau");
+    expect(RELEASE_AREAS.saetze.stage).toBe("frei");
   });
 });
