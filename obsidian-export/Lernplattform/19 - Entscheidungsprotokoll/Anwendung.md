@@ -1188,3 +1188,16 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Kernwortübungen ohne Lernstand. Große Wortboxen als Grundlage von Startpunkt oder „sicher“.
 
 **Bekannte Grenzen:** „Dieb“ steht im Paket „ie oder i“, aber nicht in der Wortbox (Befund E-005). „-ig oder -lich“, Dehnungs-h und Doppelvokal prüft der Startpunkt nicht. Im Gastmodus endet der Lernstand mit dem Gastmodus; die Wiederholung über mehrere Tage braucht ein festes Gerät. Lernwirkung im Unterricht noch nicht erprobt.
+
+## 103. Richtig-Serie und Vergleich mit der letzten Runde beim Üben – 22. Dezember 2026
+
+**Beschlossen:** Lernraum spricht die Schüler beim Üben noch zu wenig an (Rückmeldung des Entwicklers, 22.12.2026). Auf die Frage, womit das Üben spannender werden soll, hat er „Serie und Selbstvergleich“ gewählt, nicht Zufallsteams im Live-Raum und nicht Häuser und Abzeichen. Das ist M24-5 (Bericht 24) für das Üben allein, in Wortspeicher, Kernwörtern und Kopfrechnen:
+
+1. **Serie:** Ab drei Aufgaben hintereinander auf Anhieb und ohne Hilfe richtig steht „3 richtig in Folge“ in der Runde. Nach einem Fehler verschwindet die Anzeige ohne Hinweis.
+2. **Vergleich:** Am Ende steht „2 Fehler weniger als letztes Mal!“ oder „Wieder ohne Fehler, wie letztes Mal!“. Verglichen wird mit der letzten ganzen Runde derselben Übung mit gleich vielen Aufgaben. War die Runde nicht besser oder brauchte sie mehr Hilfe, steht dort nichts.
+
+**Begründung:** Beides belohnt richtiges Arbeiten statt Tempo und vergleicht das Kind nur mit sich selbst. Entscheidung 39 (kein Verlust, keine Ranglisten) bleibt gültig; Häuser, Tagesserie und Abzeichen bleiben aus.
+
+**Nicht wieder einbauen:** Meldungen über eine verlorene Serie oder eine schwächere Runde.
+
+**Bekannte Grenzen:** Nichts Neues wird gespeichert; der Vergleich braucht ein festes Gerät. Er zählt Fehler, nicht die Schwierigkeit der zufällig gezogenen Wörter. Kein Vergleich im Zweischritt der Kernwörter, bei „Trainingswörter heute“, bei Fehlerwörtern und bei eigenen Rechenaufgaben. LernBox, Textbox und Sätze folgen bei Bedarf. Einen eigenen Schalter gibt es nicht.

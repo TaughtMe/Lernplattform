@@ -815,6 +815,16 @@ export function createLearningWordProgressRepository(
           .toArray(),
         "learningWordProgress",
       ).items.filter((word) => isLearningWordDue(word, now)),
+    /** Antworten aller Runden, deren Kennung so beginnt (Vergleich, M24-5). */
+    roundEvents: async (roundIdPrefix: string) =>
+      readTolerant(
+        learningEventV1Schema,
+        await database.learningEvents
+          .where("roundId")
+          .startsWith(roundIdPrefix)
+          .toArray(),
+        "learningEvents",
+      ).items,
     recordAttempt: async (input: {
       words: readonly string[];
       correct: boolean;

@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { roundComparison, type RoundTally } from "./practice-streak";
 import { LEARNING_WORD_STAGES, type LearningWordStage } from "./learning-word";
 import {
   isLearningArchiveWord,
@@ -171,6 +172,31 @@ export function boxCoverage(
           ? 100
           : Math.min(99, Math.round((mastered / keys.size) * 100)),
   };
+}
+
+/**
+ * Vergleich mit der letzten Runde derselben Wortbox auf derselben Stufe und
+ * mit gleich vielen Wörtern (M24-5).
+ */
+export function wordRoundComparison(
+  round: WordRoundRecord,
+  earlier: readonly WordRoundRecord[],
+): string | undefined {
+  const tally = ({ words }: WordRoundRecord): RoundTally => ({
+    total: words.length,
+    mistakes: words.filter((entry) => entry.firstResult !== "richtig").length,
+    helped: words.filter((entry) => entry.usedHelp).length,
+  });
+  const previous = earlier
+    .filter(
+      (entry) =>
+        entry.boxId === round.boxId &&
+        entry.stage === round.stage &&
+        entry.words.length === round.words.length,
+    )
+    .sort(byCompletion)
+    .at(-1);
+  return roundComparison(tally(round), previous && tally(previous));
 }
 
 /** „n Wörter geübt“ bzw. „1 Wort geübt“ (W-12). */

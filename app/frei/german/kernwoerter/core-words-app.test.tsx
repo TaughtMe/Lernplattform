@@ -76,10 +76,11 @@ const pkg = contentPackageSchema.parse({
 // Mit random() = 0.99 bleibt die Reihenfolge erhalten: erst bunt, dann Hund.
 const keepOrder = () => 0.99;
 
-const store = { recordAttempt: vi.fn() };
+const store = { recordAttempt: vi.fn(), roundEvents: vi.fn() };
 
 beforeEach(() => {
   store.recordAttempt.mockReset().mockResolvedValue(undefined);
+  store.roundEvents.mockReset().mockResolvedValue([]);
   speech.hasVoice = true;
   speech.prepare.mockReset().mockResolvedValue("ready");
   speech.say.mockReset().mockResolvedValue(undefined);
@@ -206,6 +207,58 @@ describe("CoreWordsApp", () => {
     await user.click(screen.getByRole("button", { name: "t" }));
     expect(await screen.findByText(/nicht gespeichert/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Weiter" })).toBeEnabled();
+  });
+
+  it("zeigt die Serie und nach der Runde den Vergleich mit der letzten", async () => {
+    const event = (roundId: string, day: number, knowledge: string) => ({
+      roundId,
+      occurredAt: `2026-12-${day}T08:00:00.000Z`,
+      help: "none",
+      assessment: { knowledge },
+    });
+    store.roundEvents.mockImplementation(async () => {
+      const roundId = store.recordAttempt.mock.calls[0]![0].roundId;
+      return [
+        event("frueher", 10, "incorrect"),
+        ...Array.from({ length: 4 }, () => event("frueher", 10, "correct")),
+        ...Array.from({ length: 4 }, () => event(roundId, 11, "correct")),
+      ];
+    });
+    const [target, contrast] = pkg.entries;
+    const four: CoreWordsPackage = {
+      ...pkg,
+      entries: [
+        target!,
+        { ...target!, id: "kind", word: "Kind" },
+        { ...target!, id: "wald", word: "Wald" },
+        contrast!,
+      ],
+    };
+    const user = userEvent.setup();
+    render(
+      <CoreWordsApp repository={store} packages={[four]} random={keepOrder} />,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Entscheide im Wort: Auslaut" }),
+    );
+    for (let index = 0; index < 4; index += 1) {
+      const isContrast = document.body.textContent!.includes("bun");
+      await user.click(
+        screen.getByRole("button", { name: isContrast ? "t" : "d" }),
+      );
+      if (index < 2) expect(screen.queryByText(/in Folge/)).toBeNull();
+      else
+        expect(
+          screen.getByText(`${index + 1} richtig in Folge`),
+        ).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Weiter" }));
+    }
+    expect(
+      await screen.findByText("1 Fehler weniger als letztes Mal!"),
+    ).toBeInTheDocument();
+    expect(store.roundEvents).toHaveBeenCalledWith(
+      "kernwoerter-de-kern-test-contrast-",
+    );
   });
 
   it("bietet ohne Stimme keinen Zweischritt an", () => {

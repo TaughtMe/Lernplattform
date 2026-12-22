@@ -11,6 +11,7 @@ import {
   recommendedStage,
   summarizeWordBox,
   summarizeWordStore,
+  wordRoundComparison,
   wordRoundSchema,
   type WordRoundRecord,
 } from "./word-store-progress";
@@ -442,5 +443,37 @@ describe("Wörter, die eine feste Wortbox verloren hat (Korrektur 14.11.2026)", 
     const stored = [progress("Club", 5, 4), progress("Hund", 2, 1)];
     expect(recommendedStage(box.words, stored)).toBe(2);
     expect(summarizeWordStore(stored, [oldRound]).trainedWords).toBe(2);
+  });
+});
+
+describe("Vergleich mit der letzten Runde (M24-5)", () => {
+  const played = (id: string, day: number, wrong: number, helped = 0) => ({
+    ...round(id, 3, 0, day),
+    words: ["Ball", "Bett", "Kamm"].map((word, index) => ({
+      word,
+      firstTry: index >= wrong + helped,
+      attempts: 1,
+      usedHelp: index >= wrong && index < wrong + helped,
+      firstResult: index < wrong ? ("falsch" as const) : ("richtig" as const),
+    })),
+  });
+
+  it("nimmt die letzte Runde derselben Wortbox und Stufe", () => {
+    const earlier = [played("b", 5, 2), played("a", 4, 0)];
+    expect(wordRoundComparison(played("c", 6, 1), earlier)).toBe(
+      "1 Fehler weniger als letztes Mal!",
+    );
+    expect(
+      wordRoundComparison({ ...played("c", 6, 0), boxId: "andere" }, earlier),
+    ).toBeUndefined();
+    expect(
+      wordRoundComparison({ ...played("c", 6, 0), stage: 4 }, earlier),
+    ).toBeUndefined();
+  });
+
+  it("lobt nicht, wenn mehr Hilfe nötig war", () => {
+    expect(
+      wordRoundComparison(played("c", 6, 0, 2), [played("b", 5, 2)]),
+    ).toBeUndefined();
   });
 });

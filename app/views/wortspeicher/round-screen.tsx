@@ -15,6 +15,7 @@ import {
 import type { WordRoundFeedback } from "../../../src/domain/word-round";
 import { Icon } from "../../ui/icons";
 import { Button, IconButton, ProgressBar } from "../../ui/primitives";
+import { Streak } from "../../ui/streak";
 import { ReadAloudButton } from "../../ui/read-aloud-button";
 import { CoverAnswer } from "./cover-answer";
 import { FeedbackPanel } from "./feedback-panel";
@@ -59,6 +60,7 @@ export function RoundScreen({
   phase,
   block,
   usedHelp,
+  streak = 0,
   feedback,
   listen,
   onBack,
@@ -75,6 +77,8 @@ export function RoundScreen({
   phase: "memorize" | "recall" | "feedback";
   block: readonly string[];
   usedHelp: boolean;
+  /** Wörter, die zuletzt ohne Unterbrechung auf Anhieb richtig waren. */
+  streak?: number;
   feedback?: WordRoundFeedback | undefined;
   /** Stufe 6: Anhören, Zustand und Bedeutungshilfe (kommt vom Container). */
   listen?: ReactNode;
@@ -130,6 +134,7 @@ export function RoundScreen({
             </span>
           </div>
         </div>
+        <Streak count={streak} />
       </header>
       <ProgressBar
         value={index + 1}
