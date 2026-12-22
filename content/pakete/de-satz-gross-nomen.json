@@ -1,14 +1,14 @@
 {
   "format": 1,
   "id": "de-satz-gross-nomen",
-  "revision": 1,
+  "revision": 2,
   "title": "Nomen schreibt man groß",
   "kind": "sentences",
   "subskill": "Großschreibung: Satzanfang und Nomen",
   "stage": "Sekundarstufe",
   "source": "core",
   "license": "CC BY-SA 4.0",
-  "review": { "at": "2026-12-16", "by": "Entwickler" },
+  "review": { "at": "2026-12-22", "by": "Entwickler" },
   "locale": "de-DE",
   "entries": [
     {
@@ -408,6 +408,206 @@
         {
           "index": 4,
           "skill": "GS-3"
+        }
+      ]
+    },
+    {
+      "id": "klein-01",
+      "text": "Wir laufen nach Hause.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-02",
+      "text": "Wir spielen nach der Schule.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-03",
+      "text": "Der Film war lustig.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-04",
+      "text": "Die Suppe ist noch warm.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-05",
+      "text": "Er kann gut kochen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-06",
+      "text": "Ich bin heute müde.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-07",
+      "text": "Der Hund ist krank.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-08",
+      "text": "Wir wohnen in der Stadt.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-09",
+      "text": "Sie arbeitet in einer Bäckerei.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-10",
+      "text": "Morgen regnet es bestimmt.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-11",
+      "text": "Ich habe oft Hunger.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-12",
+      "text": "Wir treffen uns morgen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-13",
+      "text": "Kannst du mir helfen?",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-14",
+      "text": "Das Wasser ist tief.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-5"
+        }
+      ]
+    },
+    {
+      "id": "klein-15",
+      "text": "Das neue Trikot passt mir.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-16",
+      "text": "Ich habe einen kleinen Bruder.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-17",
+      "text": "Der schnelle Zug hält hier nicht.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-18",
+      "text": "Sie trägt eine rote Jacke.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-19",
+      "text": "Wir haben ein altes Auto.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "GS-6"
+        }
+      ]
+    },
+    {
+      "id": "klein-20",
+      "text": "Das kalte Wasser tut gut.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "GS-6"
         }
       ]
     }

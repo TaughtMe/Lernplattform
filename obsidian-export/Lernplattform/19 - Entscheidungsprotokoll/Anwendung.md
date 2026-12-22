@@ -1155,6 +1155,22 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Gilt nur für die Kernwortübungen, nicht für die Strategie am Fehlerort im Wortspeicher (R20-5). Bei s, ss und ß nennt der Tipp den Vokal noch nicht.
 
+## 101. Satzübungen mit Gegenbeispielen, Begleiterprobe neu – 22. Dezember 2026
+
+**Beschlossen:** Nach der pädagogischen Durchsicht (21.12.2026, Punkte 5 und 6) hat der Entwickler am 22.12.2026 64 Ergänzungssätze und drei Hinweise freigegeben („ok“).
+
+1. **Großschreibung:** Je 20 Sätze in „Nomen schreibt man groß“ und „Verben und Adjektive als Nomen“, in denen klein richtig ist (neue Teilkompetenzen GS-5 „kein Nomen“ und GS-6 „Adjektiv vor dem Nomen“).
+2. **das/dass:** 24 Sätze, vor allem „das“ nach dem Komma und „Dass“ am Satzanfang.
+3. **Begleiterprobe:** „Gehört ein Begleiter wie beim, zum, das, etwas oder nichts zu diesem Wort? Dann wird es großgeschrieben.“
+
+**Zurückgenommen:** Die Begleiterprobe „Steht beim, zum, das, etwas, viel oder nichts davor?“ (Entscheidung 91).
+
+**Begründung:** Bisher war groß in allen 70 Sätzen richtig, und „nach Komma dass, sonst das“ löste 34 von 40 Sätzen. Die alte Probe war bei „das neue Trikot“ falsch.
+
+**Nicht wieder einbauen:** Großschreibungspakete ohne Sätze, in denen klein richtig ist.
+
+**Offen:** Der Bereich `saetze` bleibt Vorschau.
+
 ## 102. Kernwörter sind die Mitte der Rechtschreibung – 22. Dezember 2026
 
 **Beschlossen:** Auf die Frage „Sollen die Kernwörter ins Zentrum der Rechtschreibung rücken?“ hat der Entwickler am 22.12.2026 zugestimmt und die Umsetzung sofort beauftragt („kannst auch sofort einbauen“), nicht erst nach einem Klassentest.

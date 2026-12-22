@@ -1,14 +1,14 @@
 {
   "format": 1,
   "id": "de-satz-das-dass",
-  "revision": 1,
+  "revision": 2,
   "title": "das oder dass",
   "kind": "sentences",
   "subskill": "das/dass",
   "stage": "Sekundarstufe",
   "source": "core",
   "license": "CC BY-SA 4.0",
-  "review": { "at": "2026-12-09", "by": "Entwickler" },
+  "review": { "at": "2026-12-22", "by": "Entwickler" },
   "locale": "de-DE",
   "entries": [
     {
@@ -407,6 +407,246 @@
       "focus": [
         {
           "index": 4,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "das-21",
+      "text": "Ich suche ein Buch, das spannend ist.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-22",
+      "text": "Wir haben ein Auto, das oft kaputt ist.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-23",
+      "text": "Sie trägt ein Kleid, das ihrer Schwester gehört.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-24",
+      "text": "Er hat ein Handy, das schon alt ist.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-25",
+      "text": "Ein Mädchen, das ich kenne, spielt Schlagzeug.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-26",
+      "text": "Wir sahen ein Pferd, das auf der Wiese stand.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-27",
+      "text": "Ich finde, das klingt gut.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-28",
+      "text": "Ich weiß, das war nicht nett.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-29",
+      "text": "Er sagt, das geht nicht.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-30",
+      "text": "Ich denke, das reicht.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-31",
+      "text": "Keine Sorge, das schaffst du.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-32",
+      "text": "Stopp, das ist mein Platz!",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-33",
+      "text": "Das Buch, von dem du sprichst, kenne ich.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-34",
+      "text": "Das Zimmer, in dem wir schlafen, ist klein.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "das-35",
+      "text": "Das ist schade, aber nicht schlimm.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-1"
+        }
+      ]
+    },
+    {
+      "id": "dass-21",
+      "text": "Dass du mir hilfst, ist nett.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-22",
+      "text": "Dass es schneit, freut alle.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-23",
+      "text": "Dass er lügt, glaube ich nicht.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-24",
+      "text": "Dass wir verloren haben, ist schade.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-25",
+      "text": "Dass sie krank ist, wusste ich nicht.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-26",
+      "text": "Dass der Bus pünktlich kommt, ist selten.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-27",
+      "text": "Dass du übst, merkt man.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-28",
+      "text": "Dass ich spät dran bin, tut mir leid.",
+      "focus": [
+        {
+          "index": 0,
+          "skill": "DD-2"
+        }
+      ]
+    },
+    {
+      "id": "dass-29",
+      "text": "Dass morgen frei ist, wissen alle.",
+      "focus": [
+        {
+          "index": 0,
           "skill": "DD-2"
         }
       ]

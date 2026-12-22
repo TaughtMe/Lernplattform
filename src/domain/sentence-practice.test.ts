@@ -96,6 +96,10 @@ describe("Paketart sentences", () => {
       "GS-4 steht nur auf großgeschriebenen Wörtern.",
     ]);
     expect(errors([entry("Beim Laufen schwitze ich.", 1, "GS-4")])).toEqual([]);
+    expect(errors([entry("Beim Laufen schwitze ich.", 1, "GS-5")])).toEqual([
+      "GS-5 steht nur auf kleingeschriebenen Wörtern.",
+    ]);
+    expect(errors([entry("Das neue Trikot passt.", 1, "GS-6")])).toEqual([]);
     expect(errors([entry("Wir laufen.", 1, "GS-1")])).toEqual([
       "GS-1 steht auf dem großen ersten Wort.",
     ]);
@@ -124,7 +128,7 @@ describe("Paket das oder dass", () => {
   const delivered = contentPackageSchema.parse(dasDass) as SentencesPackage;
 
   it("ist gültig und hat genug kurze Sätze für das Satzdiktat", () => {
-    expect(delivered.entries).toHaveLength(40);
+    expect(delivered.entries).toHaveLength(64);
     expect(
       entriesForFormat(delivered, "dictation").length,
     ).toBeGreaterThanOrEqual(20);
@@ -141,10 +145,16 @@ describe("Paket das oder dass", () => {
     }
   });
 
-  it("enthält beide Teilkompetenzen etwa gleich oft", () => {
+  it("enthält beide Teilkompetenzen etwa gleich oft, auch nach dem Komma und am Satzanfang", () => {
     const skills = delivered.entries.map((item) => item.focus[0]!.skill);
-    expect(skills.filter((skill) => skill === "DD-1")).toHaveLength(20);
-    expect(skills.filter((skill) => skill === "DD-2")).toHaveLength(20);
+    expect(skills.filter((skill) => skill === "DD-1")).toHaveLength(35);
+    expect(skills.filter((skill) => skill === "DD-2")).toHaveLength(29);
+    // „Nach Komma dass, sonst das“ darf nicht reichen: Es zählt die Ersatzprobe.
+    const solved = delivered.entries.filter((item) => {
+      const guess = /, dass?\b/u.test(item.text) ? "DD-2" : "DD-1";
+      return guess === item.focus[0]!.skill;
+    });
+    expect(solved.length / delivered.entries.length).toBeLessThan(0.6);
   });
 });
 
@@ -155,8 +165,8 @@ describe("Pakete zur Großschreibung", () => {
     pkg.entries.map((item) => item.focus[0]!.skill);
 
   it("sind gültig, mit genug kurzen Sätzen für das Satzdiktat", () => {
-    expect(nouns.entries).toHaveLength(40);
-    expect(nominal.entries).toHaveLength(30);
+    expect(nouns.entries).toHaveLength(60);
+    expect(nominal.entries).toHaveLength(50);
     for (const pkg of [nouns, nominal]) {
       expect(entriesForFormat(pkg, "dictation").length).toBeGreaterThanOrEqual(
         pkg.entries.length / 2,
@@ -165,8 +175,21 @@ describe("Pakete zur Großschreibung", () => {
   });
 
   it("decken die Teilkompetenzen ab", () => {
-    expect(new Set(skillsOf(nouns))).toEqual(new Set(["GS-1", "GS-2", "GS-3"]));
-    expect(new Set(skillsOf(nominal))).toEqual(new Set(["GS-4"]));
+    expect(new Set(skillsOf(nouns))).toEqual(
+      new Set(["GS-1", "GS-2", "GS-3", "GS-5", "GS-6"]),
+    );
+    expect(new Set(skillsOf(nominal))).toEqual(
+      new Set(["GS-4", "GS-5", "GS-6"]),
+    );
+  });
+
+  it("haben mindestens ein Drittel Sätze, in denen klein richtig ist", () => {
+    for (const pkg of [nouns, nominal]) {
+      const lower = skillsOf(pkg).filter(
+        (skill) => skill === "GS-5" || skill === "GS-6",
+      );
+      expect(lower.length / pkg.entries.length).toBeGreaterThanOrEqual(1 / 3);
+    }
   });
 
   it("GS-3 steht nur auf Wörtern mit den genannten Endungen", () => {
