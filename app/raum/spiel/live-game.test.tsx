@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { LiveSession } from "../../../src/integrations/laufdiktat/live-session";
+import { readLiveTrace } from "../../../src/integrations/laufdiktat/live-trace";
 import { WORD_STORE_TRANSFER_ERROR } from "../../../src/integrations/laufdiktat/word-store-transfer";
 import {
   classSealFingerprint,
@@ -129,6 +130,36 @@ describe("LiveRunningDictationGame", () => {
       5000,
     );
   });
+  it("merkt die Dauer schon während der Rückmeldung zur letzten Antwort", async () => {
+    const onProgress = vi.fn();
+    const { container } = render(
+      <LiveRunningDictationGame
+        code="4829"
+        studentName="Mia"
+        session={{ ...session, sessionId: "session-last-answer" }}
+        connectionWarning=""
+        initialProgress={{
+          currentIndex: 0,
+          peeks: 0,
+          attempts: 0,
+          errors: 0,
+          finished: false,
+          durationMs: 5_000,
+        }}
+        onProgress={onProgress}
+      />,
+    );
+    revealWithTwoFingers(container);
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Deine Antwort" }),
+      "Schulweg{Enter}",
+    );
+    const trace = readLiveTrace("session-last-answer");
+    expect(onProgress).not.toHaveBeenCalled();
+    expect(trace).toMatchObject({ currentIndex: 1, finished: false });
+    expect(trace?.durationMs).toBeGreaterThanOrEqual(5_000);
+  });
+
   it("runs an authorized room task natively through to completion", async () => {
     const user = userEvent.setup();
     const onProgress = vi.fn();

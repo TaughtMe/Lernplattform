@@ -497,8 +497,70 @@ describe("useLiveRoomSession: Wiederaufnahme", () => {
     expect(result.current.room).toBeNull();
   });
 
-  it("verwirft einen Raum, dessen Zustand sich nicht lesen lässt", async () => {
+  it("behält den Raum ohne Verbindung und öffnet ihn, sobald sie steht", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.readTeacherLiveRoom.mockReturnValue(ROOM);
+      mocks.getLiveRoomState.mockRejectedValue(new Error("offline"));
+      const { result } = setup();
+      await act(() => vi.advanceTimersByTimeAsync(5_000));
+      expect(mocks.getLiveRoomState).toHaveBeenCalledTimes(2);
+      expect(mocks.clearTeacherLiveRoom).not.toHaveBeenCalled();
+      expect(result.current.flow.restoreChecked).toBe(false);
+      expect(result.current.connectionWarning).toContain("Dein Raum 4829");
+
+      mocks.getLiveRoomState.mockResolvedValue({
+        status: "live",
+        sessionId: "s1",
+        config: roomConfig,
+      });
+      await act(async () => {
+        window.dispatchEvent(new Event("online"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(result.current.room?.roomId).toBe("room-1");
+      expect(result.current.flow.stage).toBe("live");
+      expect(result.current.connectionWarning).toBe("");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("ersetzt den unerreichbaren Raum, wenn die Lehrkraft einen neuen öffnet", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.readTeacherLiveRoom.mockReturnValue(ROOM);
+      mocks.getLiveRoomState.mockRejectedValue(new Error("offline"));
+      mocks.openLiveRoom.mockResolvedValue({ ...ROOM, roomId: "room-2" });
+      const { result, applyRestoredContent } = setup();
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      mocks.getLiveRoomState.mockResolvedValue({
+        status: "lobby",
+        config: roomConfig,
+      });
+      await act(() => result.current.openLobby());
+      await act(() => vi.advanceTimersByTimeAsync(20_000));
+      expect(result.current.room?.roomId).toBe("room-2");
+      expect(applyRestoredContent).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("verwirft einen Raum, dessen Inhalt sich nicht lesen lässt", async () => {
     mocks.readTeacherLiveRoom.mockReturnValue(ROOM);
+    mocks.getLiveRoomState.mockResolvedValue({ status: "live", config: {} });
+    const { result } = setup();
+    await waitFor(() => expect(result.current.flow.restoreChecked).toBe(true));
+    expect(mocks.clearTeacherLiveRoom).toHaveBeenCalled();
+    expect(result.current.room).toBeNull();
+  });
+
+  it("verwirft einen unerreichbaren Raum nach Ablauf der 120 Minuten", async () => {
+    mocks.readTeacherLiveRoom.mockReturnValue({
+      ...ROOM,
+      openedAt: new Date(OPENED - 121 * 60_000).toISOString(),
+    });
     mocks.getLiveRoomState.mockRejectedValue(new Error("offline"));
     const { result } = setup();
     await waitFor(() => expect(result.current.flow.restoreChecked).toBe(true));

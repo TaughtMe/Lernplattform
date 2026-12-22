@@ -8,6 +8,16 @@ const liveTraceSchema = z.object({
   sessionId: z.string().min(1),
   currentIndex: z.number().int().min(0),
   finished: z.boolean(),
+  /**
+   * Teilnehmerschlüssel und Zähler, damit eine neu geladene Seite mit noch
+   * nicht gesendetem Fortschritt weitermacht (`resume-progress.ts`). Ältere
+   * Schnappschüsse haben keinen Schlüssel; dann gilt der Serverstand.
+   */
+  participantKey: z.string().optional(),
+  peeks: z.number().int().min(0).default(0),
+  attempts: z.number().int().min(0).default(0),
+  errors: z.number().int().min(0).default(0),
+  durationMs: z.number().int().min(0).max(86_400_000).optional(),
   wordErrors: z.record(z.string(), z.number().int().min(0)),
   /**
    * Mathe: erste falsche Antwort je Aufgabe (höchstens 32 Zeichen). Sie geht
