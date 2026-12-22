@@ -3,9 +3,11 @@ import type { CoreWordsPackage } from "./content-package";
 import { CORE_CONTENT_PACKAGES } from "./core-content";
 import {
   availableCoreWordFormats,
+  checkHeardWord,
   checkProofStep,
   contrastOptions,
   CORE_WORDS_PATH,
+  heardWordHint,
   isCoreWordsPackage,
   mainPhenomenon,
   pickCoreWordRound,
@@ -91,6 +93,45 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     expect(checkProofStep(task, "word", "Hunt")).toBe(false);
   });
 
+  it("prüft das gehörte Wort und nennt den passenden Hinweis", () => {
+    const hund = entry("hund");
+    const task = {
+      entry: hund,
+      spot: practiceSpot(hund, "auslaut", "listen")!,
+    };
+    expect(checkHeardWord(task, " Hund ")).toBe(true);
+    expect(checkHeardWord(task, "hund")).toBe(false);
+    const strategy = "Verlängern: Hunde. Darum schreibst du d.";
+    expect(heardWordHint(task, "Hund")).toBe(strategy);
+    expect(heardWordHint(task, "Hunt")).toBe(strategy);
+    expect(heardWordHint(task, "hund")).toMatch(/^Fast!/);
+    expect(heardWordHint(task, "Hundd")).toBe(
+      "„d“ stimmt. Ein anderer Teil im Wort ist noch falsch.",
+    );
+  });
+
+  it("hält eine zu lange Schreibung an der Stelle nicht für richtig", () => {
+    const task = {
+      entry: { ...entry("hund"), word: "Kino", syllables: undefined },
+      spot: {
+        index: 1,
+        letters: "i",
+        phenomenon: "i-ohne-e" as const,
+        strategy: "merken" as const,
+        confusion: "ie",
+      },
+    };
+    expect(heardWordHint(task, "Kieno")).toBe("Merken: Hier schreibst du i.");
+  });
+
+  it("bietet Hören und Auswahl für jedes Kernwortpaket an", () => {
+    for (const pkg of CORE_CONTENT_PACKAGES.filter(isCoreWordsPackage)) {
+      expect(availableCoreWordFormats(pkg)).toEqual(
+        expect.arrayContaining(["listen", "contrast"]),
+      );
+    }
+  });
+
   it("liegt im Freigabebereich kernwoerter, frei seit Entscheidung 102", () => {
     expect(areaForPath(CORE_WORDS_PATH)).toBe("kernwoerter");
     expect(RELEASE_AREAS.kernwoerter.stage).toBe("frei");
@@ -129,14 +170,18 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
   });
 
   it("bietet nur Formate mit Aufgaben an", () => {
-    expect(availableCoreWordFormats(auslaut)).toEqual(["contrast", "proof"]);
+    expect(availableCoreWordFormats(auslaut)).toEqual([
+      "listen",
+      "contrast",
+      "proof",
+    ]);
     expect(
       availableCoreWordFormats({
         entries: langesI.entries.filter((candidate) =>
           candidate.spots.every((spot) => !spot.proof),
         ),
       }),
-    ).toEqual(["contrast"]);
+    ).toEqual(["listen", "contrast"]);
     expect(availableCoreWordFormats({ entries: [] })).toEqual([]);
   });
 
