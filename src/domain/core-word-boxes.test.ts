@@ -9,7 +9,7 @@ import {
 /** In den Wortboxen ausgeschlossen (Befund E-005). */
 const NOT_IN_BOX = new Set(["Dieb"]);
 
-describe("Kernwörter als Wortboxen (Entscheidung 101)", () => {
+describe("Kernwörter als Wortboxen (Entscheidung 102)", () => {
   const packages = deliveredCorePackages().filter(isCoreWordsPackage);
 
   it("hat je geprüftem Paket eine Wortbox mit denselben Wörtern", () => {

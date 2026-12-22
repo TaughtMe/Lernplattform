@@ -171,7 +171,7 @@ export type SpellingLevel = {
 
 /**
  * Stufen der Rechtschreibung, aufsteigend, auf den Kernwörtern (Entscheidung
- * 101). „Dehnungs-h“, „aa, ee, oo“ und „Merkwörter“ fehlen bewusst: Für sie gibt es keine Regel, die man ableiten kann; ein
+ * 102). „Dehnungs-h“, „aa, ee, oo“ und „Merkwörter“ fehlen bewusst: Für sie gibt es keine Regel, die man ableiten kann; ein
  * Fehler dort sagt nichts über die Startstufe.
  */
 export const SPELLING_LEVELS: readonly SpellingLevel[] = [

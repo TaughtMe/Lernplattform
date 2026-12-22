@@ -131,7 +131,7 @@ export type CompetenceWordBox = {
   kind: "fest" | "eigen" | "unterricht";
   title: string;
   words: readonly string[];
-  /** Große Wortbank neben den Kernwörtern (Entscheidung 101). */
+  /** Große Wortbank neben den Kernwörtern (Entscheidung 102). */
   bank?: true | undefined;
 };
 
@@ -529,7 +529,7 @@ function wordBoxEntries(
   areas: Map<string, string[]>,
 ): CompetenceEntry[] {
   const progress = new Map(sources.words.map((word) => [word.id, word]));
-  // Kernwörter stehen für ihr Phänomen (Entscheidung 101). Eine große Wortbank
+  // Kernwörter stehen für ihr Phänomen (Entscheidung 102). Eine große Wortbank
   // erscheint erst, wenn das Kind dort weitere Wörter geübt hat.
   const coreIds = new Set(
     sources.wordBoxes

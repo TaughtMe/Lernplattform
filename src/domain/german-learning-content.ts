@@ -218,7 +218,7 @@ function bankDetail(id: string) {
 }
 
 /**
- * Kernwörter als Wortboxen (Entscheidung 101): die geprüften Kernwortpakete
+ * Kernwörter als Wortboxen (Entscheidung 102): die geprüften Kernwortpakete
  * aus `content/pakete/de-kern-*.json`, je 20 Ziel- und 10 Kontrastwörter. Die
  * Wörter stehen hier noch einmal, damit nicht jede Seite die ganzen Pakete
  * lädt; `core-word-boxes.test.ts` hält beide Listen gleich.
@@ -352,7 +352,7 @@ const CORE_WORD_BOXES: readonly LearningWordCollection[] = [
 
 /**
  * Reihenfolge im Wortspeicher: Grundlagen, Kernwörter, dann die großen
- * Wortbanken (Entscheidung 101).
+ * Wortbanken (Entscheidung 102).
  */
 export const LEARNING_WORD_COLLECTIONS: readonly LearningWordCollection[] = [
   {

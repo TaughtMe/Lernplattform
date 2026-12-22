@@ -28,7 +28,7 @@ export type WordBoxTile = {
   examples: string[];
   total: number;
   secure: number;
-  /** Große Wortbank: steht unter den Kernwörtern (Entscheidung 101). */
+  /** Große Wortbank: steht unter den Kernwörtern (Entscheidung 102). */
   bank?: true | undefined;
   /**
    * Stufe der zuletzt abgeschlossenen Runde mit dem Box-Fortschritt (W-10).

@@ -77,7 +77,7 @@ function spokenFor(task: CoreWordTask, step: ProofStep) {
 /**
  * Kontrastrunde (R20-6) und „erst Beweiswort, dann Wort“ (R20-7) mit
  * geprüften Kernwörtern. Die Antworten zählen für den Lernstand der Wörter
- * (Entscheidung 101), als freies Üben mit Hilfe: Die Box steigt hier nie, ein
+ * (Entscheidung 102), als freies Üben mit Hilfe: Die Box steigt hier nie, ein
  * geübtes Wort kommt in die Wiederholung und ein Fehler macht es morgen fällig.
  */
 export function CoreWordsApp({

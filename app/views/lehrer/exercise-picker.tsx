@@ -24,7 +24,7 @@ const OPERATION_LABEL: Record<MentalMathOperation, string> = {
   divide: "Geteilt",
 };
 
-/** Kernwörter zuerst, die großen Wortbanken danach (Entscheidung 101). */
+/** Kernwörter zuerst, die großen Wortbanken danach (Entscheidung 102). */
 const COLLECTION_GROUPS = [
   {
     label: "Kernwörter",

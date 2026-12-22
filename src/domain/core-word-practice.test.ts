@@ -91,7 +91,7 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     expect(checkProofStep(task, "word", "Hunt")).toBe(false);
   });
 
-  it("liegt im Freigabebereich kernwoerter, frei seit Entscheidung 101", () => {
+  it("liegt im Freigabebereich kernwoerter, frei seit Entscheidung 102", () => {
     expect(areaForPath(CORE_WORDS_PATH)).toBe("kernwoerter");
     expect(RELEASE_AREAS.kernwoerter.stage).toBe("frei");
   });

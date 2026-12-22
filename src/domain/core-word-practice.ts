@@ -18,7 +18,7 @@ import { checkWord } from "./sentence-practice";
  *   schreibt zuerst das Beweiswort (Hunde), dann das Wort (Hund).
  *
  * Freies Üben: Die Antworten zählen für den Lernstand der Wörter, heben die
- * Box aber nie (W-1 bis W-8, Entscheidung 101).
+ * Box aber nie (W-1 bis W-8, Entscheidung 102).
  */
 
 /** Seite der Kernwortübungen (Freigabebereich `kernwoerter`). */

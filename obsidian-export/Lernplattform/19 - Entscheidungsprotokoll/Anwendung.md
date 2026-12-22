@@ -1155,7 +1155,7 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Gilt nur für die Kernwortübungen, nicht für die Strategie am Fehlerort im Wortspeicher (R20-5). Bei s, ss und ß nennt der Tipp den Vokal noch nicht.
 
-## 101. Kernwörter sind die Mitte der Rechtschreibung – 22. Dezember 2026
+## 102. Kernwörter sind die Mitte der Rechtschreibung – 22. Dezember 2026
 
 **Beschlossen:** Auf die Frage „Sollen die Kernwörter ins Zentrum der Rechtschreibung rücken?“ hat der Entwickler am 22.12.2026 zugestimmt und die Umsetzung sofort beauftragt („kannst auch sofort einbauen“), nicht erst nach einem Klassentest.
 

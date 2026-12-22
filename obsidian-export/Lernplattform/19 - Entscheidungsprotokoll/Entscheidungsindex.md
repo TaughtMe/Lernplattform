@@ -133,7 +133,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 98  | Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern | gültig; nimmt 93 zurück, Anfangsschnitt aus 96 nur noch Englisch | Implementiert | Eine deutsche Stimme; etwa 80 MB |
 | 99  | Stufe 2 und 3: Wort erst ansehen, Lücke an der schwierigen Stelle; Startpunkt ohne Großschreibung; „Merken“ bei Käfer, Säge … | gültig | Implementiert | Längenstriche in Stufe 4 bleiben offen (Rest von R20-10) |
 | 100 | Kernwörter: Tipp nennt bei ck, tz und Doppelkonsonant den Vokal davor | gültig; Durchsicht 21.12., Punkt 4 | Implementiert | Nicht bei s/ss/ß, nicht im Wortspeicher |
-| 101 | Kernwörter sind die Mitte der Rechtschreibung: eigene Wortboxen, Startpunkt, „Mein Stand“, Speichern; `kernwoerter` frei | gültig; ändert 94 und 97 (Stufen des Startpunkts) | Implementiert | Große Wortboxen bleiben zum Weiterüben |
+| 102 | Kernwörter sind die Mitte der Rechtschreibung: eigene Wortboxen, Startpunkt, „Mein Stand“, Speichern; `kernwoerter` frei | gültig; ändert 94 und 97 (Stufen des Startpunkts) | Implementiert | Große Wortboxen bleiben zum Weiterüben |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

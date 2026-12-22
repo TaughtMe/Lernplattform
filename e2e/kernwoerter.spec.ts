@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 import { analyzeAccessibility } from "./accessibility-helpers";
 
-// R20-6/7 und Entscheidung 101: Kernwörter sind frei und zählen für den
+// R20-6/7 und Entscheidung 102: Kernwörter sind frei und zählen für den
 // Lernstand. Die Runden im Detail prüft
 // `app/frei/german/kernwoerter/core-words-app.test.tsx`.
 

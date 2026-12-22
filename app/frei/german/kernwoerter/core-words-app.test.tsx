@@ -122,7 +122,7 @@ describe("CoreWordsApp", () => {
     expect(
       screen.getByText("Beim ersten Mal richtig: 1 von 2 Wörtern."),
     ).toBeInTheDocument();
-    // Jede Antwort zählt für das Wort: Auswahl, freies Üben (Entscheidung 101).
+    // Jede Antwort zählt für das Wort: Auswahl, freies Üben (Entscheidung 102).
     const saved = store.recordAttempt.mock.calls.map(([input]) => input);
     expect(saved).toMatchObject([
       { words: ["bunt"], correct: false, firstAttempt: true },
