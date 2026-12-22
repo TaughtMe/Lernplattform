@@ -29,6 +29,9 @@ describe("live trace storage", () => {
       wordTolerated: { "a → b": true },
       wordMisspellings: {},
       firstWrongAnswers: {},
+      peeks: 0,
+      attempts: 0,
+      errors: 0,
     });
   });
 
@@ -61,6 +64,9 @@ describe("live trace storage", () => {
       wordTolerated: {},
       wordMisspellings: {},
       firstWrongAnswers: {},
+      peeks: 0,
+      attempts: 0,
+      errors: 0,
     });
   });
 

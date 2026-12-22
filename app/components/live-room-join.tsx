@@ -23,6 +23,7 @@ import {
   parseLiveSession,
   type LiveSession,
 } from "../../src/integrations/laufdiktat/live-session";
+import { resumeProgress } from "../../src/integrations/laufdiktat/resume-progress";
 import { placementRulesFor } from "../../src/domain/live-vocabulary-placement";
 import { readLiveTrace } from "../../src/integrations/laufdiktat/live-trace";
 import { learnerProfileRepository } from "../../src/storage/learner-profile";
@@ -129,6 +130,10 @@ export function LiveRoomJoin({
   const [initialProgress, setInitialProgress] = useState<LiveProgress | null>(
     null,
   );
+  // Vor dem Neuladen nicht gesendeter Fortschritt; geht nach dem Laden raus.
+  const [unsentProgress, setUnsentProgress] = useState<LiveProgress | null>(
+    null,
+  );
   const [roster, setRoster] = useState<Record<string, number>>({});
   const [peers, setPeers] = useState<
     Record<string, { label: string; animal: string | null }>
@@ -191,7 +196,17 @@ export function LiveRoomJoin({
             });
             if (cancelled) return;
             setRequiredVersion(null);
-            setInitialProgress(progress);
+            // Stationen laden ihren Stand je Nummer selbst.
+            const resumed = nextSession.stationMode
+              ? { progress, unsent: false }
+              : resumeProgress(
+                  progress,
+                  readLiveTrace(state.sessionId),
+                  activeRoom.studentName,
+                  nextSession.words.length,
+                );
+            setInitialProgress(resumed.progress);
+            setUnsentProgress(resumed.unsent ? resumed.progress : null);
             lastSessionRef.current = nextSession;
             setCountdownStart(
               deviceCountdownStart(nextSession.startedAt, Date.now()),
@@ -335,6 +350,10 @@ export function LiveRoomJoin({
     },
     [liveRoomConfig, room, session, sendProgress],
   );
+
+  useEffect(() => {
+    if (unsentProgress && session) sendProgress(unsentProgress);
+  }, [unsentProgress, session, sendProgress]);
 
   const loadProgress = useCallback(
     async (studentKey: string) => {

@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { createProgressDelivery } from "./progress-delivery";
+import {
+  createProgressDelivery,
+  PROGRESS_RETRY_DELAYS_MS,
+} from "./progress-delivery";
 import type { LiveProgress } from "./room-api";
 
 const progress: LiveProgress = {
@@ -74,5 +77,48 @@ describe("ordered progress delivery", () => {
     await Promise.resolve();
     expect(save).toHaveBeenCalledTimes(1);
     expect(changed).toHaveBeenLastCalledWith("saving");
+  });
+
+  it("sends a failed result again on its own without hiding the notice", async () => {
+    vi.useFakeTimers();
+    try {
+      const save = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("offline"))
+        .mockRejectedValueOnce(new Error("offline"))
+        .mockResolvedValue(undefined);
+      const changed = vi.fn();
+      const delivery = createProgressDelivery(save, changed);
+      delivery.send({ ...progress, finished: true });
+      await vi.advanceTimersByTimeAsync(PROGRESS_RETRY_DELAYS_MS[0]);
+      expect(save).toHaveBeenCalledTimes(2);
+      await vi.advanceTimersByTimeAsync(PROGRESS_RETRY_DELAYS_MS[1]);
+      expect(save).toHaveBeenCalledTimes(3);
+      expect(changed.mock.calls.flat()).toEqual([
+        "saving",
+        "error",
+        "error",
+        "saved",
+      ]);
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(save).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops retrying once the round is left", async () => {
+    vi.useFakeTimers();
+    try {
+      const save = vi.fn().mockRejectedValue(new Error("offline"));
+      const delivery = createProgressDelivery(save, vi.fn());
+      delivery.send(progress);
+      await vi.advanceTimersByTimeAsync(0);
+      delivery.dispose();
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(save).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -54,6 +54,9 @@ import {
 /** Wie oft die Uhr für die Raumfristen nachgesehen wird. */
 const ROOM_CLOCK_INTERVAL_MS = 15_000;
 
+/** Abstand der Versuche, einen gemerkten Raum ohne Verbindung zu öffnen. */
+const RESTORE_RETRY_MS = 5_000;
+
 function nowIso(clock: () => number) {
   return new Date(clock()).toISOString();
 }
@@ -261,21 +264,63 @@ export function useLiveRoomSession({
       markRestoreChecked();
       return;
     }
-    getLiveRoomState(liveRoomConfig, stored.roomId, {
-      accessToken: stored.accessToken,
-    })
-      .then((state) => {
-        if (!state || state.status === "ended") {
-          clearTeacherLiveRoom();
-          markRestoreChecked();
+    let stopped = false;
+    let loading = false;
+    let timer: number | undefined;
+    const discard = () => {
+      setConnectionWarning("");
+      clearTeacherLiveRoom();
+      markRestoreChecked();
+    };
+    const restore = async () => {
+      if (stopped || loading) return;
+      loading = true;
+      window.clearTimeout(timer);
+      let state: LiveRoomState | null;
+      try {
+        state = await getLiveRoomState(liveRoomConfig, stored.roomId, {
+          accessToken: stored.accessToken,
+        });
+      } catch {
+        // Keine Antwort heißt nicht „Raum zu Ende“: Der Zugang bleibt gemerkt,
+        // sonst wäre der laufende Raum für die Lehrkraft verloren.
+        loading = false;
+        if (stopped) return;
+        if (
+          stored.openedAt &&
+          roomTimeState(new Date(stored.openedAt), new Date(clock())) ===
+            "closed"
+        ) {
+          discard();
           return;
         }
+        setConnectionWarning(
+          `Dein Raum ${stored.code} ist gerade nicht erreichbar. Er öffnet sich wieder, sobald die Verbindung steht.`,
+        );
+        timer = window.setTimeout(() => void restore(), RESTORE_RETRY_MS);
+        return;
+      }
+      if (stopped) return;
+      if (!state || state.status === "ended") {
+        discard();
+        return;
+      }
+      try {
         applyRestoredRoom(stored, state, clock);
-      })
-      .catch(() => {
-        clearTeacherLiveRoom();
-        markRestoreChecked();
-      });
+        setConnectionWarning("");
+      } catch {
+        // Inhalt aus einer anderen App-Version: nicht wieder aufnehmbar.
+        discard();
+      }
+    };
+    const onOnline = () => void restore();
+    window.addEventListener("online", onOnline);
+    void restore();
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("online", onOnline);
+    };
   }, [clock, hydrated, liveRoomConfig, room]);
 
   useEffect(() => {
