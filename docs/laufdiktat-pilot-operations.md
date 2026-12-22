@@ -18,6 +18,12 @@ Räume werden ohne separate Lehrkraftfreigabe geöffnet (siehe `20260901120000_r
 - Wiederaufnahme ist an denselben Browsertab beziehungsweise dessen Sitzungsspeicher gebunden.
 - Playwright-Emulation ersetzt keine Prüfung auf realen Schulgeräten.
 
+## Verhalten bei Verbindungsabbrüchen
+
+- Eine Anfrage ohne Antwort gilt nach 15 Sekunden als gescheitert; danach fragt das Gerät weiter ab.
+- Nicht gesendeten Fortschritt sendet das Schülergerät selbst nach (nach 2, 5, 10, dann alle 20 Sekunden), solange die Raumseite offen ist. Nach einem Neuladen macht das Kind beim lokalen Stand weiter und sendet ihn nach.
+- Lädt die Lehrkraft die Raumseite ohne Verbindung neu, bleibt der Raum gemerkt und öffnet sich, sobald der Server antwortet.
+
 ## Unterrichtsbeobachtung
 
 Für jede Pilotrunde werden ohne Schülerklarnamen notiert:
