@@ -16,11 +16,13 @@ import {
   type CoreWordTask,
   type ProofStep,
 } from "../../../../src/domain/core-word-practice";
+import { eventRoundComparison } from "../../../../src/domain/practice-streak";
 import { STRICT_RUNNING_DICTATION_INPUT_ATTRIBUTES } from "../../../../src/domain/running-dictation-input";
 import { advanceSentenceQueue } from "../../../../src/domain/sentence-practice";
 import { createLearningWordProgressRepository } from "../../../../src/storage/personal-learning-events";
 import { useSpeech } from "../../../components/use-speech";
 import { useSpeechAhead } from "../../../ui/use-speech-ahead";
+import { Streak } from "../../../ui/streak";
 import { Icon } from "../../../ui/icons";
 import {
   Button,
@@ -34,7 +36,7 @@ type Feedback = { correct: boolean; hint: string; solution: string };
 
 type Repository = Pick<
   ReturnType<typeof createLearningWordProgressRepository>,
-  "recordAttempt"
+  "recordAttempt" | "roundEvents"
 >;
 
 type Round = {
@@ -44,6 +46,8 @@ type Round = {
   tasks: CoreWordTask[];
   queue: number[];
   missed: Set<number>;
+  /** Wörter, die zuletzt ohne Unterbrechung auf Anhieb richtig waren. */
+  streak: number;
   firstTry: number;
   /** Nur im Zweischritt: erst das Beweiswort, dann das Wort. */
   step: ProofStep;
@@ -51,6 +55,8 @@ type Round = {
 };
 
 type Done = {
+  id: string;
+  comparison?: string | undefined;
   pkg: CoreWordsPackage;
   format: CoreWordFormat;
   firstTry: number;
@@ -69,6 +75,11 @@ const SAVE_ISSUE =
   "Deine Antwort konnte gerade nicht gespeichert werden. Du kannst trotzdem weitermachen.";
 
 const EYEBROW = "Deutsch · Kernwörter üben";
+
+/** Runden derselben Übung beginnen gleich; so findet der Vergleich sie. */
+function roundPrefix(pkg: CoreWordsPackage, format: CoreWordFormat) {
+  return `kernwoerter-${pkg.id}-${format}-`;
+}
 
 function spokenFor(task: CoreWordTask, step: ProofStep) {
   return step === "proof" ? task.spot.proof! : task.entry.word;
@@ -95,6 +106,8 @@ export function CoreWordsApp({
   const [answer, setAnswer] = useState("");
   const [speechProblem, setSpeechProblem] = useState("");
   const [saveIssue, setSaveIssue] = useState(false);
+  /** Laufende Speichervorgänge; der Vergleich am Ende wartet darauf. */
+  const pendingSaves = useRef<Promise<unknown>>(Promise.resolve());
   /** Wörter dieser Runde, zu denen schon eine Antwort gespeichert wurde. */
   const answered = useRef(new Set<number>());
   const inputRef = useRef<HTMLInputElement>(null);
@@ -152,12 +165,13 @@ export function CoreWordsApp({
     setSaveIssue(false);
     answered.current = new Set();
     setRound({
-      id: `kernwoerter-${crypto.randomUUID()}`,
+      id: `${roundPrefix(pkg, format)}${crypto.randomUUID()}`,
       pkg,
       format,
       tasks,
       queue: tasks.map((_, index) => index),
       missed: new Set(),
+      streak: 0,
       firstTry: 0,
       step: "proof",
       feedback: null,
@@ -178,7 +192,7 @@ export function CoreWordsApp({
     const contrast = current.format === "contrast";
     const firstAttempt = !answered.current.has(index);
     answered.current.add(index);
-    store
+    const saving = store
       .recordAttempt({
         words: [current.tasks[index]!.entry.word],
         correct,
@@ -196,6 +210,7 @@ export function CoreWordsApp({
         () => setSaveIssue(false),
         () => setSaveIssue(true),
       );
+    pendingSaves.current = Promise.all([pendingSaves.current, saving]);
   }
 
   function settle(current: Round, correct: boolean, solution: string) {
@@ -203,9 +218,12 @@ export function CoreWordsApp({
     const task = current.tasks[index]!;
     const missed = new Set(current.missed);
     if (!correct) missed.add(index);
+    // Der zweite Anlauf an einem Wort verlängert die Serie nicht.
+    const counts = correct && !current.missed.has(index);
     setRound({
       ...current,
       missed,
+      streak: correct ? current.streak + (counts ? 1 : 0) : 0,
       feedback: {
         correct,
         hint: strategyHint(task.spot, task.entry),
@@ -239,6 +257,28 @@ export function CoreWordsApp({
     settle(round, correct, spokenFor(task, round.step));
   }
 
+  /**
+   * „2 Fehler weniger als letztes Mal“ (M24-5), nur in der Kontrastrunde: Im
+   * Zweischritt werden Fehler im Beweiswort nicht gespeichert.
+   */
+  async function compare(finished: Round) {
+    if (finished.format !== "contrast") return;
+    const exercise = roundPrefix(finished.pkg, finished.format);
+    try {
+      await pendingSaves.current;
+      const comparison = eventRoundComparison(
+        await store.roundEvents(exercise),
+        finished.id,
+        () => exercise,
+      );
+      setDone((current) =>
+        current?.id === finished.id ? { ...current, comparison } : current,
+      );
+    } catch {
+      // Ohne Vergleich bleibt der Abschluss vollständig.
+    }
+  }
+
   function next() {
     if (!round?.feedback) return;
     const index = round.queue[0]!;
@@ -249,11 +289,13 @@ export function CoreWordsApp({
     setAnswer("");
     if (queue.length === 0) {
       setDone({
+        id: round.id,
         pkg: round.pkg,
         format: round.format,
         firstTry,
         total: round.tasks.length,
       });
+      void compare(round);
       setRound(null);
       return;
     }
@@ -275,9 +317,12 @@ export function CoreWordsApp({
           id="core-words-title"
         />
         <Card look="pop" className="ui-stack">
-          <p className="ui-small ui-muted">
-            Noch {remaining} {remaining === 1 ? "Wort" : "Wörter"}
-          </p>
+          <div className="ui-row ui-wrap">
+            <p className="ui-small ui-muted ui-grow">
+              Noch {remaining} {remaining === 1 ? "Wort" : "Wörter"}
+            </p>
+            <Streak count={round.streak} />
+          </div>
           <p className="ui-small ui-muted">
             {CORE_WORD_FORMAT_HINTS[round.format]}
           </p>
@@ -355,12 +400,12 @@ export function CoreWordsApp({
           <div role="status">
             {round.feedback?.correct ? (
               <Notice tone="good" className="ui-stack">
-                <span>Richtig! {wordWithArticle(task.entry)}.</span>
+                <span>Richtig! {wordWithArticle(task.entry)}.</span>{" "}
                 <span>{round.feedback.hint}</span>
               </Notice>
             ) : round.feedback ? (
               <Notice tone="bad" className="ui-stack">
-                <span>{round.feedback.hint}</span>
+                <span>{round.feedback.hint}</span>{" "}
                 <span>
                   Richtig ist: <strong>{round.feedback.solution}</strong>. Das
                   Wort kommt gleich noch einmal.
@@ -411,6 +456,11 @@ export function CoreWordsApp({
           <p>
             Beim ersten Mal richtig: {done.firstTry} von {done.total} Wörtern.
           </p>
+          {done.comparison ? (
+            <p role="status">
+              <strong>{done.comparison}</strong>
+            </p>
+          ) : null}
           <div className="ui-grid2">
             <Button onClick={() => void start(done.pkg, done.format)}>
               Noch einmal

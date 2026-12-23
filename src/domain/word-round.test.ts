@@ -10,6 +10,7 @@ import {
   startWordRound,
   submitWordAnswer,
   wordRoundPercent,
+  wordRoundStreak,
   type WordRoundState,
 } from "./word-round";
 
@@ -433,5 +434,31 @@ describe("sampleRoundWords", () => {
     });
     expect(round.blocks).toHaveLength(5);
     expect(round.blocks.flat()).not.toEqual(bank.slice(0, 5));
+  });
+});
+
+describe("wordRoundStreak", () => {
+  function afterThree() {
+    let state = start(1, ["Sonne", "Mond", "Stern", "Wald", "Baum"]);
+    for (const word of ["Sonne", "Mond", "Stern"]) {
+      state = advanceWordRound(submitWordAnswer(state, word).state);
+    }
+    return state;
+  }
+
+  it("ends right after a mistake and stays away while retrying", () => {
+    let state = afterThree();
+    expect(wordRoundStreak(state)).toBe(3);
+    state = submitWordAnswer(state, "Walt").state;
+    expect(wordRoundStreak(state)).toBe(0);
+    state = continueAfterFeedback(state);
+    expect(wordRoundStreak(state)).toBe(0);
+    state = advanceWordRound(submitWordAnswer(state, "Wald").state);
+    expect(wordRoundStreak(state)).toBe(0);
+    expect(wordRoundStreak(submitWordAnswer(state, "Baum").state)).toBe(1);
+  });
+
+  it("ends as soon as help is used", () => {
+    expect(wordRoundStreak(applyHelp(afterThree()))).toBe(0);
   });
 });

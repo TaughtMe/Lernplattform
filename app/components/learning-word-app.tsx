@@ -42,6 +42,7 @@ import {
   startWordRound,
   submitWordAnswer,
   wordRoundPercent,
+  wordRoundStreak,
   type WordRoundState,
 } from "../../src/domain/word-round";
 import {
@@ -51,6 +52,7 @@ import {
   recommendedStage,
   showsPracticedWordsOnly,
   summarizeWordBox,
+  wordRoundComparison,
   wordsPracticedOnDay,
   type BoxCoverage,
   type WordRoundRecord,
@@ -128,6 +130,8 @@ type Completion = {
   practicedToday: number;
   /** Box-Fortschritt inklusive dieser Runde; nur bei echten Wortboxen (W-10). */
   coverage?: BoxCoverage;
+  /** Vergleich mit der letzten gleichen Runde, nur wenn sie besser war. */
+  comparison?: string | undefined;
   notice?: string;
 };
 
@@ -464,11 +468,9 @@ export function LearningWordApp({
     const percent = wordRoundPercent(state.results);
     const finishedAt = new Date();
     // Übungsmenge des lokalen Tages: frühere Runden von heute plus diese Runde.
+    const earlier = roundsRef.current.filter(({ id }) => id !== state.roundId);
     const practicedToday =
-      wordsPracticedOnDay(
-        roundsRef.current.filter((round) => round.id !== state.roundId),
-        finishedAt,
-      ) + state.results.length;
+      wordsPracticedOnDay(earlier, finishedAt) + state.results.length;
     const record: WordRoundRecord = {
       id: state.roundId,
       boxId: view.id,
@@ -485,15 +487,7 @@ export function LearningWordApp({
     };
     // Box-Fortschritt aus den gespeicherten Runden plus der gerade beendeten.
     const coverage = hasBoxCoverage(view)
-      ? boxCoverage(
-          view.words,
-          [
-            ...roundsRef.current.filter((round) => round.id !== state.roundId),
-            record,
-          ],
-          view.id,
-          state.stage,
-        )
+      ? boxCoverage(view.words, [...earlier, record], view.id, state.stage)
       : undefined;
     const base: Completion = {
       view,
@@ -505,6 +499,10 @@ export function LearningWordApp({
       boxWordCount: view.words.length,
       practicedToday,
       ...(coverage ? { coverage } : {}),
+      comparison:
+        coverage && !done.retry
+          ? wordRoundComparison(record, earlier)
+          : undefined,
     };
     setCompletion(base);
 
@@ -829,6 +827,7 @@ export function LearningWordApp({
         phase={roundPhase}
         block={currentBlock(state)}
         usedHelp={state.usedHelp}
+        streak={wordRoundStreak(state)}
         feedback={state.lastFeedback}
         listen={
           state.stage === 6 ? (
@@ -882,6 +881,7 @@ export function LearningWordApp({
         mode={modeOfBox(completion.view.id)}
         percentless={showsPracticedWordsOnly(completion.view.id)}
         coverage={completion.coverage}
+        comparison={completion.comparison}
         notice={completion.notice ?? notice}
         textSuggestion={
           best ? (

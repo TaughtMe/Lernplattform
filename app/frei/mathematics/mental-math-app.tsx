@@ -1,5 +1,10 @@
 "use client";
 
+import { mathExerciseOf, RoundComplete } from "./round-complete";
+import {
+  currentStreak,
+  eventRoundComparison,
+} from "../../../src/domain/practice-streak";
 import {
   useEffect,
   useMemo,
@@ -64,18 +69,13 @@ import {
   symbols,
   todaysReviews,
 } from "./round-text";
+import { Streak } from "../../ui/streak";
 import { Icon } from "../../ui/icons";
 import { ReadAloudButton } from "../../ui/read-aloud-button";
 import { useRoundGuard } from "../../ui/round-guard";
 import { useRoundSnapshot } from "../../ui/use-round-snapshot";
 import { ResumeOffer } from "../../views/shell/resume-offer";
-import {
-  Button,
-  ButtonLink,
-  Card,
-  ProgressBar,
-  Toggle,
-} from "../../ui/primitives";
+import { Button, Card, ProgressBar, Toggle } from "../../ui/primitives";
 
 type Screen = "setup" | "round" | "complete";
 
@@ -164,6 +164,9 @@ export function MentalMathApp({
     tone: "good" | "bad";
   } | null>(null);
   const [saving, setSaving] = useState(false);
+  /** Aufgaben dieser Runde: auf Anhieb und ohne Hilfe richtig? */
+  const [firstTries, setFirstTries] = useState<boolean[]>([]);
+  const [comparison, setComparison] = useState<string>();
   const busy = useRef(false);
   const localEvents = useRef<LearningEventV1[]>([]);
   const pending = useRef<LearningEventV1 | null>(null);
@@ -293,6 +296,8 @@ export function MentalMathApp({
     setAnswer("");
     setFeedback("");
     setMistakes(0);
+    setFirstTries([]);
+    setComparison(undefined);
     setHelpCount(0);
     setNotice("");
     setPlanNotice(null);
@@ -448,6 +453,8 @@ export function MentalMathApp({
     setAnswer("");
     setFeedback("");
     setMistakes(state.mistakes);
+    setFirstTries([]);
+    setComparison(undefined);
     setHelpCount(state.helpCount);
     setNotice("");
     setPlanNotice(null);
@@ -498,6 +505,7 @@ export function MentalMathApp({
         wrongTries.current += 1;
         setFailed(true);
         setMistakes((value) => value + 1);
+        setFirstTries((list) => [...list, false]);
         setFeedback("incorrect");
         if (wrongTries.current === 1)
           setHint(
@@ -517,6 +525,16 @@ export function MentalMathApp({
         inputRef.current?.select();
       } else {
         setFeedback("correct");
+        setFirstTries((list) => [...list, !corrected.current && !help]);
+        if (index + 1 >= tasks.length && roundOptions.current) {
+          setComparison(
+            eventRoundComparison(
+              localEvents.current,
+              roundId.current,
+              mathExerciseOf,
+            ),
+          );
+        }
         // Die nächste Aufgabe beginnt ohne Fehlversuch und ohne Lösungsweg.
         persistRound({
           index: index + 1,
@@ -919,41 +937,14 @@ export function MentalMathApp({
 
   if (screen === "complete") {
     return (
-      <section className="ui-page" aria-labelledby="math-complete-title">
-        <div className="ui-game__done">
-          <span className="ui-game__done-ring">
-            <Icon name="trophy" size={56} />
-          </span>
-          <p className="ui-eyebrow">Runde geschafft</p>
-          <h1 id="math-complete-title" className="ui-h-fun">
-            Gut gerechnet
-          </h1>
-          <p className="ui-small">
-            Du hast {tasks.length} Aufgaben bearbeitet.{" "}
-            {helpCount > 0
-              ? "Du hast mit Lösungshilfe geübt. Diese Aufgaben bleiben zur Wiederholung."
-              : mistakes === 0
-                ? "Alle Antworten waren direkt richtig."
-                : `${mistakes} Fehlversuche zeigen, was du gleich noch einmal festigen kannst.`}
-          </p>
-          {due.length ? (
-            <Button block onClick={startErrorPractice}>
-              Passende Aufgaben zu meinen Fehlern
-            </Button>
-          ) : null}
-          <p className="ui-tiny ui-muted">
-            Aufgaben mit Fehlern kommen später noch einmal.
-          </p>
-          <div className="ui-grid2">
-            <Button variant="ghost" onClick={() => setScreen("setup")}>
-              Neue Runde zusammenstellen
-            </Button>
-            <ButtonLink variant="ghost" href="/">
-              Für heute fertig
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <RoundComplete
+        total={tasks.length}
+        mistakes={mistakes}
+        helpCount={helpCount}
+        comparison={comparison}
+        {...(due.length ? { onErrorPractice: startErrorPractice } : {})}
+        onNewRound={() => setScreen("setup")}
+      />
     );
   }
 
@@ -962,9 +953,12 @@ export function MentalMathApp({
   return (
     <section className="ui-page ui-stack" aria-labelledby="math-task-title">
       <div className="ui-stack" style={{ ["--gap" as string]: "6px" }}>
-        <span className="ui-small ui-muted">
-          Aufgabe {index + 1} von {tasks.length}
-        </span>
+        <div className="ui-row ui-wrap">
+          <span className="ui-small ui-muted ui-grow">
+            Aufgabe {index + 1} von {tasks.length}
+          </span>
+          <Streak count={currentStreak(firstTries)} />
+        </div>
         <ProgressBar
           value={index}
           max={tasks.length}

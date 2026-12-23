@@ -466,6 +466,26 @@ describe("Runden", () => {
     });
   });
 
+  it("nennt nach einer besseren Runde den Vergleich mit der letzten (M24-5)", async () => {
+    const user = userEvent.setup();
+    const { rounds } = await oneWordBox();
+    await openBox(user, "Test");
+    await startRound(user, 1);
+    await answer(user, "Bal");
+    await user.click(
+      await screen.findByRole("button", { name: "Noch einmal versuchen" }),
+    );
+    await answer(user, "Ball");
+    await screen.findByRole("heading", { name: "Geschafft!" }, SLOW);
+    expect(screen.queryByText(/letztes Mal/)).not.toBeInTheDocument();
+    await waitFor(async () => expect(await rounds.list()).toHaveLength(1));
+    await user.click(screen.getByRole("button", { name: "Nochmal üben" }));
+    await answer(user, "Ball");
+    expect(
+      await screen.findByText("1 Fehler weniger als letztes Mal!", {}, SLOW),
+    ).toBeInTheDocument();
+  });
+
   it("spielt Stufe 4 mit Merken und Eingabe auf den Strichen", async () => {
     const user = userEvent.setup();
     await oneWordBox();

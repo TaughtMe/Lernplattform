@@ -631,3 +631,42 @@ describe("Tagesportion mit ?heute=1", () => {
     expect(screen.queryByText(/^Aufgabe 1 von/)).not.toBeInTheDocument();
   });
 });
+
+it("zeigt die Serie und den Vergleich mit der letzten gleichen Runde", async () => {
+  const user = userEvent.setup();
+  render(<MentalMathApp random={seededRandom(5)} />);
+  const play = async (firstWrong: boolean) => {
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Anzahl" }),
+      "5",
+    );
+    await user.click(screen.getByRole("button", { name: "Runde starten" }));
+    for (let index = 0; index < 5; index += 1) {
+      await screen.findByText(`Aufgabe ${index + 1} von 5`);
+      const task = parseMentalMathTask(
+        screen.getByRole("heading", { level: 1 }).textContent!,
+        0,
+      )!;
+      const input = screen.getByRole("textbox", { name: "Dein Ergebnis" });
+      if (firstWrong && index === 0) {
+        await user.type(input, "9999{Enter}");
+        await screen.findByText("Noch nicht.");
+        await user.clear(input);
+      }
+      await user.type(input, `${task.answer}{Enter}`);
+      await screen.findByText("Richtig");
+      if (!firstWrong && index === 2)
+        expect(screen.getByText("3 richtig in Folge")).toBeVisible();
+      if (firstWrong && index === 2)
+        expect(screen.queryByText(/in Folge/)).not.toBeInTheDocument();
+    }
+    await screen.findByText("Gut gerechnet");
+  };
+  await play(true);
+  expect(screen.queryByText(/letztes Mal/)).not.toBeInTheDocument();
+  await user.click(
+    screen.getByRole("button", { name: "Neue Runde zusammenstellen" }),
+  );
+  await play(false);
+  expect(screen.getByText("1 Fehler weniger als letztes Mal!")).toBeVisible();
+}, 20_000);

@@ -27,6 +27,7 @@ export function CompletionScreen({
   mode,
   percentless,
   coverage,
+  comparison,
   notice,
   textSuggestion,
   textboxHref,
@@ -52,6 +53,8 @@ export function CompletionScreen({
    * ohne Wert fehlt die Zeile („heute“, Textbox, Fehlerwörter).
    */
   coverage?: BoxCoverage | undefined;
+  /** Nur bei einer besseren Runde: „2 Fehler weniger als letztes Mal!“ (M24-5). */
+  comparison?: string | undefined;
   notice?: string | undefined;
   /** Karte mit dem besten passenden Text der Textbox (nur bei sichtbarer Textbox). */
   textSuggestion?: ReactNode;
@@ -104,6 +107,11 @@ export function CompletionScreen({
           {results.length === 1 ? "Wort" : "Wörtern"} dieser Runde auf Anhieb
           richtig
         </p>
+        {comparison ? (
+          <p>
+            <strong>{comparison}</strong>
+          </p>
+        ) : null}
         {results.length < boxWordCount ? (
           <p className="ui-small ui-muted">
             Runde aus {results.length} von {boxWordCount} Wörtern der Wortbox
