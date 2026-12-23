@@ -26,7 +26,7 @@ function wordList(source: string): readonly string[] {
  */
 const basics = wordList(`
   Tomate Salami Rakete Lama Kamel Planet Melone Kanu Paprika
-  Kakao Elefant Domino Gurke Monat Kanal Garten Winter Fenster Tante
+  Tulpe Elefant Domino Gurke Monat Kanal Garten Winter Fenster Tante
   Muskel Lampe Ampel Gabel Nudel Wolke Kerze Karte Farbe Wunder Kugel
   Regen Tafel Wagen Name Note Mantel Kabel Hupe Kante Ufer
 `);
@@ -199,7 +199,7 @@ const WORD_BANKS: readonly LearningWordCollection[] = [
     id: "s-ss-sz",
     title: "s, ss und ß",
     detail:
-      "Schritt 1: Ist der Vokal vor dem s-Laut kurz, schreibst du meist ss (Wasser, Nuss – Nüsse). Ausnahmen wie bis, das, was und Bus merkst du dir. Schritt 2: Ist der Vokal lang oder steht ein Zwielaut davor, kann ß oder s kommen (Fuß, Gras, Haus). Das musst du dir merken. Hilfe gibt die Wortfamilie: Fuß – Füße, Gras – Gräser.",
+      "Schritt 1: Ist der Vokal vor dem s-Laut kurz, schreibst du meist ss (Wasser, Nuss – Nüsse). Ausnahmen wie bis, das, was und Bus merkst du dir. Steht vor dem s-Laut ein l, m, n oder r, schreibst du s (Hals, Insel, Ferse). Schritt 2: Ist der Vokal lang oder steht ein Zwielaut davor, kann ß oder s kommen (Fuß, Gras, Haus). Das musst du dir merken. Hilfe gibt die Wortfamilie: Fuß – Füße, Gras – Gräser.",
     strategy: "Verlängern",
     words: sSsSz,
   },
