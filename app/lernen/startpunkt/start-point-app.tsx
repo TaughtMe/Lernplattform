@@ -303,8 +303,7 @@ export function StartPointApp({
       const result = probeResult(run.answers, run.tasks.length);
       if (result === "running") return undefined;
       return levelStore.saveProbe({
-        subject: run.subject,
-        fromLevelId: run.probe.from.levelId,
+        from: run.probe.from,
         passed: result === "passed",
       });
     }
@@ -326,13 +325,14 @@ export function StartPointApp({
 
   /** Ergebnis der Probe: aufrücken oder ohne Tadel weiterüben. */
   function probeScreen(run: SpellingRun | MathRun, probe: Probe) {
-    const passed = probeResult(run.answers, run.tasks.length) === "passed";
+    const solved = probeResult(run.answers, run.tasks.length) === "passed";
     // Gemerkt gilt, was der Speicher liefert; sonst das Ergebnis selbst.
     const level: PracticeLevel =
       run.saved ??
-      (passed
+      (solved
         ? { ...probe.from, levelId: probe.to, stage: undefined }
         : probe.from);
+    const passed = levelPosition(level) > levelPosition(probe.from);
     return (
       <StartPointScreen
         phase="result"

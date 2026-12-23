@@ -72,16 +72,26 @@ describe("Gemerkter Startpunkt", () => {
     });
 
     const probe = {
-      subject: "spelling",
-      fromLevelId: "kern-ck",
+      from: { ...CK, since: START },
       passed: true,
-    } as const;
+    };
     await levels.saveProbe(probe, LATER);
     // Zweiter Tab meldet dasselbe Ergebnis noch einmal.
     await levels.saveProbe(probe, LATER);
     expect(await levels.load("spelling")).toMatchObject({
       level: { levelId: "kern-tz", stage: 4, since: LATER },
       progress: { counted: 0, ready: false },
+    });
+  });
+
+  it("nimmt nach einer misslungenen Probe kein Ergebnis eines zweiten Tabs mehr an", async () => {
+    const levels = createPracticeLevelRepository(createDatabase());
+    const from = await levels.saveStartPoint(CK, START);
+    await levels.saveProbe({ from, passed: false }, LATER);
+    await levels.saveProbe({ from, passed: true }, LATER);
+    expect((await levels.load("spelling"))?.level).toEqual({
+      ...CK,
+      since: LATER,
     });
   });
 

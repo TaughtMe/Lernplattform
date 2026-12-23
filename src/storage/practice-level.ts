@@ -84,20 +84,25 @@ export function createPracticeLevelRepository(
       }),
 
     /**
-     * Ergebnis der Probeaufgaben. `fromLevelId` schützt vor doppeltem Aufstieg
-     * (zweiter Tab): Ist das Kind schon weiter, ändert sich nichts.
+     * Ergebnis der Probeaufgaben. `from` ist der Stand beim Start der Probe:
+     * Ist das Kind schon weiter oder zählt es nach einer Probe in einem
+     * zweiten Tab neu, ändert sich nichts.
      */
     saveProbe: (
       input: {
-        subject: StartPointSubject;
-        fromLevelId: string;
+        from: PracticeLevel;
         passed: boolean;
       },
       now = new Date().toISOString(),
     ): Promise<PracticeLevel | undefined> =>
       database.transaction("rw", database.practiceLevels, async () => {
-        const current = await get(input.subject);
-        if (!current || current.levelId !== input.fromLevelId) return current;
+        const current = await get(input.from.id);
+        if (
+          current?.levelId !== input.from.levelId ||
+          current.since !== input.from.since
+        ) {
+          return current;
+        }
         const next = practiceLevelSchema.parse(
           levelAfterProbe(current, input.passed, now),
         );
