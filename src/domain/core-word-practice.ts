@@ -279,17 +279,37 @@ export function checkHeardWord(task: CoreWordTask, answer: string): boolean {
   return checkWord(task.entry.word, answer) === "richtig";
 }
 
-/** Steht die geübte Stelle in der Antwort richtig (Hut, aber nicht Hutt)? */
+/**
+ * Steht die geübte Stelle in der Antwort richtig (Hut, aber nicht Hutt)? Ein
+ * Fehler davor oder dahinter stört nicht: Es genügt, dass die Stelle mit dem
+ * Wortanfang oder mit dem Wortende zusammenpasst (Hond: das d stimmt).
+ */
 function spotIsRight(task: CoreWordTask, answer: string): boolean {
-  const { word } = task.entry;
   const { index, letters, confusion } = task.spot;
-  const typed = answer.trim().toLocaleLowerCase("de-DE");
-  const upTo = (part: string) =>
-    (word.slice(0, index) + part).toLocaleLowerCase("de-DE");
-  if (!typed.startsWith(upTo(letters))) return false;
-  return !(
-    confusion.length > letters.length && typed.startsWith(upTo(confusion))
-  );
+  const lower = (text: string) => text.toLocaleLowerCase("de-DE");
+  const typed = lower(answer.trim());
+  const before = lower(task.entry.word.slice(0, index));
+  const after = lower(task.entry.word.slice(index + letters.length));
+  const fits = (part: string) =>
+    typed.startsWith(before + lower(part)) ||
+    typed.endsWith(lower(part) + after);
+  // „tt“ enthält „t“: Die längere Verwechslung zählt nicht als richtig.
+  if (confusion.length > letters.length && fits(confusion)) return false;
+  return fits(letters);
+}
+
+/**
+ * Der Beispielsatz mit Lücke. Nur gehört sind bunt und Bund oder Mann und man
+ * gleich, auch die Großschreibung ist nicht zu hören; der Satz klärt beides.
+ */
+export function sentenceWithGap(
+  entry: Pick<CoreWordEntry, "sentence" | "word">,
+): { before: string; after: string } {
+  const at = entry.sentence.indexOf(entry.word);
+  return {
+    before: entry.sentence.slice(0, at),
+    after: entry.sentence.slice(at + entry.word.length),
+  };
 }
 
 /**

@@ -12,6 +12,7 @@ import {
   mainPhenomenon,
   pickCoreWordRound,
   practiceSpot,
+  sentenceWithGap,
   strategyHint,
   wordWithArticle,
   wordWithGap,
@@ -105,9 +106,11 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
     expect(heardWordHint(task, "Hund")).toBe(strategy);
     expect(heardWordHint(task, "Hunt")).toBe(strategy);
     expect(heardWordHint(task, "hund")).toMatch(/^Fast!/);
-    expect(heardWordHint(task, "Hundd")).toBe(
-      "„d“ stimmt. Ein anderer Teil im Wort ist noch falsch.",
-    );
+    for (const answer of ["Hundd", "Hond"]) {
+      expect(heardWordHint(task, answer)).toBe(
+        "„d“ stimmt. Ein anderer Teil im Wort ist noch falsch.",
+      );
+    }
   });
 
   it("hält eine zu lange Schreibung an der Stelle nicht für richtig", () => {
@@ -122,6 +125,18 @@ describe("Kernwörter üben (R20-6, R20-7)", () => {
       },
     };
     expect(heardWordHint(task, "Kieno")).toBe("Merken: Hier schreibst du i.");
+  });
+
+  it("zeigt in keinem Satz mit Lücke das gesuchte Wort", () => {
+    for (const pkg of CORE_CONTENT_PACKAGES.filter(isCoreWordsPackage)) {
+      for (const word of pkg.entries) {
+        const { before, after } = sentenceWithGap(word);
+        expect(before + word.word + after).toBe(word.sentence);
+        expect(`${before} ${after}`.toLowerCase()).not.toContain(
+          word.word.toLowerCase(),
+        );
+      }
+    }
   });
 
   it("bietet Hören und Auswahl für jedes Kernwortpaket an", () => {

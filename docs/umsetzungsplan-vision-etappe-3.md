@@ -130,5 +130,5 @@ Stände: `offen` · `in Arbeit (<Agent>)` · `umgesetzt` · `Rückfrage` · `ent
   `recognition`), und jedes Paket ist zugleich eine Wortbox `kern-…`. Startpunkt und „Mein Stand“
   bauen auf diesen Boxen auf.
 - „Hören und schreiben“ (Entscheidung 105): Die Stimme liest das Wort vor, das Kind sieht nichts
-  davon und schreibt es ganz. Zählt wie Merkstufe 6. Ohne Stimme bleibt nur „Entscheide im Wort“.
+  davon außer dem Beispielsatz mit Lücke und schreibt es ganz. Zählt wie Merkstufe 6. Ohne Stimme bleibt nur „Entscheide im Wort“.
 - Offen: Satzdiktat je Phänomen aus den Beispielsätzen (R20-11 für Kernwörter).

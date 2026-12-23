@@ -11,6 +11,7 @@ import {
   availableCoreWordFormats,
   heardWordHint,
   pickCoreWordRound,
+  sentenceWithGap,
   strategyHint,
   wordWithArticle,
   wordWithGap,
@@ -18,7 +19,6 @@ import {
   type CoreWordTask,
   type ProofStep,
 } from "../../../../src/domain/core-word-practice";
-import { homophoneHint } from "../../../../src/domain/homophones";
 import { eventRoundComparison } from "../../../../src/domain/practice-streak";
 import { STRICT_RUNNING_DICTATION_INPUT_ATTRIBUTES } from "../../../../src/domain/running-dictation-input";
 import { advanceSentenceQueue } from "../../../../src/domain/sentence-practice";
@@ -338,8 +338,8 @@ export function CoreWordsApp({
   if (round) {
     const task = round.tasks[round.queue[0]!]!;
     const remaining = round.queue.length;
-    const meaning =
-      round.format === "listen" ? homophoneHint(task.entry.word) : undefined;
+    const sentence =
+      round.format === "listen" ? sentenceWithGap(task.entry) : undefined;
     const gap = wordWithGap(task.entry.word, task.spot);
     return (
       <section className="ui-page ui-stack" aria-labelledby="core-words-title">
@@ -414,8 +414,13 @@ export function CoreWordsApp({
                       ? "Schritt 1: das Beweiswort"
                       : "Schritt 2: das Wort"}
                 </label>
-                {meaning ? (
-                  <p className="ui-small ui-muted">Gemeint ist: {meaning}</p>
+                {sentence ? (
+                  <p lang="de">
+                    {sentence.before}
+                    <span aria-hidden="true">_____</span>
+                    <span className="ui-sr-only">Lücke</span>
+                    {sentence.after}
+                  </p>
                 ) : null}
                 {round.format === "proof" && round.step === "word" ? (
                   <p className="ui-small ui-muted">

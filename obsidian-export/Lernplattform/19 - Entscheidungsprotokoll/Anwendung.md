@@ -1218,7 +1218,7 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 1. **Zählen:** Die Antwort zählt wie Merkstufe 6 (Hören und schreiben), als freies Üben. Die Box steigt nicht (Entscheidung 102).
 2. **Rückmeldung:** Strategie und Beweiswort wie bisher. Stimmt nur die Großschreibung nicht oder liegt der Fehler neben der geübten Stelle, sagt der Hinweis das.
-3. **Gleich klingende Wörter** wie „Rad“ und „Rat“ bekommen eine Bedeutungshilfe.
+3. **Satz mit Lücke:** Unter „Anhören“ steht der geprüfte Beispielsatz des Wortes mit einer Lücke. Nur gehört sind „bunt“ und „Bund“ oder „Mann“ und „man“ gleich, und die Großschreibung ist nicht zu hören. Der Satz klärt beides und verrät keinen Buchstaben des Wortes.
 
 **Begründung:** Bei zwei Knöpfen trifft Raten jedes zweite Mal. Schreiben aus dem Gehör verlangt die Regel und das ganze Wortbild.
 

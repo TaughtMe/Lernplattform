@@ -274,7 +274,8 @@ describe("CoreWordsApp", () => {
     expect(speech.prepare).toHaveBeenCalled();
     expect(speech.say).toHaveBeenLastCalledWith("bunt");
     expect(document.body).not.toHaveTextContent(/bunt/);
-    expect(screen.queryByText("Lücke")).toBeNull();
+    // Der Satz klärt Bedeutung und Großschreibung (bunt oder Bund).
+    expect(document.body).toHaveTextContent("Die Wand ist _____Lücke.");
     const input = screen.getByRole("textbox", { name: "Das Wort" });
     expect(input).toHaveFocus();
     await user.type(input, "bund{Enter}");
@@ -293,21 +294,6 @@ describe("CoreWordsApp", () => {
       { words: ["bunt"], correct: false, stage: 6, answerMode: "typed" },
       { words: ["Hund"], correct: false, stage: 6, mode: "free" },
     ]);
-  });
-
-  it("Nur hören: nennt bei gleich klingenden Wörtern die Bedeutung", async () => {
-    const user = userEvent.setup();
-    const wheel = {
-      ...pkg,
-      entries: [{ ...pkg.entries[0]!, id: "rad", word: "Rad" }],
-    };
-    render(<CoreWordsApp repository={store} packages={[wheel]} />);
-    await user.click(
-      screen.getByRole("button", {
-        name: "Hören und schreiben: Auslaut",
-      }),
-    );
-    expect(screen.getByText(/^Gemeint ist: /)).toBeInTheDocument();
   });
 
   it("bietet ohne Stimme nur die Auswahl mit der Lücke an", () => {
