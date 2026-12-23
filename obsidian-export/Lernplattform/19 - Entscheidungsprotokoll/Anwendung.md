@@ -1211,3 +1211,23 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** Alle Sätze und Hinweise sind geprüft, die Gegenbeispiele fehlen nicht mehr (Entscheidung 101).
 
 **Bekannte Grenzen:** Satzrunden werden weiterhin nicht gespeichert (G-3). Komma (Stufe F) fehlt.
+
+## 106. Der Startpunkt wird gemerkt und steigt beim Üben mit – 23. Dezember 2026
+
+**Beschlossen:** Auf die Frage „Dass sich der Startpunkt die Stufe merkt und beim Üben mitsteigt, steht bisher nur im Konzept. Soll das als Nächstes in die Basis?“ hat der Entwickler am 23.12.2026 mit „Ja“ geantwortet. Die Zahlen und die Einzelregeln sind der Vorschlag aus dem Konzept; er hat sie nicht einzeln festgelegt.
+
+1. **Je Bereich gemerkt:** Für Rechtschreibung und Kopfrechnen merkt sich das Gerät den Schritt in der Stufenfolge des Startpunkts (Entscheidungen 94 und 102). Maßstab ist der einzelne Schüler, nicht die Jahrgangsstufe.
+2. **Aufrücken:** Sind neun der letzten zehn Aufgaben dieses Schritts (bei Wörtern: zehn verschiedene) auf Anhieb und ohne Hilfe richtig, bietet Lernraum nach der Runde und auf der Seite „Startpunkt“ zwei Probeaufgaben des nächsten Schritts an. Stimmen beide, rückt das Kind auf. Beim ersten Fehler endet die Probe, und zehn neue Aufgaben zählen.
+3. **Was zählt:** Rechtschreibung ab Merkstufe 4 (aus dem Kopf oder nach dem Hören), egal ob im freien Üben oder in der Wiederholung. Abschreiben, Lückenwörter und Auswahl zählen nicht. Kopfrechnen in der Einstellung des Schritts oder schwerer; einzelne Einmaleins-Reihen oder nur eine von zwei Rechenarten zählen nicht.
+4. **Nie zurück:** Die App stuft nicht zurück. Ein neuer Startpunkt hebt nur an; ein schwächeres Ergebnis stellt nur diese eine Übung ein.
+5. **Weiter üben:** Die Seite „Startpunkt“ zeigt, wo das Kind steht, und öffnet die passende Übung eingestellt, auch über „Üben mit Uhr“. Das Kind startet weiter selbst (Entscheidung 86).
+
+**Zurückgenommen:** Aus Entscheidung 94, dass der Startpunkt nur ein einmaliger Vorschlag ist und nichts davon gespeichert wird.
+
+**Begründung:** Wer nach dem Startpunkt alles richtig machte, blieb trotzdem auf seinem Schritt, bis er selbst eine andere Übung wählte.
+
+**Nicht wieder einbauen:** Rückstufung durch die App. Ein Aufstieg allein durch Abschreiben, Auswahl oder durch dasselbe Wort mehrmals.
+
+**Speicher:** Neue Tabelle `practiceLevels` (Dexie-Version 9), höchstens zwei Einträge; vorhandene Daten ändern sich nicht. Sie steht in der Sicherung; beim Einspielen gilt der weitere Schritt. Ältere App-Versionen lehnen eine neue Sicherung ab, bis sie aktualisiert sind.
+
+**Bekannte Grenzen:** Über „ss, ß oder s“ und den Kommazahlen gibt es keinen weiteren Schritt; neue Inhalte folgen nach und nach. Die Lehrkraft sieht den Schritt nicht und kann ihn nicht ändern. Im Gastmodus endet er mit dem Gastmodus. „Entscheide im Wort“ und „Erst Beweiswort, dann Wort“ zählen nicht, weil dort ein Teil des Wortes zu sehen ist. Die Zahlen sind im Unterricht noch nicht erprobt.

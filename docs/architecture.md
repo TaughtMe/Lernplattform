@@ -100,6 +100,10 @@ LernBox, Laufdiktat, Kopfrechnen, Lernwörter und Tastschreiben laufen nativ unt
 
 Der nächste fachliche Schritt ist, Lernwortrunden direkt aus den empfohlenen individuellen Merkstufen zusammenzustellen und Tippsequenzen aus den tatsächlich unsicheren Tasten zu erzeugen. Danach werden lokale Klassenmitgliedschaften und versionierte Klassenpakete anstelle der fest eingebauten Demo-Klasse angebunden. Häuser, Serie und Abzeichen sind gebaut, bleiben aber bis zu einem stabilen Lernkern ausgeschaltet (Entscheidungen 39 und 47); Duelle folgen später.
 
+## Gemerkter Startpunkt
+
+Die Tabelle `practiceLevels` (Dexie-Version 9) hält je Bereich (`spelling`, `math`) den Schritt der Stufenfolge aus `src/domain/start-point.ts`. Gespeichert werden nur Kennung, Beginn der Zählung und die Merkstufe; ob das Kind für den nächsten Schritt bereit ist, berechnet `levelProgress` (`src/domain/practice-level.ts`) aus den Lernereignissen. Die Tabelle steht in der Sicherung; beim Einspielen gilt der weitere Schritt. Regeln: Entscheidung 106.
+
 ## Persönliches Matheüben
 
 Matheversuche erweitern `LearningEventV1` additiv um den optionalen `math`-Datensatz. Bestehende Ereignisse bleiben gültig; es entsteht weder eine zweite Datenbank noch eine neue Tabelle. Das Repository prüft gespeicherte Daten zur Laufzeit. Stabile Versuch-IDs verhindern doppelte Einträge bei erneuter Speicherung. Die Projektion lässt sich aus den unveränderten Ereignissen wiederherstellen.

@@ -7,6 +7,7 @@ import type {
 } from "./learning-box";
 import type { LearningWordProgress } from "./learning-word-progress";
 import { textboxSessionSchema, type TextboxSession } from "./textbox-session";
+import { practiceLevelSchema, type PracticeLevel } from "./practice-level";
 import { wordBoxSchema, type WordBox } from "./word-box";
 import { wordRoundSchema, type WordRoundRecord } from "./word-store-progress";
 import {
@@ -145,6 +146,8 @@ const personalDataSchema = z
     // Ältere Sicherungen kennen Wortboxen und Wortspeicher-Runden nicht.
     wordBoxes: z.array(wordBoxSchema).max(1_000).default([]),
     wordRounds: z.array(wordRoundSchema).max(100_000).default([]),
+    // Ältere Sicherungen kennen den gemerkten Startpunkt nicht.
+    practiceLevels: z.array(practiceLevelSchema).max(100).default([]),
   })
   .strict();
 
@@ -161,6 +164,7 @@ export const personalBackupRecoveryRecordSchema = z
       "textboxSessions",
       "wordBoxes",
       "wordRounds",
+      "practiceLevels",
     ]),
     recordId: z.string().min(1),
     raw: z.json(),
@@ -208,6 +212,7 @@ export type PersonalLearningBackupInput = {
   textboxSessions?: readonly TextboxSession[];
   wordBoxes?: readonly WordBox[];
   wordRounds?: readonly WordRoundRecord[];
+  practiceLevels?: readonly PracticeLevel[];
 };
 
 const legacyBackupSchema = z
@@ -238,6 +243,7 @@ export function createPersonalLearningBackup(
       textboxSessions: [...(input.textboxSessions ?? [])],
       wordBoxes: [...(input.wordBoxes ?? [])],
       wordRounds: [...(input.wordRounds ?? [])],
+      practiceLevels: [...(input.practiceLevels ?? [])],
     },
   });
 }
@@ -256,6 +262,7 @@ export const personalBackupTableSchemas = {
   textboxSessions: textboxSessionSchema,
   wordBoxes: wordBoxSchema,
   wordRounds: wordRoundSchema,
+  practiceLevels: practiceLevelSchema,
 } as const;
 
 type PersonalBackupTable = keyof typeof personalBackupTableSchemas;
