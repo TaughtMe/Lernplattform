@@ -1,6 +1,9 @@
 import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
-import { PERSONAL_BACKUP_SCHEMA_VERSION } from "../../domain/personal-backup";
+import {
+  PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION,
+  PERSONAL_BACKUP_SCHEMA_VERSION,
+} from "../../domain/personal-backup";
 import { PersonalLearningDatabase } from "../../storage/personal-learning-events";
 import {
   buildPersonalBackup,
@@ -206,7 +209,10 @@ describe("personal backup directory storage", () => {
 
     await expect(
       restorePersonalBackupFromFile(
-        file({ ...backup, schemaVersion: PERSONAL_BACKUP_SCHEMA_VERSION + 1 }),
+        file({
+          ...backup,
+          schemaVersion: PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION + 1,
+        }),
         target,
       ),
     ).rejects.toMatchObject({

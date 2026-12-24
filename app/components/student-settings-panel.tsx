@@ -6,6 +6,7 @@ import { avatarLabel } from "../../src/domain/companion/avatar";
 import { learnerDisplayName } from "../../src/domain/learner-profile";
 import { backupFailureMessage } from "../../src/integrations/backup/backup-failure";
 import {
+  buildPersonalBackup,
   restorePersonalBackupFromFile,
   savePersonalBackupToDirectory,
 } from "../../src/integrations/backup/personal-backup-storage";
@@ -16,7 +17,6 @@ import {
 } from "../../src/storage/backup-reminder";
 import { learnerProfileRepository } from "../../src/storage/learner-profile";
 import { ownCompanionRepository } from "../../src/storage/own-companion";
-import { exportPersonalLearningBackup } from "../../src/storage/personal-backup";
 import { serializePersonalLearningBackup } from "../../src/domain/personal-backup";
 import { PersonalLearningDatabase } from "../../src/storage/personal-learning-events";
 import { countUnreadableRecords } from "../../src/storage/unreadable-records";
@@ -251,7 +251,7 @@ function BackupCard() {
   async function download() {
     setBusy(true);
     try {
-      const backup = await exportPersonalLearningBackup();
+      const backup = await buildPersonalBackup();
       const text = serializePersonalLearningBackup(backup);
       const url = URL.createObjectURL(
         new Blob([text], { type: "application/json" }),

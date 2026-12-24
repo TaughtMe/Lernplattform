@@ -36,7 +36,9 @@ export type PersonalBackupRestoreConflict = {
     | "typingProgress"
     | "textboxSessions"
     | "wordBoxes"
-    | "wordRounds";
+    | "wordRounds"
+    | "companion"
+    | "dungeon";
   id: string;
 };
 

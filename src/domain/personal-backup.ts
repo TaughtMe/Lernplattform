@@ -17,6 +17,11 @@ import {
 import type { TypingLessonProgress } from "../tastschreiben/typing-progress";
 
 export const PERSONAL_BACKUP_SCHEMA_VERSION = 2 as const;
+/**
+ * Sicherungen mit Geräteeinträgen (Tintenwesen, Dungeon). Eine eigene Version,
+ * damit ältere Apps zum Aktualisieren auffordern statt „beschädigt“ zu melden.
+ */
+export const PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION = 3 as const;
 export const PERSONAL_BACKUP_KIND = "lernraum-personal-backup" as const;
 
 const learningBoxSourceSchema = z
@@ -167,6 +172,17 @@ export const personalBackupRecoveryRecordSchema = z
   })
   .strict();
 
+/**
+ * Einträge aus dem `localStorage`. Hier nur Rohdaten: Geprüft werden sie beim
+ * Einspielen (`src/storage/device-backup.ts`), damit die Sicherung das Spiel
+ * nicht mitlädt.
+ */
+const personalBackupDeviceSchema = z
+  .object({ companion: z.json().optional(), dungeon: z.json().optional() })
+  .strict();
+
+export type PersonalBackupDevice = z.infer<typeof personalBackupDeviceSchema>;
+
 export type PersonalBackupRecoveryRecord = z.infer<
   typeof personalBackupRecoveryRecordSchema
 >;
@@ -183,7 +199,10 @@ export class PersonalBackupRecoveryError extends Error {
 export const personalLearningBackupSchema = z
   .object({
     kind: z.literal(PERSONAL_BACKUP_KIND),
-    schemaVersion: z.literal(PERSONAL_BACKUP_SCHEMA_VERSION),
+    schemaVersion: z.union([
+      z.literal(PERSONAL_BACKUP_SCHEMA_VERSION),
+      z.literal(PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION),
+    ]),
     exportedAt: z.iso.datetime({ offset: true }),
     dataArea: z.literal("personal"),
     data: personalDataSchema,
@@ -191,6 +210,7 @@ export const personalLearningBackupSchema = z
       .array(personalBackupRecoveryRecordSchema)
       .max(3_000_000)
       .default([]),
+    device: personalBackupDeviceSchema.optional(),
   })
   .strict();
 
@@ -240,6 +260,19 @@ export function createPersonalLearningBackup(
       wordRounds: [...(input.wordRounds ?? [])],
     },
   });
+}
+
+/** Ergänzt Geräteeinträge; ohne Einträge bleibt die Sicherung unverändert. */
+export function withDeviceEntries(
+  backup: PersonalLearningBackup,
+  device: PersonalBackupDevice,
+): PersonalLearningBackup {
+  if (Object.keys(device).length === 0) return backup;
+  return {
+    ...backup,
+    schemaVersion: PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION,
+    device,
+  };
 }
 
 /**
@@ -363,7 +396,7 @@ export function readPersonalLearningBackup(
     (value as { kind?: unknown }).kind === PERSONAL_BACKUP_KIND &&
     typeof (value as { schemaVersion?: unknown }).schemaVersion === "number" &&
     (value as { schemaVersion: number }).schemaVersion >
-      PERSONAL_BACKUP_SCHEMA_VERSION
+      PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION
   ) {
     throw new PersonalBackupVersionError();
   }

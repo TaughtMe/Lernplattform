@@ -13,7 +13,7 @@ import {
   personalBackupTableSchemas,
   personalLearningBackupSchema,
   PERSONAL_BACKUP_KIND,
-  PERSONAL_BACKUP_SCHEMA_VERSION,
+  PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION,
   parsePersonalLearningBackup,
 } from "../domain/personal-backup";
 import type { WordRoundRecord } from "../domain/word-store-progress";
@@ -337,7 +337,7 @@ describe("Sicherung aus einer neueren App-Version", () => {
 
   it("lehnt eine höhere schemaVersion mit klarer Meldung ab", async () => {
     const backup = (await newerBackup()) as unknown as Record<string, unknown>;
-    backup["schemaVersion"] = PERSONAL_BACKUP_SCHEMA_VERSION + 1;
+    backup["schemaVersion"] = PERSONAL_BACKUP_DEVICE_SCHEMA_VERSION + 1;
     backup["kind"] = PERSONAL_BACKUP_KIND;
     const target = createDatabase();
     await expect(restorePersonalLearningBackup(backup, target)).rejects.toThrow(

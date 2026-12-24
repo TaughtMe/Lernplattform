@@ -2,12 +2,17 @@ import {
   parsePersonalLearningBackupText,
   PersonalBackupVersionError,
   readPersonalLearningBackupText,
+  serializePersonalLearningBackup,
+  withDeviceEntries,
   type PersonalLearningBackup,
 } from "../../domain/personal-backup";
 import {
+  readDeviceEntries,
+  restoreDeviceEntries,
+} from "../../storage/device-backup";
+import {
   exportPersonalLearningBackup,
   restorePersonalLearningBackupRead,
-  serializePersonalLearningBackupFromDatabase,
 } from "../../storage/personal-backup";
 import { PersonalLearningDatabase } from "../../storage/personal-learning-events";
 
@@ -81,7 +86,9 @@ export async function savePersonalBackupToDirectory(
   database = new PersonalLearningDatabase(),
   filename = "lernraum-personal-v1.json",
 ): Promise<PersonalBackupDirectoryResult> {
-  const text = await serializePersonalLearningBackupFromDatabase(database);
+  const text = serializePersonalLearningBackup(
+    await buildPersonalBackup(database),
+  );
   parsePersonalLearningBackupText(text);
   try {
     const file = await directory.getFileHandle(filename, { create: true });
@@ -111,7 +118,7 @@ export async function restorePersonalBackupFromDirectory(
     } catch (error) {
       throw corruptBackupError(error);
     }
-    return await restorePersonalLearningBackupRead(backup, database);
+    return await restoreWithDevice(backup, database);
   } catch (error) {
     throw mapStorageError(error);
   }
@@ -139,11 +146,27 @@ export async function restorePersonalBackupFromFile(
   } catch (error) {
     throw corruptBackupError(error);
   }
-  return restorePersonalLearningBackupRead(backup, database);
+  return restoreWithDevice(backup, database);
 }
 
+async function restoreWithDevice(
+  read: ReturnType<typeof readPersonalLearningBackupText>,
+  database: PersonalLearningDatabase,
+) {
+  const result = await restorePersonalLearningBackupRead(read, database);
+  return restoreDeviceEntries(read.backup.device, result);
+}
+
+/**
+ * Lernstand samt Tintenwesen und Dungeon. Nur für die Sicherungsdatei: Der
+ * Cloud-Abgleich lässt beides weg, weil im Namen des Wesens ein echter Name
+ * stehen könnte.
+ */
 export async function buildPersonalBackup(
   database = new PersonalLearningDatabase(),
 ) {
-  return exportPersonalLearningBackup(database);
+  return withDeviceEntries(
+    await exportPersonalLearningBackup(database),
+    readDeviceEntries(),
+  );
 }
