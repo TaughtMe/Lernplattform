@@ -139,6 +139,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 104 | Satzübungen (`saetze`) für alle frei | gültig; nimmt die Vorschau aus 91 zurück | Implementiert | Satzrunden werden nicht gespeichert |
 | 106 | Startpunkt wird je Bereich gemerkt und steigt beim Üben mit (9 von 10, zwei Probeaufgaben) | gültig; nimmt den einmaligen Vorschlag aus 94 zurück | Implementiert | Zahlen sind Vorschlag; keine Lehrersicht |
 | 107 | Tintenwesen statt Tierbilder und Figuren, Level aus den Lernereignissen | gültig; nimmt die Tierbilder aus 47 und die Figuren aus 89 zurück | Implementiert | Dungeon, Münzen und Schlappwerden fehlen; Zahlen nicht erprobt |
+| 109 | Kopfrechnen: Rechenregeln, Komma mal und geteilt, negative Zahlen als Schritte über den Kommazahlen | Vorschlag; wartet auf fachliche Prüfung; Einstieg abweichend von 94 | Implementiert | erweitert 106 |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

@@ -278,8 +278,8 @@ describe("Startpunkt: Kopfrechnen (MA-4)", () => {
   });
 
   it("schlägt nach Fehlern in der Mitte die Stufe vor, an der es hakte", () => {
-    // Aufwärmen, bis 1000 falsch, Geteilt falsch, Mal falsch, bis 100 richtig.
-    const { given } = play(tasks, [true, false, false, false, true, true]);
+    // Aufwärmen, Geteilt falsch, Mal falsch, bis 100 ganz richtig.
+    const { given } = play(tasks, [true, false, false, true, true]);
     expect(mathSuggestion(tasks, given)).toEqual({
       subject: "math",
       levelId: "mal",

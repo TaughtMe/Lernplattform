@@ -50,6 +50,8 @@ export type StartPointTask<Payload> = {
   id: string;
   /** Stufe, null-basiert, aufsteigend schwerer. Die Aufwärmaufgabe hat -1. */
   level: number;
+  /** Hier beginnt der Einstieg; ohne Angabe in der Mitte der Stufen. */
+  entry?: boolean | undefined;
   payload: Payload;
 };
 
@@ -123,7 +125,9 @@ export function startPointProgress<Payload>(
 
   if (warmUp && !take()) return running(warmUp);
 
-  let level = startPointStartLevel(levelCount);
+  const startLevel =
+    tasks.find((task) => task.entry)?.level ?? startPointStartLevel(levelCount);
+  let level = startLevel;
   let descending = false;
   for (;;) {
     const [first, second] = byLevel[level] ?? [];
@@ -132,10 +136,7 @@ export function startPointProgress<Payload>(
     if (!a) return running(first);
     if (!a.correct) {
       // Abwärts, solange es tiefer geht; aufwärts endet der Einstieg hier.
-      if (
-        level === 0 ||
-        (level > startPointStartLevel(levelCount) && !descending)
-      ) {
+      if (level === 0 || (level > startLevel && !descending)) {
         return finished({ level, reason: "stopped" });
       }
       descending = true;
@@ -376,6 +377,13 @@ export const MATH_LEVELS: readonly MathLevel[] = [
   },
 ];
 
+/**
+ * Der Einstieg bleibt bei den Geteilt-Aufgaben, auch wenn oben Stufen
+ * dazukommen (Rechenregeln bis negative Zahlen). Sonst begännen schwache
+ * Kinder mit schwereren Aufgaben und machten mehr Fehler, bis es passt.
+ */
+const MATH_ENTRY_LEVEL_ID = "geteilt";
+
 export type MathStartTask = { task: MentalMathTask; levelId: string };
 
 /** Feste Aufgabe als Rechenaufgabe; Mittelschul-Arten tragen ihre Art. */
@@ -416,6 +424,7 @@ export function buildMathStartPoint(): StartPointTask<MathStartTask>[] {
       level.tasks.map((source, index) => ({
         id: `math:${levelIndex}:${index}`,
         level: levelIndex,
+        ...(level.id === MATH_ENTRY_LEVEL_ID ? { entry: true } : {}),
         payload: {
           task: fixedMathTask(source, levelIndex * 2 + index + 1, level),
           levelId: level.id,

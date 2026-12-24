@@ -276,7 +276,9 @@ describe("Rechenregeln", () => {
       expect(evaluateMentalMathExpression(task.source)).toBe(task.answer);
       expect(Number.isInteger(task.answer)).toBe(true);
       expect(task.answer).toBeGreaterThan(0);
-      expect(mentalMathSolutionSteps(task).length).toBeGreaterThan(1);
+      expect(mentalMathSolutionSteps(task).join(" ")).toMatch(
+        /Jetzt rechnest du zu Ende|Punkt vor Strich/,
+      );
     }
   });
 

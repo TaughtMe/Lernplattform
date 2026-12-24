@@ -950,6 +950,12 @@ export function MentalMathApp({
   }
 
   if (!current) return null;
+  const editAnswer = (next: string) => {
+    pending.current = null;
+    setAnswer(next);
+    if (feedback === "incorrect") setFeedback("");
+    inputRef.current?.focus();
+  };
   const solutionSteps = help ? mentalMathSolutionSteps(current) : [];
   return (
     <section className="ui-page ui-stack" aria-labelledby="math-task-title">
@@ -1002,22 +1008,13 @@ export function MentalMathApp({
             autoComplete="off"
             placeholder="Ergebnis"
             value={answer}
-            onChange={(event) => {
-              pending.current = null;
-              setAnswer(event.target.value);
-              if (feedback === "incorrect") setFeedback("");
-            }}
+            onChange={(event) => editAnswer(event.target.value)}
           />
           {current.kind === "negative" ? (
             <SignButton
               value={answer}
               disabled={saving}
-              onChange={(next) => {
-                pending.current = null;
-                setAnswer(next);
-                if (feedback === "incorrect") setFeedback("");
-                inputRef.current?.focus();
-              }}
+              onChange={editAnswer}
             />
           ) : null}
           <Button type="submit" size="lg" disabled={saving}>
