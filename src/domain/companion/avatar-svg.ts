@@ -12,12 +12,13 @@ import { NO_POINTS, valueLevels, type BaseValueId } from "./values";
 
 /**
  * Eng geschnitten, denn in Räumen ist das Bild oft nur 30 Pixel groß. Sturm
- * schwebt, Stein steht flach: Jedes Wesen braucht seinen eigenen Ausschnitt.
+ * schwebt, Stein steht flach: Jedes Wesen braucht seinen eigenen Ausschnitt, in
+ * den auch Schweif, Ohren und der höchste Hut ganz hineinpassen.
  */
 const LOAN_VIEWBOX: Readonly<Record<SpeciesId, string>> = {
-  glut: "-62 -138 144 144",
-  sturm: "-58 -152 144 144",
-  stein: "-65 -126 134 134",
+  glut: "-73 -140 147 147",
+  sturm: "-79 -161 154 154",
+  stein: "-60 -138 144 144",
 };
 
 /** Was fliegt oder schwimmt, leiht sich Sturm. */
