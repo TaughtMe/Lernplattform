@@ -173,6 +173,22 @@ describe("Durchläufe", () => {
     expect(roundName(4)).toBe("Legende 2");
   });
 
+  it("hebt überzählige Punkte für den übernächsten Durchlauf auf", () => {
+    const history: PracticeHistory = {
+      steps: [
+        { at: day(1), gain: { blick: 3000 } },
+        { at: day(2), gain: { blick: 4000, gehirn: 2000 } },
+      ],
+      days: [],
+    };
+    const second = replayRounds(history, [day(3)]);
+    expect(second.points).toMatchObject({ blick: 2000, gehirn: 1000 });
+    const third = replayRounds(history, [day(3), day(4)]);
+    expect(third.round).toBe(3);
+    expect(third.points).toMatchObject({ blick: 2000, gehirn: 1000 });
+    expect(third.saved).toEqual(NO_POINTS);
+  });
+
   it("lässt Logik mit dem schwächeren Teil wachsen", () => {
     expect(valueLevels({ ...NO_POINTS, blick: 900 }).logik).toBe(1);
     expect(valueLevels({ ...NO_POINTS, blick: 900, gehirn: 20 }).logik).toBe(2);

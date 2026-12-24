@@ -16,6 +16,7 @@ import {
   loadPracticeHistory,
   ownCompanionRepository,
   readOwnCompanion,
+  subscribePracticeHistory,
 } from "../../src/storage/own-companion";
 import { useLearnerProfile } from "./use-learner-profile";
 
@@ -42,15 +43,26 @@ export function useOwnCompanion(): OwnCompanionState | null {
 
   useEffect(() => {
     let active = true;
-    loadPracticeHistory()
-      .then((loaded) => {
-        lastHistory = loaded;
-        if (active) setHistory(loaded);
-      })
-      // Ohne lesbaren Verlauf erscheint das Ei; gespeichert wird hier nichts.
-      .catch(() => active && setHistory((current) => current ?? EMPTY_HISTORY));
+    let latest = 0;
+    const load = () => {
+      const request = ++latest;
+      loadPracticeHistory()
+        .then((loaded) => {
+          if (request !== latest) return;
+          lastHistory = loaded;
+          if (active) setHistory(loaded);
+        })
+        // Ohne lesbaren Verlauf erscheint das Ei; gespeichert wird hier nichts.
+        .catch(
+          () => active && setHistory((current) => current ?? EMPTY_HISTORY),
+        );
+    };
+    load();
+    // Beim Üben auf derselben Seite wächst das Wesen sofort mit.
+    const stop = subscribePracticeHistory(load);
     return () => {
       active = false;
+      stop();
     };
   }, []);
 

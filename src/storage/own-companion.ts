@@ -1,3 +1,4 @@
+import Dexie from "dexie";
 import {
   ownCompanionSchema,
   type OwnCompanion,
@@ -8,6 +9,7 @@ import {
 } from "../domain/companion/practice-history";
 import { learningEventV1Schema } from "../domain/learning-bundle";
 import { readTolerant } from "../domain/tolerant-read";
+import { LOCAL_DATA_AREAS } from "./local-data-boundaries";
 import { PersonalLearningDatabase } from "./personal-learning-events";
 
 /**
@@ -51,6 +53,16 @@ export const ownCompanionRepository = {
     };
   },
 };
+
+/** Meldet neue Lernereignisse, auch aus anderen Tabs. */
+export function subscribePracticeHistory(listener: () => void): () => void {
+  const table = `idb://${LOCAL_DATA_AREAS.personal}/learningEvents/`;
+  const onChange = (changed: object) => {
+    if (Object.keys(changed).some((part) => part.startsWith(table))) listener();
+  };
+  Dexie.on("storagemutated", onChange);
+  return () => Dexie.on.storagemutated.unsubscribe(onChange);
+}
 
 /** Liest den Lernverlauf nur; unlesbare Einträge werden übergangen. */
 export async function loadPracticeHistory(

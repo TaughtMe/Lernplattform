@@ -7,6 +7,7 @@ import {
   loadPracticeHistory,
   ownCompanionRepository,
   readOwnCompanion,
+  subscribePracticeHistory,
 } from "./own-companion";
 import { PersonalLearningDatabase } from "./personal-learning-events";
 
@@ -55,6 +56,22 @@ describe("eigenes Tintenwesen speichern", () => {
     });
     expect(ownCompanionRepository.snapshot()).toBeNull();
     expect(() => ownCompanionRepository.save(own)).toThrow("gesperrt");
+  });
+
+  it("meldet neue Lernereignisse, solange jemand zuhört", async () => {
+    const listener = vi.fn();
+    const stop = subscribePracticeHistory(listener);
+    const database = new PersonalLearningDatabase();
+    const add = (id: string) =>
+      database.learningEvents.add({ id } as LearningEventV1);
+    await add("a");
+    await vi.waitFor(() => expect(listener).toHaveBeenCalled());
+    stop();
+    const calls = listener.mock.calls.length;
+    await add("b");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(listener).toHaveBeenCalledTimes(calls);
+    await database.delete();
   });
 
   it("leitet den Stand aus vorhandenen Lernereignissen ab und lässt sie unverändert", async () => {

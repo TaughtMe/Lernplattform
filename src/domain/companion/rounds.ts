@@ -147,12 +147,19 @@ export function canStartNextRound(state: RoundState): boolean {
   return levelFor(state.points) === MAX_ROUND_LEVEL;
 }
 
+/**
+ * Angesammelte Punkte füllen höchstens den neuen Durchlauf. Was darüber
+ * hinausgeht, bleibt für den übernächsten liegen.
+ */
 export function startNextRound(state: RoundState): RoundState {
   if (!canStartNextRound(state)) return state;
-  return {
-    ...state,
-    round: state.round + 1,
-    points: { ...state.saved },
-    saved: { ...NO_POINTS },
-  };
+  const { saved } = state;
+  const share = Math.min(1, ROUND_POINTS / Math.max(1, totalPoints(saved)));
+  const points = { ...NO_POINTS };
+  const rest = { ...NO_POINTS };
+  for (const value of BASE_VALUE_IDS) {
+    points[value] = Math.ceil(saved[value] * share);
+    rest[value] = saved[value] - points[value];
+  }
+  return { ...state, round: state.round + 1, points, saved: rest };
 }
