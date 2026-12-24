@@ -6,6 +6,11 @@ import {
   type SentencesPackage,
 } from "../../../../src/domain/content-package";
 import { SENTENCE_PROBES } from "../../../../src/domain/sentence-practice";
+import { ReleaseProvider } from "../../../release/release-context";
+import {
+  resolveStages,
+  resolveVisibility,
+} from "../../../../src/domain/release";
 import { SentencesApp } from "./sentences-app";
 
 const speech = vi.hoisted(() => ({
@@ -169,5 +174,62 @@ describe("SentencesApp", () => {
     expect(
       screen.getByText(/Dieses Gerät kann gerade nicht vorlesen/),
     ).toBeInTheDocument();
+  });
+});
+
+describe("Komma (Vorschau)", () => {
+  const commas = contentPackageSchema.parse({
+    ...pkg,
+    id: "de-satz-komma-test",
+    title: "Komma",
+    entries: [
+      {
+        id: "a",
+        text: "Wir warten, bis alle da sind.",
+        focus: [{ index: 2, skill: "KO-4" }],
+      },
+    ],
+  }) as SentencesPackage;
+  const preview = resolveVisibility(resolveStages(undefined), true);
+
+  it("bleibt ohne Vorschau verborgen", () => {
+    render(<SentencesApp packages={[pkg, commas]} />);
+    expect(screen.queryByRole("heading", { name: "Komma" })).toBeNull();
+  });
+
+  it("Kommas setzen: Antippen setzt das Komma, Fehler nennt die Probe", async () => {
+    const user = userEvent.setup();
+    render(
+      <ReleaseProvider value={preview}>
+        <SentencesApp packages={[commas]} random={keepOrder} />
+      </ReleaseProvider>,
+    );
+    expect(screen.queryByRole("button", { name: /Lückensatz/ })).toBeNull();
+    await user.click(
+      screen.getByRole("button", { name: "Kommas setzen: Komma" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(screen.getByText(SENTENCE_PROBES["KO-4"])).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Weiter" }));
+    await user.click(
+      screen.getByRole("button", { name: "warten, Komma danach" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Prüfen" }));
+    expect(screen.getByText("Richtig! Gut gemacht.")).toBeInTheDocument();
+  });
+
+  it("Entscheide im Satz: Komma oder kein Komma", async () => {
+    const user = userEvent.setup();
+    render(
+      <ReleaseProvider value={preview}>
+        <SentencesApp packages={[commas]} random={keepOrder} />
+      </ReleaseProvider>,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Entscheide im Satz: Komma" }),
+    );
+    expect(screen.queryByText(/warten, bis/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Komma" }));
+    expect(screen.getByText("Richtig! Gut gemacht.")).toBeInTheDocument();
   });
 });

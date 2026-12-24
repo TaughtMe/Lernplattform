@@ -1,0 +1,375 @@
+{
+  "format": 1,
+  "id": "de-satz-komma-nebensatz",
+  "revision": 1,
+  "title": "Komma beim Nebensatz",
+  "kind": "sentences",
+  "subskill": "Komma: Haupt- und Nebensatz",
+  "stage": "Sekundarstufe",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "neben-01",
+      "text": "Ich bleibe zu Hause, weil ich krank bin.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-02",
+      "text": "Wir gehen raus, wenn die Sonne scheint.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-03",
+      "text": "Ich glaube, dass der Bus später kommt.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-04",
+      "text": "Er spielt weiter, obwohl sein Knie wehtut.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-05",
+      "text": "Sie ruft an, sobald sie zu Hause ist.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-06",
+      "text": "Wir warten, bis alle da sind.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-07",
+      "text": "Es war schon dunkel, als wir ankamen.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-08",
+      "text": "Ich weiß nicht, wo mein Schlüssel ist.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-09",
+      "text": "Sag mir, wann der Film beginnt.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-10",
+      "text": "Weil es regnet, fällt das Spiel aus.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-11",
+      "text": "Wenn du Zeit hast, spielen wir eine Runde.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-12",
+      "text": "Als der Wecker klingelte, schlief ich noch.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-13",
+      "text": "Obwohl ich müde bin, lese ich weiter.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-14",
+      "text": "Während wir essen, bleibt das Handy aus.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-15",
+      "text": "Bevor wir losfahren, tanken wir.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-16",
+      "text": "Das ist der Film, den ich meine.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-17",
+      "text": "Ich suche die Jacke, die gestern hier lag.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-18",
+      "text": "Wir haben einen Hund, der gern schwimmt.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-19",
+      "text": "Nimm eine Jacke mit, damit du nicht frierst.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "neben-20",
+      "text": "Ich frage mich, ob das stimmt.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-4"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-01",
+      "text": "Während der Pause essen wir draußen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-02",
+      "text": "Vor dem Training trinke ich viel Wasser.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-03",
+      "text": "Nach der Schule treffe ich meine Freunde.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-04",
+      "text": "Am nächsten Samstag fahren wir ans Meer.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-05",
+      "text": "Wegen des Regens fällt das Spiel aus.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-06",
+      "text": "Mit meinem neuen Fahrrad bin ich schneller.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-07",
+      "text": "Er ist größer als sein Bruder.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-08",
+      "text": "Sie läuft schneller als ich.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-09",
+      "text": "Mein Handy ist so alt wie deins.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-10",
+      "text": "Wir warten hier bis zum Abend.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-11",
+      "text": "Seit dem Sommer spielt sie Handball.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-12",
+      "text": "Trotz der Kälte trägt er kurze Hosen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-13",
+      "text": "Ich trinke morgens ein Glas Milch.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-14",
+      "text": "In der letzten Stunde schreiben wir einen Test.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-15",
+      "text": "Der Mann mit dem Hund wohnt nebenan.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "KO-5"
+        }
+      ]
+    },
+    {
+      "id": "ein-verb-16",
+      "text": "Ohne meine Brille sehe ich nichts.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-5"
+        }
+      ]
+    }
+  ]
+}

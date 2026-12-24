@@ -1,6 +1,6 @@
 import * as z from "zod";
 import { coreWordEntrySchema, coreWordPackageProblems } from "./core-word";
-import { tokenizeText, wordsOf } from "./text-compare";
+import { commaPositions, tokenizeText, wordsOf } from "./text-compare";
 
 /**
  * Ein Inhaltspaket für mitgelieferte Inhalte (F30-1, R23-1).
@@ -168,7 +168,9 @@ const coreWordsPackageSchema = z
  * Teilkompetenzen der Satzpakete (docs/umsetzungsplan-grossschreibung-das-dass.md,
  * Abschnitt 4): GS = Großschreibung, DD = das/dass. GS-5 und GS-6 sind die
  * Gegenbeispiele, bei denen klein richtig ist (Verb, Adjektiv, Adverb; Adjektiv
- * zwischen Begleiter und Nomen).
+ * zwischen Begleiter und Nomen). KO = Komma (Abschnitt 14): Die Stelle liegt
+ * vor dem Wort mit dieser Nummer. KO-1, KO-3 und KO-4 verlangen dort ein
+ * Komma, KO-2, KO-5 und KO-6 sind die Gegenbeispiele ohne Komma.
  */
 export const SENTENCE_SKILLS = [
   "GS-1",
@@ -179,8 +181,24 @@ export const SENTENCE_SKILLS = [
   "GS-6",
   "DD-1",
   "DD-2",
+  "KO-1",
+  "KO-2",
+  "KO-3",
+  "KO-4",
+  "KO-5",
+  "KO-6",
 ] as const;
 export type SentenceSkill = (typeof SENTENCE_SKILLS)[number];
+
+/** Ist die Teilkompetenz eine Kommastelle? */
+export function isCommaSkill(skill: SentenceSkill): boolean {
+  return skill.startsWith("KO-");
+}
+
+/** Kommastellen, an denen ein Komma stehen muss. */
+export function skillNeedsComma(skill: SentenceSkill): boolean {
+  return skill === "KO-1" || skill === "KO-3" || skill === "KO-4";
+}
 
 /** Längster Satz eines Satzpakets in Wörtern. */
 export const SENTENCE_MAX_WORDS = 12;
@@ -215,6 +233,7 @@ const sentenceEntrySchema = z
         message: `Ein Satz hat höchstens ${SENTENCE_MAX_WORDS} Wörter.`,
       });
     }
+    const commas = commaPositions(entry.text);
     const seen = new Set<number>();
     entry.focus.forEach((focus, position) => {
       const path = ["focus", position, "index"];
@@ -235,10 +254,45 @@ const sentenceEntrySchema = z
         });
       }
       seen.add(focus.index);
-      const problem = focusProblem(focus.skill, focus.index, word);
+      const problem = isCommaSkill(focus.skill)
+        ? commaProblem(focus.skill, focus.index, word, commas)
+        : focusProblem(focus.skill, focus.index, word);
       if (problem) context.addIssue({ code: "custom", path, message: problem });
     });
+    // Beim Kommasetzen zählt jedes Komma: Zu jedem gehört eine Probe.
+    if (
+      entry.focus.some((focus) => isCommaSkill(focus.skill)) &&
+      commas.some((index) => !seen.has(index))
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["focus"],
+        message: "Jedes Komma im Satz braucht eine Stelle.",
+      });
+    }
   });
+
+/** Passt die Kommastelle zum Satz? Sie liegt vor dem Wort `index`. */
+function commaProblem(
+  skill: SentenceSkill,
+  index: number,
+  word: string,
+  commas: readonly number[],
+): string | null {
+  if (index === 0) return `${skill} steht nicht vor dem ersten Wort.`;
+  if (skillNeedsComma(skill) !== commas.includes(index)) {
+    return skillNeedsComma(skill)
+      ? `${skill} braucht ein Komma vor dem Wort.`
+      : `${skill} steht nur an Stellen ohne Komma.`;
+  }
+  if (skill === "KO-2" && word !== "und" && word !== "oder") {
+    return "KO-2 steht nur vor „und“ oder „oder“.";
+  }
+  if (skill === "KO-3" && word !== "aber" && word !== "sondern") {
+    return "KO-3 steht nur vor „aber“ oder „sondern“.";
+  }
+  return null;
+}
 
 function startsUpper(word: string) {
   const first = Array.from(word)[0] ?? "";

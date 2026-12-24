@@ -224,3 +224,23 @@ Unterricht (Entscheidung 104); G-3 gilt weiter, gespeichert wird nichts.
   Satzzeichen erscheinen im Vergleich, senken aber „richtig“ nicht (sonst übt S3 das Komma, Stufe F).
 - **Keine zweite Wahrheit:** Die Probentexte stehen an einer Stelle (`sentence-round.ts`), nicht
   verteilt in Ansichten.
+
+## 14. Ergänzung vom 24.12.2026: Komma (Stufe F, Vorschau)
+
+Zwei Satzpakete auf derselben Seite, Bereich `kommas` auf `vorschau`. Die Sätze sind Entwurf (`review: null`) und
+erscheinen erst nach der Prüfung durch den Entwickler, auch in der Vorschau. Gespeichert wird nichts.
+
+| Teilkompetenz | Inhalt                             | Komma | Sätze |
+| ------------- | ---------------------------------- | ----- | ----- |
+| KO-1          | Aufzählung                         | ja    | 12    |
+| KO-2          | vor „und“ und „oder“ (Aufzählung)  | nein  | 8     |
+| KO-3          | vor „aber“ und „sondern“           | ja    | 8     |
+| KO-6          | keine Aufzählung                   | nein  | 8     |
+| KO-4          | Haupt- und Nebensatz               | ja    | 20    |
+| KO-5          | nur ein gebeugtes Verb, kein Komma | nein  | 16    |
+
+- **Formate:** „Entscheide im Satz“ (Komma oder kein Komma an der markierten Stelle) und „Kommas setzen“ (jedes Wort
+  antippen, nach dem ein Komma steht). Lückensatz und Diktat entfallen: Es fehlt kein Wort, und das Diktat wertet
+  keine Satzzeichen.
+- **Stelle:** `focus.index` nennt das Wort nach der Kommastelle. Jedes Komma im Satz braucht eine Stelle.
+- **Offen:** eingeschobene Nebensätze (zwei Kommas), wörtliche Rede, „denn“, Infinitivgruppen.

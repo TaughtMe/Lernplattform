@@ -196,6 +196,13 @@ export const RELEASE_AREAS = {
     routes: ["/frei/german/saetze"],
     stage: "frei",
   },
+  kommas: {
+    label: "Sätze: Komma",
+    // Stufe F der Rechtschreibung: Kommapakete auf der Seite „Sätze üben“.
+    // Ohne eigene Route; die Seite blendet die Pakete ohne Freigabe aus.
+    routes: [],
+    stage: "vorschau",
+  },
   kernwoerter: {
     label: "Kernwörter: Kontrastrunde und Beweiswort",
     // R20-6/R20-7 (docs/umsetzungsplan-vision-etappe-3.md, 2.5). Frei seit

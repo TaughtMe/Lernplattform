@@ -83,6 +83,16 @@ export function wordsOf(tokens: readonly TextToken[]): string[] {
   return tokens.filter((t) => t.kind === "word").map((t) => t.text);
 }
 
+/** Wortnummern, vor denen unmittelbar ein Komma steht (ab 1). */
+export function commaPositions(text: string): number[] {
+  const tokens = layoutText(text);
+  return tokens.flatMap((token, position) =>
+    token.kind === "word" && tokens[position - 1]?.text === ","
+      ? [token.index]
+      : [],
+  );
+}
+
 /** Höchstlänge einer gespeicherten Eingabe; verglichen wird das ganze Wort. */
 export const MAX_STORED_INPUT_LENGTH = 100;
 

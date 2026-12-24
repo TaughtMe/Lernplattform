@@ -17,6 +17,8 @@ import enKoerperGefuehle from "../../content/pakete/en-grundlagen-koerper-gefueh
 import deSatzDasDass from "../../content/pakete/de-satz-das-dass.json";
 import deSatzGrossNomen from "../../content/pakete/de-satz-gross-nomen.json";
 import deSatzGrossNominalisierung from "../../content/pakete/de-satz-gross-nominalisierung.json";
+import deSatzKommaAufzaehlung from "../../content/pakete/de-satz-komma-aufzaehlung.json";
+import deSatzKommaNebensatz from "../../content/pakete/de-satz-komma-nebensatz.json";
 import deKernAuslaut from "../../content/pakete/de-kern-auslaut.json";
 import deKernLangesI from "../../content/pakete/de-kern-langes-i.json";
 import deKernDoppelkonsonant from "../../content/pakete/de-kern-doppelkonsonant.json";
@@ -51,6 +53,9 @@ const SOURCES: readonly unknown[] = [
   // Großschreibung im Satz (Entwurf).
   deSatzGrossNomen,
   deSatzGrossNominalisierung,
+  // Komma (Stufe F), Vorschau im Bereich `kommas` (Entwurf, Prüfung offen).
+  deSatzKommaAufzaehlung,
+  deSatzKommaNebensatz,
   // R20-2/R20-3: erstes Kernwortpaket, Auslaut (Entwurf, Prüfzeit messen).
   deKernAuslaut,
   // R20-3, zweites Paket: ie oder i (geprüft 18.12.).

@@ -1,12 +1,15 @@
 import { normalizeWordCharacters } from "./answer-normalization";
-import type {
-  ContentPackage,
-  SentenceEntry,
-  SentenceSkill,
-  SentencesPackage,
+import {
+  isCommaSkill,
+  skillNeedsComma,
+  type ContentPackage,
+  type SentenceEntry,
+  type SentenceSkill,
+  type SentencesPackage,
 } from "./content-package";
 import {
   alignWords,
+  commaPositions,
   layoutText,
   tokenizeText,
   wordsOf,
@@ -14,7 +17,7 @@ import {
 } from "./text-compare";
 
 /**
- * Satzformate für Großschreibung und das/dass (Entscheidung 91,
+ * Satzformate für Großschreibung, das/dass (Entscheidung 91) und Komma (Vorschau,
  * docs/umsetzungsplan-grossschreibung-das-dass.md). Freies Üben: Nichts wird
  * gespeichert, keine Box ändert sich (W-1 bis W-8). Sätze kommen nur aus
  * geprüften Paketen, nie zur Laufzeit erzeugt (Entscheidung 61).
@@ -23,7 +26,7 @@ import {
 /** Seite der Satzformate (Freigabebereich `saetze`). */
 export const SENTENCES_PATH = "/frei/german/saetze";
 
-export type SentenceFormat = "choose" | "gap" | "dictation";
+export type SentenceFormat = "choose" | "gap" | "dictation" | "commas";
 
 export const SENTENCE_FORMATS: readonly SentenceFormat[] = [
   "choose",
@@ -31,17 +34,33 @@ export const SENTENCE_FORMATS: readonly SentenceFormat[] = [
   "dictation",
 ];
 
+/** Beim Komma fehlt kein Wort und das Diktat wertet keine Satzzeichen. */
+const COMMA_FORMATS: readonly SentenceFormat[] = ["choose", "commas"];
+
 export const SENTENCE_FORMAT_LABELS: Record<SentenceFormat, string> = {
   choose: "Entscheide im Satz",
   gap: "Lückensatz",
   dictation: "Hören und schreiben",
+  commas: "Kommas setzen",
 };
 
 export const SENTENCE_FORMAT_HINTS: Record<SentenceFormat, string> = {
   choose: "Tippe das Wort an, das in die Lücke passt.",
   gap: "Schreib das fehlende Wort in die Lücke.",
   dictation: "Hör dir den Satz an und schreib ihn ganz auf.",
+  commas:
+    "Tippe jedes Wort an, nach dem ein Komma steht. Manche Sätze brauchen keins.",
 };
+
+/** Die Aufgabe in einem Satz; beim Komma geht es um eine Stelle, kein Wort. */
+export function formatHint(
+  pkg: Pick<SentencesPackage, "entries">,
+  format: SentenceFormat,
+): string {
+  return format === "choose" && isCommaPackage(pkg)
+    ? "Steht an der markierten Stelle ein Komma?"
+    : SENTENCE_FORMAT_HINTS[format];
+}
 
 /** Sätze je Runde. */
 export const SENTENCE_ROUND_SIZE = 10;
@@ -69,12 +88,37 @@ export const SENTENCE_PROBES: Record<SentenceSkill, string> = {
     "Ersatzprobe: Passt dieses, jenes oder welches? Dann schreibst du das.",
   "DD-2":
     "Ersatzprobe: Passt weder dieses noch jenes noch welches? Dann schreibst du dass.",
+  "KO-1":
+    "Und-Probe: Passt an der Stelle das Wort und? Dann ist es eine Aufzählung und du setzt ein Komma.",
+  "KO-2":
+    "Steht zwischen den Teilen einer Aufzählung schon und oder oder? Dann setzt du davor kein Komma.",
+  "KO-3":
+    "Verbinden aber oder sondern zwei Teile? Dann setzt du davor ein Komma.",
+  "KO-4":
+    "Verbprobe: Suche links und rechts von der Stelle ein gebeugtes Verb wie kommt, hat oder ist. Hat jede Seite ein eigenes? Dann setzt du ein Komma.",
+  "KO-5":
+    "Verbprobe: Suche links und rechts von der Stelle ein gebeugtes Verb wie kommt, hat oder ist. Hat nur eine Seite eins? Dann setzt du kein Komma.",
+  "KO-6":
+    "Und-Probe: Passt an der Stelle das Wort und nicht? Dann ist es keine Aufzählung und du setzt kein Komma.",
 };
 
 export function isSentencesPackage(
   pkg: ContentPackage,
 ): pkg is SentencesPackage {
   return pkg.kind === "sentences";
+}
+
+/** Kommapakete gehören zum Freigabebereich `kommas`. */
+export function isCommaPackage(
+  pkg: Pick<SentencesPackage, "entries">,
+): boolean {
+  return pkg.entries.some((entry) => isCommaSkill(primaryFocus(entry).skill));
+}
+
+export function formatsForPackage(
+  pkg: Pick<SentencesPackage, "entries">,
+): readonly SentenceFormat[] {
+  return isCommaPackage(pkg) ? COMMA_FORMATS : SENTENCE_FORMATS;
 }
 
 export function sentenceWords(text: string): string[] {
@@ -151,13 +195,17 @@ function capitalize(word: string) {
 /**
  * Zwei Wahlmöglichkeiten für „Entscheide im Satz“. das/dass: beide in der
  * Schreibung der Stelle (am Satzanfang groß). Großschreibung: das Wort groß
- * und klein. Die Reihenfolge ist fest, damit sie nichts verrät.
+ * und klein. Komma: „Komma“ und „kein Komma“. Die Reihenfolge ist fest, damit sie nichts verrät.
  */
 export function choiceOptions(entry: SentenceEntry): {
   options: [string, string];
   correct: string;
 } {
   const focus = primaryFocus(entry);
+  if (isCommaSkill(focus.skill)) {
+    const options: [string, string] = ["Komma", "kein Komma"];
+    return { options, correct: options[skillNeedsComma(focus.skill) ? 0 : 1] };
+  }
   const correct = sentenceWords(entry.text)[focus.index]!;
   if (focus.skill === "DD-1" || focus.skill === "DD-2") {
     const upper = correct !== correct.toLocaleLowerCase("de-DE");
@@ -179,6 +227,67 @@ export function gapHint(entry: SentenceEntry): string | undefined {
   const focus = primaryFocus(entry);
   if (focus.skill === "DD-1" || focus.skill === "DD-2") return undefined;
   return sentenceWords(entry.text)[focus.index]!.toLocaleUpperCase("de-DE");
+}
+
+/**
+ * Der Satz in zwei Teilen um die Kommastelle. Ein Komma an der Stelle fehlt,
+ * andere Kommas bleiben stehen.
+ */
+export function splitAtCommaPlace(entry: SentenceEntry): [string, string] {
+  const place = primaryFocus(entry).index;
+  const parts: [string, string] = ["", ""];
+  let side: 0 | 1 = 0;
+  const tokens = layoutText(entry.text);
+  tokens.forEach((token, position) => {
+    if (token.kind === "word" && token.index === place) side = 1;
+    const next = tokens[position + 1];
+    const commaAtPlace =
+      token.text === "," && next?.kind === "word" && next.index === place;
+    if (commaAtPlace) return;
+    const space = token.spaceBefore && parts[side] !== "" ? " " : "";
+    parts[side] += space + token.text;
+  });
+  return parts;
+}
+
+/** Wörter zum Antippen beim Kommasetzen, ohne Kommas; Schlusszeichen am Wort. */
+export function wordsWithoutCommas(text: string): string[] {
+  const words: string[] = [];
+  for (const token of layoutText(text)) {
+    if (token.kind === "word") words.push(token.text);
+    else if (token.text !== "," && words.length > 0) {
+      words[words.length - 1] += token.text;
+    }
+  }
+  return words;
+}
+
+export type CommaCheck = { correct: boolean; hint: string };
+
+/**
+ * Kommasetzen: Alle Kommas müssen stimmen, keins darf zu viel sein.
+ * `placed` nennt wie `focus.index` das Wort nach dem Komma. Der Hinweis gehört
+ * zur ersten falschen Stelle im Satz.
+ */
+export function checkCommas(
+  entry: SentenceEntry,
+  placed: ReadonlySet<number>,
+): CommaCheck {
+  const expected = new Set(commaPositions(entry.text));
+  const words = sentenceWords(entry.text);
+  const wrong = words.findIndex(
+    (_, index) => expected.has(index) !== placed.has(index),
+  );
+  if (wrong === -1) return { correct: true, hint: "" };
+  const focus = entry.focus.find((item) => item.index === wrong);
+  if (focus) return { correct: false, hint: SENTENCE_PROBES[focus.skill] };
+  if (words[wrong] === "und" || words[wrong] === "oder") {
+    return { correct: false, hint: SENTENCE_PROBES["KO-2"] };
+  }
+  return {
+    correct: false,
+    hint: `Zwischen „${words[wrong - 1]}“ und „${words[wrong]}“ steht kein Komma.`,
+  };
 }
 
 export type WordCheck = "richtig" | "gross-klein" | "falsch";

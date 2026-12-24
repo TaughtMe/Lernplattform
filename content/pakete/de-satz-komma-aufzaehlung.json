@@ -1,0 +1,387 @@
+{
+  "format": 1,
+  "id": "de-satz-komma-aufzaehlung",
+  "revision": 1,
+  "title": "Komma in Aufzählungen",
+  "kind": "sentences",
+  "subskill": "Komma: Aufzählung, aber, sondern",
+  "stage": "Sekundarstufe",
+  "source": "core",
+  "license": "CC BY-SA 4.0",
+  "review": null,
+  "locale": "de-DE",
+  "entries": [
+    {
+      "id": "reihe-01",
+      "text": "Ich packe Stifte, Hefte und Bücher ein.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-02",
+      "text": "Wir brauchen Mehl, Eier und Zucker.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-03",
+      "text": "Im Rucksack sind Brot, Wasser und Obst.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-04",
+      "text": "Sie spielt Gitarre, Klavier und Schlagzeug.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-05",
+      "text": "Möchtest du Wasser, Saft oder Tee?",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-06",
+      "text": "Der Film war spannend, lustig und lang.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-07",
+      "text": "Wir laufen, springen und werfen im Sportunterricht.",
+      "focus": [
+        {
+          "index": 2,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-08",
+      "text": "Montags, mittwochs und freitags habe ich Training.",
+      "focus": [
+        {
+          "index": 1,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-09",
+      "text": "Das Zimmer ist klein, hell und warm.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-10",
+      "text": "Er sucht Schlüssel, Handy und Geldbeutel.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-11",
+      "text": "Auf dem Markt gibt es Äpfel, Birnen und Trauben.",
+      "focus": [
+        {
+          "index": 6,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "reihe-12",
+      "text": "Es war ein langer, heißer Tag.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "und-01",
+      "text": "Wir kaufen Brot und Käse.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-2"
+        }
+      ]
+    },
+    {
+      "id": "und-02",
+      "text": "Nimmst du den Bus oder das Fahrrad?",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-2"
+        }
+      ]
+    },
+    {
+      "id": "und-03",
+      "text": "Meine Schwester tanzt und singt gern.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-2"
+        }
+      ]
+    },
+    {
+      "id": "und-04",
+      "text": "Das Handy ist alt und langsam.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-2"
+        }
+      ]
+    },
+    {
+      "id": "und-05",
+      "text": "Ich mag Rap, Rock und Techno.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-2"
+        },
+        {
+          "index": 3,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "und-06",
+      "text": "Er isst mittags Reis, Nudeln oder Kartoffeln.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "KO-2"
+        },
+        {
+          "index": 4,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "und-07",
+      "text": "Am Wochenende schlafe ich lange und frühstücke spät.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "KO-2"
+        }
+      ]
+    },
+    {
+      "id": "und-08",
+      "text": "Heute haben wir Mathe, Deutsch und Sport.",
+      "focus": [
+        {
+          "index": 5,
+          "skill": "KO-2"
+        },
+        {
+          "index": 4,
+          "skill": "KO-1"
+        }
+      ]
+    },
+    {
+      "id": "aber-01",
+      "text": "Das Handy ist alt, aber gut.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-02",
+      "text": "Die Aufgabe war schwer, aber fair.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-03",
+      "text": "Ich mag keinen Kaffee, sondern Tee.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-04",
+      "text": "Wir fahren nicht heute, sondern morgen.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-05",
+      "text": "Der Weg ist kurz, aber steil.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-06",
+      "text": "Er kommt nicht allein, sondern mit Freunden.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-07",
+      "text": "Die Jacke ist dünn, aber warm.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "aber-08",
+      "text": "Ich wollte anrufen, aber mein Akku war leer.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-3"
+        }
+      ]
+    },
+    {
+      "id": "ohne-01",
+      "text": "Sie trägt eine rote Jacke.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-02",
+      "text": "Wir essen heute in der Mensa.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-03",
+      "text": "Mein Bruder repariert sein altes Fahrrad.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-04",
+      "text": "Das kleine Café hat heute geschlossen.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-05",
+      "text": "Morgen schreiben wir eine Probe in Mathe.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-06",
+      "text": "Ich höre beim Lernen gern Musik.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-07",
+      "text": "Der Trainer erklärt uns die Übung.",
+      "focus": [
+        {
+          "index": 3,
+          "skill": "KO-6"
+        }
+      ]
+    },
+    {
+      "id": "ohne-08",
+      "text": "Im Winter fahren viele mit dem Bus.",
+      "focus": [
+        {
+          "index": 4,
+          "skill": "KO-6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type RefObject,
+} from "react";
 import type {
   SentenceEntry,
   SentencesPackage,
@@ -8,21 +14,26 @@ import type {
 import { STRICT_RUNNING_DICTATION_INPUT_ATTRIBUTES } from "../../../../src/domain/running-dictation-input";
 import {
   advanceSentenceQueue,
+  checkCommas,
   checkDictation,
   checkWord,
   choiceOptions,
   dictationHint,
   entriesForFormat,
+  formatHint,
+  formatsForPackage,
   gapHint,
+  isCommaPackage,
   pickRoundEntries,
   primaryFocus,
-  SENTENCE_FORMAT_HINTS,
   SENTENCE_FORMAT_LABELS,
-  SENTENCE_FORMATS,
   SENTENCE_PROBES,
   sentenceSegments,
+  splitAtCommaPlace,
+  wordsWithoutCommas,
   type SentenceFormat,
 } from "../../../../src/domain/sentence-practice";
+import { useAreaVisible } from "../../../release/release-context";
 import { useSpeech } from "../../../components/use-speech";
 import { useSpeechAhead } from "../../../ui/use-speech-ahead";
 import { Icon } from "../../../ui/icons";
@@ -62,21 +73,29 @@ type Props = {
 const EYEBROW = "Deutsch · Sätze üben";
 
 /**
- * Satzformate für das/dass und Großschreibung (Entscheidung 91). Freies
+ * Satzformate für das/dass, Großschreibung (Entscheidung 91) und Komma
+ * (Freigabebereich `kommas`). Freies
  * Üben ohne Speichern: Das Ergebnis steht am Ende der Runde und verschwindet
  * danach. Das Kind wählt Paket und Format selbst (Entscheidung 86).
  */
 export function SentencesApp({ packages, random = Math.random }: Props) {
   const speech = useSpeech("de-DE");
+  const commasVisible = useAreaVisible("kommas");
+  const visiblePackages = packages.filter(
+    (pkg) => commasVisible || !isCommaPackage(pkg),
+  );
   const [round, setRound] = useState<Round | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const [answer, setAnswer] = useState("");
+  /** Gesetzte Kommas als Nummer des Wortes danach. */
+  const [commas, setCommas] = useState<ReadonlySet<number>>(new Set());
   const [speechProblem, setSpeechProblem] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const firstWordRef = useRef<HTMLButtonElement>(null);
   const position = round?.queue[0];
   // Die nächsten Sätze vorab erzeugen: „Anhören“ spielt dann ohne Wartezeit.
   useSpeechAhead(
-    round
+    round && !isCommaPackage(round.pkg)
       ? round.queue.slice(0, 2).map((index) => round.entries[index]?.text ?? "")
       : [],
     "de-DE",
@@ -86,7 +105,7 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
   useEffect(() => {
     if (position === undefined) return;
     if (feedbackShown) document.getElementById("sentences-next")?.focus();
-    else if (inputRef.current) inputRef.current.focus();
+    else (inputRef.current ?? firstWordRef.current)?.focus();
   }, [position, feedbackShown]);
 
   const view = round ? "round" : done ? "done" : "list";
@@ -114,7 +133,7 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
       }
     }
     setDone(null);
-    setAnswer("");
+    clearAnswer();
     setRound({
       pkg,
       format,
@@ -127,11 +146,22 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
     if (format === "dictation" && entries[0]) void speech.say(entries[0].text);
   }
 
+  function clearAnswer() {
+    setAnswer("");
+    setCommas(new Set());
+  }
+
+  function toggleComma(index: number) {
+    const changed = new Set(commas);
+    if (!changed.delete(index)) changed.add(index);
+    setCommas(changed);
+  }
+
   function backToList() {
     speech.stop();
     setRound(null);
     setDone(null);
-    setAnswer("");
+    clearAnswer();
   }
 
   function settle(current: Round, correct: boolean, hint: string) {
@@ -162,8 +192,14 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
 
   function check(event: FormEvent) {
     event.preventDefault();
-    if (!round || round.feedback || !answer.trim()) return;
+    if (!round || round.feedback) return;
     const entry = round.entries[round.queue[0]!]!;
+    if (round.format === "commas") {
+      const result = checkCommas(entry, commas);
+      settle(round, result.correct, result.hint);
+      return;
+    }
+    if (!answer.trim()) return;
     if (round.format === "gap") {
       const focus = primaryFocus(entry);
       const expected = sentenceSegments(entry.text, focus.index).find(
@@ -183,7 +219,7 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
   function next() {
     if (!round?.feedback) return;
     const queue = advanceSentenceQueue(round.queue, round.feedback.correct);
-    setAnswer("");
+    clearAnswer();
     if (queue.length === 0) {
       setDone({
         pkg: round.pkg,
@@ -204,6 +240,7 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
     const entry = round.entries[round.queue[0]!]!;
     const remaining = round.queue.length;
     const focus = primaryFocus(entry);
+    const commaPackage = isCommaPackage(round.pkg);
     const showGap = round.format !== "dictation" && !round.feedback;
     return (
       <section className="ui-page ui-stack" aria-labelledby="sentences-title">
@@ -217,7 +254,7 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
             Noch {remaining} {remaining === 1 ? "Satz" : "Sätze"}
           </p>
           <p className="ui-small ui-muted">
-            {SENTENCE_FORMAT_HINTS[round.format]}
+            {formatHint(round.pkg, round.format)}
           </p>
           {round.format === "dictation" ? (
             <div>
@@ -231,6 +268,8 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
                 {speech.speaking ? "Der Satz wird gesprochen." : ""}
               </p>
             </div>
+          ) : round.format === "commas" ? null : commaPackage && showGap ? (
+            <CommaPlaceLine parts={splitAtCommaPlace(entry)} />
           ) : (
             <SentenceLine
               text={entry.text}
@@ -241,7 +280,11 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
             <div
               className="ui-grid2"
               role="group"
-              aria-label="Welches Wort passt in die Lücke?"
+              aria-label={
+                commaPackage
+                  ? "Komma oder kein Komma?"
+                  : "Welches Wort passt in die Lücke?"
+              }
             >
               {choiceOptions(entry).options.map((option) => (
                 <Button
@@ -254,6 +297,16 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
                 </Button>
               ))}
             </div>
+          ) : round.format === "commas" ? (
+            <form onSubmit={check} id="sentences-form">
+              <CommaWords
+                words={wordsWithoutCommas(entry.text)}
+                commas={commas}
+                disabled={Boolean(round.feedback)}
+                firstWordRef={firstWordRef}
+                onToggle={toggleComma}
+              />
+            </form>
           ) : (
             <form className="ui-stack" onSubmit={check} id="sentences-form">
               <label className="ui-h-section" htmlFor="sentences-answer">
@@ -299,7 +352,7 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
               <Button
                 type="submit"
                 form="sentences-form"
-                disabled={!answer.trim()}
+                disabled={round.format !== "commas" && !answer.trim()}
               >
                 Prüfen
               </Button>
@@ -346,18 +399,18 @@ export function SentencesApp({ packages, random = Math.random }: Props) {
       <div aria-live="polite">
         {speechProblem ? <Notice tone="bad">{speechProblem}</Notice> : null}
       </div>
-      {packages.length === 0 ? (
+      {visiblePackages.length === 0 ? (
         <EmptyState title="Noch keine Sätze">
           Die Sätze werden gerade geprüft. Bald kannst du hier üben.
         </EmptyState>
       ) : (
         <ul className="ui-stack" aria-label="Übungen">
-          {packages.map((pkg) => (
+          {visiblePackages.map((pkg) => (
             <li key={pkg.id}>
               <Card className="ui-stack">
                 <h2 className="ui-h-section">{pkg.title}</h2>
                 <div className="ui-grid2">
-                  {SENTENCE_FORMATS.map((format) =>
+                  {formatsForPackage(pkg).map((format) =>
                     format === "dictation" && speech.hasVoice === false ? (
                       <p key={format} className="ui-small ui-muted">
                         „Hören und schreiben“ braucht eine Stimme auf diesem
@@ -411,5 +464,80 @@ function SentenceLine({
         </span>
       ))}
     </p>
+  );
+}
+
+/** Der Satz mit markierter Kommastelle; das Komma selbst ist nicht zu sehen. */
+function CommaPlaceLine({ parts }: { parts: [string, string] }) {
+  return (
+    <p className="ui-h-section" lang="de">
+      {parts[0]}{" "}
+      <span
+        aria-hidden="true"
+        style={{
+          display: "inline-block",
+          minWidth: "1.5em",
+          border: "2px dashed var(--accent)",
+          borderRadius: 6,
+          textAlign: "center",
+        }}
+      >
+        ?
+      </span>
+      <span className="ui-sr-only">(markierte Stelle)</span> {parts[1]}
+    </p>
+  );
+}
+
+/** Wörter zum Antippen: Ein Tipp setzt das Komma dahinter oder nimmt es weg. */
+function CommaWords({
+  words,
+  commas,
+  disabled,
+  firstWordRef,
+  onToggle,
+}: {
+  words: readonly string[];
+  commas: ReadonlySet<number>;
+  disabled: boolean;
+  firstWordRef: RefObject<HTMLButtonElement | null>;
+  onToggle: (index: number) => void;
+}) {
+  return (
+    <div
+      className="ui-row ui-wrap"
+      role="group"
+      aria-label="Nach welchem Wort steht ein Komma?"
+      lang="de"
+    >
+      {words.map((word, index) => {
+        const after = index + 1;
+        const wordStyle = { minWidth: 44, minHeight: 44, fontSize: 17 };
+        // Nach dem letzten Wort steht das Schlusszeichen, nie ein Komma.
+        if (after === words.length) {
+          return (
+            <span key={index} style={{ fontSize: 17, fontWeight: 700 }}>
+              {word}
+            </span>
+          );
+        }
+        return (
+          <button
+            key={index}
+            ref={index === 0 ? firstWordRef : undefined}
+            type="button"
+            className="ui-chip"
+            style={wordStyle}
+            aria-pressed={commas.has(after)}
+            aria-label={`${word}, Komma danach`}
+            disabled={disabled}
+            onClick={() => onToggle(after)}
+          >
+            {word}
+            {commas.has(after) ? "," : ""}
+          </button>
+        );
+      })}
+    </div>
   );
 }
