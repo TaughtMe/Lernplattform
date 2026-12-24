@@ -107,12 +107,16 @@ test("the teacher lobby projects the code and lists joined animals", async ({
   await expect(page.getByText("Fuchs", { exact: true })).toBeVisible();
   await expect(page.getByText("Koala 2", { exact: true })).toBeVisible();
   await expect(page.getByText("participant-a")).toHaveCount(0);
-  // Jedes Tier erscheint mit Bild, auch ohne eigenes Tierfeld.
-  for (const file of ["fuchs", "koala", "igel"]) {
-    await expect(
-      page.locator(`img[src="/animals/${file}.svg"]`).first(),
-    ).toBeVisible();
-  }
+  // Jeder Name erscheint mit eigenem Bild, auch ohne eigenes Tierfeld.
+  const pictures = page.locator('img.ui-creature[src*="path"]');
+  await expect(pictures).toHaveCount(3);
+  expect(
+    new Set(
+      await pictures.evaluateAll((all) =>
+        all.map((it) => it.getAttribute("src")),
+      ),
+    ).size,
+  ).toBe(3);
   await accessible(page);
   await page.screenshot({
     path: test.info().outputPath("teacher-lobby.png"),
@@ -159,7 +163,7 @@ test("the live view shows progress per animal and the most frequent errors", asy
   await expect(mistakes.locator(".katex").first()).toBeVisible();
   await expect(mistakes.locator(".katex-html .mfrac")).toBeVisible();
   await expect(
-    page.locator('img[src="/animals/fuchs.svg"]').first(),
+    fox.locator('img.ui-creature[src*="path"]').first(),
   ).toBeVisible();
   const csv = page.getByRole("button", {
     name: "Ergebnisse als CSV herunterladen",

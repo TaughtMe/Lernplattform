@@ -3,7 +3,8 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { countdownLeft } from "../../../../src/domain/live-countdown";
 import { summarizeLiveProjection } from "../../../../src/domain/live-projection";
-import { Animal, cx, Eyebrow } from "../../parts/parts";
+import { CreatureImage } from "../../../ui/creature-image";
+import { cx, Eyebrow } from "../../parts/parts";
 import styles from "../teacher-dictation-screen.module.css";
 import type {
   LiveWordError,
@@ -117,7 +118,7 @@ export function LiveStep({
                     >
                       <span className={styles.studentHead}>
                         {student.animal ? (
-                          <Animal animal={student.animal} size={26} />
+                          <CreatureImage avatar={student.animal} size={26} />
                         ) : null}
                         <span className={styles.studentName}>
                           {student.name}

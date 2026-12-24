@@ -29,7 +29,7 @@ export default function KurzanleitungPage() {
           </li>
           <li>
             Die Kinder tippen auf ihrem Gerät auf „Raum“, scannen den QR-Code
-            oder geben den Code ein und treten mit ihrem Tier bei.
+            oder geben den Code ein und treten mit einem Tiernamen bei.
           </li>
           <li>
             Im Live-Bild sehen Sie, wer dabei ist und wie weit jedes Kind ist.

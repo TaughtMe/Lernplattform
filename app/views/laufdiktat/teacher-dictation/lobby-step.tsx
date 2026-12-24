@@ -1,7 +1,8 @@
 "use client";
 
 import { Icon } from "../../../ui/icons";
-import { Animal, cx } from "../../parts/parts";
+import { CreatureImage } from "../../../ui/creature-image";
+import { cx } from "../../parts/parts";
 import { StatusChip } from "./live-step";
 import styles from "../teacher-dictation-screen.module.css";
 import type { TeacherDictationScreenProps } from "./types";
@@ -111,7 +112,7 @@ export function LobbyStep(
             >
               <span className={styles.avatar}>
                 {student.animal ? (
-                  <Animal animal={student.animal} size={26} />
+                  <CreatureImage avatar={student.animal} size={26} />
                 ) : null}
               </span>
               <span className={styles.name}>{student.name}</span>

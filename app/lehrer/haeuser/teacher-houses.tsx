@@ -104,7 +104,6 @@ export function TeacherHouses() {
     id: h.id,
     name: h.name,
     hue: h.hue,
-    animal: h.animal,
     perHead: h.perHead,
     active: `${h.active} aktiv`,
   }));

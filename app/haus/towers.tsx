@@ -1,10 +1,11 @@
+import { houseAvatar } from "../../src/domain/companion/avatar";
+import { CreatureImage } from "../ui/creature-image";
 import { floors } from "../../src/domain/houses";
 
 export interface TowerData {
   id: string;
   name: string;
   hue: number;
-  animal: string;
   perHead: number;
   active: string;
   trend?: string;
@@ -117,20 +118,19 @@ export function Towers({
                   {size === "s" ? "du" : "dein Haus"}
                 </span>
               ) : null}
-              {/* eslint-disable-next-line @next/next/no-img-element -- eines von vier festen Haus-Tieren */}
-              <img
-                src={`/animals/${h.animal}.svg`}
-                alt=""
-                width={z.crest}
-                height={z.crest}
-                className={own ? "ui-bob" : undefined}
+              <span
                 style={{
                   position: "relative",
                   zIndex: 1,
-                  marginBottom: -Math.round(z.crest * 0.2),
-                  objectFit: "contain",
+                  marginBottom: -Math.round(z.crest * 0.05),
                 }}
-              />
+              >
+                <CreatureImage
+                  avatar={houseAvatar(h.id)}
+                  size={z.crest}
+                  className={own ? "ui-bob" : undefined}
+                />
+              </span>
               <span
                 style={{
                   width: `min(100%, ${z.w + z.over}px)`,

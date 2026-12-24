@@ -90,9 +90,9 @@ const STUDENT_STEPS: readonly OnboardingStep[] = [
   {
     id: "tier",
     symbol: "profile",
-    title: "Das ist dein Tier",
+    title: "Das ist dein Tintenwesen",
     text: [
-      "Dein Tier gehört zu dir. Unter „Profil“ kannst du ein anderes aussuchen.",
+      "Es wächst, wenn du übst. Unter „Profil“ gibst du ihm einen Namen und gestaltest es.",
       "Alles bleibt auf deinem Gerät.",
     ],
   },
@@ -182,7 +182,7 @@ const TEACHER_STEPS: readonly OnboardingStep[] = [
     symbol: "room",
     title: "Raum öffnen und live begleiten",
     text: [
-      "Beim Start entsteht ein Raumcode mit QR-Code. Zeigen Sie ihn an der Tafel; die Kinder treten mit ihrem Tier bei.",
+      "Beim Start entsteht ein Raumcode mit QR-Code. Zeigen Sie ihn an der Tafel; die Kinder treten mit einem Tiernamen bei.",
       "Im Live-Bild sehen Sie, wer dabei ist und wie weit jedes Kind ist.",
     ],
     areas: ["lehrer-live"],

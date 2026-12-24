@@ -4,6 +4,12 @@ export const LOCAL_DATA_AREAS = {
   teacher: "lernraum:teacher:v1",
 } as const;
 
+/**
+ * Dungeon: laufender Lauf, Truhenfunde und ausgegebene Münzen (`dungeon.ts`).
+ * Steht hier, damit das Löschen der Schülerdaten das Spiel nicht mitlädt.
+ */
+export const DUNGEON_KEY = "lernraum:personal:dungeon:v1";
+
 export type LocalDataArea = keyof typeof LOCAL_DATA_AREAS;
 
 export interface LocalRepository<T extends { id: string }> {

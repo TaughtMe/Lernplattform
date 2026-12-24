@@ -125,11 +125,6 @@
   color: var(--ink2);
 }
 
-.animal {
-  flex: none;
-  object-fit: contain;
-}
-
 .homeLink {
   display: var(--student-home-link, none);
   flex: none;

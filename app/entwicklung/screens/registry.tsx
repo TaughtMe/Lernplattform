@@ -72,7 +72,7 @@ export function renderScreen({ id, screen, theme }: ScreenState): ReactNode {
   if (screen === "2a") {
     return (
       <LandingScreen
-        animal="Fuchs"
+        avatar="Fuchs"
         code=""
         teacherHref="/lehrer"
         enterHref="/lernen"

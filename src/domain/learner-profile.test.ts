@@ -1,27 +1,27 @@
-import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ANIMALS,
-  animalFileName,
   animalTokenFromDisplayName,
   createLearnerProfile,
   createRandomLearnerProfile,
   learnerDisplayName,
   learnerProfileSchema,
-  studentAnimalFileName,
 } from "./learner-profile";
 
 describe("animal profile", () => {
-  it("offers every original SVG once", () => {
+  it("offers every room name once", () => {
     expect(ANIMALS).toHaveLength(60);
-    expect(
-      new Set(ANIMALS.map((animal) => animalFileName(animal.name))).size,
-    ).toBe(60);
-    for (const animal of ANIMALS)
-      expect(
-        existsSync(`public/animals/${animalFileName(animal.name)}.svg`),
-        animal.name,
-      ).toBe(true);
+    expect(new Set(ANIMALS.map(({ name }) => name)).size).toBe(60);
+  });
+  it("keeps the figure of an older profile without using it", () => {
+    const old = {
+      version: 1,
+      animal: "Fuchs",
+      adjective: "Flink",
+      figuresUnlocked: true,
+      figure: "guy-fawkes",
+    };
+    expect(learnerProfileSchema.parse(old)).toEqual(old);
   });
   it.each([
     ["Fuchs", "Fuchs"],
@@ -75,16 +75,5 @@ describe("animal profile", () => {
   it("extracts only an allowed animal token from a legacy display name", () => {
     expect(animalTokenFromDisplayName("Schneller Fuchs 2")).toBe("Fuchs");
     expect(animalTokenFromDisplayName("Mia")).toBeNull();
-  });
-  it.each([
-    ["Flinker Roter Panda 2", "roter_panda"],
-    ["Mutige Sphynx-Katze 123", "sphynxkatze"],
-    ["Schlauer Schäferhund", "deutscher_schaeferhund"],
-    ["Flinker Hund 2", "dackel"],
-    ["Hund", "dackel"],
-    ["Fuchs", "fuchs"],
-    ["Unknown", "koala"],
-  ])("keeps the right SVG for %s", (name, file) => {
-    expect(studentAnimalFileName(name)).toBe(file);
   });
 });

@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { FIGURE_IDS, figureName } from "./figures";
 
 export const ADJECTIVES = [
   "Schnell",
@@ -89,65 +88,17 @@ const animalNames = ANIMALS.map((animal) => animal.name) as [
 export const animalTokenSchema = z.enum(animalNames);
 export type AnimalToken = z.infer<typeof animalTokenSchema>;
 
-const FILENAME_OVERRIDES: Record<string, string> = {
-  chamäleon: "chameleon",
-  tiefseefisch: "anglerfisch",
-  phönix: "phoenix",
-  schäferhund: "deutscher_schaeferhund",
-  "sphynx-katze": "sphynxkatze",
-  hund: "dackel",
-};
-
-const FIGURE_PREFIX = "figur:";
-
-/** Bildquelle für ein Tier oder – mit „figur:“-Präfix – eine freigeschaltete Figur. */
-export function avatarSrc(animalOrFigure: string | null): string {
-  if (animalOrFigure?.startsWith(FIGURE_PREFIX)) {
-    return `/figuren/${animalOrFigure.slice(FIGURE_PREFIX.length)}.svg`;
-  }
-  return `/animals/${animalFileName(animalOrFigure)}.svg`;
-}
-
-/** Anzeigename zu `avatarSrc`-Werten: Figurname bzw. Tiername, nie die interne Kennung. */
-export function avatarLabel(animalOrFigure: string): string {
-  if (!animalOrFigure.startsWith(FIGURE_PREFIX)) return animalOrFigure;
-  const id = animalOrFigure.slice(FIGURE_PREFIX.length);
-  return figureName(id) ?? id;
-}
-
-/** Was im eigenen Profil als Bild erscheint: Figur, sonst Tier. */
-export function profileAvatar(
-  profile: Pick<LearnerProfile, "animal" | "figure"> | null,
-): string | null {
-  if (profile?.figure) return `${FIGURE_PREFIX}${profile.figure}`;
-  return profile?.animal ?? null;
-}
-
-export function animalFileName(animal: string | null): string {
-  const lower = (animal ?? "koala").toLowerCase().trim();
-  if (FILENAME_OVERRIDES[lower]) return FILENAME_OVERRIDES[lower];
-  return lower
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .replace(/\s+/g, "_")
-    .replace(/-/g, "");
-}
-
 export const learnerProfileSchema = z
   .object({
     version: z.literal(1),
     animal: animalTokenSchema.nullable(),
     adjective: z.string().refine((value) => ADJECTIVES.includes(value)),
-    /** Freigeschaltete Figuren; ältere Profile ohne das Feld bleiben gültig. */
-    figuresUnlocked: z.boolean().optional(),
     /**
-     * Bild statt Tier im eigenen Profil; Name und Raum bleiben beim Tier.
-     * Eine entfernte Figur (Entscheidung 89) gilt als keine Figur, damit das
-     * Profil mit Tier und Name gültig bleibt.
+     * Frühere Bilder (Figuren aus Coco Material). Sie werden nicht mehr
+     * gezeigt, bleiben aber gespeichert, damit ältere Profile gültig sind.
      */
-    figure: z.enum(FIGURE_IDS).nullable().optional().catch(null),
+    figuresUnlocked: z.boolean().optional(),
+    figure: z.string().max(40).nullable().optional().catch(null),
   })
   .strict();
 export type LearnerProfile = z.infer<typeof learnerProfileSchema>;
@@ -181,10 +132,8 @@ export function createRandomLearnerProfile(
   return createLearnerProfile(ANIMALS[index]!.name, random);
 }
 
+/** Anonymer Name im Raum; das Bild dazu zeichnet `companion/avatar-svg.ts`. */
 export function learnerDisplayName(profile: LearnerProfile) {
-  // Eine gewählte Figur heißt so wie sie selbst, nicht wie das Tier davor.
-  const figure = figureName(profile.figure);
-  if (figure) return figure;
   if (!profile.animal) return "Lernender";
   const animal = ANIMALS.find((animal) => animal.name === profile.animal)!;
   if (!USE_ADJECTIVES) return animal.name;
@@ -204,19 +153,4 @@ export function animalTokenFromDisplayName(value: string): AnimalToken | null {
         name.endsWith(` ${animal.name.toLocaleLowerCase("de-DE")}`),
     )?.name ?? null
   );
-}
-
-/** Server-assigned numeric suffixes distinguish pupils without changing the animal. */
-export function studentAnimalFileName(studentName: string): string {
-  const name = studentName
-    .trim()
-    .replace(/\s+\d+$/, "")
-    .toLocaleLowerCase("de-DE");
-  const animal = ANIMALS.find(
-    (animal) =>
-      name === animal.name.toLocaleLowerCase("de-DE") ||
-      name.endsWith(` ${animal.name.toLocaleLowerCase("de-DE")}`),
-  );
-  if (animal) return animalFileName(animal.name);
-  return name === "hund" || name.endsWith(" hund") ? "dackel" : "koala";
 }

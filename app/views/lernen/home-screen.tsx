@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { avatarLabel } from "../../../src/domain/learner-profile";
+import { avatarLabel } from "../../../src/domain/companion/avatar";
 import type { TodayTask } from "../../../src/domain/today-tasks";
 import { Icon, type IconName } from "../../ui/icons";
-import { Animal, cx, HomeLink, ThemeSwitch, type Theme } from "../parts/parts";
+import { CreatureImage } from "../../ui/creature-image";
+import { cx, HomeLink, ThemeSwitch, type Theme } from "../parts/parts";
 import styles from "./home-screen.module.css";
 
 /** Begrüßung beim ersten Öffnen; wird auch vorgelesen. */
@@ -20,7 +21,7 @@ export type WeekDay = {
 export type HomeScreenProps = {
   /** Kopfzeile, z. B. „Klasse 7b“ oder „Lernraum“. */
   title: string;
-  animal: string | null;
+  avatar: string | null;
   theme: Theme;
   /** Erledigte Elemente der Tagesportion und ihre Zahl (Ziel) für den Ring. */
   done: number;
@@ -52,7 +53,7 @@ export type HomeScreenProps = {
   links?:
     ReadonlyArray<{ href: string; label: string; icon: IconName }> | undefined;
   onToggleTheme?: () => void;
-  /** Hinweise zwischen Kopf und Tier (z. B. Speicherschutz); blockiert nichts. */
+  /** Hinweise zwischen Kopf und Wesen (z. B. Speicherschutz); blockiert nichts. */
   notice?: ReactNode;
   /** Kleine Aktion im Seitenkopf neben dem Hell/Dunkel-Knopf (z. B. Sicherung). */
   headAction?: ReactNode;
@@ -163,9 +164,9 @@ export function HomeScreen(props: HomeScreenProps) {
                 className={styles.disc}
                 aria-label={mainLabel}
               >
-                {props.animal ? (
-                  <Animal
-                    animal={props.animal}
+                {props.avatar ? (
+                  <CreatureImage
+                    avatar={props.avatar}
                     size={194}
                     fluid
                     className={styles.animal}
@@ -181,7 +182,7 @@ export function HomeScreen(props: HomeScreenProps) {
             </div>
             <div className={styles.name}>
               <p className={styles.animalName}>
-                {props.animal ? avatarLabel(props.animal) : "Dein Lernraum"}
+                {props.avatar ? avatarLabel(props.avatar) : "Dein Lernraum"}
               </p>
               <p className={styles.today}>
                 {firstContact

@@ -11,7 +11,8 @@ import {
 } from "react";
 import type { Finger } from "../../../src/tastschreiben/keyboard-layout";
 import { Icon } from "../../ui/icons";
-import { Animal, cx, type Theme } from "../parts/parts";
+import { CreatureImage } from "../../ui/creature-image";
+import { cx, type Theme } from "../parts/parts";
 import { FingerLegend, Keyboard } from "./keyboard";
 import { useKeyboardSettings } from "./keyboard-settings";
 import styles from "./practice-screen.module.css";
@@ -20,7 +21,7 @@ export type TileState = "todo" | "current" | "right" | "corrected" | "bad";
 export type PracticeTile = { char: string; state: TileState };
 
 export type PracticeScreenProps = {
-  animal: string | null;
+  avatar: string | null;
   theme: Theme;
   stationNumber: number;
   lessonTitle: string;
@@ -260,10 +261,10 @@ export function PracticeScreen(props: PracticeScreenProps) {
         <div className={styles.body}>
           <div className={styles.coach} aria-live="polite">
             <span className={styles.stage}>
-              {props.animal ? (
-                <Animal
+              {props.avatar ? (
+                <CreatureImage
                   key={props.shake}
-                  animal={props.animal}
+                  avatar={props.avatar}
                   size={118}
                   fluid
                   className={cx(styles.animal, props.shake > 0 && styles.shake)}

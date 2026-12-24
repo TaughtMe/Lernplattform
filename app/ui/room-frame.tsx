@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AnimalImage } from "./animal";
+import { CreatureImage } from "./creature-image";
 import { ThemeToggle } from "./theme-toggle";
 
 /**
@@ -22,7 +22,7 @@ export function RoomFrame({
   return (
     <div className="ui ui-room">
       <header className="ui-room__head">
-        {animal ? <AnimalImage animal={animal} size={40} /> : null}
+        {animal ? <CreatureImage avatar={animal} size={40} /> : null}
         <div className="ui-grow">
           <p className="ui-h-section ui-truncate">
             Laufdiktat{/^\d{4}$/.test(code) ? ` · Raum ${code}` : ""}
