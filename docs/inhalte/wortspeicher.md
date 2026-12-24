@@ -28,7 +28,7 @@ Grundlage: `docs/umsetzungsplan-wortspeicher.md`, Entscheidung 55.
 | 1     | Abschreiben         | vollständiges Wort sichtbar                | fehlerfrei abschreiben         |
 | 2     | Wenige Lücken       | wenige Buchstaben fehlen                   | Lücken ergänzen                |
 | 3     | Viele Lücken        | viele Buchstaben fehlen                    | Wort weitgehend rekonstruieren |
-| 4     | Ansehen & verdecken | Wort ansehen, dann Längenstriche           | Wort aus dem Gedächtnis        |
+| 4     | Ansehen & verdecken | Wort ansehen, dann leeres Eingabefeld      | Wort aus dem Gedächtnis        |
 | 5     | Wörter merken       | Blockgröße 1, 2, 3 oder 5                  | ohne feste Reihenfolge         |
 | 6     | Hören und schreiben | nur das gesprochene Wort, kein Schriftbild | gehörtes Wort schreiben        |
 
