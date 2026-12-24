@@ -106,6 +106,10 @@ Level, Werte und Gestalt des Wesens sind eine Projektion der vorhandenen `Learni
 
 Der Dungeon (`/lernen/wesen/dungeon`, Vorschau) trennt Regeln, Speicher und Ansicht: `src/domain/companion/dungeon/` rechnet ohne Uhr und Browser, Zufall kommt aus dem gespeicherten Startwert. `src/storage/dungeon.ts` hält den Stand als `lernraum:personal:dungeon:v1` im `localStorage`. Verdiente Münzen sind eine Projektion der Lernereignisse, gespeichert werden nur die ausgegebenen. Antworten gehen als Lernereignisse mit der Rundenkennung `dungeon-…` in den Lernstand; an dieser Kennung schließt die Münzrechnung sie aus. Beschluss: Entscheidung 108.
 
+## Gemerkter Startpunkt
+
+Die Tabelle `practiceLevels` (Dexie-Version 9) hält je Bereich (`spelling`, `math`) den Schritt der Stufenfolge aus `src/domain/start-point.ts`. Gespeichert werden nur Kennung, Beginn der Zählung und die Merkstufe; ob das Kind für den nächsten Schritt bereit ist, berechnet `levelProgress` (`src/domain/practice-level.ts`) aus den Lernereignissen. Die Tabelle steht in der Sicherung; beim Einspielen gilt der weitere Schritt. Regeln: Entscheidung 106.
+
 ## Persönliches Matheüben
 
 Matheversuche erweitern `LearningEventV1` additiv um den optionalen `math`-Datensatz. Bestehende Ereignisse bleiben gültig; es entsteht weder eine zweite Datenbank noch eine neue Tabelle. Das Repository prüft gespeicherte Daten zur Laufzeit. Stabile Versuch-IDs verhindern doppelte Einträge bei erneuter Speicherung. Die Projektion lässt sich aus den unveränderten Ereignissen wiederherstellen.
