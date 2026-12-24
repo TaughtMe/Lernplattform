@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ANIMALS, animalFileName } from "../../../src/domain/learner-profile";
+import { ANIMALS } from "../../../src/domain/learner-profile";
+import { CreatureImage } from "../../ui/creature-image";
 import { TEXTBOX_WORKSHEET_PATH } from "../../../src/domain/practice-bridge";
 import {
   EMPTY_TEXTBOX_FILTER,
@@ -94,25 +95,28 @@ function statusOf(entry: LibraryEntry, stand: TextboxStand) {
   return { label: "Neu", tone: styles.pillNew };
 }
 
-/** Tier, das über einer Linie lugt (rein schmückend, erst nach der Hydrierung gewählt). */
+/** Wesen, das über einer Linie lugt (rein schmückend, erst nach der Hydrierung gewählt). */
 function Peek() {
-  const [animal, setAnimal] = useState<string | undefined>(undefined);
-  const pick = () =>
-    animalFileName(ANIMALS[Math.floor(Math.random() * ANIMALS.length)]!.name);
+  const [name, setName] = useState<string | undefined>(undefined);
+  const pick = () => ANIMALS[Math.floor(Math.random() * ANIMALS.length)]!.name;
   useEffect(() => {
     // Zufall erst im Browser: Server und Client erzeugen so dasselbe HTML.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- der Zufall darf erst im Browser entstehen, sonst weicht das Server-HTML ab
-    setAnimal(pick());
+    setName(pick());
   }, []);
   return (
-    <span className={styles.peek} data-peek aria-hidden="true">
-      {animal ? (
-        // eslint-disable-next-line @next/next/no-img-element -- Tier-SVG in fester Größe, keine Bildoptimierung nötig
-        <img
-          src={`/animals/${animal}.svg`}
-          alt=""
+    <span
+      className={styles.peek}
+      data-peek
+      aria-hidden="true"
+      onAnimationIteration={() => setName(pick())}
+    >
+      {name ? (
+        <CreatureImage
+          avatar={name}
+          size={56}
+          fluid
           className={styles.peekAnimal}
-          onAnimationIteration={() => setAnimal(pick())}
         />
       ) : null}
       <span className={styles.peekLine} />

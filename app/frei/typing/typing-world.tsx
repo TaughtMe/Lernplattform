@@ -26,8 +26,7 @@ import {
 import { createTypingProgressRepository } from "../../../src/storage/personal-learning-events";
 import { useRoundGuard } from "../../ui/round-guard";
 import { useThemeToggle } from "../../ui/theme";
-import { profileAvatar } from "../../../src/domain/learner-profile";
-import { useLearnerProfile } from "../../ui/use-learner-profile";
+import { useOwnCompanion } from "../../ui/use-own-companion";
 import {
   MapScreen,
   type MapArea,
@@ -82,7 +81,7 @@ export function TypingWorld() {
   >({});
   const [round, setRound] = useState<Round | null>(null);
   const [now, setNow] = useState(0);
-  const profile = useLearnerProfile();
+  const own = useOwnCompanion();
   const { theme, toggleTheme } = useThemeToggle();
 
   const refresh = useCallback(() => {
@@ -228,7 +227,7 @@ export function TypingWorld() {
     }));
     return (
       <MapScreen
-        animal={profileAvatar(profile)}
+        avatar={own?.avatar ?? null}
         theme={theme}
         onToggleTheme={toggleTheme}
         areas={areas}
@@ -298,7 +297,7 @@ export function TypingWorld() {
 
   return (
     <PracticeScreen
-      animal={profileAvatar(profile)}
+      avatar={own?.avatar ?? null}
       theme={theme}
       onToggleTheme={toggleTheme}
       stationNumber={round.stationIndex + 1}

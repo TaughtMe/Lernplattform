@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
-import { avatarLabel } from "../../../src/domain/learner-profile";
+import { avatarLabel } from "../../../src/domain/companion/avatar";
 import { BrandLogo } from "../../ui/brand";
 import { Icon } from "../../ui/icons";
-import { Animal } from "../parts/parts";
+import { CreatureImage } from "../../ui/creature-image";
 import styles from "./landing-screen.module.css";
 
 export type LandingScreenProps = {
-  /** Tier aus dem Profil; vor dem Laden null. */
-  animal: string | null;
+  /** Bild des eigenen Wesens; vor dem Laden null. */
+  avatar: string | null;
   /** Raumcode aus bis zu vier Zeichen. */
   code: string;
   /** Ziel des Links „Lehrerbereich“; ohne Angabe (null) fehlt der Link, z. B. im Gastmodus. */
   teacherHref: string | null;
-  /** Ziel beim Tippen auf das Tier (eigener Lernraum). */
+  /** Ziel beim Tippen auf das Wesen (eigener Lernraum). */
   enterHref: string;
   onCodeChange?: (code: string) => void;
   /** Kamera-Knopf; erhält die Klasse aus dem Entwurf. Ohne Angabe ein schlichter Knopf. */
@@ -32,7 +32,7 @@ const CODE_LENGTH = 4;
 
 /** Startseite nach Design 2a: ein Tier, ein Code, sonst nichts. */
 export function LandingScreen({
-  animal,
+  avatar,
   code,
   teacherHref,
   enterHref,
@@ -78,9 +78,9 @@ export function LandingScreen({
           className={styles.disc}
           aria-labelledby="landing-greeting"
         >
-          {animal ? (
-            <Animal
-              animal={animal}
+          {avatar ? (
+            <CreatureImage
+              avatar={avatar}
               size={224}
               fluid
               className={styles.animal}
@@ -89,7 +89,7 @@ export function LandingScreen({
         </Link>
         <div className={styles.greeting}>
           <h1 id="landing-greeting" className={styles.greetingTitle}>
-            {animal ? `Weiter als ${avatarLabel(animal)}` : "Dein Lernraum"}
+            {avatar ? `Weiter als ${avatarLabel(avatar)}` : "Dein Lernraum"}
           </h1>
           <p className={styles.greetingHint}>Tippen öffnet deinen Lernraum</p>
         </div>
@@ -143,7 +143,7 @@ export function LandingScreen({
         {notice}
         {renderInstall?.(styles.install)}
         <p className={styles.note}>
-          Ohne Konto · Tier änderst du später im Profil
+          Ohne Konto · Dein Wesen gestaltest du im Profil
         </p>
         {showLegal ? (
           <nav className={styles.legal} aria-label="Rechtliches">

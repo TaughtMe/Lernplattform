@@ -118,11 +118,13 @@ describe("Battle", () => {
         ).toBeNull(),
       { timeout: 3000 },
     );
-    revealWithTwoFingers(container);
-    await user.type(
-      await screen.findByRole("textbox", { name: "Deine Antwort" }),
-      "Haus{Enter}",
-    );
+    // Die Geste hört erst einen Moment nach dem Wechsel wieder zu; auf langsamen
+    // Rechnern kam sie sonst zu früh.
+    const second = await waitFor(() => {
+      revealWithTwoFingers(container);
+      return screen.getByRole("textbox", { name: "Deine Antwort" });
+    });
+    await user.type(second, "Haus{Enter}");
     expect(await screen.findByText("Ladung · 20 %")).toBeInTheDocument();
   });
 

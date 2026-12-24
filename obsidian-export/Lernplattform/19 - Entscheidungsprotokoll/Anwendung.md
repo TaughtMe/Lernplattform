@@ -1211,3 +1211,22 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Begründung:** Alle Sätze und Hinweise sind geprüft, die Gegenbeispiele fehlen nicht mehr (Entscheidung 101).
 
 **Bekannte Grenzen:** Satzrunden werden weiterhin nicht gespeichert (G-3). Komma (Stufe F) fehlt.
+
+## 107. Tintenwesen statt Tierbilder und Figuren – 23. Dezember 2026
+
+**Beschlossen:** Der Entwickler hat am 23.12.2026 beauftragt, das Tintenwesen als Figur in den Lernraum zu bauen; es ersetzt die Tierbilder. Sichtbare Entwicklungsstufen, Entwicklungspfade und Add-ons gehören dazu. Alle Figuren von Coco Material fallen weg. Die Leitlinie bleibt: Der pädagogische Mehrwert kommt zuerst.
+
+1. **Wachsen durch Üben:** Sechs Werte (Blick, Gehirn, Ausdauer, Tempo, Sprache, dazu Logik aus Gehirn und Blick) sind für alle gleich. Sie folgen allein aus den vorhandenen Lernereignissen. Dieselbe Aufgabe zählt erst nach einer Wartezeit wieder (1, 3, 7, 14, 30 Tage). Zeit und Schnelligkeit zählen nicht (Entscheidung 66).
+2. **Stufen:** 25 Level je Durchlauf, alle fünf ändert sich der Körper. Danach beginnt das Kind freiwillig von vorn: Basis, Meister (schwebt), Legende (glänzt, ohne Heiligenschein).
+3. **Eigene Wahl:** drei Wesen (Glut, Sturm, Stein), Farbe, Augen, Name und Add-ons frei; ab Level 10 der Entwicklungspfad. Jedes Level bringt ein Add-on nach Wahl aus dreien, ohne Nieten und ohne Lose. Einige Add-ons wachsen mit den Übungstagen. Seit dem 24.12.2026 sind die Wesen als „Tintentiere“ gezeichnet: ein Fuchskobold (Glut), ein Mischwesen aus Rabe und Rochen (Sturm) und ein Felstier (Stein). So hat der Entwickler es unter mehreren Entwürfen gewählt. Add-ons sitzen auf seinen Wunsch an festen Punkten je Körper (`art/points.ts`).
+4. **Räume bleiben anonym:** Der Name im Raum ist weiter ein Tiername („Fuchs 2“); das Bild dazu ist ein Leihwesen, das aus dem Namen folgt und zum Tier passt: Vierbeiner wie der Fuchs zeigen Glut, was fliegt oder schwimmt Sturm, Schweres und Gepanzertes Stein. Das eigene Wesen und sein Name werden nicht übertragen.
+
+**Zurückgenommen:** Aus Entscheidung 47 die Tierbilder als Bild des Kindes; die freischaltbaren Figuren aus Entscheidung 89; aus Entscheidung 90 der Verweis auf Coco Material im Impressum. Aus Entscheidung 39 und Vault 23 das Warten mit der Figur.
+
+**Begründung:** Die Schüler (Klasse 5 bis 9) sollen von sich aus dranbleiben. Das Wesen zeigt, was sie geübt haben, statt einen zweiten Punktestand zu führen. Es sind eigene Zeichnungen, die Lizenzfrage der Figuren entfällt.
+
+**Nicht wieder einbauen:** Tier- und Figurenbilder von Coco Material. Einen eigenen Punktestand neben den Lernereignissen. Punkte für Minuten oder Schnelligkeit. Den Namen des Wesens in Räumen.
+
+**Speicher:** Neuer Eintrag `lernraum:personal:wesen:v1` im `localStorage` nur für die eigene Wahl; keine Migration in Dexie oder Supabase. Das bisherige Profil bleibt unverändert lesbar, auch eine früher gewählte Figur bleibt darin stehen. Wer schon geübt hat, bringt seinen Stand mit. Der Gastmodus löscht den Eintrag mit.
+
+**Bekannte Grenzen:** Dungeon, Münzen, Karten und das Schlappwerden sind nicht enthalten. Name, Aussehen und Add-ons stehen nicht in der Sicherungsdatei; Level und Werte kommen mit dem Lernverlauf zurück. Satzübungen zählen nicht, weil sie nichts speichern. Die Zahlen sind im Unterricht noch nicht erprobt.

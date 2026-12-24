@@ -1,8 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { AnimalImage } from "./animal";
 import {
   Button,
   ButtonLink,
@@ -12,6 +11,7 @@ import {
   ProgressRing,
   Segmented,
 } from "./primitives";
+import { CreatureImage } from "./creature-image";
 import { Sheet } from "./sheet";
 
 describe("Lernraum-UI-Grundbausteine", () => {
@@ -89,17 +89,19 @@ describe("Lernraum-UI-Grundbausteine", () => {
     );
   });
 
-  it("zeigt Tiere mit Dateinamen und Alternativtext", () => {
+  it("zeichnet Wesen mit Alternativtext, je Raumname ein eigenes", async () => {
     render(
       <>
-        <AnimalImage animal="Chamäleon" size={40} label="Chamäleon" />
-        <AnimalImage animal={null} size={40} />
+        <CreatureImage avatar="Fuchs" size={40} label="Fuchs" />
+        <CreatureImage avatar="Koala" size={40} label="Koala" />
+        <CreatureImage avatar={null} size={40} />
       </>,
     );
-    expect(screen.getByRole("img", { name: "Chamäleon" })).toHaveAttribute(
-      "src",
-      "/animals/chameleon.svg",
-    );
+    const fox = screen.getByRole("img", { name: "Fuchs" });
+    const koala = screen.getByRole("img", { name: "Koala" });
+    await waitFor(() => expect(fox.getAttribute("src")).toContain("path"));
+    expect(koala.getAttribute("src")).not.toBe(fox.getAttribute("src"));
+    expect(screen.getAllByRole("img")).toHaveLength(2);
   });
 
   it("öffnet und schließt das Blatt über den Schließen-Knopf", async () => {

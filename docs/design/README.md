@@ -2,7 +2,7 @@
 
 Verbindliche Gestaltungsgrundlage seit Entscheidung 47 (Vault, 29.09.2026). Seit Entscheidung 48 wird die Oberfläche vom Design aus gebaut: [../umsetzungsplan-lernraum-ui-v2.md](../umsetzungsplan-lernraum-ui-v2.md).
 
-- `lernraum-ui.dc.html` + `support.js`: das Design-Canvas (Turns 1–9). Zum Öffnen im Browser werden React 18 und Babel von unpkg.com geladen; die Tiere kommen aus `public/animals`.
+- `lernraum-ui.dc.html` + `support.js`: das Design-Canvas (Turns 1–9). Zum Öffnen im Browser werden React 18 und Babel von unpkg.com geladen; die Tierbilder daraus gibt es nicht mehr, die App zeigt dort Tintenwesen (Entscheidung 107).
 - `lehrerbereich-v2.dc.html` (+ dasselbe `support.js`): das Canvas „Lehrerbereich v2“ (Turns 10–17, Handoff vom 19.10.2026). Verbindlich ist der neueste Stand: 15a/15c/15d (Start), 14b (Schritt 1 Inhalt), 14c mit dem Ende aus 15b (Schritt 2 Modus), 16a/16b (Schritt 2 auf Tablet und Handy) und 17a–17c (Verwalten). 10–13 und 14a sind überholte Zwischenstände und dienen nur als Ideenquelle. Einträge in `screens.json` mit `"source": "lehrerbereich-v2.dc.html"` werden aus dieser Datei gerendert; die Fläche ist dort die Karte ohne ihren 1-px-Rahmen.
 - `screens.json`: alle Referenzzustände. Jeder Eintrag nennt Screen, Größe der Fläche und die Klicks im Canvas, die den Zustand herstellen. Der Status sagt, was mit dem Zustand geschieht:
   - `umgesetzt`: Es gibt unter `/entwicklung/screens/<id>` eine Ansicht, die der Designvergleich prüft.

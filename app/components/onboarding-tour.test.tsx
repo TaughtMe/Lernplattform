@@ -51,11 +51,11 @@ describe("Rundgang beim ersten Besuch", () => {
 
     await user.click(screen.getByRole("button", { name: "Weiter" }));
     expect(
-      screen.getByRole("heading", { name: "Das ist dein Tier" }),
+      screen.getByRole("heading", { name: "Das ist dein Tintenwesen" }),
     ).toBeInTheDocument();
     // Screenreader hören den neuen Schritt, obwohl der Fokus auf „Weiter“ bleibt.
     expect(
-      screen.getByText(/^Schritt 2 von \d+: Das ist dein Tier/),
+      screen.getByText(/^Schritt 2 von \d+: Das ist dein Tintenwesen/),
     ).toHaveAttribute("aria-live", "polite");
     await user.click(screen.getByRole("button", { name: "Zurück" }));
     expect(

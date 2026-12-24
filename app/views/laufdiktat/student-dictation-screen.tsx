@@ -10,7 +10,6 @@ import type {
 } from "react";
 import { BoltIcon, InkIcon, ShieldIcon } from "../../ui/icons";
 import {
-  Animal,
   cx,
   Pill,
   PrimaryButton,
@@ -18,7 +17,7 @@ import {
   ThemeSwitch,
   type Theme,
 } from "../parts/parts";
-import { AnimalImage } from "../../ui/animal";
+import { CreatureImage } from "../../ui/creature-image";
 import styles from "./student-dictation-screen.module.css";
 import { useAutoFitText } from "./use-auto-fit-text";
 
@@ -165,8 +164,8 @@ export function StudentDictationScreen(props: StudentDictationScreenProps) {
             onClick={props.onLeave}
           />
           {props.animal ? (
-            <Animal
-              animal={props.animal}
+            <CreatureImage
+              avatar={props.animal}
               size={40}
               className={styles.headerAnimal}
             />
@@ -579,7 +578,7 @@ function BattleBar({
                 onClick={() => battleBar.onPickTarget?.(target.key)}
               >
                 {target.animal ? (
-                  <AnimalImage animal={target.animal} size={24} />
+                  <CreatureImage avatar={target.animal} size={24} />
                 ) : null}{" "}
                 {target.label}
               </button>
@@ -723,7 +722,11 @@ function DonePhase({
     >
       {animal ? (
         <div className={styles.doneDisc}>
-          <Animal animal={animal} size={120} label="Dein Tier" />
+          <CreatureImage
+            avatar={animal}
+            size={120}
+            label="Dein Wesen im Raum"
+          />
         </div>
       ) : null}
       {stars === undefined ? (

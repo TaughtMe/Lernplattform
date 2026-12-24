@@ -1,9 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import {
+  ADDONS,
+  ADDON_SLOTS,
+  ADDON_SLOT_IDS,
+  GROW_DAYS,
+  type AddonSlot,
+} from "../../../src/domain/companion/addons";
+import { encodeAvatar } from "../../../src/domain/companion/avatar";
+import { DEFAULT_LOOK } from "../../../src/domain/companion/creatures";
+import type { StageId } from "../../../src/domain/companion/rounds";
+import { NO_POINTS, valueLevels } from "../../../src/domain/companion/values";
 import { SegmentedRoomCode } from "../../components/segmented-room-code";
 import { ThemeButton } from "../../ui/theme-button";
-import { AnimalImage } from "../../ui/animal";
+import { CreatureImage } from "../../ui/creature-image";
 import { CloudBadge } from "../../ui/cloud-badge";
 import type {
   CloudBadgeModel,
@@ -35,6 +46,47 @@ const VARIANTS: ButtonVariant[] = [
   "bad",
   "link",
 ];
+
+/** Jedes Add-on an einem kleinen und einem großen Wesen. */
+function AddonSheet() {
+  const [slot, setSlot] = useState<AddonSlot>("kopf");
+  const wearing = (id: string, stage: StageId) =>
+    encodeAvatar({
+      name: id,
+      art: {
+        species: "stein",
+        stage,
+        look: { ...DEFAULT_LOOK.stein, addons: { [slot]: id } },
+        levels: valueLevels(NO_POINTS),
+        worn: { [id]: stage === "koloss" ? GROW_DAYS[2] : 0 },
+      },
+    });
+  return (
+    <Card>
+      <div className="ui-stack">
+        <h2 className="ui-h-section">Tintenwesen: Add-ons</h2>
+        <Segmented
+          label="Platz"
+          value={slot}
+          onChange={setSlot}
+          options={ADDON_SLOT_IDS.map((id) => ({
+            value: id,
+            label: ADDON_SLOTS[id],
+          }))}
+        />
+        <div className="ui-row" style={{ flexWrap: "wrap" }}>
+          {ADDONS[slot].map(({ id, name }) => (
+            <figure key={id} style={{ margin: 0 }}>
+              <CreatureImage avatar={wearing(id, "schluepfling")} size={100} />
+              <CreatureImage avatar={wearing(id, "koloss")} size={140} />
+              <figcaption className="ui-small">{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}
 
 /** Fester Zeitpunkt, damit die Referenzbilder stabil bleiben. */
 const CLOUD_NOW = Date.parse("2026-10-05T10:00:00.000Z");
@@ -174,15 +226,15 @@ export function UiCatalog() {
         <Card>
           <div className="ui-grid-auto" style={{ alignItems: "center" }}>
             <div
-              className="ui-animal-stage"
+              className="ui-creature-stage"
               style={{ width: 200, height: 200 }}
             >
               <ProgressRing value={18} max={24} size={200} />
               <div
-                className="ui-animal-disc"
+                className="ui-creature-disc"
                 style={{ width: 164, height: 164 }}
               >
-                <AnimalImage animal="Fuchs" size={132} label="Fuchs" />
+                <CreatureImage avatar="Fuchs" size={132} label="Fuchs" />
               </div>
               <span className="ui-streak-badge">
                 <Icon name="bolt" size={14} /> 12 Tage
@@ -206,6 +258,8 @@ export function UiCatalog() {
             </div>
           </div>
         </Card>
+
+        <AddonSheet />
 
         <Card>
           <div className="ui-stack">

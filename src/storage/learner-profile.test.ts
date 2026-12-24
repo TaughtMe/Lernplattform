@@ -40,7 +40,7 @@ it("allows joining with a stable fallback when storage is blocked but reports sa
   expect(repo.ensure()).toEqual(first);
   expect(() => repo.save(createLearnerProfile("Katze"))).toThrow("blocked");
 });
-it("keeps animal and name when the stored figure was removed (Entscheidung 89)", () => {
+it("keeps an older profile with a figure completely readable (Entscheidung 107)", () => {
   const repo = createLearnerProfileRepository();
   const stored = {
     ...createLearnerProfile("Fuchs"),
@@ -48,5 +48,5 @@ it("keeps animal and name when the stored figure was removed (Entscheidung 89)",
     figure: "mario",
   };
   localStorage.setItem(LEARNER_PROFILE_KEY, JSON.stringify(stored));
-  expect(repo.ensure()).toEqual({ ...stored, figure: null });
+  expect(repo.ensure()).toEqual(stored);
 });
