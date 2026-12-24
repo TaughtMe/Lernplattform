@@ -16,6 +16,9 @@ export function describeEvents(events: readonly BattleEvent[]): string {
   const parts: string[] = [];
   for (const event of events) {
     switch (event.type) {
+      case "started":
+        parts.push("Wähle eine Karte und löse ihre Aufgabe.");
+        break;
       case "played":
         played = event.weak
           ? `${card(event.card).name} wirkt nur halb.`

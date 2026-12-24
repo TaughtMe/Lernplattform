@@ -123,6 +123,17 @@ export function enterDungeon(
   };
 }
 
+/** Das Wesen lässt sich in der Pause wechseln; sein Vorteil wechselt mit. */
+export function withSpecies(
+  progress: DungeonProgress,
+  species: SpeciesId,
+): DungeonProgress {
+  const { run } = progress;
+  if (!run || run.species === species) return progress;
+  const battle = run.battle && { ...run.battle, species };
+  return { ...progress, run: { ...run, species, battle } };
+}
+
 export type DungeonContext = Omit<RunContext, "chest"> & {
   today: string;
   /** Add-ons, die schon da sind, samt Truhenfunden. */
@@ -145,7 +156,7 @@ export function playDungeon(
   const step = advanceRun(run, action, {
     words: context.words,
     standings: context.standings,
-    fallback: context.fallback,
+    starters: context.starters,
     // Einmal am Tag; weitere Läufe bringen nur Übung.
     chest: (rng) =>
       progress.lastChestDay === context.today

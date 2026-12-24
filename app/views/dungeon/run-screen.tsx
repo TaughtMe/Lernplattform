@@ -378,17 +378,13 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
               wieder. Die Gegner sind angeschlagen: Beim nächsten Versuch haben
               sie weniger Leben.
             </p>
-            <div className="ui-row ui-wrap">
-              <Button
-                variant="dark"
-                onClick={() => onAct({ type: "retryFight" })}
-              >
-                Noch einmal kämpfen
-              </Button>
-              <Button variant="ghost" onClick={onLeave}>
-                Lauf beenden
-              </Button>
-            </div>
+            <Button
+              variant="dark"
+              onClick={() => onAct({ type: "retryFight" })}
+            >
+              Noch einmal kämpfen
+            </Button>
+            <Quit onLeave={onLeave} />
           </Panel>
         ),
       };

@@ -13,6 +13,7 @@ import {
   dungeonProgressSchema,
   enterDungeon,
   playDungeon,
+  withSpecies,
   type DungeonProgress,
 } from "./progress";
 import { SKILL_IDS, activeSkills } from "./skills";
@@ -174,7 +175,7 @@ describe("Spielstand", () => {
   const context = {
     words: new Map(TEST_WORDS.map((word) => [word.id, word])),
     standings: [],
-    fallback: firstWords(TEST_WORDS),
+    starters: firstWords(TEST_WORDS),
     today: "2026-12-03",
     owned: [],
     round: "basis",
@@ -189,6 +190,16 @@ describe("Spielstand", () => {
     expect(first).toMatchObject({ freeRunUsed: true, spent: [] });
     expect(enterDungeon(first, input)).toBeNull();
     expect(enterDungeon(first, { ...input, coins: 1 })?.spent).toEqual([at(3)]);
+  });
+
+  it("wechselt mit dem Wesen auch seinen Vorteil", () => {
+    const progress = playing({ battle: { species: "glut", round: 2 } });
+    expect(withSpecies(progress, "glut")).toBe(progress);
+    expect(withSpecies(progress, "stein").run).toMatchObject({
+      species: "stein",
+      battle: { species: "stein", round: 2 },
+    });
+    expect(withSpecies(NEW_DUNGEON, "stein")).toBe(NEW_DUNGEON);
   });
 
   it("übersteht das Speichern und lässt nur unpassende Läufe weg", () => {

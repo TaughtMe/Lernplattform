@@ -57,7 +57,7 @@ export type CreatureArt = {
 
 export const CREATURE_VIEWBOX = "-140 -285 280 303";
 const NEAR_VIEWBOX: Partial<Record<StageId, string>> = {
-  ei: "-85 -168 170 184",
+  ei: "-100 -200 200 216",
   schluepfling: "-85 -168 170 184",
   jung: "-115 -231 230 249",
 };
@@ -123,11 +123,12 @@ export function creatureSvg(art: CreatureArt, title?: string): string {
   }</svg>`;
 }
 
-/** Diese Plätze liegen neben dem Wesen und brauchen die ganze Fläche. */
-function reachesOut({ look: { addons }, stage }: CreatureArt): boolean {
+/** Diese Plätze und der Schein der Legende brauchen die ganze Fläche. */
+function reachesOut({ look: { addons }, stage, round }: CreatureArt): boolean {
   return Boolean(
     stage !== "ei" &&
-    (addons.begleiter ||
+    (round === "legende" ||
+      addons.begleiter ||
       addons.aura ||
       addons.schweif ||
       addons.rechts ||

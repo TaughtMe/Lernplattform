@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import {
   TASK_FORMS,
   type Task,
@@ -21,38 +21,55 @@ export type TaskPanelProps = {
   mistakeBonus?: string;
   /** Beschriftung nach der Rückmeldung. */
   next?: string;
+  /** Steht unter der Aufgabe, etwa ein Weg zurück. */
   aside?: ReactNode;
   onHide: () => void;
   onAnswer: (answer: string) => void;
   onNext: () => void;
 };
 
-/** Der Satz mit dem Wort: hervorgehoben oder als Lücke. */
-function Sentence({ task, gap = false }: { task: Task; gap?: boolean }) {
-  const start = task.sentence.indexOf(task.word);
+/** Die schwierige Stelle im Wort: markiert oder als Lücke. */
+function Spot({ task, gap = false }: { task: Task; gap?: boolean }) {
+  const { index, letters } = task.spot;
   return (
-    <p className={styles.sentence}>
-      {task.sentence.slice(0, start)}
+    <>
+      {task.word.slice(0, index)}
       {gap ? (
-        <u className={styles.blank}>
+        <u className={styles.gap}>
           <span className="ui-sr-only">Lücke</span>
         </u>
       ) : (
-        <u>{task.word}</u>
+        <u>{letters}</u>
       )}
-      {task.sentence.slice(start + task.word.length)}
+      {task.word.slice(index + letters.length)}
+    </>
+  );
+}
+
+function Word(props: ComponentProps<typeof Spot>) {
+  return (
+    <p className={styles.word}>
+      <Spot {...props} />
     </p>
   );
 }
 
-/** Das Wort mit seiner schwierigen Stelle: markiert oder als Lücke. */
-function Word({ task, gap = false }: { task: Task; gap?: boolean }) {
-  const { index, letters } = task.spot;
+/** Der Satz zum Wort; an dessen Stelle steht `children`. */
+function Sentence({
+  task,
+  className = styles.sentence,
+  children,
+}: {
+  task: Task;
+  className?: string | undefined;
+  children: ReactNode;
+}) {
+  const start = task.sentence.indexOf(task.word);
   return (
-    <p className={styles.word}>
-      {task.word.slice(0, index)}
-      <u>{gap ? <span className="ui-sr-only">Lücke</span> : letters}</u>
-      {task.word.slice(index + letters.length)}
+    <p className={className}>
+      {task.sentence.slice(0, start)}
+      {children}
+      {task.sentence.slice(start + task.word.length)}
     </p>
   );
 }
@@ -96,6 +113,12 @@ function Question(props: TaskPanelProps) {
             : "Welcher Trick hilft bei der markierten Stelle?"}
         </p>
         <Word task={task} gap={gap} />
+        {/* Erst der Satz sagt, ob Rad oder Rat gemeint ist. */}
+        {gap ? (
+          <Sentence task={task} className={styles.context}>
+            <Spot task={task} gap />
+          </Sentence>
+        ) : null}
         <div className={gap ? styles.letters : styles.options}>
           {task.options.map((option) => (
             <Button
@@ -119,7 +142,9 @@ function Question(props: TaskPanelProps) {
             : "Präge dir das Wort ein. Danach schreibst du es auswendig."}
         </p>
         {sentence ? (
-          <Sentence task={task} />
+          <Sentence task={task}>
+            <u>{task.word}</u>
+          </Sentence>
         ) : (
           <p className={styles.word}>{task.word}</p>
         )}
@@ -131,7 +156,13 @@ function Question(props: TaskPanelProps) {
   }
   return (
     <>
-      {sentence ? <Sentence task={task} gap /> : null}
+      {sentence ? (
+        <Sentence task={task}>
+          <u className={styles.blank}>
+            <span className="ui-sr-only">Lücke</span>
+          </u>
+        </Sentence>
+      ) : null}
       <AnswerForm onAnswer={onAnswer} />
     </>
   );
@@ -145,7 +176,9 @@ function Feedback({ task, result, reward, next, onNext }: TaskPanelProps) {
   return (
     <>
       {task.form === "sentence" ? (
-        <Sentence task={task} />
+        <Sentence task={task}>
+          <u>{task.word}</u>
+        </Sentence>
       ) : (
         <Word task={task} />
       )}
@@ -164,14 +197,12 @@ export function TaskPanel(props: TaskPanelProps) {
   const { task, result, heading, mistakeBonus = "", aside } = props;
   return (
     <div className={styles.task}>
-      <div className="ui-between ui-wrap">
-        <h2 className={styles.heading} tabIndex={-1} data-heading="">
-          {heading}
-        </h2>
-        {aside}
-      </div>
+      <h2 className={styles.heading} tabIndex={-1} data-heading="">
+        {heading}
+      </h2>
       {task.mistake && !result ? <p>Altes Fehlerwort{mistakeBonus}</p> : null}
       {result ? <Feedback {...props} /> : <Question {...props} />}
+      {aside}
     </div>
   );
 }

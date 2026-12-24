@@ -57,7 +57,7 @@ export function dungeonWords(
 const FIRST_PACKAGES = 4;
 const FIRST_WORDS = 5;
 
-/** Wörter des ersten Laufs, solange noch nichts geübt ist. */
+/** Leichte Wörter, die jeder bekommen darf: der Anfang der ersten Pakete. */
 export function firstWords(words: readonly PracticeWord[]): string[] {
   const packages = [...new Set(words.map(({ packageId }) => packageId))];
   return packages

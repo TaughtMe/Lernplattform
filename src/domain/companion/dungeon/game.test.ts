@@ -14,9 +14,16 @@ import {
 import { monsterSvg } from "./monster-art";
 import { GUARDIANS, MAX_ENEMIES, MONSTERS, type MonsterId } from "./monsters";
 import { advanceRun, startRun, type Run } from "./run";
-import { STRATEGIES, buildTask, chooseWord, type PracticeWord } from "./tasks";
+import {
+  STRATEGIES,
+  buildTask,
+  chooseWord,
+  type PracticeWord,
+  type WordStanding,
+} from "./tasks";
 import { TEST_WORDS, playRun } from "./test-player";
 import { BASE_INK } from "./traits";
+import { firstWords } from "./words";
 
 const WORDS = new Map(TEST_WORDS.map((word) => [word.id, word]));
 
@@ -179,7 +186,7 @@ describe("Karte und Aufgabe", () => {
       mistake: packageId === "de-kern-tz",
       secure: false,
     })),
-    fallback: [],
+    starters: [],
     chest: () => [],
   };
   const inFight = (): Run => {
@@ -226,22 +233,27 @@ describe("Karte und Aufgabe", () => {
     expect(step.run.battle!.hand).toEqual(["dehn"]);
   });
 
-  it("fragt nach dem Trick bei Wörtern aus allen Paketen", () => {
+  it("wechselt den gesuchten Trick, auch wenn erst ein Paket geübt ist", () => {
     const run = inFight();
     const battle = withHand(run.battle!, ["echo"]);
-    const standings = context.standings.map((entry) => ({
-      ...entry,
-      mistake: false,
-    }));
-    const packages = Array.from({ length: 12 }, (_, seed) => {
+    const practised = TEST_WORDS.filter(
+      ({ packageId }) => packageId === "de-kern-auslaut",
+    ).map(({ id }) => id);
+    const solutions = Array.from({ length: 12 }, (_, seed) => {
       const { task } = advanceRun(
         { ...run, rng: createRng(seed), battle },
         { type: "chooseCard", card: "echo" },
-        { ...context, standings },
+        {
+          ...context,
+          standings: context.standings.filter(({ wordId }) =>
+            practised.includes(wordId),
+          ),
+          starters: firstWords(TEST_WORDS),
+        },
       ).run;
-      return WORDS.get(task!.wordId)!.packageId;
+      return task!.solution;
     });
-    expect(new Set(packages).size).toBeGreaterThan(3);
+    expect(new Set(solutions).size).toBeGreaterThan(1);
   });
 
   it("schwächt die Gegner nach jeder Niederlage, bis der Kampf gewonnen ist", () => {
@@ -298,7 +310,7 @@ describe("Aufgaben", () => {
   const words = new Map([...WORDS].slice(0, 12));
   const ids = [...words.keys()];
 
-  it("fragt nur, was schon geübt wurde, Fälliges zuerst", () => {
+  it("fragt zuerst, was schon geübt wurde, Fälliges vorneweg", () => {
     const standings = ids.slice(0, 6).map((wordId, index) => ({
       wordId,
       due: index === 3,
@@ -309,7 +321,8 @@ describe("Aufgaben", () => {
       chooseWord({
         words,
         standings,
-        fallback: ids.slice(6),
+        starters: ids.slice(6),
+        form: "write",
         recent: [],
         rng: createRng(3),
         ...extra,
@@ -339,13 +352,38 @@ describe("Aufgaben", () => {
       const { word, mistake } = chooseWord({
         words,
         standings,
-        fallback: ids.slice(0, 6),
+        starters: ids.slice(0, 6),
+        form: "write",
         recent: [],
         rng: createRng(seed),
       });
       expect(ids.slice(0, 6)).toContain(word.id);
       expect(mistake).toBe(false);
     }
+  });
+
+  it("bringt im allerersten Lauf immer neue Wörter", () => {
+    const standings: WordStanding[] = [];
+    const solved = new Set<string>();
+    for (let count = 0; count < 20; count += 1) {
+      const { word } = chooseWord({
+        words: WORDS,
+        standings,
+        starters: firstWords(TEST_WORDS),
+        form: "write",
+        recent: [],
+        solved,
+        rng: createRng(count),
+      });
+      solved.add(word.id);
+      standings.push({
+        wordId: word.id,
+        due: false,
+        mistake: false,
+        secure: false,
+      });
+    }
+    expect(solved.size).toBe(20);
   });
 
   it("stellt Gelöstes hinten an, auch wenn es fällig bleibt", () => {
@@ -360,7 +398,8 @@ describe("Aufgaben", () => {
       chooseWord({
         words: new Map(ids.map((id) => [id, words.get(id)!])),
         standings,
-        fallback: [],
+        starters: [],
+        form: "write",
         recent: [],
         solved: new Set(solved),
         rng: createRng(1),

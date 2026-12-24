@@ -26,7 +26,7 @@ export const TEST_WORDS = dungeonWords(
 const context = {
   words: new Map(TEST_WORDS.map((word) => [word.id, word])),
   standings: [],
-  fallback: firstWords(TEST_WORDS),
+  starters: firstWords(TEST_WORDS),
   chest: () => [],
 };
 

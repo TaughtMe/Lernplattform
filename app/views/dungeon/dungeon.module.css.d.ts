@@ -15,6 +15,7 @@ declare const styles: {
   readonly code: string;
   readonly coins: string;
   readonly collection: string;
+  readonly context: string;
   readonly crowded: string;
   readonly door: string;
   readonly doorArt: string;
@@ -24,6 +25,7 @@ declare const styles: {
   readonly fallen: string;
   readonly figure: string;
   readonly flash: string;
+  readonly gap: string;
   readonly half: string;
   readonly hand: string;
   readonly head: string;

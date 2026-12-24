@@ -190,14 +190,18 @@
   overflow-wrap: anywhere;
 }
 .word u,
-.sentence u {
+.sentence u,
+.context u {
   display: inline-block;
   border-bottom: 4px solid currentColor;
   color: var(--accent);
   text-align: center;
   text-decoration: none;
 }
-.word u {
+.context u {
+  border-bottom-width: 2px;
+}
+.gap {
   min-width: 1.3em;
 }
 .sentence {
@@ -282,6 +286,7 @@
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   align-content: end;
+  gap: 8px;
 }
 .targetable {
   padding: 6px;
@@ -980,22 +985,36 @@
   .figure > img {
     max-width: 150px;
   }
+  .crowded {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 6px;
+  }
   .pack:not([data-count="1"]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
+  /* Die Werte brauchen ihre Breite, den Rest bekommt das Monster. */
   .pack:not([data-count="1"]) .actor {
-    grid-template-columns: 62px minmax(0, 1fr);
+    grid-template-columns: minmax(46px, 1fr) minmax(0, 130px);
     align-items: center;
     padding: 3px 5px;
-    gap: 8px;
+    gap: 6px;
+  }
+  .pack[data-count="2"] .figure > img {
+    max-width: 100px;
+  }
+  .pack[data-count="3"] .figure > img {
+    max-width: 72px;
+  }
+  .pack[data-count="4"] .figure > img {
+    max-width: 60px;
   }
   .pack:not([data-count="1"]) .stats {
     order: 2;
     gap: 2px;
   }
   .pack:not([data-count="1"]) .plan {
-    padding: 0 7px;
+    padding: 0 5px;
   }
   .pack:not([data-count="1"]) .number {
     top: 20%;
@@ -1005,17 +1024,6 @@
 @media (max-width: 400px) {
   .head + .fallen {
     display: none;
-  }
-  .crowded {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 6px;
-  }
-  .pack:not([data-count="1"]) .actor {
-    grid-template-columns: 46px minmax(0, 1fr);
-    gap: 6px;
-  }
-  .pack:not([data-count="1"]) .plan {
-    padding: 0 5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

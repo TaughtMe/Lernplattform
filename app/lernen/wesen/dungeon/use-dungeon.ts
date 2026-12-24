@@ -16,6 +16,7 @@ import {
   NEW_DUNGEON,
   enterDungeon,
   playDungeon,
+  withSpecies,
   type DungeonProgress,
 } from "../../../../src/domain/companion/dungeon/progress";
 import type {
@@ -126,9 +127,10 @@ export function useDungeon(
     dungeonRepository.snapshot,
     () => null,
   );
+  const { species } = own.companion;
   const progress = useMemo(
-    () => dungeonRepository.read(stored) ?? NEW_DUNGEON,
-    [stored],
+    () => withSpecies(dungeonRepository.read(stored) ?? NEW_DUNGEON, species),
+    [stored, species],
   );
   const store = useRef<ReturnType<
     typeof createLearningWordProgressRepository
@@ -148,7 +150,10 @@ export function useDungeon(
 
   /** Der gespeicherte Stand gilt, auch wenn ein anderer Tab ihn änderte. */
   const current = () =>
-    dungeonRepository.read(dungeonRepository.snapshot()) ?? NEW_DUNGEON;
+    withSpecies(
+      dungeonRepository.read(dungeonRepository.snapshot()) ?? NEW_DUNGEON,
+      species,
+    );
   function save(next: DungeonProgress): boolean {
     try {
       dungeonRepository.save(next);
@@ -173,7 +178,7 @@ export function useDungeon(
         id: crypto.randomUUID(),
         code,
         coins: coinBalance(coinSteps, before.spent).coins,
-        species: own.companion.species,
+        species,
         levels: own.growth.levels,
         cards,
         now: new Date().toISOString(),
@@ -189,7 +194,7 @@ export function useDungeon(
         {
           words: wordMap,
           standings,
-          fallback: firstWords(words),
+          starters: firstWords(words),
           today: localDayKey(new Date()),
           owned: ownedAddons(own.companion, before.treasures),
           round: own.growth.round,

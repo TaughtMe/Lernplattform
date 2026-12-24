@@ -28,7 +28,6 @@ import {
   buildTask,
   chooseWord,
   isTaskCorrect,
-  suitsForm,
   type PracticeWord,
   type Task,
   type TaskForm,
@@ -113,8 +112,8 @@ export type Run = {
 export type RunContext = {
   words: ReadonlyMap<string, PracticeWord>;
   standings: readonly WordStanding[];
-  /** Wörter für den allerersten Lauf, solange nichts geübt ist. */
-  fallback: readonly string[];
+  /** Leichte Wörter aus `firstWords`. */
+  starters: readonly string[];
   /** Fundstücke der Truhe; leer, wenn es heute schon eine gab. */
   chest: (rng: Rng) => string[];
 };
@@ -355,14 +354,14 @@ function createTask(
   const { word, mistake } = chooseWord({
     words: context.words,
     standings: context.standings,
-    fallback: context.fallback,
+    starters: context.starters,
+    form,
     recent: run.recentWords,
     solved: new Set(
       Object.keys(run.answers).filter((id) => run.answers[id] === true),
     ),
     mistakesFirst: wish.mistakesFirst ?? false,
     packageId: wish.packageId,
-    suits: (entry) => suitsForm(entry, form),
     rng: run.rng,
   });
   run.recentWords = [...run.recentWords, word.id].slice(-8);

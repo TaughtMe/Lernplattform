@@ -177,7 +177,12 @@ describe("Dungeon", () => {
     // Solange die Aufgabe offen ist, steht das Ziel fest.
     await user.click(screen.getByRole("button", { name: /Klecks/ }));
     expect(enemies()).toHaveLength(0);
-    const { solution } = stored().run!.task!;
+    // Der Satz macht die Lücke eindeutig: „Ra_“ allein wäre Rad oder Rat.
+    const { solution, sentence, word, spot } = stored().run!.task!;
+    const start = sentence.indexOf(word);
+    expect(document.body).toHaveTextContent(
+      `${sentence.slice(0, start + spot.index)}Lücke${sentence.slice(start + spot.index + spot.letters.length)}`,
+    );
     await user.click(screen.getByRole("button", { name: solution }));
     expect(life()).toEqual([first, second - 2]);
   });

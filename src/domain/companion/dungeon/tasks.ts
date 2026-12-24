@@ -84,58 +84,55 @@ export type Task = {
 export const REPEAT_DISTANCE = 4;
 
 /**
- * Wählt das nächste Wort: zuerst fällige, dann offene Fehler, dann sichere
- * und übrige zum Auffrischen. Gewählt wird nur aus dem, was schon geübt wurde
- * (`standings`); nur wenn das für den Abstand nicht reicht, füllen `fallback`-
- * Wörter auf (allererster Lauf).
+ * Wählt das nächste Wort: zuerst fällige, dann offene Fehler, dann übrige
+ * geübte. Danach kommen neue Wörter aus schon geübten Paketen und die leichten
+ * `starters` dazu; so wiederholt sich auch bei wenig Geübtem kaum etwas.
  */
 export function chooseWord(input: {
   words: ReadonlyMap<string, PracticeWord>;
   standings: readonly WordStanding[];
-  fallback: readonly string[];
+  /** Kennungen leichter Wörter; im allerersten Lauf gibt es nur sie. */
+  starters: readonly string[];
+  form: TaskForm;
   recent: readonly string[];
   /** In diesem Lauf schon richtig: kommt erst wieder, wenn sonst nichts da ist. */
   solved?: ReadonlySet<string>;
   /** Raumregel „Echo“: offene Fehler vor allem anderen. */
   mistakesFirst?: boolean;
-  /** Paket einer Karte: Seine geübten Wörter gehen vor. */
+  /** Paket einer Karte: Seine Wörter gehen vor. */
   packageId?: string | undefined;
-  /** Nur Wörter mit dieser Eigenschaft, solange es welche gibt. */
-  suits?: (word: PracticeWord) => boolean;
   rng: Rng;
 }): { word: PracticeWord; mistake: boolean } {
   const blocked = new Set(input.recent.slice(-REPEAT_DISTANCE));
   const known = new Map(
     input.standings.map((standing) => [standing.wordId, standing]),
   );
-  // Der Lernstand enthält auch Wörter, die es im Dungeon nicht gibt.
-  const practised = [...known.keys()].filter((id) => input.words.has(id));
-  const ids =
-    practised.length > REPEAT_DISTANCE
-      ? practised
-      : [...new Set([...practised, ...input.fallback])];
-  const candidates = ids.flatMap((id) => {
-    const word = input.words.get(id);
-    return word && !blocked.has(id) ? [word] : [];
-  });
+  const words = [...input.words.values()];
+  const packages = new Set(
+    words.filter(({ id }) => known.has(id)).map(({ packageId }) => packageId),
+  );
+  const candidates = words.filter(
+    ({ id, packageId }) =>
+      !blocked.has(id) &&
+      (packages.has(packageId) || input.starters.includes(id)),
+  );
   const isSolved = (word: PracticeWord) => input.solved?.has(word.id) ?? false;
   const own = candidates.filter(
     (word) => word.packageId === input.packageId && !isSolved(word),
   );
-  const all =
-    own.length > 0
-      ? own
-      : candidates.length > 0
-        ? candidates
-        : [...input.words.values()];
+  const all = own.length > 0 ? own : candidates.length > 0 ? candidates : words;
+  // „Trick finden“ zählt nicht für den Lernstand, ein fälliges Wort wäre dort
+  // vertan. Gemischte Wörter sorgen außerdem für wechselnde Tricks.
+  const mixed = input.form === "strategy" && !input.mistakesFirst;
   const rank = (word: PracticeWord) => {
-    if (isSolved(word)) return 3;
+    if (isSolved(word)) return 4;
     const standing = known.get(word.id);
-    if (standing?.mistake) return input.mistakesFirst ? 0 : 1;
-    if (standing?.due) return input.mistakesFirst ? 1 : 0;
+    if (!standing || mixed) return 3;
+    if (standing.mistake) return input.mistakesFirst ? 0 : 1;
+    if (standing.due) return input.mistakesFirst ? 1 : 0;
     return 2;
   };
-  const suited = input.suits ? all.filter(input.suits) : all;
+  const suited = all.filter((word) => suitsForm(word, input.form));
   // Die Aufgabenform darf ein fälliges Wort nicht verdrängen.
   const pool =
     suited.length > 0 && best(suited, rank) <= best(all, rank) ? suited : all;
