@@ -9,6 +9,7 @@ import {
   type GuestPass,
 } from "../../src/domain/guest-pass";
 import { learnerProfileRepository } from "../../src/storage/learner-profile";
+import { ownCompanionRepository } from "../../src/storage/own-companion";
 import {
   isGuestModeExpired,
   readGuestMode,
@@ -212,11 +213,14 @@ export function GuestEntry({
         }
         let hasState = true;
         try {
-          hasState = await hasDeviceLearningState({
-            personal,
-            classes,
-            profile: learnerProfileRepository.read(),
-          });
+          hasState =
+            // Ein selbst gestaltetes Wesen ginge sonst ohne Frage verloren.
+            ownCompanionRepository.snapshot() !== null ||
+            (await hasDeviceLearningState({
+              personal,
+              classes,
+              profile: learnerProfileRepository.read(),
+            }));
         } catch {
           // Lässt sich der Lernstand nicht prüfen, fragen wir vorsichtshalber nach.
         }

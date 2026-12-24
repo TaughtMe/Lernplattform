@@ -104,6 +104,12 @@ Der nächste fachliche Schritt ist, Lernwortrunden direkt aus den empfohlenen in
 
 Die Tabelle `practiceLevels` (Dexie-Version 9) hält je Bereich (`spelling`, `math`) den Schritt der Stufenfolge aus `src/domain/start-point.ts`. Gespeichert werden nur Kennung, Beginn der Zählung und die Merkstufe; ob das Kind für den nächsten Schritt bereit ist, berechnet `levelProgress` (`src/domain/practice-level.ts`) aus den Lernereignissen. Die Tabelle steht in der Sicherung; beim Einspielen gilt der weitere Schritt. Regeln: Entscheidung 106.
 
+## Tintenwesen
+
+Level, Werte und Gestalt des Wesens sind eine Projektion der vorhandenen `LearningEventV1` (`src/domain/companion/practice-history.ts`); es gibt keinen zweiten Punktestand. Nur die eigene Wahl des Kindes (Art, Name, Aussehen, Add-ons, Pfad, Beginn der Durchläufe) liegt als `lernraum:personal:wesen:v1` im `localStorage`. Bilder reisen als Text durch die Ansichten (`avatar.ts`); `app/ui/creature-image.tsx` lädt die Zeichnungen einmal nach. In Räumen folgt das Bild allein aus dem anonymen Tiernamen, übertragen wird nichts Neues. Neue Add-ons: `src/domain/companion/addons/ANLEITUNG.md`. Beschluss: Entscheidung 107.
+
+Der Dungeon (`/lernen/wesen/dungeon`, Vorschau) trennt Regeln, Speicher und Ansicht: `src/domain/companion/dungeon/` rechnet ohne Uhr und Browser, Zufall kommt aus dem gespeicherten Startwert. `src/storage/dungeon.ts` hält den Stand als `lernraum:personal:dungeon:v1` im `localStorage`. Verdiente Münzen sind eine Projektion der Lernereignisse, gespeichert werden nur die ausgegebenen. Antworten gehen als Lernereignisse mit der Rundenkennung `dungeon-…` in den Lernstand; an dieser Kennung schließt die Münzrechnung sie aus. Beschluss: Entscheidung 108.
+
 ## Persönliches Matheüben
 
 Matheversuche erweitern `LearningEventV1` additiv um den optionalen `math`-Datensatz. Bestehende Ereignisse bleiben gültig; es entsteht weder eine zweite Datenbank noch eine neue Tabelle. Das Repository prüft gespeicherte Daten zur Laufzeit. Stabile Versuch-IDs verhindern doppelte Einträge bei erneuter Speicherung. Die Projektion lässt sich aus den unveränderten Ereignissen wiederherstellen.

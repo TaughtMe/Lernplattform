@@ -1,6 +1,5 @@
 // Erzeugt von scripts/css-module-types.mjs – nicht von Hand ändern.
 declare const styles: {
-  readonly animal: string;
   readonly chip: string;
   readonly eyebrow: string;
   readonly green: string;

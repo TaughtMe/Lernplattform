@@ -64,14 +64,8 @@ export default function ImpressumPage() {
       <section>
         <h2>Bilder</h2>
         <p>
-          Die Tierbilder und Figuren sind Zeichnungen von{" "}
-          <a href="https://cocomaterial.com">Coco Material</a>. Sie sind nach
-          Angabe der Seite frei nutzbar (CC0).
-        </p>
-        <p>
-          <a href="/animals/QUELLE.md">Herkunft der Tierbilder</a>
-          {" · "}
-          <a href="/figuren/QUELLE.md">Herkunft der Figuren</a>
+          Die Tintenwesen und ihre Add-ons sind eigene Zeichnungen des Lernraums
+          und stehen unter derselben Lizenz wie der Quellcode.
         </p>
       </section>
 

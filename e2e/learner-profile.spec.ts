@@ -1,20 +1,26 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
-test("the profile uses original animals, keeps the choice and supports keyboard and small screens", async ({
+test("the profile shows the own creature and keeps the chosen room name", async ({
   page,
 }) => {
   await page.goto("/lernen/einstellungen");
-  // Design „Lernraum UI“: Das Tier wird direkt im Raster gewählt.
-  const picker = page.getByRole("group", { name: "Tier auswählen" });
-  // Nach dem Laden ist ein (zufälliges) Tier gewählt; erst dann ist die Seite bedienbar.
+  const picker = page.getByRole("group", { name: "Raumname auswählen" });
+  // Nach dem Laden ist ein (zufälliger) Name gewählt; erst dann ist die Seite bedienbar.
   await expect(picker.locator('[aria-pressed="true"]')).toHaveCount(1);
+  const creature = await page
+    .locator("section[aria-labelledby=profile-title] img")
+    .getAttribute("src");
   const fox = picker.getByRole("button", { name: "Fuchs", exact: true });
   await fox.click();
   await expect(fox).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.getByRole("heading", { level: 2, name: /Fuchs$/ }),
+    page.getByRole("heading", { level: 2, name: /in Räumen: Fuchs$/ }),
   ).toBeVisible();
+  // Ein anderer Raumname ändert das eigene Wesen nicht.
+  await expect(
+    page.locator("section[aria-labelledby=profile-title] img"),
+  ).toHaveAttribute("src", creature!);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(
     await page.evaluate(
@@ -22,7 +28,7 @@ test("the profile uses original animals, keeps the choice and supports keyboard 
     ),
   ).toBe(true);
   await page.screenshot({
-    path: test.info().outputPath("profile-animals.png"),
+    path: test.info().outputPath("profile.png"),
     fullPage: true,
   });
 
@@ -41,74 +47,50 @@ test("the profile uses original animals, keeps the choice and supports keyboard 
   await expect(fox).toHaveAttribute("aria-pressed", "false");
   const box = await koala.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
-test("secret figures stay hidden until the tap sequence, then can be chosen and persist", async ({
+test("the creature can be named and styled, keeps it and stays private", async ({
   page,
 }) => {
   await page.goto("/lernen/einstellungen");
-  const animals = page.getByRole("group", { name: "Tier auswählen" });
-  await expect(animals.locator('[aria-pressed="true"]')).toHaveCount(1);
-  const figures = page.getByRole("group", { name: "Figur auswählen" });
-  await expect(figures).toHaveCount(0);
-
-  // Falsche Reihenfolge schaltet nichts frei.
-  for (const name of ["Löwin", "Löwin", "Koala", "Koala"]) {
-    await animals.getByRole("button", { name, exact: true }).click();
-  }
-  await expect(figures).toHaveCount(0);
-
-  for (const name of [
-    "Koala",
-    "Koala",
-    "Tiefseefisch",
-    "Tiefseefisch",
-    "Löwin",
-    "Löwin",
-  ]) {
-    await animals.getByRole("button", { name, exact: true }).click();
-  }
-  await expect(figures).toBeVisible();
-  // Tiere und Figuren teilen sich ein Scrollfeld.
+  await page.getByRole("link", { name: "Ansehen und gestalten" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Dein Tintenwesen" }),
+  ).toBeVisible();
+  // Frisches Gerät: noch im Ei.
+  await expect(page.getByText(/dann schlüpft dein Wesen/)).toBeVisible();
+  await page.getByRole("textbox", { name: "Name" }).fill("Zacki");
+  await page.getByRole("button", { name: "Sturm", exact: true }).click();
+  const addon = page
+    .getByRole("group", { name: "Add-ons" })
+    .locator("button:has(img)")
+    .first();
+  await addon.click();
+  await expect(addon).toHaveAttribute("aria-pressed", "true");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(
     await page.evaluate(
-      () =>
-        document.querySelector('[aria-label="Figur auswählen"]')
-          ?.parentElement ===
-        document.querySelector('[aria-label="Tier auswählen"]')?.parentElement,
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   ).toBe(true);
-  const santa = figures.getByRole("button", {
-    name: "Weihnachtsmann",
-    exact: true,
+  await page.screenshot({
+    path: test.info().outputPath("wesen.png"),
+    fullPage: true,
   });
-  await santa.click();
-  await expect(santa).toHaveAttribute("aria-pressed", "true");
-  await expect(animals.locator('[aria-pressed="true"]')).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Weihnachtsmann" }),
-  ).toBeVisible();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-
   await page.reload();
-  await expect(figures).toBeVisible();
-  await expect(santa).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.locator('img[src="/figuren/weihnachtsmann.svg"]').first(),
+    page.getByRole("heading", { level: 2, name: "Zacki" }),
   ).toBeVisible();
-
-  // Tier antippen wählt wieder das Tier.
-  await animals.getByRole("button", { name: "Fuchs", exact: true }).click();
-  await expect(santa).toHaveAttribute("aria-pressed", "false");
+  await expect(addon).toHaveAttribute("aria-pressed", "true");
+  // Auf der Startseite heißt es wie im Lernraum, ohne interne Kennung.
+  await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 2, name: /Fuchs$/ }),
+    page.getByRole("heading", { level: 1, name: "Weiter als Zacki" }),
   ).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("wesen:");
 });
 
-test("start and learning home name the chosen figure instead of its internal id", async ({
-  page,
-}) => {
+test("an older profile with a figure still opens", async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem(
       "lernraum:personal:profile:v1",
@@ -121,11 +103,10 @@ test("start and learning home name the chosen figure instead of its internal id"
       }),
     );
   });
-  await page.goto("/");
+  await page.goto("/lernen/einstellungen");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Weiter als Guy Fawkes" }),
-  ).toBeVisible();
-  await expect(page.locator("body")).not.toContainText("figur:");
+    page.getByRole("button", { name: "Fuchs", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.goto("/lernen");
   await expect(page.locator("body")).not.toContainText("figur:");
 });

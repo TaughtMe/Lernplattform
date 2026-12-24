@@ -18,7 +18,7 @@ test("Kinder sehen beim ersten Besuch den Rundgang, danach nicht mehr", async ({
 
   await tour.getByRole("button", { name: "Weiter" }).click();
   await expect(
-    page.getByRole("dialog", { name: "Das ist dein Tier" }),
+    page.getByRole("dialog", { name: "Das ist dein Tintenwesen" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();

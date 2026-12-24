@@ -11,7 +11,7 @@ export default function Page() {
         <header>
           <h1 className="ui-h-page">Profil und Einstellungen</h1>
           <p className="ui-small ui-muted">
-            Tier, Darstellung und Sicherung deines Lernstands.
+            Tintenwesen, Raumname, Darstellung und Sicherung deines Lernstands.
           </p>
         </header>
         <StudentSettingsPanel />

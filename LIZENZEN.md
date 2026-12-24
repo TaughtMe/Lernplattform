@@ -3,15 +3,14 @@
 Der Lernraum soll frei bleiben: Jede und jeder darf ihn nutzen, ändern und weiterbetreiben, solange
 Änderungen wieder frei weitergegeben werden (Entscheidung 72, R12-12). Das ist keine Rechtsberatung.
 
-| Was                                                                | Lizenz                                   | Datei                                    |
-| ------------------------------------------------------------------ | ---------------------------------------- | ---------------------------------------- |
-| Quellcode (alles, was unten nicht anders genannt ist)              | EUPL-1.2                                 | [LICENSE](LICENSE)                       |
-| Mitgelieferte Inhalte in `content/` (Wortpaare, Kernwörter, Sätze) | CC BY-SA 4.0                             | [content/LICENSE](content/LICENSE)       |
-| Tier- und Figurenbilder in `public/animals/` und `public/figuren/` | Coco Material, nach Angabe der Seite CC0 | `QUELLE.md` im jeweiligen Ordner         |
-| Phonemizer in `public/speech/phonemizer/` (enthält eSpeak NG)      | GPL-3.0                                  | `LIZENZ-GPL-3.0.txt`, `HINWEISE.md` dort |
-| Sprachmodell Englisch in `public/speech/kitten2/`                  | Apache-2.0                               | `MODELLKARTE.md` dort                    |
-| Sprachmodell Deutsch in `public/speech/piper/de/` (Thorsten)       | MIT, Aufnahmen CC0                       | `MODELLKARTE.md` dort                    |
-| Abhängigkeiten aus npm                                             | jeweils eigene Lizenz                    | `package-lock.json`, `node_modules/`     |
+| Was                                                                | Lizenz                | Datei                                    |
+| ------------------------------------------------------------------ | --------------------- | ---------------------------------------- |
+| Quellcode (alles, was unten nicht anders genannt ist)              | EUPL-1.2              | [LICENSE](LICENSE)                       |
+| Mitgelieferte Inhalte in `content/` (Wortpaare, Kernwörter, Sätze) | CC BY-SA 4.0          | [content/LICENSE](content/LICENSE)       |
+| Phonemizer in `public/speech/phonemizer/` (enthält eSpeak NG)      | GPL-3.0               | `LIZENZ-GPL-3.0.txt`, `HINWEISE.md` dort |
+| Sprachmodell Englisch in `public/speech/kitten2/`                  | Apache-2.0            | `MODELLKARTE.md` dort                    |
+| Sprachmodell Deutsch in `public/speech/piper/de/` (Thorsten)       | MIT, Aufnahmen CC0    | `MODELLKARTE.md` dort                    |
+| Abhängigkeiten aus npm                                             | jeweils eigene Lizenz | `package-lock.json`, `node_modules/`     |
 
 ## Ausgenommen: Name und Logo
 

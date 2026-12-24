@@ -44,11 +44,14 @@ export default function SchulleitungPage() {
             Lernstände bleiben im Browser des Geräts, auf dem das Kind übt.
           </li>
           <li>
-            Im Live-Raum laufen während der Stunde das gewählte Tier und die
+            Im Live-Raum laufen während der Stunde der gewählte Tiername und die
             Antworten über einen Server in der EU. Der Raum wird 24 Stunden nach
             seinem Ende gelöscht.
           </li>
-          <li>Kinder geben keine Namen ein; sie wählen ein Tier.</li>
+          <li>
+            Im Raum geben Kinder keine Namen ein; sie wählen einen Tiernamen.
+            Ihr Tintenwesen und dessen Name bleiben auf dem Gerät.
+          </li>
         </ul>
         <p>
           Einzelheiten, auch zur Auftragsverarbeitung, stehen in der{" "}

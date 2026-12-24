@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { houseAvatar } from "../../src/domain/companion/avatar";
 import type { ClassEnrollment } from "../../src/domain/class-enrollment";
 import {
   createHouseLetterCode,
@@ -24,6 +25,7 @@ import {
 import { createPersonalLearningEventRepository } from "../../src/storage/personal-learning-events";
 import { createStudentClassesRepository } from "../../src/storage/student-classes";
 import { StudentPage } from "../ui/shell/student-page";
+import { CreatureImage } from "../ui/creature-image";
 import { Icon } from "../ui/icons";
 import { Button, Card, ProgressBar } from "../ui/primitives";
 import { Sheet } from "../ui/sheet";
@@ -167,7 +169,6 @@ export function HouseApp() {
           id: h.id,
           name: h.name,
           hue: h.hue,
-          animal: h.animal,
           perHead: perHead(pts, s.active),
           active: `${s.active}/${s.members} aktiv`,
         };
@@ -220,8 +221,7 @@ export function HouseApp() {
                     writeHouseState((prev) => ({ ...prev, house: h.id }))
                   }
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- festes Haus-Tier */}
-                  <img src={`/animals/${h.animal}.svg`} alt="" />
+                  <CreatureImage avatar={houseAvatar(h.id)} size={64} fluid />
                   {h.name}
                 </button>
               ))}
@@ -270,12 +270,9 @@ export function HouseApp() {
                       }
                 }
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- festes Haus-Tier */}
-                <img
-                  src={`/animals/${mine.animal}.svg`}
-                  alt=""
-                  width={64}
-                  height={64}
+                <CreatureImage
+                  avatar={houseAvatar(mine.id)}
+                  size={64}
                   className="ui-bob"
                 />
                 <span className="ui-stack ui-grow ui-house__hero-text">

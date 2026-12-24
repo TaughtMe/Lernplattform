@@ -7,7 +7,7 @@ afterEach(cleanup);
 
 const base: HomeScreenProps = {
   title: "Lernraum",
-  animal: null,
+  avatar: null,
   theme: "light",
   done: 0,
   target: 0,

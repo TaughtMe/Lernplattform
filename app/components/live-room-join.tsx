@@ -28,7 +28,7 @@ import { placementRulesFor } from "../../src/domain/live-vocabulary-placement";
 import { readLiveTrace } from "../../src/integrations/laufdiktat/live-trace";
 import { learnerProfileRepository } from "../../src/storage/learner-profile";
 import { animalTokenFromDisplayName } from "../../src/domain/learner-profile";
-import { AnimalImage } from "../ui/animal";
+import { CreatureImage } from "../ui/creature-image";
 import { RoomFrame } from "../ui/room-frame";
 import { LiveStartCountdown } from "./live-start-countdown";
 import { deviceCountdownStart } from "../../src/domain/live-countdown";
@@ -530,8 +530,8 @@ export function LiveRoomJoin({
               <Icon name="arrow" size={28} />
             )}
           </span>
-          <AnimalImage
-            animal={frameAnimal}
+          <CreatureImage
+            avatar={frameAnimal}
             size={120}
             className="ui-bob ui-room__animal"
           />

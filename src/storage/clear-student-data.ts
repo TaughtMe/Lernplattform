@@ -3,7 +3,8 @@ import { GUEST_MODE_KEY } from "./guest-mode";
 import { HOUSE_STATE_KEY } from "./house";
 import { LAST_BACKUP_KEY } from "./backup-reminder";
 import { LEARNER_PROFILE_KEY } from "./learner-profile";
-import { LOCAL_DATA_AREAS } from "./local-data-boundaries";
+import { DUNGEON_KEY, LOCAL_DATA_AREAS } from "./local-data-boundaries";
+import { OWN_COMPANION_KEY } from "./own-companion";
 import { ROUND_SNAPSHOT_KEYS } from "./round-snapshot";
 
 /**
@@ -26,9 +27,11 @@ export const STUDENT_DATABASES: readonly string[] = [
   "LernBoxDB",
 ];
 
-/** `localStorage`-Einträge des Kindes (Profil, Haus, Einstellungen). Der Gastzustand folgt zuletzt. */
+/** `localStorage`-Einträge des Kindes (Profil, Wesen, Dungeon, Haus, Einstellungen). Der Gastzustand folgt zuletzt. */
 export const STUDENT_LOCAL_KEYS: readonly string[] = [
   LEARNER_PROFILE_KEY,
+  OWN_COMPANION_KEY,
+  DUNGEON_KEY,
   LAST_BACKUP_KEY,
   HOUSE_STATE_KEY,
   // Darstellung und Einstellungen des Kindes.

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { profileAvatar } from "../../src/domain/learner-profile";
 import {
   onboardingPracticeAreas,
   onboardingSpeech,
@@ -13,7 +12,7 @@ import { Icon } from "../ui/icons";
 import { Button } from "../ui/primitives";
 import { ReadAloudButton } from "../ui/read-aloud-button";
 import { useHydrated } from "../ui/use-hydrated";
-import { useLearnerProfile } from "../ui/use-learner-profile";
+import { useOwnCompanion } from "../ui/use-own-companion";
 import { useModelVoiceChoice } from "../ui/use-model-voice-choice";
 import {
   useOnboardingSeen,
@@ -44,7 +43,7 @@ export function OnboardingTour({
   seenVersion?: number;
 }) {
   const visibility = useRelease();
-  const profile = useLearnerProfile();
+  const own = useOwnCompanion();
   const voice = useModelVoiceChoice();
   const steps = useMemo(
     () =>
@@ -124,7 +123,7 @@ export function OnboardingTour({
         <TourIllustration
           audience={audience}
           stepId={step.id}
-          animal={profileAvatar(profile)}
+          avatar={own?.avatar ?? null}
           practice={practice}
         />
         <div className="ui-tour__copy">
