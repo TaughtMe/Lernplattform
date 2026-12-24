@@ -1230,3 +1230,23 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Speicher:** Neuer Eintrag `lernraum:personal:wesen:v1` im `localStorage` nur für die eigene Wahl; keine Migration in Dexie oder Supabase. Das bisherige Profil bleibt unverändert lesbar, auch eine früher gewählte Figur bleibt darin stehen. Wer schon geübt hat, bringt seinen Stand mit. Der Gastmodus löscht den Eintrag mit.
 
 **Bekannte Grenzen:** Dungeon, Münzen, Karten und das Schlappwerden sind nicht enthalten. Name, Aussehen und Add-ons stehen nicht in der Sicherungsdatei; Level und Werte kommen mit dem Lernverlauf zurück. Satzübungen zählen nicht, weil sie nichts speichern. Die Zahlen sind im Unterricht noch nicht erprobt.
+
+## 108. Dungeon mit dem Tintenwesen als Vorschau – 24. Dezember 2026
+
+**Beschlossen:** Der Entwickler hat am 23.12.2026 den Dungeon zum Hauptteil des Spiels gemacht und am 24.12.2026 beauftragt weiterzubauen. Der Dungeon steht unter `/lernen/wesen/dungeon` als Bereich `dungeon` auf `vorschau`.
+
+1. **Ablauf:** Ein Lauf führt durch Türen, Räume mit Aufgaben und Kämpfe bis zum Wächter. Wer eine Karte spielt, löst ihre kleine Aufgabe: richtig heißt volle Wirkung, falsch halbe. Karten kosten Tinte und zeigen ihr Fach in der Farbe (Deutsch blau). Eine Niederlage nimmt nichts weg, der Kampf lässt sich wiederholen.
+2. **Münzen:** Ein Lauf kostet eine Münze, der erste ist frei. Zehn geschaffte Aufgaben in Deutsch bringen eine Münze, höchstens zehn liegen bereit. Dieselbe Aufgabe zählt erst nach ihrer Wartezeit wieder. Aufgaben im Dungeon bringen keine Münzen.
+3. **Inhalt:** Abgefragt werden Wörter aus den Kernwort-Paketen, vor allem schon geübte. Antworten werden als freies Üben gespeichert: Ein Fehler macht das Wort wieder fällig, eine richtige Antwort hebt keine Box.
+4. **Schwierigkeit:** Sie folgt Siegen und Niederlagen. Das Schreibtempo verkürzt nur Läufe für langsam Schreibende und wird nie belohnt (Entscheidung 66).
+5. **Truhe:** eine je Tag, offene Wahl aus drei Fundstücken ohne Nieten. Das Fundstück trägt das Wesen sofort.
+
+**Zurückgenommen:** Aus der Vision (Bericht 24) der Verzicht auf eine Spielwährung, begrenzt auf diese Münzen.
+
+**Begründung:** Der Dungeon soll zum freiwilligen Wiederholen verlocken. Weil Münzen nur beim Üben entstehen, bleibt das Üben der Weg ins Spiel.
+
+**Nicht wieder einbauen:** Münzen aus dem Dungeon, für Minuten oder für Schnelligkeit. Käufe, Lose und Nieten. Einen Aufgabenblock vor den Karten.
+
+**Speicher:** Neuer Eintrag `lernraum:personal:dungeon:v1` im `localStorage` (laufender Lauf, ausgegebene Münzen, Funde, Schwierigkeit, Schreibzeiten der letzten zehn Aufgaben). Keine Migration in Dexie oder Supabase, keine Übertragung. Der Gastmodus löscht den Eintrag mit.
+
+**Bekannte Grenzen:** Der Eintrag steht nicht in der Sicherungsdatei. Die Aufgabe „Trick finden“ wird nicht als Lernereignis gespeichert. Schlappwerden, Karten für Mathe und Vokabeln sowie Duelle fehlen. Zahlen und Lernwirkung sind im Unterricht noch nicht erprobt.

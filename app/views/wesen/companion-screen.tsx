@@ -8,10 +8,7 @@ import {
   addonById,
   type AddonSlot,
 } from "../../../src/domain/companion/addons";
-import {
-  encodeAvatar,
-  readOwnAvatar,
-} from "../../../src/domain/companion/avatar";
+import { avatarWithLook } from "../../../src/domain/companion/avatar";
 import {
   LOOK_OPTIONS,
   SPECIES,
@@ -37,7 +34,14 @@ import {
   type BaseValueId,
 } from "../../../src/domain/companion/values";
 import { CreatureImage } from "../../ui/creature-image";
-import { Button, Card, PageHeader, ProgressBar } from "../../ui/primitives";
+import { useAreaVisible } from "../../release/release-context";
+import {
+  Button,
+  ButtonLink,
+  Card,
+  PageHeader,
+  ProgressBar,
+} from "../../ui/primitives";
 import { cx } from "../parts/parts";
 import { VALUE_SOURCES, growthNote } from "./companion-copy";
 import styles from "./companion-screen.module.css";
@@ -63,13 +67,6 @@ export type CompanionScreenProps = {
 };
 
 type Section = Pick<CompanionScreenProps, "avatar" | "companion" | "growth">;
-
-/** Dasselbe Wesen in anderer Gestaltung; im Ei schon als Schlüpfling. */
-function preview(avatar: string, look: Look): string {
-  const own = readOwnAvatar(avatar)!;
-  const stage = own.art.stage === "ei" ? "schluepfling" : own.art.stage;
-  return encodeAvatar({ ...own, art: { ...own.art, stage, look } });
-}
 
 function Stage({ avatar, companion, growth }: Section) {
   const { progress, next } = growth;
@@ -137,7 +134,7 @@ function Finds({
                 onClick={() => onFind(id)}
               >
                 <CreatureImage
-                  avatar={preview(
+                  avatar={avatarWithLook(
                     avatar,
                     withAddon(companion.look, addon.slot, id),
                   )}
@@ -334,7 +331,7 @@ function Looks({
                 onClick={() => onLook(toggleAddon(look, id))}
               >
                 <CreatureImage
-                  avatar={preview(avatar, withAddon(look, slot, id))}
+                  avatar={avatarWithLook(avatar, withAddon(look, slot, id))}
                   size={112}
                   fluid
                   still
@@ -358,6 +355,7 @@ function Looks({
 /** „Dein Tintenwesen“: Stand, Werte, neue Add-ons und Gestaltung. */
 export function CompanionScreen(props: CompanionScreenProps) {
   const { growth, error, onNextRound } = props;
+  const dungeon = useAreaVisible("dungeon");
   return (
     <div className="ui-page">
       <PageHeader title="Dein Tintenwesen" />
@@ -384,6 +382,24 @@ export function CompanionScreen(props: CompanionScreenProps) {
             </Card>
           ) : null}
           <Finds {...props} />
+          {dungeon ? (
+            <Card>
+              <section className="ui-stack" aria-labelledby="wesen-dungeon">
+                <h2 id="wesen-dungeon" className="ui-h-section">
+                  Dungeon
+                </h2>
+                <p>
+                  Kämpfe mit Karten gegen Schulsachen, die lebendig geworden
+                  sind. Hinter dem Wächter wartet eine Truhe.
+                </p>
+                <div>
+                  <ButtonLink href="/lernen/wesen/dungeon" variant="dark">
+                    Zum Dungeon
+                  </ButtonLink>
+                </div>
+              </section>
+            </Card>
+          ) : null}
           <Looks {...props} />
           <Path {...props} />
           <Values growth={growth} />

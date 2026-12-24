@@ -9,7 +9,7 @@ export function createRng(seed: number): Rng {
 }
 
 /** Nächste Zahl von 0 (einschließlich) bis 1 (ausschließlich); Mulberry32. */
-function nextRandom(rng: Rng): number {
+export function nextRandom(rng: Rng): number {
   rng.state = (rng.state + 0x6d2b79f5) >>> 0;
   let value = rng.state;
   value = Math.imul(value ^ (value >>> 15), value | 1);
@@ -19,6 +19,12 @@ function nextRandom(rng: Rng): number {
 
 function randomIndex(rng: Rng, length: number): number {
   return Math.floor(nextRandom(rng) * length);
+}
+
+export function pick<T>(rng: Rng, items: readonly T[]): T {
+  const item = items[randomIndex(rng, items.length)];
+  if (item === undefined) throw new Error("Auswahl aus einer leeren Liste.");
+  return item;
 }
 
 export function shuffle<T>(rng: Rng, items: readonly T[]): T[] {

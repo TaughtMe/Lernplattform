@@ -72,32 +72,44 @@ function practiceOf(
   }
 }
 
-export function practiceHistory(
-  events: readonly LearningEventV1[],
-): PracticeHistory {
-  const sorted = events
+/** Geschaffte Aufgaben in zeitlicher Reihenfolge. */
+export function doneEvents(events: readonly LearningEventV1[]) {
+  return events
     .filter(isDone)
     .map((event) => ({ event, time: Date.parse(event.occurredAt) }))
     .sort((left, right) => left.time - right.time);
+}
+
+/**
+ * Merkt sich, wann eine Aufgabe zuletzt gezählt hat. Der Aufruf liefert, wie
+ * oft sie davor schon zählte, oder `null` vor Ablauf der Wartezeit.
+ */
+export function createWaitlist() {
   const paid = new Map<string, { count: number; day: number }>();
+  return (id: string, day: string): number | null => {
+    const last = paid.get(id);
+    const count = last?.count ?? 0;
+    const wait = WAIT_DAYS[Math.min(count, WAIT_DAYS.length) - 1] ?? 0;
+    if (last && dayNumber(day) - last.day < wait) return null;
+    paid.set(id, { count: count + 1, day: dayNumber(day) });
+    return count;
+  };
+}
+
+export function practiceHistory(
+  events: readonly LearningEventV1[],
+): PracticeHistory {
+  const countedBefore = createWaitlist();
   const tasks = new Map<string, number>();
   const days: string[] = [];
   const steps: Array<{ at: string; gain: Partial<ValuePoints> }> = [];
 
-  for (const { event, time } of sorted) {
+  for (const { event, time } of doneEvents(events)) {
     const at = new Date(time).toISOString();
     const day = localDayKey(time);
-    const last = paid.get(event.learningObjectId);
-    const count = last?.count ?? 0;
-    const wait = WAIT_DAYS[Math.min(count, WAIT_DAYS.length) - 1] ?? 0;
-    if (!last || dayNumber(day) - last.day >= wait) {
-      const practice = practiceOf(event, count);
-      if (practice) steps.push({ at, gain: valueGain(practice) });
-      paid.set(event.learningObjectId, {
-        count: count + 1,
-        day: dayNumber(day),
-      });
-    }
+    const count = countedBefore(event.learningObjectId, day);
+    const practice = count === null ? null : practiceOf(event, count);
+    if (practice) steps.push({ at, gain: valueGain(practice) });
     const before = tasks.get(day) ?? 0;
     const after = before + (isLong(event) ? LONG_EXERCISE_TASKS : 1);
     tasks.set(day, after);

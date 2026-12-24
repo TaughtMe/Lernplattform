@@ -200,7 +200,7 @@ function byTime(left: LearningEventV1, right: LearningEventV1) {
   );
 }
 
-function collectEvidence(events: readonly LearningEventV1[]) {
+export function collectEvidence(events: readonly LearningEventV1[]) {
   const evidence = new Map<string, ObjectEvidence>();
   const seenAttempts = new Set<string>();
   for (const event of [...events].sort(byTime)) {
@@ -228,7 +228,10 @@ function collectEvidence(events: readonly LearningEventV1[]) {
   return evidence;
 }
 
-function isSafeObject(box: number, evidence: ObjectEvidence | undefined) {
+export function isSafeObject(
+  box: number,
+  evidence: ObjectEvidence | undefined,
+) {
   return (
     box >= COMPETENCE_SAFE_MIN_BOX &&
     (evidence?.cleanDays.size ?? 0) >= COMPETENCE_SAFE_MIN_DAYS
