@@ -3,9 +3,12 @@ import { openChest } from "./chest";
 import { createRng } from "./random";
 import type { OwnCompanion, OwnGrowth } from "./own-companion";
 
-/** Alle Add-ons, die ein Kind anlegen darf. */
-export function ownedAddons({ finds }: Pick<OwnCompanion, "finds">): string[] {
-  return [...START_ADDONS, ...finds];
+/** Alle Add-ons, die ein Kind anlegen darf; `treasures` aus Dungeon-Truhen. */
+export function ownedAddons(
+  { finds }: Pick<OwnCompanion, "finds">,
+  treasures: readonly string[] = [],
+): string[] {
+  return [...START_ADDONS, ...finds, ...treasures];
 }
 
 /**
@@ -15,10 +18,11 @@ export function ownedAddons({ finds }: Pick<OwnCompanion, "finds">): string[] {
 export function offeredAddons(
   companion: OwnCompanion,
   growth: Pick<OwnGrowth, "openFinds" | "round">,
+  treasures: readonly string[] = [],
 ): string[] {
   if (growth.openFinds === 0) return [];
   return openChest({
-    owned: ownedAddons(companion),
+    owned: ownedAddons(companion, treasures),
     round: growth.round,
     rng: createRng(companion.seed + companion.finds.length * 7919),
   });

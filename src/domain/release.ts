@@ -70,6 +70,13 @@ export const RELEASE_AREAS = {
     ],
     stage: "frei",
   },
+  dungeon: {
+    label: "Dungeon mit dem Tintenwesen",
+    // Entscheidung 108: Kartenspiel mit Kernwörtern. Erst Vorschau, bis der
+    // Entwickler es mit Schülern ausprobiert hat.
+    routes: ["/lernen/wesen/dungeon"],
+    stage: "vorschau",
+  },
   lernbox: {
     label: "LernBox",
     routes: ["/lernbox", "/frei/vocabulary", "/frei/englisch"],

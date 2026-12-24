@@ -1,4 +1,5 @@
 import type { CreatureArt } from "./creature-art";
+import type { Look } from "./creatures";
 import {
   growthOf,
   wornDays,
@@ -39,6 +40,13 @@ export function ownAvatar(
 
 export function encodeAvatar(avatar: OwnAvatar): string {
   return OWN_PREFIX + JSON.stringify(avatar);
+}
+
+/** Dasselbe Wesen in anderer Gestaltung; im Ei schon als Schlüpfling. */
+export function avatarWithLook(avatar: string, look: Look): string {
+  const own = readOwnAvatar(avatar)!;
+  const stage = own.art.stage === "ei" ? "schluepfling" : own.art.stage;
+  return encodeAvatar({ ...own, art: { ...own.art, stage, look } });
 }
 
 export function houseAvatar(houseId: string): string {

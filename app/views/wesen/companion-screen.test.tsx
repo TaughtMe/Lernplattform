@@ -45,6 +45,11 @@ function show(blick: number, changes: Partial<OwnCompanion> = {}) {
 }
 
 describe("Dein Tintenwesen", () => {
+  it("nennt den Dungeon nur mit eingeschalteter Vorschau", () => {
+    show(30);
+    expect(screen.queryByRole("link", { name: "Zum Dungeon" })).toBeNull();
+  });
+
   it("zeigt im Ei, was zum Schlüpfen fehlt, und noch keine Auswahl", () => {
     show(0);
     expect(screen.getByText(/dann schlüpft dein Wesen/)).toBeVisible();

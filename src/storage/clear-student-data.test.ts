@@ -12,7 +12,7 @@ import {
 import { GUEST_MODE_KEY } from "./guest-mode";
 import { LEARNER_PROFILE_KEY } from "./learner-profile";
 import { OWN_COMPANION_KEY } from "./own-companion";
-import { LOCAL_DATA_AREAS } from "./local-data-boundaries";
+import { DUNGEON_KEY, LOCAL_DATA_AREAS } from "./local-data-boundaries";
 import { PersonalLearningDatabase } from "./personal-learning-events";
 import { StudentClassesDatabase } from "./student-classes";
 import { TeacherClassDatabase } from "./teacher-class-settings";
@@ -138,6 +138,7 @@ describe("Liste der Ziele", () => {
   it("stimmt mit den Schlüsseln der App überein", () => {
     expect(STUDENT_LOCAL_KEYS).toContain(LEARNER_PROFILE_KEY);
     expect(STUDENT_LOCAL_KEYS).toContain(OWN_COMPANION_KEY);
+    expect(STUDENT_LOCAL_KEYS).toContain(DUNGEON_KEY);
     expect(STUDENT_LOCAL_KEYS).toContain(TEXTBOX_LAYOUT_KEY);
   });
 

@@ -10,6 +10,7 @@ import {
 import { learningEventV1Schema } from "../domain/learning-bundle";
 import { readTolerant } from "../domain/tolerant-read";
 import { LOCAL_DATA_AREAS } from "./local-data-boundaries";
+import { localEntry } from "./local-entry";
 import { PersonalLearningDatabase } from "./personal-learning-events";
 
 /**
@@ -17,42 +18,14 @@ import { PersonalLearningDatabase } from "./personal-learning-events";
  * eine ältere Fassung der App es wieder liest.
  */
 export const OWN_COMPANION_KEY = "lernraum:personal:wesen:v1";
-const CHANGE_EVENT = "lernraum-wesen-change";
 
-export function readOwnCompanion(text: string | null): OwnCompanion | null {
-  try {
-    return (
-      ownCompanionSchema.safeParse(JSON.parse(text ?? "null")).data ?? null
-    );
-  } catch {
-    return null;
-  }
-}
+export const ownCompanionRepository = localEntry<OwnCompanion>(
+  OWN_COMPANION_KEY,
+  "lernraum-wesen-change",
+  ownCompanionSchema,
+);
 
-export const ownCompanionRepository = {
-  /** Gespeicherter Text; `null` ohne eigene Wahl oder bei gesperrtem Speicher. */
-  snapshot(): string | null {
-    try {
-      return window.localStorage.getItem(OWN_COMPANION_KEY);
-    } catch {
-      return null;
-    }
-  },
-  /** Wirft, wenn der Speicher gesperrt oder voll ist. */
-  save(companion: OwnCompanion) {
-    const checked = ownCompanionSchema.parse(companion);
-    window.localStorage.setItem(OWN_COMPANION_KEY, JSON.stringify(checked));
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-  },
-  subscribe(listener: () => void) {
-    window.addEventListener("storage", listener);
-    window.addEventListener(CHANGE_EVENT, listener);
-    return () => {
-      window.removeEventListener("storage", listener);
-      window.removeEventListener(CHANGE_EVENT, listener);
-    };
-  },
-};
+export const readOwnCompanion = ownCompanionRepository.read;
 
 /** Meldet neue Lernereignisse, auch aus anderen Tabs. */
 export function subscribePracticeHistory(listener: () => void): () => void {
