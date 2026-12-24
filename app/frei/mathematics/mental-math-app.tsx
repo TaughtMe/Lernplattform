@@ -950,7 +950,7 @@ export function MentalMathApp({
   }
 
   if (!current) return null;
-  const editAnswer = (next: string) => {
+  const edit = (next: string) => {
     pending.current = null;
     setAnswer(next);
     if (feedback === "incorrect") setFeedback("");
@@ -1008,14 +1008,10 @@ export function MentalMathApp({
             autoComplete="off"
             placeholder="Ergebnis"
             value={answer}
-            onChange={(event) => editAnswer(event.target.value)}
+            onChange={(event) => edit(event.target.value)}
           />
           {current.kind === "negative" ? (
-            <SignButton
-              value={answer}
-              disabled={saving}
-              onChange={editAnswer}
-            />
+            <SignButton value={answer} disabled={saving} onChange={edit} />
           ) : null}
           <Button type="submit" size="lg" disabled={saving}>
             Prüfen
