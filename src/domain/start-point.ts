@@ -10,6 +10,7 @@ import {
 import {
   MATH_KIND_LABELS,
   groupedNumber,
+  minusSigns,
   withKind,
   type MathKindId,
 } from "./mental-math-kinds";
@@ -355,6 +356,24 @@ export const MATH_LEVELS: readonly MathLevel[] = [
     tasks: ["2,25 + 1,35", "7,5 − 2,8"],
     practice: { mathKinds: ["decimal"] },
   },
+  {
+    id: "rechenregeln",
+    label: MATH_KIND_LABELS.order,
+    tasks: ["4 + 3 · 6", "7 · (12 − 4)"],
+    practice: { mathKinds: ["order"] },
+  },
+  {
+    id: "komma-mal",
+    label: MATH_KIND_LABELS.decimalTimes,
+    tasks: ["0,6 · 7", "4,8 : 6"],
+    practice: { mathKinds: ["decimalTimes"] },
+  },
+  {
+    id: "negativ",
+    label: MATH_KIND_LABELS.negative,
+    tasks: ["-8 + 15", "6 − 14"],
+    practice: { mathKinds: ["negative"] },
+  },
 ];
 
 export type MathStartTask = { task: MentalMathTask; levelId: string };
@@ -362,15 +381,15 @@ export type MathStartTask = { task: MentalMathTask; levelId: string };
 /** Feste Aufgabe als Rechenaufgabe; Mittelschul-Arten tragen ihre Art. */
 function fixedMathTask(source: string, index: number, level?: MathLevel) {
   const task = parseMentalMathTask(source, index);
-  if (!task || task.operation === "mixed-expression") {
-    throw new Error(`Startpunkt: Aufgabe „${source}“ ist ungültig.`);
-  }
   const kind =
     level && "mathKinds" in level.practice
       ? level.practice.mathKinds[0]
       : undefined;
+  if (!task || (task.operation === "mixed-expression" && kind !== "order")) {
+    throw new Error(`Startpunkt: Aufgabe „${source}“ ist ungültig.`);
+  }
   if (!kind) return task;
-  const prompt = task.prompt.replace(/\d{4,}/g, (digits) =>
+  const prompt = minusSigns(task.prompt).replace(/\d{4,}/g, (digits) =>
     groupedNumber(Number(digits)),
   );
   return withKind(

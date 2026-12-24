@@ -11,8 +11,10 @@ import {
 } from "./math-practice";
 import {
   checkMentalMathAnswer,
+  evaluateMentalMathExpression,
   parseMentalMathExpression,
   stripAnswerUnit,
+  toggleAnswerSign,
   type MentalMathTask,
 } from "./mental-math";
 import {
@@ -268,6 +270,117 @@ describe("Größen umrechnen", () => {
   });
 });
 
+describe("Rechenregeln", () => {
+  it("rechnet Punkt vor Strich und Klammern zuerst, ohne negative Ergebnisse", () => {
+    for (const task of tasksOf("order", 200)) {
+      expect(evaluateMentalMathExpression(task.source)).toBe(task.answer);
+      expect(Number.isInteger(task.answer)).toBe(true);
+      expect(task.answer).toBeGreaterThan(0);
+      expect(mentalMathSolutionSteps(task).length).toBeGreaterThan(1);
+    }
+  });
+
+  it("erkennt Rechnen von links nach rechts und gibt den passenden Tipp", () => {
+    const task = {
+      ...tasksOf("order", 1)[0]!,
+      prompt: "4 + 3 · 6",
+      source: "4 + 3 · 6",
+      answer: 22,
+    };
+    expect(classifyMentalMathError(task, "42")).toBe("order-rule");
+    expect(mentalMathHint(task, "order-rule")).toContain("Punkt vor Strich");
+    expect(classifyMentalMathError(task, "35")).toBe("unknown");
+  });
+});
+
+describe("Komma mal und geteilt", () => {
+  it("hat genaue Ergebnisse mit höchstens drei Nachkommastellen", () => {
+    for (const task of tasksOf("decimalTimes", 300)) {
+      const parts = parseMentalMathExpression(task.source)!;
+      expect(["*", "/"]).toContain(parts.operator);
+      expect(task.answer).toBe(parts.result);
+      expect(Number(task.answer.toFixed(3))).toBe(task.answer);
+      expect(
+        checkMentalMathAnswer(task, String(task.answer).replace(".", ",")),
+      ).toBe(true);
+    }
+  });
+
+  it("nimmt bei Preisen die Antwort mit und ohne Euro", () => {
+    const task = tasksOf("decimalTimes", 100).find((entry) =>
+      entry.prompt.includes("€"),
+    )!;
+    const answer = task.answer.toFixed(2).replace(".", ",");
+    expect(checkMentalMathAnswer(task, answer)).toBe(true);
+    expect(checkMentalMathAnswer(task, `${answer} €`)).toBe(true);
+  });
+
+  it("zeigt den Weg ohne das Ergebnis", () => {
+    const steps = (source: string) => {
+      const parts = parseMentalMathExpression(source)!;
+      return mentalMathSolutionSteps({
+        ...tasksOf("decimalTimes", 1)[0]!,
+        source,
+        prompt: source,
+        answer: parts.result,
+      }).join(" ");
+    };
+    expect(steps("0,3 · 0,4")).toContain("3 · 4");
+    expect(steps("0,3 · 0,4")).toContain("2 Stellen");
+    expect(steps("0,3 · 0,4")).not.toContain("0,12");
+    expect(steps("4,8 : 6")).toContain("48 : 6");
+    expect(steps("4,8 : 6")).not.toContain("0,8");
+    expect(steps("45 : 100")).toContain("zwei Stellen nach links");
+    expect(steps("45 : 100")).not.toContain("0,45");
+  });
+});
+
+describe("Negative Zahlen", () => {
+  it("enthält in jeder Aufgabe eine negative Zahl und rechnet richtig", () => {
+    for (const task of tasksOf("negative", 300)) {
+      const parts = parseMentalMathExpression(task.source)!;
+      expect(task.answer).toBe(parts.result);
+      expect(Number.isInteger(task.answer)).toBe(true);
+      expect(Math.min(parts.left, parts.right, parts.result)).toBeLessThan(0);
+      expect(task.prompt).not.toContain("-");
+      expect(checkMentalMathAnswer(task, String(task.answer))).toBe(true);
+    }
+  });
+
+  it("zeigt Tipp und Weg passend zum Vorzeichen, ohne das Ergebnis", () => {
+    const task = (source: string): MentalMathTask => {
+      const parts = parseMentalMathExpression(source)!;
+      return {
+        ...tasksOf("negative", 1)[0]!,
+        operation: parts.operator === "*" ? "multiply" : "add",
+        source,
+        prompt: source,
+        answer: parts.result,
+      };
+    };
+    const steps = (source: string) =>
+      mentalMathSolutionSteps(task(source)).join(" ");
+    expect(steps("-8 + 15")).toContain("8 von 15 Schritten");
+    expect(steps("-8 + 15")).not.toContain("7");
+    expect(steps("6 − 14")).toContain("6 von 14 Schritten");
+    expect(steps("-8 − 5")).toContain("8 + 5");
+    expect(steps("-8 + 5")).toContain("8 − 5");
+    expect(steps("5 − -3")).toContain("heißt Plus: 5 + 3");
+    expect(steps("-6 · 7")).not.toContain("42");
+    expect(mentalMathHint(task("-8 + 15"), "operation-mix")).toContain(
+      "Thermometer",
+    );
+    expect(mentalMathHint(task("-6 · 7"), "sign")).toContain("Vorzeichen");
+  });
+
+  it("wechselt das Vorzeichen der Eingabe", () => {
+    expect(toggleAnswerSign("7")).toBe("−7");
+    expect(toggleAnswerSign("−7")).toBe("7");
+    expect(toggleAnswerSign("-7")).toBe("7");
+    expect(toggleAnswerSign("")).toBe("−");
+  });
+});
+
 describe("Runde mit mehreren Arten", () => {
   it("ist mit festem Zufall reproduzierbar und enthält jede gewählte Art", () => {
     const first = generateMathKindTasks(
@@ -348,13 +461,16 @@ describe("Speicherformat und Familien", () => {
       expect(mathFamilyKeyWithFeature(review)).toBe(mathFamilyKey(review));
       return mathFamilyKey(review);
     });
-    expect(new Set(families).size).toBe(5);
+    expect(new Set(families).size).toBe(MATH_KINDS.length);
     expect(families.map(mathFamilyLabel)).toEqual([
       "Mal mit Zehnern",
       "Große Zahlen",
       "Runden",
       "Geld und Komma",
       "Größen umrechnen",
+      "Rechenregeln",
+      "Komma mal und geteilt",
+      "Negative Zahlen",
     ]);
   });
 

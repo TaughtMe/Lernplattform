@@ -1002,7 +1002,11 @@ export function expectedAnswerUnit(task: {
   if (typeof task.prompt !== "string") return null;
   if (task.kind === "units")
     return task.prompt.match(/=\s*_\s*(\S+)\s*$/)?.[1] ?? null;
-  if (task.kind === "decimal" && task.prompt.includes("€")) return "€";
+  if (
+    (task.kind === "decimal" || task.kind === "decimalTimes") &&
+    task.prompt.includes("€")
+  )
+    return "€";
   return null;
 }
 
@@ -1029,6 +1033,12 @@ export function checkMentalMathAnswer(
   value: string,
 ) {
   return mathAnswerMatches(task.answer, stripAnswerUnit(task, value));
+}
+
+/** Setzt ein Minus vor die Eingabe oder nimmt es wieder weg. */
+export function toggleAnswerSign(value: string) {
+  const text = value.trimStart();
+  return /^[-\u2212\u2013]/.test(text) ? text.slice(1).trimStart() : `−${text}`;
 }
 
 /** Zerlegt den Aufgabentext der Lehrkraft in getrimmte, nicht leere Zeilen. */

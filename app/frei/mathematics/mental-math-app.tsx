@@ -71,6 +71,7 @@ import {
 } from "./round-text";
 import { Streak } from "../../ui/streak";
 import { Icon } from "../../ui/icons";
+import { SignButton } from "../../ui/sign-button";
 import { ReadAloudButton } from "../../ui/read-aloud-button";
 import { useRoundGuard } from "../../ui/round-guard";
 import { useRoundSnapshot } from "../../ui/use-round-snapshot";
@@ -1007,6 +1008,18 @@ export function MentalMathApp({
               if (feedback === "incorrect") setFeedback("");
             }}
           />
+          {current.kind === "negative" ? (
+            <SignButton
+              value={answer}
+              disabled={saving}
+              onChange={(next) => {
+                pending.current = null;
+                setAnswer(next);
+                if (feedback === "incorrect") setFeedback("");
+                inputRef.current?.focus();
+              }}
+            />
+          ) : null}
           <Button type="submit" size="lg" disabled={saving}>
             Prüfen
           </Button>

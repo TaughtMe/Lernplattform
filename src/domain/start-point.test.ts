@@ -278,8 +278,8 @@ describe("Startpunkt: Kopfrechnen (MA-4)", () => {
   });
 
   it("schlägt nach Fehlern in der Mitte die Stufe vor, an der es hakte", () => {
-    // Aufwärmen, Geteilt falsch, Mal falsch, bis 100 ganz richtig.
-    const { given } = play(tasks, [true, false, false, true, true]);
+    // Aufwärmen, bis 1000 falsch, Geteilt falsch, Mal falsch, bis 100 richtig.
+    const { given } = play(tasks, [true, false, false, false, true, true]);
     expect(mathSuggestion(tasks, given)).toEqual({
       subject: "math",
       levelId: "mal",
@@ -296,8 +296,8 @@ describe("Startpunkt: Kopfrechnen (MA-4)", () => {
       tasks.map(() => true),
     );
     expect(mathSuggestion(tasks, given)).toMatchObject({
-      levelId: "komma",
-      practice: { mathKinds: ["decimal"] },
+      levelId: "negativ",
+      practice: { mathKinds: ["negative"] },
       reason: "all-correct",
     });
   });

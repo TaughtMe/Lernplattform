@@ -535,6 +535,7 @@ export function StartPointApp({
         prompt={
           <p className="ui-big-num">{progress.next.payload.task.prompt}</p>
         }
+        signButton={progress.next.payload.task.kind === "negative"}
         value={value}
         speaking={false}
         busy={busy}
