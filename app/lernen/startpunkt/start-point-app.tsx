@@ -19,6 +19,20 @@ import {
   type StartPointAnswer,
   type StartPointTask,
 } from "../../../src/domain/start-point";
+import {
+  LEVEL_CLEAN_NEEDED,
+  LEVEL_WINDOW,
+  START_POINT_ROUND_PREFIX,
+  levelPosition,
+  levelPracticeHref,
+  levelTitle,
+  mathProbe,
+  nextLevelId,
+  probeResult,
+  spellingProbe,
+  type PracticeLevel,
+} from "../../../src/domain/practice-level";
+import type { PracticeLevelState } from "../../../src/storage/practice-level";
 import { parseClockParam } from "../../../src/domain/practice-clock";
 import { createStartPointRepository } from "../../../src/storage/start-point";
 import { NO_SPEECH_MESSAGE } from "../../../src/speech/speaker";
@@ -29,6 +43,10 @@ import {
   StartPointScreen,
   type StartPointChoice,
 } from "../../views/diagnostik/start-point-screen";
+import {
+  usePracticeLevels,
+  type PracticeLevelStore,
+} from "./use-practice-levels";
 
 const CHOICES: readonly StartPointChoice[] = [
   {
@@ -53,7 +71,18 @@ const CASE_HINT = "Denke noch daran: Nomen schreibst du groß.";
 
 const MATH_INSTRUCTION = "Rechne im Kopf und schreibe das Ergebnis auf.";
 
-type SpellingRun = {
+const PROBE_TITLE = "Zwei Aufgaben vom nächsten Schritt";
+
+/** Zwei Probeaufgaben des nächsten Schritts (Entscheidung 106). */
+type Probe = { from: PracticeLevel; to: string };
+
+type RunExtras = {
+  probe?: Probe | undefined;
+  /** Nach dem Ende: der Schritt, der jetzt gemerkt ist. */
+  saved?: PracticeLevel | undefined;
+};
+
+type SpellingRun = RunExtras & {
   subject: "spelling";
   roundId: string;
   /** Wort hören (Stufe 6); sonst als Lückenwort (Stufe 3). */
@@ -68,7 +97,7 @@ type SpellingRun = {
   answers: StartPointAnswer[];
 };
 
-type MathRun = {
+type MathRun = RunExtras & {
   subject: "math";
   roundId: string;
   tasks: StartPointTask<MathStartTask>[];
@@ -84,6 +113,38 @@ type Repository = Pick<
 function withClock(href: string, minutes: number | undefined) {
   if (minutes === undefined) return href;
   return `${href}${href.includes("?") ? "&" : "?"}uhr=${minutes}`;
+}
+
+/** Stand auf der Auswahlseite: wie weit es bis zum nächsten Schritt ist. */
+function levelStatus({ level, progress }: PracticeLevelState) {
+  if (!nextLevelId(level)) return "Das ist der letzte Schritt. Stark!";
+  if (progress.ready) {
+    return `${progress.clean} von deinen letzten ${LEVEL_WINDOW} Aufgaben waren auf Anhieb richtig. Zwei Aufgaben zeigen, ob der nächste Schritt passt.`;
+  }
+  const goal =
+    level.id === "spelling"
+      ? `Schreibe hier ${LEVEL_WINDOW} verschiedene Wörter aus dem Kopf oder nach dem Hören.`
+      : `Rechne hier ${LEVEL_WINDOW} Aufgaben.`;
+  const now =
+    progress.counted > 0
+      ? ` Bisher auf Anhieb richtig: ${progress.clean} von ${progress.counted}.`
+      : "";
+  return `${goal} Sind ${LEVEL_CLEAN_NEEDED} auf Anhieb richtig, geht es weiter.${now}`;
+}
+
+/** Stand der Aufgabenfolge: Startpunkt nach seiner Regel, Probe der Reihe nach. */
+function runProgress<Payload>(run: {
+  tasks: StartPointTask<Payload>[];
+  answers: StartPointAnswer[];
+  probe?: Probe | undefined;
+}) {
+  if (!run.probe) return startPointProgress(run.tasks, run.answers);
+  const answered = run.answers.length;
+  const correct = run.answers.filter((answer) => answer.correct).length;
+  const next = run.tasks[answered];
+  return next && probeResult(run.answers, run.tasks.length) === "running"
+    ? ({ status: "running", answered, correct, next } as const)
+    : ({ status: "finished", answered, correct } as const);
 }
 
 /** Was gelang, zuerst (I31-8). */
@@ -109,9 +170,17 @@ function spokenPattern(pattern: string) {
  */
 export function StartPointApp({
   repository,
+  levelRepository,
 }: {
   repository?: Repository | undefined;
+  /** Für Tests: gemerkter Startpunkt. */
+  levelRepository?: PracticeLevelStore | undefined;
 }) {
+  const {
+    levels,
+    refresh,
+    store: levelStore,
+  } = usePracticeLevels(levelRepository);
   const store = useMemo(
     () => repository ?? createStartPointRepository(),
     [repository],
@@ -129,9 +198,7 @@ export function StartPointApp({
   const [busy, setBusy] = useState(false);
   const [saveIssue, setSaveIssue] = useState<string>();
   // Das aktuelle Wort vorab erzeugen: „Anhören“ spielt dann ohne Wartezeit.
-  const spellingNext = spelling
-    ? startPointProgress(spelling.tasks, spelling.answers)
-    : undefined;
+  const spellingNext = spelling ? runProgress(spelling) : undefined;
   useSpeechAhead(
     spellingNext?.status === "running" && spelling?.listening
       ? [spellingNext.next.payload.word]
@@ -146,14 +213,32 @@ export function StartPointApp({
     setSaveIssue(undefined);
   }
 
-  function start(id: StartPointChoice["id"]) {
+  function backToChoice() {
     reset();
-    const roundId = `startpunkt-${id}-${crypto.randomUUID()}`;
+    void refresh();
+  }
+
+  function startProbe(id: StartPointChoice["id"]) {
+    const from = levels[id]?.level;
+    const to = from && nextLevelId(from);
+    if (from && to) start(id, { from, to });
+  }
+
+  function start(id: StartPointChoice["id"], probe?: Probe) {
+    reset();
+    const roundId = `${START_POINT_ROUND_PREFIX}${probe ? "probe-" : ""}${id}-${crypto.randomUUID()}`;
     if (id === "math") {
       setMath({
         subject: "math",
         roundId,
-        tasks: buildMathStartPoint(),
+        probe,
+        tasks: probe
+          ? mathProbe(probe.to).map((task, index) => ({
+              id: `probe:${index}`,
+              level: 0,
+              payload: { task, levelId: probe.to },
+            }))
+          : buildMathStartPoint(),
         answers: [],
       });
       return;
@@ -173,23 +258,114 @@ export function StartPointApp({
               : `${NO_SPEECH_MESSAGE} ${LOOK_FIRST}`,
         covered: false,
         caseSlip: false,
-        tasks: buildSpellingStartPoint(),
+        probe,
+        tasks: probe
+          ? spellingProbe(probe.to).map((word, index) => ({
+              id: `probe:${index}`,
+              level: 0,
+              payload: { word, collectionId: probe.to },
+            }))
+          : buildSpellingStartPoint(),
         answers: [],
       }),
     );
   }
 
-  /** Speichert die Antwort; ein Fehler dabei bricht den Einstieg nicht ab. */
-  async function save(write: () => Promise<unknown>) {
+  /**
+   * Speichert die Antwort und nach der letzten Aufgabe den Schritt; ein Fehler
+   * dabei bricht den Einstieg nicht ab.
+   */
+  async function save(
+    write: () => Promise<unknown>,
+    settle: () => Promise<PracticeLevel | undefined>,
+  ) {
     setBusy(true);
     setSaveIssue(undefined);
+    let saved: PracticeLevel | undefined;
     try {
       await write();
     } catch {
       setSaveIssue(SAVE_ISSUE);
     }
+    try {
+      saved = await settle();
+    } catch {
+      setSaveIssue(SAVE_ISSUE);
+    }
     setValue("");
     setBusy(false);
+    return saved;
+  }
+
+  /** Merkt nach der letzten Antwort den Startpunkt oder das Ergebnis der Probe. */
+  async function settleRun(run: SpellingRun | MathRun) {
+    if (run.probe) {
+      const result = probeResult(run.answers, run.tasks.length);
+      if (result === "running") return undefined;
+      return levelStore.saveProbe({
+        from: run.probe.from,
+        passed: result === "passed",
+      });
+    }
+    if (run.subject === "math") {
+      const found = mathSuggestion(run.tasks, run.answers);
+      return found
+        ? levelStore.saveStartPoint({ id: "math", levelId: found.levelId })
+        : undefined;
+    }
+    const found = spellingSuggestion(run.tasks, run.answers);
+    return found
+      ? levelStore.saveStartPoint({
+          id: "spelling",
+          levelId: found.collectionId,
+          stage: found.stage,
+        })
+      : undefined;
+  }
+
+  /** Ergebnis der Probe: aufrücken oder ohne Tadel weiterüben. */
+  function probeScreen(run: SpellingRun | MathRun, probe: Probe) {
+    const solved = probeResult(run.answers, run.tasks.length) === "passed";
+    // Gemerkt gilt, was der Speicher liefert; sonst das Ergebnis selbst.
+    const level: PracticeLevel =
+      run.saved ??
+      (solved
+        ? { ...probe.from, levelId: probe.to, stage: undefined }
+        : probe.from);
+    const passed = levelPosition(level) > levelPosition(probe.from);
+    return (
+      <StartPointScreen
+        phase="result"
+        eyebrow={passed ? "Nächster Schritt geschafft" : "Gut probiert"}
+        title={levelTitle(run.subject, level.levelId)}
+        detail={
+          passed
+            ? "Beide Aufgaben waren richtig. Ab jetzt übst du hier weiter."
+            : `„${levelTitle(run.subject, probe.to)}“ kommt später. Übe hier noch ein bisschen, dann probierst du es wieder.`
+        }
+        hint="Du entscheidest, womit du übst. Was noch nicht geklappt hat, kommt bald noch einmal."
+        saveIssue={saveIssue}
+        startHref={withClock(levelPracticeHref(level), clockMinutes)}
+        startLabel="Los geht's"
+        otherHref={withClock(
+          run.subject === "spelling"
+            ? "/frei/german/lernwoerter"
+            : "/frei/mathematics",
+          clockMinutes,
+        )}
+        repeatLabel="Zur Übersicht"
+        onRepeat={backToChoice}
+      />
+    );
+  }
+
+  /** Ein schwächerer neuer Startpunkt stuft nicht zurück; das steht dann da. */
+  function keptLine(saved: PracticeLevel | undefined, foundId?: string) {
+    if (!saved || !foundId) return "";
+    return levelPosition(saved) >
+      levelPosition({ id: saved.id, levelId: foundId })
+      ? `Gemerkt bleibt „${levelTitle(saved.id, saved.levelId)}“, das hast du schon geschafft.`
+      : "";
   }
 
   async function submitSpelling(
@@ -199,42 +375,49 @@ export function StartPointApp({
     const { word } = task.payload;
     // Ob die Antwort stimmt, entscheidet die Domäne, nicht der Speicher.
     const { correct, caseSlip } = rateSpellingAnswer(word, value);
-    await save(() =>
-      store.recordSpelling({
-        word,
-        answer: value,
-        stage: run.listening ? 6 : 3,
-        roundId: run.roundId,
-        attemptId: task.id,
-      }),
-    );
-    setSpelling({
+    const next: SpellingRun = {
       ...run,
       covered: false,
       caseSlip: run.caseSlip || caseSlip,
       answers: [...run.answers, { taskId: task.id, correct }],
-    });
+    };
+    const saved = await save(
+      () =>
+        store.recordSpelling({
+          word,
+          answer: value,
+          stage: run.listening ? 6 : 3,
+          roundId: run.roundId,
+          attemptId: task.id,
+        }),
+      () => settleRun(next),
+    );
+    setSpelling({ ...next, saved });
   }
 
   async function submitMath(run: MathRun, task: StartPointTask<MathStartTask>) {
     const correct = isMathAnswerCorrect(task.payload.task, value);
-    await save(() =>
-      store.recordMath({
-        task: task.payload.task,
-        answer: value,
-        roundId: run.roundId,
-        attemptId: task.id,
-      }),
-    );
-    setMath({
+    const next: MathRun = {
       ...run,
       answers: [...run.answers, { taskId: task.id, correct }],
-    });
+    };
+    const saved = await save(
+      () =>
+        store.recordMath({
+          task: task.payload.task,
+          answer: value,
+          roundId: run.roundId,
+          attemptId: task.id,
+        }),
+      () => settleRun(next),
+    );
+    setMath({ ...next, saved });
   }
 
   if (spelling) {
-    const progress = startPointProgress(spelling.tasks, spelling.answers);
+    const progress = runProgress(spelling);
     if (progress.status === "finished") {
+      if (spelling.probe) return probeScreen(spelling, spelling.probe);
       const suggestion = spellingSuggestion(spelling.tasks, spelling.answers);
       return (
         <StartPointScreen
@@ -244,7 +427,8 @@ export function StartPointApp({
             suggestion
               ? `Wir stellen „${STAGE_COPY[suggestion.stage].title}“ für dich ein.`
               : ""
-          } ${spelling.caseSlip ? CASE_HINT : ""}`.trim()}
+          } ${spelling.caseSlip ? CASE_HINT : ""} ${keptLine(spelling.saved, suggestion?.collectionId)}`.trim()}
+          saveIssue={saveIssue}
           startHref={withClock(
             suggestion
               ? exerciseCardHref(
@@ -260,7 +444,7 @@ export function StartPointApp({
           )}
           startLabel="Los geht's"
           otherHref={withClock("/frei/german/lernwoerter", clockMinutes)}
-          onRepeat={reset}
+          onRepeat={backToChoice}
         />
       );
     }
@@ -273,7 +457,8 @@ export function StartPointApp({
           word={word}
           voiceNotice={spelling.voiceNotice}
           onCover={() => setSpelling({ ...spelling, covered: true })}
-          onStop={reset}
+          onStop={backToChoice}
+          title={spelling.probe && PROBE_TITLE}
         />
       );
     }
@@ -285,6 +470,7 @@ export function StartPointApp({
     return (
       <StartPointScreen
         phase="task"
+        title={spelling.probe && PROBE_TITLE}
         number={progress.answered + 1}
         instruction={instruction}
         // Nur die Anleitung, nie das Wort oder sein Lückenmuster.
@@ -308,20 +494,22 @@ export function StartPointApp({
         saveIssue={saveIssue}
         onChange={setValue}
         onSubmit={() => void submitSpelling(spelling, progress.next)}
-        onStop={reset}
+        onStop={backToChoice}
       />
     );
   }
 
   if (math) {
-    const progress = startPointProgress(math.tasks, math.answers);
+    const progress = runProgress(math);
     if (progress.status === "finished") {
+      if (math.probe) return probeScreen(math, math.probe);
       const suggestion = mathSuggestion(math.tasks, math.answers);
       return (
         <StartPointScreen
           phase="result"
           title={suggestion?.label ?? "Kopfrechnen"}
-          detail={`${successLine(progress.correct)} Wir stellen das beim Kopfrechnen für dich ein.`}
+          detail={`${successLine(progress.correct)} Wir stellen das beim Kopfrechnen für dich ein. ${keptLine(math.saved, suggestion?.levelId)}`.trim()}
+          saveIssue={saveIssue}
           startHref={withClock(
             suggestion
               ? exerciseCardHref(
@@ -333,13 +521,14 @@ export function StartPointApp({
           )}
           startLabel="Los geht's"
           otherHref={withClock("/frei/mathematics", clockMinutes)}
-          onRepeat={reset}
+          onRepeat={backToChoice}
         />
       );
     }
     return (
       <StartPointScreen
         phase="task"
+        title={math.probe && PROBE_TITLE}
         number={progress.answered + 1}
         instruction={MATH_INSTRUCTION}
         readAloud={`${MATH_INSTRUCTION} ${spokenMathTask(progress.next.payload.task.prompt)}`}
@@ -352,10 +541,32 @@ export function StartPointApp({
         saveIssue={saveIssue}
         onChange={setValue}
         onSubmit={() => void submitMath(math, progress.next)}
-        onStop={reset}
+        onStop={backToChoice}
       />
     );
   }
 
-  return <StartPointScreen phase="choose" choices={CHOICES} onChoose={start} />;
+  const choices = CHOICES.map((choice) => {
+    const state = levels[choice.id];
+    if (!state) return choice;
+    const { level, progress, reachedStage } = state;
+    const next = progress.ready ? nextLevelId(level) : undefined;
+    return {
+      ...choice,
+      current: {
+        title: levelTitle(choice.id, level.levelId),
+        status: levelStatus(state),
+        href: withClock(levelPracticeHref(level, reachedStage), clockMinutes),
+        next: next && levelTitle(choice.id, next),
+      },
+    };
+  });
+  return (
+    <StartPointScreen
+      phase="choose"
+      choices={choices}
+      onChoose={(id) => start(id)}
+      onProbe={startProbe}
+    />
+  );
 }

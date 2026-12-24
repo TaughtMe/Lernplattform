@@ -24,6 +24,7 @@ export async function hasPersonalLearningState(
     database.textboxSessions.count(),
     database.wordBoxes.count(),
     database.wordRounds.count(),
+    database.practiceLevels.count(),
   ]);
   return counts.some((count) => count > 0);
 }

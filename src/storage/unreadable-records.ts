@@ -1,5 +1,6 @@
 import { learningEventV1Schema } from "../domain/learning-bundle";
 import { readTolerant, type QuarantinedRecord } from "../domain/tolerant-read";
+import { practiceLevelSchema } from "../domain/practice-level";
 import { wordBoxSchema } from "../domain/word-box";
 import { wordRoundSchema } from "../domain/word-store-progress";
 import { PersonalLearningDatabase } from "./personal-learning-events";
@@ -17,6 +18,7 @@ const READ_TABLES = [
   ["textboxSessions", textboxSessionSchema],
   ["wordBoxes", wordBoxSchema],
   ["wordRounds", wordRoundSchema],
+  ["practiceLevels", practiceLevelSchema],
 ] as const;
 
 /**
