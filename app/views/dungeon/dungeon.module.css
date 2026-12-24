@@ -46,6 +46,12 @@
 .run > * {
   min-width: 0;
 }
+/* Ein neuer Knopf nimmt erst nach einem Moment Tipps an: Der zweite Tipp eines
+   Doppeltipps soll nichts beantworten, wählen oder abbrechen. */
+.run button,
+.entrance button {
+  animation: settle 0.3s;
+}
 .pause {
   justify-self: start;
 }
@@ -284,7 +290,8 @@
   background: none;
   text-align: left;
 }
-.targetable[aria-pressed="true"] {
+.targetable[aria-pressed="true"],
+.targetable[data-chosen] {
   border-color: var(--outline);
   background: #fff8;
 }
@@ -729,6 +736,12 @@
   background: #fff;
   animation: flash 2s both;
 }
+@keyframes settle {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
 @keyframes sinking {
   from {
     width: var(--from);
@@ -916,7 +929,7 @@
     column-gap: 0;
   }
   .doorArt {
-    grid-row: 1/9;
+    grid-row: 1/4;
     padding: 8px;
   }
   .doorArt > * {

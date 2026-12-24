@@ -10,7 +10,7 @@ import {
 import { card, type CardId } from "./cards";
 import { type SpeciesId } from "../creatures";
 import { BASE_HP } from "./traits";
-import { DIFFICULTIES, type DifficultyLevel } from "./difficulty";
+import { DIFFICULTIES, RETRY_FACTOR, type DifficultyLevel } from "./difficulty";
 import {
   TASKS_PER_ROOM,
   generateDungeon,
@@ -65,7 +65,7 @@ export type TaskResult = {
 };
 
 /** Erhöhen, wenn ein alter Lauf nach neuen Regeln nicht weitergehen kann. */
-export const RUN_VERSION = 1;
+export const RUN_VERSION = 2;
 
 export type Run = {
   version: typeof RUN_VERSION;
@@ -100,11 +100,11 @@ export type Run = {
    * Zurückgehen tauscht also kein schweres Wort gegen ein leichtes.
    */
   challenges: Partial<Record<CardId, Task>>;
-  /** Stand vor dem Kampf, für den neuen Versuch. */
+  /** Niederlagen im laufenden Kampf; jede schwächt die Gegner. */
   retries: number;
   recentWords: string[];
-  /** Wörter, zu denen es in diesem Lauf schon eine Antwort gab. */
-  answered: string[];
+  /** Letzte gemeldete Antwort je Wort in diesem Lauf: richtig oder falsch. */
+  answers: Record<string, boolean>;
   chest: string[];
   tally: { tasks: number; correct: number; missed: string[] };
   rng: Rng;
@@ -133,6 +133,7 @@ export type RunAction =
 
 export type RunAnswer = {
   wordId: string;
+  word: string;
   form: TaskForm;
   correct: boolean;
   /** Erste Antwort zu diesem Wort in diesem Lauf. */
@@ -188,7 +189,7 @@ export function startRun(input: {
     challenges: {},
     retries: 0,
     recentWords: [],
-    answered: [],
+    answers: {},
     chest: [],
     tally: { tasks: 0, correct: 0, missed: [] },
     rng: createRng(seedFromText(`${input.code}:${input.seed}`)),
@@ -284,7 +285,7 @@ function startFight(run: Run, monsters: readonly MonsterId[]) {
     items: run.items,
     skills: run.skills,
     bonus: run.bonus,
-    hpFactor: hp * run.pace,
+    hpFactor: hp * run.pace * RETRY_FACTOR ** run.retries,
     attackFactor: attack,
     rng,
   });
@@ -301,7 +302,12 @@ function openChallenge(
   const { challenge, packageId } = card(id);
   const task =
     run.challenges[id] ??
-    createTask(run, context, { form: challenge, packageId });
+    createTask(run, context, {
+      form: challenge,
+      // Innerhalb eines Pakets hilft fast immer derselbe Trick; zu raten gäbe
+      // es dort nichts.
+      packageId: challenge === "strategy" ? undefined : packageId,
+    });
   run.challenges = { ...run.challenges, [id]: task };
   run.casting = { card: id, ...(target === undefined ? {} : { target }) };
   run.task = task;
@@ -351,6 +357,9 @@ function createTask(
     standings: context.standings,
     fallback: context.fallback,
     recent: run.recentWords,
+    solved: new Set(
+      Object.keys(run.answers).filter((id) => run.answers[id] === true),
+    ),
     mistakesFirst: wish.mistakesFirst ?? false,
     packageId: wish.packageId,
     suits: (entry) => suitsForm(entry, form),
@@ -383,16 +392,10 @@ function answerTask(
         ? run.tally.missed
         : [...run.tally.missed, task.word],
   };
-  const report: RunAnswer = {
-    wordId: task.wordId,
-    form: task.form,
-    correct,
-    first: !run.answered.includes(task.wordId),
-  };
-  if (report.first) run.answered = [...run.answered, task.wordId];
+  const report = reportAnswer(run, task, correct);
   if (run.phase === "fight-challenge" && correct) {
     // Kein Zwischenschritt: Die richtige Antwort ist der Schlag.
-    return { ...castCard(run, true, context), answer: report };
+    return { ...castCard(run, true, context), ...report };
   }
   let reward: TaskResult["reward"] = null;
   if (correct) {
@@ -400,7 +403,22 @@ function answerTask(
     reward = roomReward(run, (run.door as RoomDoor).rule);
   }
   run.result = { answer, correct, reward };
-  return { run, events: [], answer: report };
+  return { run, events: [], ...report };
+}
+
+/**
+ * Meldung für den Lernstand. Einen Trick zu nennen, sagt nichts darüber, ob
+ * das Kind das Wort schreibt; das bleibt darum ohne Meldung.
+ */
+function reportAnswer(
+  run: Run,
+  { wordId, word, form }: Task,
+  correct: boolean,
+): Pick<RunStep, "answer"> {
+  if (form === "strategy") return {};
+  const first = run.answers[wordId] === undefined;
+  run.answers = { ...run.answers, [wordId]: correct };
+  return { answer: { wordId, word, form, correct, first } };
 }
 
 function roomReward(run: Run, rule: RoomDoor["rule"]): TaskResult["reward"] {
@@ -483,6 +501,7 @@ function settleFight(
       run.hp + skillSum(run.skills, "healAfterFight"),
     );
     run.bonus = { ink: 0, shield: 0 };
+    run.retries = 0;
     if (run.door?.type === "guardian") {
       run.chest = context.chest(run.rng);
       run.phase = run.chest.length > 0 ? "chest" : "done";

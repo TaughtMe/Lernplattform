@@ -6,6 +6,7 @@ import {
 import type { WordStanding } from "../domain/companion/dungeon/tasks";
 import { wordStandings } from "../domain/companion/dungeon/words";
 import { learningEventV1Schema } from "../domain/learning-bundle";
+import { localDayKey } from "../domain/local-day";
 import { readTolerant } from "../domain/tolerant-read";
 import { DUNGEON_KEY } from "./local-data-boundaries";
 import { localEntry } from "./local-entry";
@@ -22,6 +23,8 @@ export const dungeonRepository = localEntry<DungeonProgress>(
 
 /** Was der Dungeon aus dem Lernverlauf braucht. */
 export type DungeonLearning = {
+  /** Lokaler Tag beim Laden, `JJJJ-MM-TT`. */
+  today: string;
   coinSteps: CoinStep[];
   standings: WordStanding[];
 };
@@ -36,9 +39,11 @@ export async function loadDungeonLearning(
       "learningEvents",
     ).items;
     const words = await createLearningWordProgressRepository(database).list();
+    const now = new Date();
     return {
+      today: localDayKey(now),
       coinSteps: coinSteps(events),
-      standings: wordStandings(words, events, new Date().toISOString()),
+      standings: wordStandings(words, events, now.toISOString()),
     };
   } finally {
     database.close();

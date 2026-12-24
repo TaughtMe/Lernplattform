@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 import { ADDON_SLOTS, addonById } from "../../../src/domain/companion/addons";
+import { needsTarget } from "../../../src/domain/companion/dungeon/battle";
 import { DIFFICULTIES } from "../../../src/domain/companion/dungeon/difficulty";
 import {
   ITEMS,
@@ -41,6 +48,8 @@ export type RunScreenProps = {
   run: Run;
   hero: Hero;
   turn: Turn;
+  /** Die Truhe von heute ist schon geöffnet. */
+  chestToday: boolean;
   /** Bild des Wesens mit einem Add-on aus der Truhe. */
   avatarWith: (addonId: string) => string;
   error?: string | undefined;
@@ -49,7 +58,15 @@ export type RunScreenProps = {
   onLeave: () => void;
 };
 
-function DoorCard({ door, onOpen }: { door: Door; onOpen: () => void }) {
+function DoorCard({
+  door,
+  chestToday,
+  onOpen,
+}: {
+  door: Door;
+  chestToday: boolean;
+  onOpen: () => void;
+}) {
   if (door.type === "room") {
     const { name, text } = ROOM_RULES[door.rule];
     return (
@@ -76,6 +93,9 @@ function DoorCard({ door, onOpen }: { door: Door; onOpen: () => void }) {
     return count > 1 ? `${count} × ${MONSTERS[id].name}` : MONSTERS[id].name;
   });
   const guardian = door.type === "guardian";
+  const behind = chestToday
+    ? "Die Truhe von heute hast du schon"
+    : "Dahinter steht die Truhe";
   return (
     <button type="button" className={styles.door} onClick={onOpen}>
       <span className={styles.doorArt}>
@@ -83,11 +103,7 @@ function DoorCard({ door, onOpen }: { door: Door; onOpen: () => void }) {
       </span>
       <b>{guardian ? "Der Wächter" : "Kampf unterwegs"}</b>
       <span>{names.join(", ")}</span>
-      <span>
-        {guardian
-          ? "Dahinter steht die Truhe"
-          : "Danach nimmst du einen Gegenstand mit"}
-      </span>
+      <span>{guardian ? behind : "Danach nimmst du einen Gegenstand mit"}</span>
     </button>
   );
 }
@@ -176,8 +192,8 @@ function Quit({ onLeave }: { onLeave: () => void }) {
   return (
     <div className="ui-row ui-wrap" role="group" aria-label="Lauf abbrechen">
       <span>
-        Der Lauf ist dann zu Ende, die Münze ausgegeben. Deine Antworten zählen
-        trotzdem.
+        Der Lauf ist dann zu Ende, und der nächste kostet wieder eine Münze.
+        Deine Antworten zählen trotzdem.
       </span>
       <Button variant="bad" onClick={onLeave}>
         Ja, abbrechen
@@ -201,22 +217,23 @@ type ViewProps = RunScreenProps & {
 
 /** Bühne (oben, gelb) und Feld (unten) je Abschnitt des Laufs. */
 function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
-  const { run, hero, turn, onAct, onLeave } = props;
+  const { run, hero, turn, chestToday, onAct, onLeave } = props;
   const task = {
     hidden: props.hidden,
     onHide: props.onHide,
     onAnswer: props.onAnswer,
     onNext: () => onAct({ type: "nextTask" }),
   };
-  const arena = () => (
+  const arena = (
+    aim: Pick<ComponentProps<typeof Arena>, "target" | "onTarget">,
+  ) => (
     <>
       <h1 className="ui-sr-only">Kampf</h1>
       <Arena
+        {...aim}
         battle={run.battle!}
         hero={hero}
         turn={props.skipped ? { ...turn, events: [] } : turn}
-        target={props.target}
-        onTarget={props.onTarget}
         onSkip={props.onSkip}
       />
     </>
@@ -240,6 +257,7 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
                 <DoorCard
                   key={index}
                   door={door}
+                  chestToday={chestToday}
                   onOpen={() => onAct({ type: "chooseDoor", index })}
                 />
               ))}
@@ -314,7 +332,7 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
     }
     case "fight-cards":
       return {
-        stage: arena(),
+        stage: arena({ target: props.target, onTarget: props.onTarget }),
         panel: (
           <Hand
             battle={run.battle!}
@@ -331,9 +349,10 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
           />
         ),
       };
-    case "fight-challenge":
+    case "fight-challenge": {
+      const { card: id, target } = run.casting!;
       return {
-        stage: arena(),
+        stage: arena({ target: needsTarget(id) ? (target ?? null) : null }),
         panel: (
           <Challenge
             {...task}
@@ -342,6 +361,7 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
           />
         ),
       };
+    }
     case "fight-lost":
       return {
         stage: (
@@ -355,7 +375,8 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
           <Panel title="Nichts ist verloren">
             <p>
               Deine geübten Wörter zählen, und {hero.name} sammelt sich gleich
-              wieder.
+              wieder. Die Gegner sind angeschlagen: Beim nächsten Versuch haben
+              sie weniger Leben.
             </p>
             <div className="ui-row ui-wrap">
               <Button

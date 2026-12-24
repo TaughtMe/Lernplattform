@@ -15,14 +15,24 @@ export const STRATEGIES = {
 export type StrategyId = keyof typeof STRATEGIES;
 
 /**
- * Falsche Tricks zur Auswahl. „Silben sprechen“ und „Verlängern“ stehen nie
- * nebeneinander, weil bei Wörtern wie „Bett“ beides hilft.
+ * Falsche Tricks zur Auswahl; je Aufgabe kommt eines der Paare. „Silben
+ * sprechen“ und „Verlängern“ stehen nie nebeneinander, weil bei Wörtern wie
+ * „Bett“ beides hilft. Jeder Trick ist mal richtig und mal falsch: Sonst wäre
+ * die Lösung an der Auswahl zu erkennen.
  */
-const OTHER_STRATEGIES: Readonly<Record<StrategyId, readonly StrategyId[]>> = {
-  verlaengern: ["ableiten", "merken"],
-  ableiten: ["verlaengern", "merken"],
-  silbieren: ["ableiten", "merken"],
-  merken: ["verlaengern", "ableiten"],
+const OTHER_STRATEGIES: Readonly<
+  Record<StrategyId, readonly (readonly [StrategyId, StrategyId])[]>
+> = {
+  verlaengern: [["ableiten", "merken"]],
+  silbieren: [["ableiten", "merken"]],
+  ableiten: [
+    ["verlaengern", "merken"],
+    ["silbieren", "merken"],
+  ],
+  merken: [
+    ["verlaengern", "ableiten"],
+    ["silbieren", "ableiten"],
+  ],
 };
 
 export type PracticeWord = {
@@ -84,6 +94,8 @@ export function chooseWord(input: {
   standings: readonly WordStanding[];
   fallback: readonly string[];
   recent: readonly string[];
+  /** In diesem Lauf schon richtig: kommt erst wieder, wenn sonst nichts da ist. */
+  solved?: ReadonlySet<string>;
   /** Raumregel „Echo“: offene Fehler vor allem anderen. */
   mistakesFirst?: boolean;
   /** Paket einer Karte: Seine geübten Wörter gehen vor. */
@@ -96,15 +108,20 @@ export function chooseWord(input: {
   const known = new Map(
     input.standings.map((standing) => [standing.wordId, standing]),
   );
+  // Der Lernstand enthält auch Wörter, die es im Dungeon nicht gibt.
+  const practised = [...known.keys()].filter((id) => input.words.has(id));
   const ids =
-    known.size > REPEAT_DISTANCE
-      ? [...known.keys()]
-      : [...new Set([...known.keys(), ...input.fallback])];
+    practised.length > REPEAT_DISTANCE
+      ? practised
+      : [...new Set([...practised, ...input.fallback])];
   const candidates = ids.flatMap((id) => {
     const word = input.words.get(id);
     return word && !blocked.has(id) ? [word] : [];
   });
-  const own = candidates.filter((word) => word.packageId === input.packageId);
+  const isSolved = (word: PracticeWord) => input.solved?.has(word.id) ?? false;
+  const own = candidates.filter(
+    (word) => word.packageId === input.packageId && !isSolved(word),
+  );
   const all =
     own.length > 0
       ? own
@@ -112,6 +129,7 @@ export function chooseWord(input: {
         ? candidates
         : [...input.words.values()];
   const rank = (word: PracticeWord) => {
+    if (isSolved(word)) return 3;
     const standing = known.get(word.id);
     if (standing?.mistake) return input.mistakesFirst ? 0 : 1;
     if (standing?.due) return input.mistakesFirst ? 1 : 0;
@@ -161,7 +179,7 @@ export function buildTask(input: {
     };
   }
   if (form === "strategy" && word.strategy) {
-    const others = OTHER_STRATEGIES[word.strategy];
+    const others = pick(rng, OTHER_STRATEGIES[word.strategy]);
     return {
       ...base,
       options: shuffle(rng, [word.strategy, ...others]).map(

@@ -40,9 +40,11 @@ export function describeEvents(events: readonly BattleEvent[]): string {
         parts.push(`Diese Runde ${event.amount} Schaden weniger.`);
         break;
       case "draw":
-        parts.push(
-          event.count === 1 ? "1 neue Karte." : `${event.count} neue Karten.`,
-        );
+        if (event.count > 0) {
+          parts.push(
+            event.count === 1 ? "1 neue Karte." : `${event.count} neue Karten.`,
+          );
+        }
         break;
       case "heroHit":
         parts.push(counterAttack(event.amount, event.blocked));

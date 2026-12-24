@@ -20,20 +20,24 @@ import { ownCompanionRepository } from "../../../src/storage/own-companion";
 import { useOwnCompanion } from "../../ui/use-own-companion";
 import { CompanionScreen } from "../../views/wesen/companion-screen";
 
-/** Add-ons aus den Truhen des Dungeons. */
-function useTreasures(): readonly string[] {
+/** Add-ons aus den Truhen des Dungeons und ob dort ein Lauf wartet. */
+function useDungeonState() {
   const stored = useSyncExternalStore(
     dungeonRepository.subscribe,
     dungeonRepository.snapshot,
     () => null,
   );
-  return dungeonRepository.read(stored)?.treasures ?? [];
+  const progress = dungeonRepository.read(stored);
+  return {
+    treasures: progress?.treasures ?? [],
+    running: Boolean(progress?.run),
+  };
 }
 
 /** Container für „Dein Tintenwesen“: speichert jede Wahl sofort. */
 export function CompanionApp() {
   const own = useOwnCompanion();
-  const treasures = useTreasures();
+  const { treasures, running } = useDungeonState();
   const [error, setError] = useState<string>();
   if (!own) {
     return (
@@ -64,6 +68,7 @@ export function CompanionApp() {
       owned={ownedAddons(companion, treasures)}
       offers={offeredAddons(companion, growth, treasures)}
       wornDays={wornDays(companion, history.days)}
+      dungeonRunning={running}
       error={error}
       onName={(name) => save({ ...companion, name })}
       onSpecies={(species) => save(chooseSpecies(companion, species))}

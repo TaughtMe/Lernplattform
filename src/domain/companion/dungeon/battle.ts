@@ -289,7 +289,7 @@ function applyEffect(
       events.push({ type: "draw", count: scaled(effect.count) });
       return;
     case "swapHand":
-      if (!weak) events.push({ type: "draw", count: replaceHand(battle) });
+      events.push({ type: "draw", count: replaceHand(battle, weak) });
   }
 }
 
@@ -459,17 +459,16 @@ function drawCards(battle: Battle, count: number) {
   }
 }
 
-function replaceHand(battle: Battle): number {
-  const count = battle.hand.filter((id) => id !== BASIC_CARD).length;
-  const hadBasic = battle.hand.includes(BASIC_CARD);
-  const old = battle.hand;
-  battle.pile = [
-    ...battle.pile.filter((id) => !old.includes(id)),
-    ...old.filter((id) => id !== BASIC_CARD),
-  ];
-  battle.hand = hadBasic ? [BASIC_CARD] : [];
-  drawCards(battle, count);
-  return count;
+/** Tauscht die Handkarten außer dem Klecks, bei `half` nur die halbe Hand. */
+function replaceHand(battle: Battle, half = false): number {
+  const cards = battle.hand.filter((id) => id !== BASIC_CARD);
+  const old = half
+    ? cards.slice(0, Math.max(1, Math.floor(cards.length / 2)))
+    : cards;
+  battle.hand = battle.hand.filter((id) => !old.includes(id));
+  battle.pile = [...battle.pile.filter((id) => !old.includes(id)), ...old];
+  drawCards(battle, old.length);
+  return old.length;
 }
 
 /** Funktion „Weitblick“: neue Hand, ohne Tinte zu bezahlen. */

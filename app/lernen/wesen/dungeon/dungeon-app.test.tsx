@@ -148,6 +148,40 @@ describe("Dungeon", () => {
     view.unmount();
   });
 
+  it("lässt nach einer Niederlage neu kämpfen und trifft den gewählten Gegner", async () => {
+    const user = userEvent.setup();
+    await practise(12);
+    show();
+    await user.click(await screen.findByRole("button", { name: /Lauf start/ }));
+    act(() => {
+      const progress = stored();
+      dungeonRepository.save({
+        ...progress,
+        run: {
+          ...progress.run!,
+          phase: "fight-lost",
+          door: { type: "fight", monsters: ["spanling", "spanling"] },
+        },
+      });
+    });
+    expect(screen.getByText(/Beim nächsten Versuch/)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Noch einmal/ }));
+
+    const enemies = () => screen.queryAllByRole("button", { name: /^Plant/ });
+    expect(enemies()).toHaveLength(2);
+    await user.click(enemies()[1]!);
+    expect(enemies()[1]).toHaveAttribute("aria-pressed", "true");
+    const life = () => stored().run!.battle!.enemies.map(({ hp }) => hp);
+    const [first, second] = life() as [number, number];
+
+    // Solange die Aufgabe offen ist, steht das Ziel fest.
+    await user.click(screen.getByRole("button", { name: /Klecks/ }));
+    expect(enemies()).toHaveLength(0);
+    const { solution } = stored().run!.task!;
+    await user.click(screen.getByRole("button", { name: solution }));
+    expect(life()).toEqual([first, second - 2]);
+  });
+
   it("meldet einen gesperrten Speicher, statt still weiterzuspielen", async () => {
     const user = userEvent.setup();
     await practise(12);

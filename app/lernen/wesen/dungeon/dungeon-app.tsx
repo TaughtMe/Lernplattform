@@ -81,6 +81,7 @@ function Dungeon({
           run={run}
           hero={hero}
           turn={game.turn}
+          chestToday={game.chestToday}
           avatarWith={(id) => avatarWithLook(avatar, lookWith(id))}
           error={game.error}
           onAct={(action, seconds) => {
@@ -104,6 +105,7 @@ function Dungeon({
         levels={growth.levels}
         balance={game.balance}
         freeRun={!progress.freeRunUsed}
+        chestToday={game.chestToday}
         difficulty={progress.difficulty.level}
         guardians={progress.guardians}
         cards={game.cards}

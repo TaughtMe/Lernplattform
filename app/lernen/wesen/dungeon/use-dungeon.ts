@@ -60,7 +60,14 @@ function useLearning(): DungeonLearning | null {
         // Ohne lesbaren Lernverlauf gibt es keine Münzen, aber den ersten Lauf.
         () =>
           request === latest &&
-          setLearning((old) => old ?? { coinSteps: [], standings: [] }),
+          setLearning(
+            (old) =>
+              old ?? {
+                today: localDayKey(new Date()),
+                coinSteps: [],
+                standings: [],
+              },
+          ),
       );
     };
     load();
@@ -77,11 +84,8 @@ function useLearning(): DungeonLearning | null {
 function recordAnswer(
   store: ReturnType<typeof createLearningWordProgressRepository>,
   roundId: string,
-  word: string,
-  { form, correct, first }: RunAnswer,
+  { word, form, correct, first }: RunAnswer,
 ): Promise<void> {
-  // Einen Trick zu nennen, sagt nichts darüber, ob das Kind das Wort schreibt.
-  if (form === "strategy") return Promise.resolve();
   const { written } = TASK_FORMS[form];
   return store.recordAttempt({
     words: [word],
@@ -100,6 +104,8 @@ function recordAnswer(
 export type DungeonGame = {
   progress: DungeonProgress;
   balance: CoinBalance;
+  /** Die Truhe von heute ist schon geöffnet. */
+  chestToday: boolean;
   cards: ReturnType<typeof cardProgress>;
   turn: Turn;
   error: string | undefined;
@@ -157,6 +163,7 @@ export function useDungeon(
   return {
     progress,
     balance: coinBalance(coinSteps, progress.spent),
+    chestToday: progress.lastChestDay === learning.today,
     cards,
     turn,
     error,
@@ -193,8 +200,7 @@ export function useDungeon(
       setTurn((last) => ({ id: last.id + 1, events: step.events }));
       if (step.answer) {
         store.current ??= createLearningWordProgressRepository();
-        const { word } = wordMap.get(step.answer.wordId)!;
-        recordAnswer(store.current, step.run.id, word, step.answer).catch(() =>
+        recordAnswer(store.current, step.run.id, step.answer).catch(() =>
           setError(ANSWER_NOT_SAVED),
         );
       }

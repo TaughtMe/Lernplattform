@@ -155,7 +155,9 @@ test.describe("Dungeon", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Dungeon geschafft" }),
     ).toBeVisible();
+    await expectAccessible(page);
     await page.getByRole("button", { name: "Fertig" }).click();
+    await expect(page.getByText(/Die Truhe von heute/)).toBeVisible();
     // Der freie Lauf hat keine Münze gekostet, und der Dungeon bringt keine.
     await expect(page.getByText("1 Münze", { exact: true })).toBeVisible();
 

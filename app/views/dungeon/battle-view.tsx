@@ -32,8 +32,10 @@ type SceneProps = {
   battle: Battle;
   hero: Hero;
   turn: Turn;
+  /** Gewählter Gegner; `null`, wenn die offene Karte keinen einzelnen trifft. */
   target: number | null;
-  onTarget: (enemyId: number) => void;
+  /** Fehlt, solange die Aufgabe einer Karte offen ist: Ihr Ziel steht fest. */
+  onTarget?: ((enemyId: number) => void) | undefined;
 };
 
 function LifeBar({
@@ -153,8 +155,8 @@ function EnemyFigure({
 }: Pick<SceneProps, "battle" | "turn"> & {
   enemy: Enemy;
   index: number;
-  chosen: boolean;
-  /** Nur bei mehreren Gegnern gibt es etwas zu wählen. */
+  /** Bei einem einzigen Gegner gibt es nichts zu wählen. */
+  chosen: boolean | undefined;
   onTarget?: (() => void) | undefined;
 }) {
   const damage = damageTo(turn.events, enemy.id);
@@ -206,18 +208,24 @@ function EnemyFigure({
       </span>
     </>
   );
-  const look = cx(styles.actor, damage > 0 && styles.hit);
+  const look = cx(
+    styles.actor,
+    damage > 0 && styles.hit,
+    chosen !== undefined && styles.targetable,
+  );
   return onTarget ? (
     <button
       type="button"
-      className={cx(look, styles.targetable)}
+      className={look}
       aria-pressed={chosen}
       onClick={onTarget}
     >
       {content}
     </button>
   ) : (
-    <div className={look}>{content}</div>
+    <div className={look} data-chosen={chosen ? "" : undefined}>
+      {content}
+    </div>
   );
 }
 
@@ -287,8 +295,8 @@ export function Arena(props: SceneProps & { onSkip: () => void }) {
               enemy={enemy}
               index={index}
               turn={turn}
-              chosen={enemy.id === target}
-              onTarget={many ? () => onTarget(enemy.id) : undefined}
+              chosen={many ? enemy.id === target : undefined}
+              onTarget={many && onTarget ? () => onTarget(enemy.id) : undefined}
             />
           ))}
         </div>
@@ -346,7 +354,8 @@ export function Hand({
       </div>
       <BattleLog turn={turn} />
       {choose ? <p>Tippe erst den Gegner an, den du treffen willst.</p> : null}
-      <div className={styles.hand}>
+      {/* Je Runde neu, damit ein Doppeltipp nicht gleich weiterspielt. */}
+      <div key={`hand-${battle.round}`} className={styles.hand}>
         {battle.hand.map((id, index) => (
           <div key={id}>
             <HandCard
@@ -362,7 +371,7 @@ export function Hand({
         ))}
       </div>
       <div className="ui-row ui-wrap">
-        <Button variant="dark" onClick={onEnd}>
+        <Button key={battle.round} variant="dark" onClick={onEnd}>
           Runde beenden
         </Button>
         {battle.redrawsLeft > 0 ? (

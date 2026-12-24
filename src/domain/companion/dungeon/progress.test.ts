@@ -203,11 +203,19 @@ describe("Spielstand", () => {
   });
 
   it("meldet die Antwort, zählt dasselbe Wort nur einmal als ersten Versuch", () => {
-    let progress = playDungeon(
-      enterDungeon(NEW_DUNGEON, input)!,
-      { type: "chooseDoor", index: 0 },
-      context,
-    ).progress;
+    const doors = enterDungeon(NEW_DUNGEON, input)!.run!.map.stations[0]!;
+    const door = (form: string) =>
+      playDungeon(
+        enterDungeon(NEW_DUNGEON, input)!,
+        {
+          type: "chooseDoor",
+          index: doors.findIndex(
+            (entry) => "form" in entry && entry.form === form,
+          ),
+        },
+        context,
+      ).progress;
+    let progress = door("gap");
     const { task } = progress.run!;
     const answer = { type: "answer", answer: "falsch" } as const;
     const { step, progress: after } = playDungeon(progress, answer, context);
@@ -217,6 +225,10 @@ describe("Spielstand", () => {
     expect(playDungeon(progress, answer, context).step?.answer?.first).toBe(
       false,
     );
+    // Der Trick allein sagt nichts über das Schreiben.
+    const trick = playDungeon(door("strategy"), answer, context);
+    expect(trick.step?.run.tally.tasks).toBe(1);
+    expect(trick.step?.answer).toBeUndefined();
   });
 
   it("öffnet je Tag eine Truhe und behält den Fund", () => {

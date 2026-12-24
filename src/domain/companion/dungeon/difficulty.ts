@@ -51,6 +51,12 @@ export function afterFight(
     : { ...state, wins: 0, losses };
 }
 
+/**
+ * So viel vom Leben der Gegner bleibt beim nächsten Versuch nach jeder
+ * Niederlage: Niemand hängt an einem Kampf fest.
+ */
+export const RETRY_FACTOR = 0.8;
+
 /** So viele geschriebene Aufgaben braucht ein verlässlicher Durchschnitt. */
 export const PACE_SAMPLE = 10;
 export const SLOW_SECONDS = 14;

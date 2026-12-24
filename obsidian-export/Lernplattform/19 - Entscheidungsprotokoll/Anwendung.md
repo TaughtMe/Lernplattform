@@ -1235,9 +1235,9 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Beschlossen:** Der Entwickler hat am 23.12.2026 den Dungeon zum Hauptteil des Spiels gemacht und am 24.12.2026 beauftragt weiterzubauen. Der Dungeon steht unter `/lernen/wesen/dungeon` als Bereich `dungeon` auf `vorschau`.
 
-1. **Ablauf:** Ein Lauf führt durch Türen, Räume mit Aufgaben und Kämpfe bis zum Wächter. Wer eine Karte spielt, löst ihre kleine Aufgabe: richtig heißt volle Wirkung, falsch halbe. Karten kosten Tinte und zeigen ihr Fach in der Farbe (Deutsch blau). Eine Niederlage nimmt nichts weg, der Kampf lässt sich wiederholen.
+1. **Ablauf:** Ein Lauf führt durch Türen, Räume mit Aufgaben und Kämpfe bis zum Wächter. Wer eine Karte spielt, löst ihre kleine Aufgabe: richtig heißt volle Wirkung, falsch halbe. Karten kosten Tinte und zeigen ihr Fach in der Farbe (Deutsch blau). Eine Niederlage nimmt nichts weg: Der Kampf lässt sich wiederholen, und die Gegner haben dann weniger Leben.
 2. **Münzen:** Ein Lauf kostet eine Münze, der erste ist frei. Zehn geschaffte Aufgaben in Deutsch bringen eine Münze, höchstens zehn liegen bereit. Dieselbe Aufgabe zählt erst nach ihrer Wartezeit wieder. Aufgaben im Dungeon bringen keine Münzen.
-3. **Inhalt:** Abgefragt werden Wörter aus den Kernwort-Paketen, vor allem schon geübte. Antworten werden als freies Üben gespeichert: Ein Fehler macht das Wort wieder fällig, eine richtige Antwort hebt keine Box.
+3. **Inhalt:** Abgefragt werden Wörter aus den Kernwort-Paketen, vor allem schon geübte. Was im Lauf schon richtig war, kommt erst wieder, wenn nichts anderes übrig ist. Antworten werden als freies Üben gespeichert: Ein Fehler macht das Wort wieder fällig, eine richtige Antwort hebt keine Box.
 4. **Schwierigkeit:** Sie folgt Siegen und Niederlagen. Das Schreibtempo verkürzt nur Läufe für langsam Schreibende und wird nie belohnt (Entscheidung 66).
 5. **Truhe:** eine je Tag, offene Wahl aus drei Fundstücken ohne Nieten. Das Fundstück trägt das Wesen sofort.
 

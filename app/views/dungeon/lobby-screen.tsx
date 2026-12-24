@@ -8,6 +8,7 @@ import {
   type CardId,
 } from "../../../src/domain/companion/dungeon/cards";
 import {
+  MAX_COINS,
   PARTS_PER_COIN,
   type CoinBalance,
 } from "../../../src/domain/companion/dungeon/coins";
@@ -60,6 +61,8 @@ export type LobbyScreenProps = {
   balance: CoinBalance;
   /** Der allererste Lauf kostet nichts. */
   freeRun: boolean;
+  /** Die Truhe von heute ist schon geöffnet. */
+  chestToday: boolean;
   difficulty: DifficultyLevel;
   guardians: Readonly<Partial<Record<GuardianId, number>>>;
   cards: Readonly<Partial<Record<CardId, CardProgress>>>;
@@ -119,10 +122,35 @@ function CodeForm({ onEnter }: Pick<LobbyScreenProps, "onEnter">) {
   );
 }
 
+/** Wie weit es bis zur nächsten Münze ist. */
+function NextCoin({ balance }: Pick<LobbyScreenProps, "balance">) {
+  if (balance.coins >= MAX_COINS) {
+    return (
+      <p className="ui-small">
+        Dein Vorrat ist voll. Erst wenn du eine Münze ausgibst, kommen neue
+        dazu.
+      </p>
+    );
+  }
+  const missing = PARTS_PER_COIN - balance.parts;
+  return (
+    <>
+      <ProgressBar
+        value={balance.parts}
+        max={PARTS_PER_COIN}
+        label="Teile bis zur nächsten Münze"
+      />
+      <p className="ui-small">
+        Noch {missing} geschaffte {missing === 1 ? "Aufgabe" : "Aufgaben"} in
+        Deutsch bis zur nächsten Münze. Dieselbe Aufgabe zählt erst nach ein
+        paar Tagen wieder.
+      </p>
+    </>
+  );
+}
+
 function Entrance(props: LobbyScreenProps) {
-  const { hatched, balance, freeRun, onEnter } = props;
-  const { coins, parts } = balance;
-  const missing = PARTS_PER_COIN - parts;
+  const { hatched, balance, freeRun, chestToday, onEnter } = props;
   if (!hatched) {
     return (
       <>
@@ -138,22 +166,19 @@ function Entrance(props: LobbyScreenProps) {
       </>
     );
   }
-  const open = freeRun || coins > 0;
+  const open = freeRun || balance.coins > 0;
   return (
     <>
       <p className={styles.coins}>
-        <strong>{coinText(coins)}</strong>
+        <strong>{coinText(balance.coins)}</strong>
       </p>
-      <ProgressBar
-        value={parts}
-        max={PARTS_PER_COIN}
-        label="Teile bis zur nächsten Münze"
-      />
-      <p className="ui-small">
-        Noch {missing} geschaffte {missing === 1 ? "Aufgabe" : "Aufgaben"} in
-        Deutsch bis zur nächsten Münze. Dieselbe Aufgabe zählt erst nach ein
-        paar Tagen wieder.
-      </p>
+      <NextCoin balance={balance} />
+      {open && chestToday ? (
+        <p>
+          Die Truhe von heute hast du schon. Ein weiterer Lauf ist heute reine
+          Übung.
+        </p>
+      ) : null}
       <div className="ui-row ui-wrap">
         {open ? (
           <Button variant="dark" onClick={() => onEnter(null)}>

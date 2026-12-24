@@ -56,6 +56,8 @@ export type CompanionScreenProps = {
   offers: readonly string[];
   /** Übungstage je Add-on. */
   wornDays: Readonly<Record<string, number>>;
+  /** Im Dungeon wartet ein angefangener Lauf. */
+  dungeonRunning?: boolean;
   /** Meldung, wenn eine Änderung nicht gespeichert wurde. */
   error?: string | undefined;
   onName: (name: string) => void;
@@ -354,7 +356,7 @@ function Looks({
 
 /** „Dein Tintenwesen“: Stand, Werte, neue Add-ons und Gestaltung. */
 export function CompanionScreen(props: CompanionScreenProps) {
-  const { growth, error, onNextRound } = props;
+  const { growth, dungeonRunning, error, onNextRound } = props;
   const dungeon = useAreaVisible("dungeon");
   return (
     <div className="ui-page">
@@ -394,7 +396,7 @@ export function CompanionScreen(props: CompanionScreenProps) {
                 </p>
                 <div>
                   <ButtonLink href="/lernen/wesen/dungeon" variant="dark">
-                    Zum Dungeon
+                    {dungeonRunning ? "Lauf fortsetzen" : "Zum Dungeon"}
                   </ButtonLink>
                 </div>
               </section>

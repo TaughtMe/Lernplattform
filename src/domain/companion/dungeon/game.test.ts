@@ -98,6 +98,21 @@ describe("Kampf", () => {
     expect(endTurn(current).battle.hero.hp).toBe(20);
   });
 
+  it("tauscht mit Verwandlung die Hand, nach einem Fehler nur die halbe", () => {
+    const hand = ["klecks", "wandel", "blitz", "haken", "echo"] as const;
+    const start = { ...withHand(battle(), [...hand]), pile: [] };
+    const kept = (weak: boolean) =>
+      playCard(start, "wandel", 0, { weak }).battle.hand.filter(
+        (id) => id === "haken" || id === "echo",
+      );
+    expect(playCard(start, "wandel").battle.hand).toHaveLength(4);
+    expect(kept(true)).toEqual(["haken", "echo"]);
+    expect(playCard(start, "wandel", 0, { weak: true }).events).toContainEqual({
+      type: "draw",
+      count: 1,
+    });
+  });
+
   it("lässt unbezahlbare Karten wirkungslos", () => {
     const current = withHand(battle(), ["spurt"], 2);
     expect(playCard(current, "spurt").battle).toBe(current);
@@ -211,6 +226,50 @@ describe("Karte und Aufgabe", () => {
     expect(step.run.battle!.hand).toEqual(["dehn"]);
   });
 
+  it("fragt nach dem Trick bei Wörtern aus allen Paketen", () => {
+    const run = inFight();
+    const battle = withHand(run.battle!, ["echo"]);
+    const standings = context.standings.map((entry) => ({
+      ...entry,
+      mistake: false,
+    }));
+    const packages = Array.from({ length: 12 }, (_, seed) => {
+      const { task } = advanceRun(
+        { ...run, rng: createRng(seed), battle },
+        { type: "chooseCard", card: "echo" },
+        { ...context, standings },
+      ).run;
+      return WORDS.get(task!.wordId)!.packageId;
+    });
+    expect(new Set(packages).size).toBeGreaterThan(3);
+  });
+
+  it("schwächt die Gegner nach jeder Niederlage, bis der Kampf gewonnen ist", () => {
+    const door = { type: "fight", monsters: ["bruchstueck"] } as const;
+    const lost: Run = { ...inFight(), phase: "fight-lost", door };
+    const again = act(lost, { type: "retryFight" }).run;
+    expect(again).toMatchObject({ retries: 1, hp: again.maxHp });
+    const third = act(
+      { ...again, phase: "fight-lost" },
+      { type: "retryFight" },
+    );
+    const life = (run: Run) => run.battle!.enemies[0]!.maxHp;
+    expect(life(third.run)).toBeLessThan(life(again));
+    const enemy = { ...third.run.battle!.enemies[0]!, hp: 1 };
+    const opened = act(
+      {
+        ...third.run,
+        battle: {
+          ...withHand(third.run.battle!, ["klecks"]),
+          enemies: [enemy],
+        },
+      },
+      { type: "chooseCard", card: "klecks" },
+    ).run;
+    const won = act(opened, { type: "answer", answer: opened.task!.solution });
+    expect(won).toMatchObject({ fight: "won", run: { retries: 0 } });
+  });
+
   it("behält die Aufgabe, wenn der Schüler zurück zur Hand geht", () => {
     const opened = act(inFight(), { type: "chooseCard", card: "blitz" }).run;
     const back = act(opened, { type: "backToHand" }).run;
@@ -269,20 +328,65 @@ describe("Aufgaben", () => {
     }
   });
 
-  it("bietet nur allgemeine Tricks zur Auswahl, keine Hinweise zum Wort", () => {
-    for (const word of WORDS.values()) {
-      const task = buildTask({
-        word,
-        mistake: false,
-        form: "strategy",
-        rng: createRng(1),
+  it("übergeht Lernstand zu Wörtern, die es im Dungeon nicht gibt", () => {
+    const standings = Array.from({ length: 9 }, (_, index) => ({
+      wordId: `fremd-${index}`,
+      due: true,
+      mistake: true,
+      secure: false,
+    }));
+    for (let seed = 0; seed < 20; seed += 1) {
+      const { word, mistake } = chooseWord({
+        words,
+        standings,
+        fallback: ids.slice(0, 6),
+        recent: [],
+        rng: createRng(seed),
       });
+      expect(ids.slice(0, 6)).toContain(word.id);
+      expect(mistake).toBe(false);
+    }
+  });
+
+  it("stellt Gelöstes hinten an, auch wenn es fällig bleibt", () => {
+    const [due, solvedCard, other] = ids as [string, string, string];
+    const standings = ids.map((wordId) => ({
+      wordId,
+      due: wordId === due,
+      mistake: false,
+      secure: false,
+    }));
+    const choose = (solved: string[]) =>
+      chooseWord({
+        words: new Map(ids.map((id) => [id, words.get(id)!])),
+        standings,
+        fallback: [],
+        recent: [],
+        solved: new Set(solved),
+        rng: createRng(1),
+      }).word.id;
+    expect(choose([])).toBe(due);
+    expect(choose(ids.filter((id) => id !== other))).toBe(other);
+    expect([due, solvedCard]).not.toContain(choose([due, solvedCard]));
+  });
+
+  it("verrät den richtigen Trick nicht durch die Auswahl", () => {
+    const rng = createRng(1);
+    const wrong = new Set<string>();
+    for (const word of WORDS.values()) {
+      const task = buildTask({ word, mistake: false, form: "strategy", rng });
       if (task.form !== "strategy") continue;
+      expect(new Set(task.options).size).toBe(3);
       expect(task.options).toContain(task.solution);
+      // Bei „Bett“ hilft beides, darum steht nie beides zur Wahl.
+      expect(task.options).not.toEqual(
+        expect.arrayContaining([STRATEGIES.silbieren, STRATEGIES.verlaengern]),
+      );
       for (const option of task.options) {
-        expect(Object.values(STRATEGIES)).toContain(option);
+        if (option !== task.solution) wrong.add(option);
       }
     }
+    expect([...wrong].sort()).toEqual(Object.values(STRATEGIES).sort());
   });
 
   it("schreibt, wenn das Wort keine Verwechslung hat", () => {
