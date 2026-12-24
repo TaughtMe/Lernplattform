@@ -4,7 +4,7 @@ import type { SpeciesId } from "../creatures";
 import { createRng } from "../random";
 import type { RoundStyle } from "../rounds";
 import type { ValueLevels } from "../values";
-import { buildDeck, type CardId } from "./cards";
+import { GOLD_LEVEL, buildDeck, type CardLevels } from "./cards";
 import {
   PACE_SAMPLE,
   START_DIFFICULTY,
@@ -24,7 +24,6 @@ import {
 } from "./run";
 import { activeSkills } from "./skills";
 import { TASK_FORMS } from "./tasks";
-import type { CardProgress } from "./words";
 
 /**
  * Was der Dungeon auf dem Gerät speichert. Münzen und Lernstand stehen nicht
@@ -92,7 +91,7 @@ export function enterDungeon(
     coins: number;
     species: SpeciesId;
     levels: ValueLevels;
-    cards: Readonly<Partial<Record<CardId, CardProgress>>>;
+    cards: CardLevels;
     now: string;
     seed: number;
   },
@@ -100,9 +99,6 @@ export function enterDungeon(
   if (progress.freeRunUsed && input.coins < 1) return null;
   const rng = createRng(input.seed);
   const code = input.code ?? createDungeonCode(rng);
-  const tiers = Object.fromEntries(
-    Object.entries(input.cards).map(([id, { tier }]) => [id, tier]),
-  );
   return {
     ...progress,
     freeRunUsed: true,
@@ -116,8 +112,10 @@ export function enterDungeon(
       pace: paceFactor(progress.pace),
       species: input.species,
       skills: activeSkills(input.levels),
-      deck: buildDeck(tiers),
-      hasGoldCard: Object.values(tiers).includes("gold"),
+      deck: buildDeck(input.cards),
+      hasGoldCard: Object.values(input.cards).some(
+        (level) => level >= GOLD_LEVEL,
+      ),
       seed: rng.state,
     }),
   };
@@ -157,6 +155,7 @@ export function playDungeon(
     words: context.words,
     standings: context.standings,
     starters: context.starters,
+    levels: context.levels,
     // Einmal am Tag; weitere Läufe bringen nur Übung.
     chest: (rng) =>
       progress.lastChestDay === context.today

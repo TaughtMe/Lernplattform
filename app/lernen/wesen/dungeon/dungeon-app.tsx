@@ -81,6 +81,7 @@ function Dungeon({
           run={run}
           hero={hero}
           turn={game.turn}
+          cards={game.cards}
           chestToday={game.chestToday}
           avatarWith={(id) => avatarWithLook(avatar, lookWith(id))}
           error={game.error}

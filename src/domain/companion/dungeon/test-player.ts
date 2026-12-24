@@ -27,6 +27,7 @@ const context = {
   words: new Map(TEST_WORDS.map((word) => [word.id, word])),
   standings: [],
   starters: starterWords(TEST_WORDS),
+  levels: {},
   chest: () => [],
 };
 

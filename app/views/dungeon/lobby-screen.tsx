@@ -4,7 +4,11 @@ import { useState } from "react";
 import type { SpeciesId } from "../../../src/domain/companion/creatures";
 import {
   CARD_IDS,
+  CARD_LEVELS,
+  GOLD_LEVEL,
+  SILVER_LEVEL,
   card,
+  cardText,
   type CardId,
 } from "../../../src/domain/companion/dungeon/cards";
 import {
@@ -47,10 +51,12 @@ import {
   PageHeader,
   ProgressBar,
 } from "../../ui/primitives";
+import { Sheet } from "../../ui/sheet";
 import { cx } from "../parts/parts";
+import { CardArt } from "./art";
 import type { Hero } from "./battle-view";
 import styles from "./dungeon.module.css";
-import { CardPicture } from "./play-card";
+import { CollectionCard, LevelBar } from "./play-card";
 
 export type LobbyScreenProps = {
   hero: Hero;
@@ -65,19 +71,12 @@ export type LobbyScreenProps = {
   chestToday: boolean;
   difficulty: DifficultyLevel;
   guardians: Readonly<Partial<Record<GuardianId, number>>>;
-  cards: Readonly<Partial<Record<CardId, CardProgress>>>;
+  cards: CardProgress;
   /** Name des Kernwortpakets je Kennung. */
   packageTitles: Readonly<Record<string, string>>;
   error?: string | undefined;
   onEnter: (code: string | null) => void;
 };
-
-const TIER_NAMES = {
-  none: "noch nicht geübt",
-  bronze: "Bronze",
-  silver: "Silber",
-  gold: "Gold",
-} as const;
 
 const coinText = (coins: number) =>
   coins === 1 ? "1 Münze" : `${coins} Münzen`;
@@ -218,36 +217,90 @@ function Skills({ levels }: Pick<LobbyScreenProps, "levels">) {
   );
 }
 
-function Collection({
-  species,
+type CollectionProps = Pick<
+  LobbyScreenProps,
+  "species" | "cards" | "packageTitles"
+>;
+
+/** Einzelheiten zu einer Karte: was jedes Level bringt und wie sie aufsteigt. */
+function CardDetails({
+  id,
   cards,
   packageTitles,
-}: Pick<LobbyScreenProps, "species" | "cards" | "packageTitles">) {
+}: CollectionProps & { id: CardId }) {
+  const { packageId, unlock } = card(id);
+  const standing = cards[id];
+  if (!packageId || !standing) {
+    return <p>Liegt in jeder Hand, kostet keine Tinte und steigt nicht auf.</p>;
+  }
+  const { level, next } = standing;
   return (
-    <ul className={styles.collection}>
-      {CARD_IDS.map((id) => {
-        const { packageId, unlock } = card(id);
-        const progress = cards[id];
-        const tier = progress?.tier ?? "none";
-        const locked = unlock && tier !== "silver" && tier !== "gold";
-        return (
-          <li key={id} data-tier={tier} data-locked={locked ? "" : undefined}>
-            <CardPicture id={id} species={species} />
+    <>
+      <div className={styles.standing}>
+        <CardArt id={id} />
+        <div>
+          <LevelBar standing={standing} />
+          <p>
+            {next
+              ? `Noch ${next.need - next.have} geschaffte Wörter bis Level ${level + 1}`
+              : "Höchstes Level erreicht"}
+          </p>
+        </div>
+      </div>
+      <ol className={styles.levels}>
+        {CARD_LEVELS.map((step) => (
+          <li key={step} aria-current={step === level ? "step" : undefined}>
+            <b>Level {step}</b>
             <span>
-              {packageId && progress ? (
-                <>
-                  {packageTitles[packageId]}: {progress.secure} von{" "}
-                  {progress.total} sicher,{" "}
-                  {locked ? "ab Silber im Stapel" : TIER_NAMES[tier]}
-                </>
-              ) : (
-                "Immer auf der Hand"
-              )}
+              {unlock && step < SILVER_LEVEL
+                ? "Noch nicht im Stapel"
+                : cardText(id, step)}
+              {step === GOLD_LEVEL ? ". Öffnet geheime Türen" : ""}
             </span>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ol>
+      <p>
+        Jedes richtige Wort zu „{packageTitles[packageId]}“ füllt den Balken,
+        beim Üben und im Dungeon. Dasselbe Wort zählt frühestens am nächsten Tag
+        wieder.
+      </p>
+      <ButtonLink href={`${CORE_WORDS_PATH}#${packageId}`} variant="dark" block>
+        Diese Regel üben
+      </ButtonLink>
+    </>
+  );
+}
+
+function Collection(props: CollectionProps) {
+  const { species, cards } = props;
+  const [open, setOpen] = useState<CardId | null>(null);
+  return (
+    <>
+      <ul className={styles.collection}>
+        {CARD_IDS.map((id) => (
+          <li key={id}>
+            <CollectionCard
+              id={id}
+              species={species}
+              standing={cards[id]}
+              locked={
+                card(id).unlock === true &&
+                (cards[id]?.level ?? 1) < SILVER_LEVEL
+              }
+              onOpen={() => setOpen(id)}
+            />
+          </li>
+        ))}
+      </ul>
+      <Sheet
+        open={open !== null}
+        title={open ? card(open).name : "Karte"}
+        onClose={() => setOpen(null)}
+      >
+        {open ? <CardDetails {...props} id={open} /> : null}
+      </Sheet>
+    </>
   );
 }
 
@@ -268,6 +321,12 @@ export function LobbyScreen(props: LobbyScreenProps) {
         <div className="ui-stack">
           <Entrance {...props} />
         </div>
+      </section>
+      <section aria-labelledby="dungeon-karten">
+        <h2 id="dungeon-karten" className="ui-h-section">
+          Deine Karten
+        </h2>
+        <Collection {...props} />
       </section>
       <Card>
         <section className="ui-stack" aria-labelledby="dungeon-regeln">
@@ -293,17 +352,6 @@ export function LobbyScreen(props: LobbyScreenProps) {
               : ""}
           </p>
         </section>
-      </Card>
-      <Card>
-        <details>
-          <summary className={styles.summary}>Deine Karten</summary>
-          <p className="ui-muted">
-            Zu jeder Regel gehört eine Karte. Ist die Hälfte ihrer Wörter
-            sicher, wird sie silbern, bei vier von fünf golden. Eine Goldkarte
-            öffnet geheime Türen.
-          </p>
-          <Collection {...props} />
-        </details>
       </Card>
       <Card>
         <details>

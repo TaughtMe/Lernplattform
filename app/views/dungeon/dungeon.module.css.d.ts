@@ -32,8 +32,11 @@ declare const styles: {
   readonly heading: string;
   readonly hit: string;
   readonly hop: string;
+  readonly info: string;
   readonly ink: string;
   readonly letters: string;
+  readonly level: string;
+  readonly levels: string;
   readonly life: string;
   readonly lineup: string;
   readonly log: string;
@@ -57,6 +60,7 @@ declare const styles: {
   readonly skills: string;
   readonly spark: string;
   readonly stage: string;
+  readonly standing: string;
   readonly stats: string;
   readonly strike: string;
   readonly summary: string;

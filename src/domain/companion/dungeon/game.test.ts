@@ -184,9 +184,11 @@ describe("Karte und Aufgabe", () => {
       wordId: id,
       due: false,
       mistake: packageId === "de-kern-tz",
-      secure: false,
+      counted: 0,
+      resting: false,
     })),
     starters: [],
+    levels: {},
     chest: () => [],
   };
   const inFight = (): Run => {
@@ -234,26 +236,33 @@ describe("Karte und Aufgabe", () => {
   });
 
   it("wechselt den gesuchten Trick, auch wenn erst ein Paket geübt ist", () => {
-    const run = inFight();
-    const battle = withHand(run.battle!, ["echo"]);
-    const practised = TEST_WORDS.filter(
-      ({ packageId }) => packageId === "de-kern-auslaut",
-    ).map(({ id }) => id);
-    const solutions = Array.from({ length: 12 }, (_, seed) => {
-      const { task } = advanceRun(
-        { ...run, rng: createRng(seed), battle },
-        { type: "chooseCard", card: "echo" },
-        {
-          ...context,
+    const practised = new Set(
+      TEST_WORDS.filter(({ packageId }) => packageId === "de-kern-auslaut").map(
+        ({ id }) => id,
+      ),
+    );
+    const tricks = Array.from(
+      { length: 12 },
+      (_, seed) =>
+        chooseWord({
+          words: WORDS,
           standings: context.standings.filter(({ wordId }) =>
-            practised.includes(wordId),
+            practised.has(wordId),
           ),
           starters: starterWords(TEST_WORDS),
-        },
-      ).run;
-      return task!.solution;
-    });
-    expect(new Set(solutions).size).toBeGreaterThan(1);
+          form: "strategy",
+          recent: [],
+          rng: createRng(seed),
+        }).word.strategy,
+    );
+    expect(new Set(tricks).size).toBeGreaterThan(1);
+  });
+
+  it("wirkt mit dem Level der Karte stärker", () => {
+    const start = withHand(battle({ species: "stein" }), ["haken"]);
+    const hp = start.enemies[0]!.hp;
+    const { enemies } = playCard(start, "haken", 0, { level: 3 }).battle;
+    expect(enemies[0]!.hp).toBe(hp - 8);
   });
 
   it("schwächt die Gegner nach jeder Niederlage, bis der Kampf gewonnen ist", () => {
@@ -315,7 +324,8 @@ describe("Aufgaben", () => {
       wordId,
       due: index === 3,
       mistake: index === 2,
-      secure: false,
+      counted: 0,
+      resting: false,
     }));
     const choose = (extra: object) =>
       chooseWord({
@@ -350,7 +360,8 @@ describe("Aufgaben", () => {
         wordId: id,
         due: false,
         mistake: false,
-        secure: false,
+        counted: 0,
+        resting: false,
       }));
       const chosen = Array.from({ length: 40 }, (_, seed) =>
         chooseWord({
@@ -377,7 +388,8 @@ describe("Aufgaben", () => {
       wordId: `fremd-${index}`,
       due: true,
       mistake: true,
-      secure: false,
+      counted: 0,
+      resting: false,
     }));
     for (let seed = 0; seed < 20; seed += 1) {
       const { word, mistake } = chooseWord({
@@ -411,7 +423,8 @@ describe("Aufgaben", () => {
         wordId: word.id,
         due: false,
         mistake: false,
-        secure: false,
+        counted: 0,
+        resting: false,
       });
     }
     expect(solved.size).toBe(20);
@@ -423,7 +436,8 @@ describe("Aufgaben", () => {
       wordId,
       due: wordId === due,
       mistake: false,
-      secure: false,
+      counted: 0,
+      resting: false,
     }));
     const choose = (solved: string[]) =>
       chooseWord({

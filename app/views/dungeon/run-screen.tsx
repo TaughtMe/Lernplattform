@@ -28,6 +28,7 @@ import {
   type TaskResult,
 } from "../../../src/domain/companion/dungeon/run";
 import { TASK_FORMS } from "../../../src/domain/companion/dungeon/tasks";
+import type { CardProgress } from "../../../src/domain/companion/dungeon/words";
 import { CreatureImage } from "../../ui/creature-image";
 import { Button, ButtonLink } from "../../ui/primitives";
 import { cx } from "../parts/parts";
@@ -48,6 +49,7 @@ export type RunScreenProps = {
   run: Run;
   hero: Hero;
   turn: Turn;
+  cards: CardProgress;
   /** Die Truhe von heute ist schon geöffnet. */
   chestToday: boolean;
   /** Bild des Wesens mit einem Add-on aus der Truhe. */
@@ -336,6 +338,7 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
         panel: (
           <Hand
             battle={run.battle!}
+            cards={props.cards}
             turn={turn}
             onCard={(id) =>
               onAct({
@@ -357,6 +360,7 @@ function sections(props: ViewProps): { stage: ReactNode; panel: ReactNode } {
           <Challenge
             {...task}
             run={run}
+            cards={props.cards}
             onBack={() => onAct({ type: "backToHand" })}
           />
         ),

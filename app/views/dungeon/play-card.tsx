@@ -1,14 +1,18 @@
 import type { CSSProperties } from "react";
 import type { SpeciesId } from "../../../src/domain/companion/creatures";
-import { card, type CardId } from "../../../src/domain/companion/dungeon/cards";
-import type { TaskForm } from "../../../src/domain/companion/dungeon/tasks";
+import {
+  card,
+  cardText,
+  type CardDefinition,
+  type CardId,
+  type CardStanding,
+} from "../../../src/domain/companion/dungeon/cards";
 import { TRAITS } from "../../../src/domain/companion/dungeon/traits";
 import { CardArt } from "./art";
 import styles from "./dungeon.module.css";
 
-export const CHALLENGE_NAMES: Readonly<Record<TaskForm, string>> = {
+const CHALLENGE_NAMES: Readonly<Record<CardDefinition["challenge"], string>> = {
   gap: "Lücke",
-  strategy: "Trick",
   write: "Schreiben",
   sentence: "Im Satz",
 };
@@ -16,6 +20,8 @@ export const CHALLENGE_NAMES: Readonly<Record<TaskForm, string>> = {
 type Props = {
   id: CardId;
   species: SpeciesId;
+  /** Fehlt beim Klecks: Er steigt nicht auf. */
+  standing: CardStanding | undefined;
   /** Kosten im Kampf; sonst die der Karte. */
   cost?: number;
 };
@@ -25,8 +31,25 @@ function Spoken({ children }: { children: string }) {
   return <span className="ui-sr-only">{children}</span>;
 }
 
-/** Spielkarte im Hochformat: Kosten und Name, Bild, Wirkung, Aufgabe. */
-function Face({ id, species, cost }: Props) {
+/** Level und Ladebalken in einem: Voll heißt nächstes Level. */
+export function LevelBar({ standing }: { standing: CardStanding }) {
+  const { level, next } = standing;
+  const percent = next ? (next.have / next.need) * 100 : 100;
+  return (
+    <span className={styles.level} data-level={level}>
+      <i style={{ width: `${percent}%` }} />
+      <span>
+        Level {level}
+        <Spoken>
+          {next ? `, ${next.have} von ${next.need} bis zum nächsten. ` : ". "}
+        </Spoken>
+      </span>
+    </span>
+  );
+}
+
+/** Spielkarte im Hochformat: Kosten und Name, Bild, Level, Wirkung, Aufgabe. */
+function Face({ id, species, standing, cost }: Props) {
   const definition = card(id);
   return (
     <>
@@ -38,8 +61,9 @@ function Face({ id, species, cost }: Props) {
         {definition.name}
       </b>
       <CardArt id={id} />
+      {standing ? <LevelBar standing={standing} /> : null}
       <span className={styles.effect}>
-        {definition.text}
+        {cardText(id, standing?.level ?? 1)}
         {definition.kind === "attack" ? (
           <em>+ {TRAITS[species].trait}</em>
         ) : null}
@@ -52,12 +76,26 @@ function Face({ id, species, cost }: Props) {
   );
 }
 
-/** Karte zum Ansehen. */
-export function CardPicture(props: Props) {
+/** Karte in der Sammlung: Antippen öffnet die Einzelheiten. */
+export function CollectionCard({
+  locked,
+  onOpen,
+  ...face
+}: Props & { locked: boolean; onOpen: () => void }) {
   return (
-    <div className={styles.card}>
-      <Face {...props} />
-    </div>
+    <button
+      type="button"
+      className={styles.card}
+      data-level={face.standing?.level}
+      data-locked={locked ? "" : undefined}
+      onClick={onOpen}
+    >
+      <span className={styles.info} aria-hidden="true">
+        i
+      </span>
+      <Face {...face} />
+      <Spoken> Einzelheiten</Spoken>
+    </button>
   );
 }
 
@@ -83,6 +121,7 @@ export function HandCard({
     <button
       type="button"
       className={styles.card}
+      data-level={face.standing?.level}
       style={fan}
       disabled={!playable}
       onClick={onPlay}

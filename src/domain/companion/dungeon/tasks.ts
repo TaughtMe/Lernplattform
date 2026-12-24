@@ -53,7 +53,10 @@ export type WordStanding = {
   due: boolean;
   /** Ein Fehler ist noch offen. */
   mistake: boolean;
-  secure: boolean;
+  /** So oft hat das Wort schon gezählt, jeweils nach seiner Wartezeit. */
+  counted: number;
+  /** Erst kürzlich geschafft: zählt vor Ablauf der Wartezeit nicht wieder. */
+  resting: boolean;
 };
 
 export const TASK_FORMS = {
@@ -114,7 +117,7 @@ function openWords(
 
 /**
  * Wählt das nächste Wort: zuerst fällige, dann offene Fehler, dann übrige
- * geübte, danach neue (siehe `openWords`).
+ * geübte, danach neue (siehe `openWords`) und zuletzt eben erst geschaffte.
  */
 export function chooseWord(input: {
   words: ReadonlyMap<string, PracticeWord>;
@@ -151,10 +154,11 @@ export function chooseWord(input: {
   // vertan. Gemischte Wörter sorgen außerdem für wechselnde Tricks.
   const mixed = input.form === "strategy" && !input.mistakesFirst;
   const rank = (word: PracticeWord) => {
-    if (isSolved(word)) return 4;
+    if (isSolved(word)) return 5;
     const standing = known.get(word.id);
     if (!standing || mixed) return 3;
     if (standing.mistake) return input.mistakesFirst ? 0 : 1;
+    if (standing.resting) return 4;
     if (standing.due) return input.mistakesFirst ? 1 : 0;
     return 2;
   };

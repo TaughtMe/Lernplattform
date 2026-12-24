@@ -2,8 +2,10 @@ import {
   BASIC_CARD,
   HAND_SIZE,
   card,
+  cardEffects,
   type CardEffect,
   type CardId,
+  type CardLevel,
 } from "./cards";
 import { type SpeciesId } from "../creatures";
 import {
@@ -220,12 +222,12 @@ export function playCard(
   current: Battle,
   id: CardId,
   targetId?: number,
-  outcome: { weak?: boolean; inkBack?: number } = {},
+  outcome: { weak?: boolean; inkBack?: number; level?: CardLevel } = {},
 ): BattleStep {
   if (!canPlay(current, id)) return { battle: current, events: [] };
   const battle = copy(current);
   const definition = card(id);
-  const { weak = false, inkBack = 0 } = outcome;
+  const { weak = false, inkBack = 0, level = 1 } = outcome;
   const events: BattleEvent[] = [{ type: "played", card: id, weak, inkBack }];
   battle.ink += inkBack - cardCost(battle, id);
   if (definition.cost > 0) {
@@ -234,7 +236,7 @@ export function playCard(
   }
   battle.hand.splice(battle.hand.indexOf(id), 1);
 
-  for (const effect of definition.effects) {
+  for (const effect of cardEffects(id, level)) {
     applyEffect(battle, events, id, effect, targetId, weak);
   }
   if (definition.kind === "attack") {
@@ -285,11 +287,18 @@ function applyEffect(
       events.push({ type: "weaken", amount: scaled(effect.amount) });
       return;
     case "draw":
-      drawCards(battle, scaled(effect.count));
-      events.push({ type: "draw", count: scaled(effect.count) });
+      drawCards(battle, scaled(effect.amount));
+      events.push({ type: "draw", count: scaled(effect.amount) });
       return;
-    case "swapHand":
-      events.push({ type: "draw", count: replaceHand(battle, weak) });
+    case "ink":
+      if (!weak) battle.ink += effect.amount;
+      return;
+    case "swapHand": {
+      const count = replaceHand(battle, weak);
+      const extra = weak ? 0 : effect.amount;
+      drawCards(battle, extra);
+      events.push({ type: "draw", count: count + extra });
+    }
   }
 }
 

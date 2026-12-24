@@ -10,8 +10,13 @@ import {
   type BattleEvent,
   type Enemy,
 } from "../../../src/domain/companion/dungeon/battle";
-import { card, type CardId } from "../../../src/domain/companion/dungeon/cards";
+import {
+  card,
+  cardText,
+  type CardId,
+} from "../../../src/domain/companion/dungeon/cards";
 import { MONSTERS } from "../../../src/domain/companion/dungeon/monsters";
+import type { CardProgress } from "../../../src/domain/companion/dungeon/words";
 import type { Run } from "../../../src/domain/companion/dungeon/run";
 import { BASE_INK, TRAITS } from "../../../src/domain/companion/dungeon/traits";
 import { CreatureImage } from "../../ui/creature-image";
@@ -331,12 +336,14 @@ function Ink({ have }: { have: number }) {
 /** Karten auf der Hand, Tinte und das Ende der Runde. */
 export function Hand({
   battle,
+  cards,
   turn,
   onCard,
   onRedraw,
   onEnd,
 }: {
   battle: Battle;
+  cards: CardProgress;
   turn: Turn;
   onCard: (id: CardId) => void;
   onRedraw: () => void;
@@ -361,6 +368,7 @@ export function Hand({
             <HandCard
               id={id}
               species={battle.species}
+              standing={cards[id]}
               cost={cardCost(battle, id)}
               index={index}
               count={battle.hand.length}
@@ -388,20 +396,22 @@ export function Hand({
 /** Die Karte liegt auf dem Tisch: Ihre Aufgabe entscheidet, wie stark sie wirkt. */
 export function Challenge({
   run,
+  cards,
   onBack,
   ...task
-}: { run: Run; onBack: () => void } & Omit<
+}: { run: Run; cards: CardProgress; onBack: () => void } & Omit<
   TaskPanelProps,
   "task" | "result" | "heading"
 >) {
-  const { name, text, kind } = card(run.casting!.card);
+  const id = run.casting!.card;
+  const { name, kind } = card(id);
   return (
     <div className={styles.table}>
       <div className={styles.played}>
-        <CardArt id={run.casting!.card} />
+        <CardArt id={id} />
         <div>
           <b>{name}</b>
-          <span>{text}</span>
+          <span>{cardText(id, cards[id]?.level ?? 1)}</span>
           {kind === "attack" ? <span>{TRAITS[run.species].short}</span> : null}
         </div>
       </div>

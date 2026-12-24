@@ -576,29 +576,109 @@
   list-style: none;
 }
 .collection {
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(clamp(94px, 17vw, 140px), 1fr)
+  );
+  gap: 12px 10px;
 }
-.collection li {
-  display: grid;
-  align-content: start;
-  padding: 6px;
-  gap: 8px;
-  border: 3px solid var(--line2);
-  border-radius: 18px;
+.collection .card {
+  height: 100%;
   font-size: 13px;
+  aspect-ratio: 1/1.9;
+}
+.collection .cardName {
+  padding: 0 16px;
+  letter-spacing: -0.02em;
+  hyphens: auto;
+}
+.card[data-locked] {
+  filter: saturate(0.25);
+}
+/* Rahmen wächst mit dem Level: Bronze, Silber, Gold, Gold mit Glanz. */
+.card[data-level="2"] {
+  border-color: #d08a4c;
+}
+.card[data-level="3"] {
+  border-color: #a3aabf;
+}
+.card[data-level="4"],
+.card[data-level="5"] {
+  border-color: #e6b13c;
+}
+.card[data-level="5"] {
+  background: linear-gradient(150deg, #ffe9a6, #e6efff 40%, #ffe9a6);
+}
+.info {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #15131f;
+  color: #fff;
+  font:
+    italic 700 14px/1 Georgia,
+    serif;
+}
+.level {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: clip;
+  border: 2px solid #15131f;
+  border-radius: 999px;
+  background: #fff;
+  color: #15131f;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
   text-align: center;
 }
-.collection li[data-tier="bronze"] {
-  border-color: #c9803f;
+.level > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #f2c94c;
+  transition: width 0.5s;
 }
-.collection li[data-tier="silver"] {
-  border-color: #9aa1b5;
+.level > span {
+  position: relative;
 }
-.collection li[data-tier="gold"] {
-  border-color: #e0a83a;
+.standing {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
 }
-.collection li[data-locked] .card {
-  filter: saturate(0.25);
+.standing img {
+  display: block;
+  width: 100%;
+}
+.standing .level {
+  font-size: 15px;
+  line-height: 24px;
+}
+.levels {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  list-style: none;
+}
+.levels li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  padding: 6px 10px;
+  gap: 8px;
+  border-radius: 10px;
+}
+.levels li[aria-current] {
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .skills {
   grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));

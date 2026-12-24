@@ -28,6 +28,7 @@ import {
   type PracticeWord,
 } from "../../../../src/domain/companion/dungeon/tasks";
 import {
+  cardLevels,
   cardProgress,
   starterWords,
 } from "../../../../src/domain/companion/dungeon/words";
@@ -180,7 +181,7 @@ export function useDungeon(
         coins: coinBalance(coinSteps, before.spent).coins,
         species,
         levels: own.growth.levels,
-        cards,
+        cards: cardLevels(cards),
         now: new Date().toISOString(),
         seed: Date.now(),
       });
@@ -195,6 +196,7 @@ export function useDungeon(
           words: wordMap,
           standings,
           starters: starterWords(words),
+          levels: cardLevels(cards),
           today: localDayKey(new Date()),
           owned: ownedAddons(own.companion, before.treasures),
           round: own.growth.round,

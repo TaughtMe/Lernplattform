@@ -7,7 +7,7 @@ import {
   type Battle,
   type BattleEvent,
 } from "./battle";
-import { card, type CardId } from "./cards";
+import { card, type CardId, type CardLevels } from "./cards";
 import { type SpeciesId } from "../creatures";
 import { BASE_HP } from "./traits";
 import { DIFFICULTIES, RETRY_FACTOR, type DifficultyLevel } from "./difficulty";
@@ -114,6 +114,8 @@ export type RunContext = {
   standings: readonly WordStanding[];
   /** Leichte Wörter aus `starterWords`. */
   starters: readonly string[];
+  /** Level der Karten jetzt; ein Aufstieg wirkt schon im selben Kampf. */
+  levels: CardLevels;
   /** Fundstücke der Truhe; leer, wenn es heute schon eine gab. */
   chest: (rng: Rng) => string[];
 };
@@ -303,9 +305,7 @@ function openChallenge(
     run.challenges[id] ??
     createTask(run, context, {
       form: challenge,
-      // Innerhalb eines Pakets hilft fast immer derselbe Trick; zu raten gäbe
-      // es dort nichts.
-      packageId: challenge === "strategy" ? undefined : packageId,
+      packageId,
     });
   run.challenges = { ...run.challenges, [id]: task };
   run.casting = { card: id, ...(target === undefined ? {} : { target }) };
@@ -330,7 +330,11 @@ function castCard(run: Run, correct: boolean, context: RunContext): RunStep {
   closeChallenge(run);
   return settleFight(
     run,
-    playCard(run.battle!, id, target, { weak: !correct, inkBack }),
+    playCard(run.battle!, id, target, {
+      weak: !correct,
+      inkBack,
+      level: context.levels[id] ?? 1,
+    }),
     context,
   );
 }

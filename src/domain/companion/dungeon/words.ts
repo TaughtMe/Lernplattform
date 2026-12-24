@@ -1,17 +1,26 @@
 import type { CoreWordsPackage } from "../../content-package";
-import { collectEvidence, isSafeObject } from "../../competence-profile";
+import { collectEvidence } from "../../competence-profile";
 import {
   mainPhenomenon,
   practiceSpot,
   strategyHint,
 } from "../../core-word-practice";
 import type { LearningEventV1 } from "../../learning-bundle";
+import { localDayKey } from "../../local-day";
 import {
   isLearningWordDue,
   learningWordId,
   type LearningWordProgress,
 } from "../../learning-word-progress";
-import { CARD_IDS, card, cardTier, type CardId, type CardTier } from "./cards";
+import { createWaitlist, doneEvents } from "../practice-history";
+import {
+  CARD_IDS,
+  card,
+  cardStanding,
+  type CardId,
+  type CardLevels,
+  type CardStanding,
+} from "./cards";
 import {
   STRATEGIES,
   type PracticeWord,
@@ -77,36 +86,44 @@ export function wordStandings(
   now: string,
 ): WordStanding[] {
   const evidence = collectEvidence(events);
-  return progress.map((entry) => {
-    const own = evidence.get(entry.id);
-    return {
-      wordId: entry.id,
-      due: isLearningWordDue(entry, now),
-      mistake: own?.lastIncorrect ?? false,
-      secure: isSafeObject(entry.box, own),
-    };
-  });
+  const countedBefore = createWaitlist();
+  const counted = new Map<string, number>();
+  for (const { event, time } of doneEvents(events)) {
+    const count = countedBefore(event.learningObjectId, localDayKey(time));
+    if (count !== null) counted.set(event.learningObjectId, count + 1);
+  }
+  const today = localDayKey(now);
+  return progress.map((entry) => ({
+    wordId: entry.id,
+    due: isLearningWordDue(entry, now),
+    mistake: evidence.get(entry.id)?.lastIncorrect ?? false,
+    counted: counted.get(entry.id) ?? 0,
+    resting: countedBefore(entry.id, today) === null,
+  }));
 }
 
-export type CardProgress = { tier: CardTier; secure: number; total: number };
+export type CardProgress = Partial<Record<CardId, CardStanding>>;
 
-/** Stand der Karten: Jede steigt mit den sicheren Wörtern ihres Pakets. */
+/** Level der Karten: Jedes geschaffte Wort ihrer Regel zählt. */
 export function cardProgress(
   words: readonly PracticeWord[],
   standings: readonly WordStanding[],
-): Partial<Record<CardId, CardProgress>> {
-  const known = new Map(standings.map((entry) => [entry.wordId, entry]));
+): CardProgress {
+  const counted = new Map(standings.map((entry) => [entry.wordId, entry]));
   return Object.fromEntries(
     CARD_IDS.flatMap((id) => {
       const { packageId } = card(id);
       if (!packageId) return [];
-      const own = words.filter((word) => word.packageId === packageId);
-      const total = own.length;
-      const secure = own.filter((word) => known.get(word.id)?.secure).length;
-      const practised = own.some((word) => known.has(word.id));
-      return [
-        [id, { tier: cardTier({ practised, secure, total }), secure, total }],
-      ];
+      const points = words
+        .filter((word) => word.packageId === packageId)
+        .reduce((sum, { id }) => sum + (counted.get(id)?.counted ?? 0), 0);
+      return [[id, cardStanding(points)]];
     }),
+  );
+}
+
+export function cardLevels(progress: CardProgress): CardLevels {
+  return Object.fromEntries(
+    Object.entries(progress).map(([id, { level }]) => [id, level]),
   );
 }

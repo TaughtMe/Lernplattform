@@ -495,7 +495,7 @@ export function CoreWordsApp({
       ) : (
         <ul className="ui-stack" aria-label="Übungen">
           {packages.map((pkg) => (
-            <li key={pkg.id}>
+            <li key={pkg.id} id={pkg.id}>
               <Card className="ui-stack">
                 <h2 className="ui-h-section">{pkg.title}</h2>
                 <div className="ui-grid2">

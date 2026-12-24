@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { LearningEventV1 } from "../../learning-bundle";
 import type { LearningWordProgress } from "../../learning-word-progress";
 import { valueLevels, NO_POINTS } from "../values";
+import { buildDeck, cardStanding, cardText } from "./cards";
 import {
   DUNGEON_ROUND_PREFIX,
   MAX_COINS,
@@ -152,13 +153,42 @@ describe("Wörter und Karten", () => {
       at(9),
     );
     expect(standings).toEqual([
-      { wordId: safe.id, due: false, mistake: false, secure: true },
-      { wordId: wrong.id, due: false, mistake: true, secure: false },
+      {
+        wordId: safe.id,
+        due: false,
+        mistake: false,
+        counted: 2,
+        resting: false,
+      },
+      {
+        wordId: wrong.id,
+        due: false,
+        mistake: true,
+        counted: 0,
+        resting: false,
+      },
     ]);
+    // Jedes Wort zählt für die Karte seiner Regel, vor der Wartezeit nicht.
     const cards = Object.values(cardProgress(TEST_WORDS, standings));
     expect(cards).toHaveLength(10);
-    expect(cards.filter(({ tier }) => tier === "bronze")).toHaveLength(1);
-    expect(cards.reduce((sum, { secure }) => sum + secure, 0)).toBe(1);
+    expect(cards.filter(({ next }) => next!.have === 2)).toHaveLength(1);
+    const today = wordStandings(
+      [progress(safe.id, 1)],
+      [event(safe.id, at(9))],
+      at(9),
+    );
+    expect(today[0]).toMatchObject({ counted: 1, resting: true });
+  });
+
+  it("hebt Karten mit geschafften Wörtern auf fünf Level", () => {
+    expect(cardStanding(0)).toEqual({ level: 1, next: { have: 0, need: 5 } });
+    expect(cardStanding(14)).toEqual({ level: 2, next: { have: 9, need: 10 } });
+    expect(cardStanding(500)).toEqual({ level: 5, next: null });
+    expect(cardText("haken", 1)).toBe("6 Schaden");
+    expect(cardText("haken", 3)).toBe("8 Schaden");
+    expect(cardText("trick", 5)).toBe("2 Karten ziehen, 2 Tinte dazu");
+    expect(buildDeck({})).not.toContain("trick");
+    expect(buildDeck({ trick: 3 })).toContain("trick");
   });
 
   it("schaltet mit den Werten Funktionen frei", () => {
@@ -188,6 +218,7 @@ describe("Spielstand", () => {
     words: new Map(TEST_WORDS.map((word) => [word.id, word])),
     standings: [],
     starters: starterWords(TEST_WORDS),
+    levels: {},
     today: "2026-12-03",
     owned: [],
     round: "basis",
