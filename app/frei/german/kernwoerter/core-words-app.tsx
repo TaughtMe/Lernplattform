@@ -3,12 +3,15 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { CoreWordsPackage } from "../../../../src/domain/content-package";
 import {
+  checkHeardWord,
   checkProofStep,
   contrastOptions,
   CORE_WORD_FORMAT_HINTS,
   CORE_WORD_FORMAT_LABELS,
   availableCoreWordFormats,
+  heardWordHint,
   pickCoreWordRound,
+  sentenceWithGap,
   strategyHint,
   wordWithArticle,
   wordWithGap,
@@ -74,6 +77,15 @@ type Props = {
 const SAVE_ISSUE =
   "Deine Antwort konnte gerade nicht gespeichert werden. Du kannst trotzdem weitermachen.";
 
+/** So zählt eine Antwort: wie die Merkstufe mit derselben Anforderung. */
+const SAVED_AS = {
+  // Hören und schreiben, nichts ist vorgegeben.
+  listen: { stage: 6, answerMode: "typed" },
+  // Ein Teil des Wortbilds ist vorgegeben, wie in Merkstufe 2 und 3.
+  contrast: { stage: 2, answerMode: "choice" },
+  proof: { stage: 3, answerMode: "typed" },
+} as const;
+
 const EYEBROW = "Deutsch · Kernwörter üben";
 
 /** Runden derselben Übung beginnen gleich; so findet der Vergleich sie. */
@@ -81,13 +93,19 @@ function roundPrefix(pkg: CoreWordsPackage, format: CoreWordFormat) {
   return `kernwoerter-${pkg.id}-${format}-`;
 }
 
-function spokenFor(task: CoreWordTask, step: ProofStep) {
-  return step === "proof" ? task.spot.proof! : task.entry.word;
+function spokenFor(
+  task: CoreWordTask,
+  format: CoreWordFormat,
+  step: ProofStep,
+) {
+  return format === "proof" && step === "proof"
+    ? task.spot.proof!
+    : task.entry.word;
 }
 
 /**
- * Kontrastrunde (R20-6) und „erst Beweiswort, dann Wort“ (R20-7) mit
- * geprüften Kernwörtern. Die Antworten zählen für den Lernstand der Wörter
+ * Hören und schreiben (Entscheidung 105), Kontrastrunde (R20-6) und „erst
+ * Beweiswort, dann Wort“ (R20-7) mit geprüften Kernwörtern. Die Antworten zählen für den Lernstand der Wörter
  * (Entscheidung 102), als freies Üben mit Hilfe: Die Box steigt hier nie, ein
  * geübtes Wort kommt in die Wiederholung und ein Fehler macht es morgen fällig.
  */
@@ -150,12 +168,12 @@ export function CoreWordsApp({
   async function start(pkg: CoreWordsPackage, format: CoreWordFormat) {
     setSpeechProblem("");
     const tasks = pickCoreWordRound(pkg, format, random);
-    if (format === "proof") {
+    if (format !== "contrast") {
       // Im Klick vorbereiten (iOS verlangt eine Nutzergeste für Ton).
       const readiness = await speech.prepare();
       if (readiness !== "ready") {
         setSpeechProblem(
-          "Dieses Gerät kann gerade nicht vorlesen. Wähle eine andere Übung.",
+          "Dieses Gerät kann gerade nicht vorlesen. Nimm so lange „Entscheide im Wort“.",
         );
         return;
       }
@@ -176,7 +194,9 @@ export function CoreWordsApp({
       step: "proof",
       feedback: null,
     });
-    if (format === "proof" && tasks[0]) void speech.say(tasks[0].spot.proof!);
+    if (format !== "contrast" && tasks[0]) {
+      void speech.say(spokenFor(tasks[0], format, "proof"));
+    }
   }
 
   function backToList() {
@@ -189,7 +209,6 @@ export function CoreWordsApp({
   /** Speichert die Antwort zum Wort; ein Fehler dabei hält die Runde nicht auf. */
   function save(current: Round, correct: boolean) {
     const index = current.queue[0]!;
-    const contrast = current.format === "contrast";
     const firstAttempt = !answered.current.has(index);
     answered.current.add(index);
     const saving = store
@@ -198,9 +217,7 @@ export function CoreWordsApp({
         correct,
         usedHelp: false,
         selfCorrected: false,
-        // Ein Teil des Wortbilds ist vorgegeben, wie in Merkstufe 2 und 3.
-        stage: contrast ? 2 : 3,
-        answerMode: contrast ? "choice" : "typed",
+        ...SAVED_AS[current.format],
         mode: "free",
         firstAttempt,
         roundId: current.id,
@@ -213,7 +230,12 @@ export function CoreWordsApp({
     pendingSaves.current = Promise.all([pendingSaves.current, saving]);
   }
 
-  function settle(current: Round, correct: boolean, solution: string) {
+  function settle(
+    current: Round,
+    correct: boolean,
+    solution: string,
+    hint?: string,
+  ) {
     const index = current.queue[0]!;
     const task = current.tasks[index]!;
     const missed = new Set(current.missed);
@@ -226,7 +248,7 @@ export function CoreWordsApp({
       streak: correct ? current.streak + (counts ? 1 : 0) : 0,
       feedback: {
         correct,
-        hint: strategyHint(task.spot, task.entry),
+        hint: hint ?? strategyHint(task.spot, task.entry),
         solution,
       },
     });
@@ -244,6 +266,12 @@ export function CoreWordsApp({
     event.preventDefault();
     if (!round || round.feedback || !answer.trim()) return;
     const task = round.tasks[round.queue[0]!]!;
+    if (round.format === "listen") {
+      const correct = checkHeardWord(task, answer);
+      save(round, correct);
+      settle(round, correct, task.entry.word, heardWordHint(task, answer));
+      return;
+    }
     const correct = checkProofStep(task, round.step, answer);
     if (correct && round.step === "proof") {
       // Beweiswort stimmt: gleich weiter zum Wort selbst.
@@ -254,15 +282,15 @@ export function CoreWordsApp({
     }
     // Ein Fehler im Beweiswort sagt nichts über das Wort selbst.
     if (round.step === "word") save(round, correct);
-    settle(round, correct, spokenFor(task, round.step));
+    settle(round, correct, spokenFor(task, round.format, round.step));
   }
 
   /**
-   * „2 Fehler weniger als letztes Mal“ (M24-5), nur in der Kontrastrunde: Im
-   * Zweischritt werden Fehler im Beweiswort nicht gespeichert.
+   * „2 Fehler weniger als letztes Mal“ (M24-5), nicht im Zweischritt: Dort
+   * werden Fehler im Beweiswort nicht gespeichert.
    */
   async function compare(finished: Round) {
-    if (finished.format !== "contrast") return;
+    if (finished.format === "proof") return;
     const exercise = roundPrefix(finished.pkg, finished.format);
     try {
       await pendingSaves.current;
@@ -300,14 +328,18 @@ export function CoreWordsApp({
       return;
     }
     setRound({ ...round, queue, firstTry, step: "proof", feedback: null });
-    if (round.format === "proof") {
-      void speech.say(round.tasks[queue[0]!]!.spot.proof!);
+    if (round.format !== "contrast") {
+      void speech.say(
+        spokenFor(round.tasks[queue[0]!]!, round.format, "proof"),
+      );
     }
   }
 
   if (round) {
     const task = round.tasks[round.queue[0]!]!;
     const remaining = round.queue.length;
+    const sentence =
+      round.format === "listen" ? sentenceWithGap(task.entry) : undefined;
     const gap = wordWithGap(task.entry.word, task.spot);
     return (
       <section className="ui-page ui-stack" aria-labelledby="core-words-title">
@@ -364,7 +396,9 @@ export function CoreWordsApp({
               <div>
                 <Button
                   variant="gold"
-                  onClick={() => void speech.say(spokenFor(task, round.step))}
+                  onClick={() =>
+                    void speech.say(spokenFor(task, round.format, round.step))
+                  }
                 >
                   <Icon name="speaker" size={22} /> Anhören
                 </Button>
@@ -374,11 +408,21 @@ export function CoreWordsApp({
               </div>
               <form className="ui-stack" onSubmit={check} id="core-words-form">
                 <label className="ui-h-section" htmlFor="core-words-answer">
-                  {round.step === "proof"
-                    ? "Schritt 1: das Beweiswort"
-                    : "Schritt 2: das Wort"}
+                  {round.format === "listen"
+                    ? "Das Wort"
+                    : round.step === "proof"
+                      ? "Schritt 1: das Beweiswort"
+                      : "Schritt 2: das Wort"}
                 </label>
-                {round.step === "word" ? (
+                {sentence ? (
+                  <p lang="de">
+                    {sentence.before}
+                    <span aria-hidden="true">_____</span>
+                    <span className="ui-sr-only">Lücke</span>
+                    {sentence.after}
+                  </p>
+                ) : null}
+                {round.format === "proof" && round.step === "word" ? (
                   <p className="ui-small ui-muted">
                     Beweiswort: <strong>{task.spot.proof}</strong>
                   </p>
@@ -423,7 +467,7 @@ export function CoreWordsApp({
               <Button id="core-words-next" onClick={next}>
                 Weiter
               </Button>
-            ) : round.format === "proof" ? (
+            ) : round.format !== "contrast" ? (
               <Button
                 type="submit"
                 form="core-words-form"
@@ -487,6 +531,12 @@ export function CoreWordsApp({
       </PageHeader>
       <div aria-live="polite">
         {speechProblem ? <Notice tone="bad">{speechProblem}</Notice> : null}
+        {packages.length > 0 && speech.hasVoice === false ? (
+          <Notice>
+            Die Übungen zum Hören brauchen eine Stimme auf diesem Gerät. Hier
+            übst du mit der Lücke im Wort.
+          </Notice>
+        ) : null}
       </div>
       {packages.length === 0 ? (
         <EmptyState title="Noch keine Kernwörter">
@@ -499,26 +549,28 @@ export function CoreWordsApp({
               <Card className="ui-stack">
                 <h2 className="ui-h-section">{pkg.title}</h2>
                 <div className="ui-grid2">
-                  {availableCoreWordFormats(pkg).map((format) =>
-                    format === "proof" && speech.hasVoice === false ? (
-                      <p key={format} className="ui-small ui-muted">
-                        „Erst Beweiswort, dann Wort“ braucht eine Stimme auf
-                        diesem Gerät.
-                      </p>
-                    ) : (
+                  {availableCoreWordFormats(pkg)
+                    .filter(
+                      (format) =>
+                        format === "contrast" || speech.hasVoice !== false,
+                    )
+                    .map((format) => (
                       <Button
                         key={format}
-                        variant={format === "contrast" ? "primary" : "ghost"}
+                        variant={
+                          format === "listen" || speech.hasVoice === false
+                            ? "primary"
+                            : "ghost"
+                        }
                         disabled={
-                          format === "proof" && speech.hasVoice !== true
+                          format !== "contrast" && speech.hasVoice !== true
                         }
                         onClick={() => void start(pkg, format)}
                         aria-label={`${CORE_WORD_FORMAT_LABELS[format]}: ${pkg.title}`}
                       >
                         {CORE_WORD_FORMAT_LABELS[format]}
                       </Button>
-                    ),
-                  )}
+                    ))}
                 </div>
               </Card>
             </li>

@@ -1212,6 +1212,20 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Satzrunden werden weiterhin nicht gespeichert (G-3). Komma (Stufe F) fehlt.
 
+## 105. Kernwörter: nur hören, dann schreiben; ohne Ton die Lücke – 22. Dezember 2026
+
+**Beschlossen:** „Entscheide im Wort“ ist sehr einfach, solange das Kind das Wort sieht (Rückmeldung des Entwicklers, 22.12.2026). Darum gibt es für jedes Kernwortpaket zuerst „Hören und schreiben“: Das Kind hört das Wort, sieht nichts davon und schreibt es ganz. Ohne Stimme auf dem Gerät bleibt die Lücke, und das Kind wählt aus, was hineingehört.
+
+1. **Zählen:** Die Antwort zählt wie Merkstufe 6 (Hören und schreiben), als freies Üben. Die Box steigt nicht (Entscheidung 102).
+2. **Rückmeldung:** Strategie und Beweiswort wie bisher. Stimmt nur die Großschreibung nicht oder liegt der Fehler neben der geübten Stelle, sagt der Hinweis das.
+3. **Satz mit Lücke:** Unter „Anhören“ steht der geprüfte Beispielsatz des Wortes mit einer Lücke. Nur gehört sind „bunt“ und „Bund“ oder „Mann“ und „man“ gleich, und die Großschreibung ist nicht zu hören. Der Satz klärt beides und verrät keinen Buchstaben des Wortes.
+
+**Begründung:** Bei zwei Knöpfen trifft Raten jedes zweite Mal. Schreiben aus dem Gehör verlangt die Regel und das ganze Wortbild.
+
+**Verworfen:** Ohne Ton das Wort kurz zeigen, verdecken und schreiben lassen. Das gibt es im Wortspeicher (Stufe 4 und 5).
+
+**Bekannte Grenzen:** Ohne Ton bleibt die Übung eine Auswahl aus zwei Möglichkeiten.
+
 ## 106. Der Startpunkt wird gemerkt und steigt beim Üben mit – 23. Dezember 2026
 
 **Beschlossen:** Auf die Frage „Dass sich der Startpunkt die Stufe merkt und beim Üben mitsteigt, steht bisher nur im Konzept. Soll das als Nächstes in die Basis?“ hat der Entwickler am 23.12.2026 mit „Ja“ geantwortet. Die Zahlen und die Einzelregeln sind der Vorschlag aus dem Konzept; er hat sie nicht einzeln festgelegt.
