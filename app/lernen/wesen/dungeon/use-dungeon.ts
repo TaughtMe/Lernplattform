@@ -29,7 +29,7 @@ import {
 } from "../../../../src/domain/companion/dungeon/tasks";
 import {
   cardProgress,
-  firstWords,
+  starterWords,
 } from "../../../../src/domain/companion/dungeon/words";
 import { ownedAddons } from "../../../../src/domain/companion/finds";
 import { localDayKey } from "../../../../src/domain/local-day";
@@ -194,7 +194,7 @@ export function useDungeon(
         {
           words: wordMap,
           standings,
-          starters: firstWords(words),
+          starters: starterWords(words),
           today: localDayKey(new Date()),
           owned: ownedAddons(own.companion, before.treasures),
           round: own.growth.round,

@@ -54,17 +54,20 @@ export function dungeonWords(
   return [...words.values()];
 }
 
-const FIRST_PACKAGES = 4;
-const FIRST_WORDS = 5;
+/**
+ * Leichte Pakete für alle, die noch kein Paket geübt haben. In diesen vieren
+ * kommt jeder Trick vor, und nicht immer ist die längere Schreibung richtig.
+ */
+const STARTER_PACKAGES = [
+  "de-kern-langes-i",
+  "de-kern-doppelkonsonant",
+  "de-kern-auslaut",
+  "de-kern-umlaut",
+];
 
-/** Leichte Wörter, die jeder bekommen darf: der Anfang der ersten Pakete. */
-export function firstWords(words: readonly PracticeWord[]): string[] {
-  const packages = [...new Set(words.map(({ packageId }) => packageId))];
-  return packages
-    .slice(0, FIRST_PACKAGES)
-    .flatMap((id) =>
-      words.filter((word) => word.packageId === id).slice(0, FIRST_WORDS),
-    )
+export function starterWords(words: readonly PracticeWord[]): string[] {
+  return words
+    .filter(({ packageId }) => STARTER_PACKAGES.includes(packageId))
     .map(({ id }) => id);
 }
 

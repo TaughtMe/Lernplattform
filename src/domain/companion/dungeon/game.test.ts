@@ -23,7 +23,7 @@ import {
 } from "./tasks";
 import { TEST_WORDS, playRun } from "./test-player";
 import { BASE_INK } from "./traits";
-import { firstWords } from "./words";
+import { starterWords } from "./words";
 
 const WORDS = new Map(TEST_WORDS.map((word) => [word.id, word]));
 
@@ -248,7 +248,7 @@ describe("Karte und Aufgabe", () => {
           standings: context.standings.filter(({ wordId }) =>
             practised.includes(wordId),
           ),
-          starters: firstWords(TEST_WORDS),
+          starters: starterWords(TEST_WORDS),
         },
       ).run;
       return task!.solution;
@@ -341,6 +341,37 @@ describe("Aufgaben", () => {
     }
   });
 
+  it("fragt nur geübte Pakete ab, sobald es eins gibt", () => {
+    const auslaut = TEST_WORDS.filter(
+      ({ packageId }) => packageId === "de-kern-auslaut",
+    );
+    const packages = (practised: number) => {
+      const standings = auslaut.slice(0, practised).map(({ id }) => ({
+        wordId: id,
+        due: false,
+        mistake: false,
+        secure: false,
+      }));
+      const chosen = Array.from({ length: 40 }, (_, seed) =>
+        chooseWord({
+          words: WORDS,
+          standings,
+          starters: starterWords(TEST_WORDS),
+          form: "gap",
+          recent: [],
+          solved: new Set(standings.map(({ wordId }) => wordId)),
+          // Karte aus einem Paket, das noch nicht dran war.
+          packageId: "de-kern-dehnungs-h",
+          rng: createRng(seed),
+        }),
+      );
+      return new Set(chosen.map(({ word }) => word.packageId));
+    };
+    expect(packages(5)).toEqual(new Set(["de-kern-auslaut"]));
+    expect(packages(4).size).toBe(4);
+    expect(packages(0)).not.toContain("de-kern-dehnungs-h");
+  });
+
   it("übergeht Lernstand zu Wörtern, die es im Dungeon nicht gibt", () => {
     const standings = Array.from({ length: 9 }, (_, index) => ({
       wordId: `fremd-${index}`,
@@ -369,7 +400,7 @@ describe("Aufgaben", () => {
       const { word } = chooseWord({
         words: WORDS,
         standings,
-        starters: firstWords(TEST_WORDS),
+        starters: starterWords(TEST_WORDS),
         form: "write",
         recent: [],
         solved,

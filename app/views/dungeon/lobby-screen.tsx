@@ -142,8 +142,8 @@ function NextCoin({ balance }: Pick<LobbyScreenProps, "balance">) {
       />
       <p className="ui-small">
         Noch {missing} geschaffte {missing === 1 ? "Aufgabe" : "Aufgaben"} in
-        Deutsch bis zur nächsten Münze. Dieselbe Aufgabe zählt erst nach ein
-        paar Tagen wieder.
+        Deutsch bis zur nächsten Münze. Dieselbe Aufgabe zählt frühestens am
+        nächsten Tag wieder.
       </p>
     </>
   );

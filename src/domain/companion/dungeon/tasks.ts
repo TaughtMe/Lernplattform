@@ -83,15 +83,43 @@ export type Task = {
 /** So viele Aufgaben kommt dasselbe Wort nicht noch einmal. */
 export const REPEAT_DISTANCE = 4;
 
+/** Ab so vielen bekannten Wörtern gilt ein Paket als geübt: eine halbe Runde. */
+const PRACTISED_WORDS = 5;
+
+/**
+ * Die Wörter, die drankommen dürfen: geübte und neue aus geübten Paketen. Die
+ * `starters` springen ein, solange noch kein Paket geübt ist, und bei „Trick
+ * finden“, wenn sonst immer derselbe Trick richtig wäre.
+ */
+function openWords(
+  words: readonly PracticeWord[],
+  isKnown: (word: PracticeWord) => boolean,
+  starters: readonly string[],
+  form: TaskForm,
+): PracticeWord[] {
+  const counts = new Map<string, number>();
+  for (const { packageId } of words.filter(isKnown)) {
+    counts.set(packageId, (counts.get(packageId) ?? 0) + 1);
+  }
+  const isPractised = ({ packageId }: PracticeWord) =>
+    (counts.get(packageId) ?? 0) >= PRACTISED_WORDS;
+  const isOpen = (word: PracticeWord) => isKnown(word) || isPractised(word);
+  const open = words.filter(isOpen);
+  const tricks = new Set(open.flatMap(({ strategy }) => strategy ?? []));
+  if (open.some(isPractised) && (form !== "strategy" || tricks.size > 1)) {
+    return open;
+  }
+  return words.filter((word) => isOpen(word) || starters.includes(word.id));
+}
+
 /**
  * Wählt das nächste Wort: zuerst fällige, dann offene Fehler, dann übrige
- * geübte. Danach kommen neue Wörter aus schon geübten Paketen und die leichten
- * `starters` dazu; so wiederholt sich auch bei wenig Geübtem kaum etwas.
+ * geübte, danach neue (siehe `openWords`).
  */
 export function chooseWord(input: {
   words: ReadonlyMap<string, PracticeWord>;
   standings: readonly WordStanding[];
-  /** Kennungen leichter Wörter; im allerersten Lauf gibt es nur sie. */
+  /** Kennungen der Einstiegswörter aus `starterWords`. */
   starters: readonly string[];
   form: TaskForm;
   recent: readonly string[];
@@ -108,14 +136,12 @@ export function chooseWord(input: {
     input.standings.map((standing) => [standing.wordId, standing]),
   );
   const words = [...input.words.values()];
-  const packages = new Set(
-    words.filter(({ id }) => known.has(id)).map(({ packageId }) => packageId),
-  );
-  const candidates = words.filter(
-    ({ id, packageId }) =>
-      !blocked.has(id) &&
-      (packages.has(packageId) || input.starters.includes(id)),
-  );
+  const candidates = openWords(
+    words,
+    ({ id }) => known.has(id),
+    input.starters,
+    input.form,
+  ).filter(({ id }) => !blocked.has(id));
   const isSolved = (word: PracticeWord) => input.solved?.has(word.id) ?? false;
   const own = candidates.filter(
     (word) => word.packageId === input.packageId && !isSolved(word),

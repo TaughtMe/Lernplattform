@@ -112,7 +112,7 @@ export type Run = {
 export type RunContext = {
   words: ReadonlyMap<string, PracticeWord>;
   standings: readonly WordStanding[];
-  /** Leichte Wörter aus `firstWords`. */
+  /** Leichte Wörter aus `starterWords`. */
   starters: readonly string[];
   /** Fundstücke der Truhe; leer, wenn es heute schon eine gab. */
   chest: (rng: Rng) => string[];
@@ -383,15 +383,15 @@ function answerTask(
     return null;
   }
   const correct = isTaskCorrect(task, answer);
+  const report = reportAnswer(run, task, correct);
+  const { missed } = run.tally;
   run.tally = {
     tasks: run.tally.tasks + 1,
     correct: run.tally.correct + (correct ? 1 : 0),
+    // Nur Gemeldetes kommt beim Üben wieder.
     missed:
-      correct || run.tally.missed.includes(task.word)
-        ? run.tally.missed
-        : [...run.tally.missed, task.word],
+      report.answer && !correct ? [...new Set([...missed, task.word])] : missed,
   };
-  const report = reportAnswer(run, task, correct);
   if (run.phase === "fight-challenge" && correct) {
     // Kein Zwischenschritt: Die richtige Antwort ist der Schlag.
     return { ...castCard(run, true, context), ...report };

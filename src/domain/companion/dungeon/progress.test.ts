@@ -18,7 +18,7 @@ import {
 } from "./progress";
 import { SKILL_IDS, activeSkills } from "./skills";
 import { TEST_WORDS } from "./test-player";
-import { cardProgress, firstWords, wordStandings } from "./words";
+import { cardProgress, starterWords, wordStandings } from "./words";
 
 const at = (day: number) =>
   `2026-12-${String(day).padStart(2, "0")}T10:00:00.000Z`;
@@ -105,7 +105,19 @@ describe("Wörter und Karten", () => {
       expect(sentence).toContain(word);
       expect(word.slice(spot.index)).toMatch(new RegExp(`^${spot.letters}`));
     }
-    expect(firstWords(TEST_WORDS)).toHaveLength(20);
+  });
+
+  it("gibt Neulingen Wörter, bei denen Raten nicht hilft", () => {
+    const starters = starterWords(TEST_WORDS);
+    const words = TEST_WORDS.filter(({ id }) => starters.includes(id));
+    // Genug für einen Lauf ohne Wiederholung, und jeder Trick kommt vor.
+    expect(words.length).toBeGreaterThan(40);
+    expect(new Set(words.map(({ strategy }) => strategy)).size).toBe(4);
+    // Wer immer die längere Schreibung nimmt, liegt oft genug falsch.
+    const longer = words.filter(
+      ({ spot }) => spot.letters.length > spot.confusion.length,
+    );
+    expect(longer.length / words.length).toBeLessThan(0.5);
   });
 
   it("liest Fälliges, Fehler und Sicheres aus dem Lernstand", () => {
@@ -175,7 +187,7 @@ describe("Spielstand", () => {
   const context = {
     words: new Map(TEST_WORDS.map((word) => [word.id, word])),
     standings: [],
-    starters: firstWords(TEST_WORDS),
+    starters: starterWords(TEST_WORDS),
     today: "2026-12-03",
     owned: [],
     round: "basis",
@@ -231,6 +243,7 @@ describe("Spielstand", () => {
     const answer = { type: "answer", answer: "falsch" } as const;
     const { step, progress: after } = playDungeon(progress, answer, context);
     expect(step?.answer).toMatchObject({ correct: false, first: true });
+    expect(after.run!.tally.missed).toEqual([task!.word]);
     expect(playDungeon(after, answer, context).progress).toBe(after);
     progress = { ...after, run: { ...after.run!, task, result: null } };
     expect(playDungeon(progress, answer, context).step?.answer?.first).toBe(
@@ -238,7 +251,7 @@ describe("Spielstand", () => {
     );
     // Der Trick allein sagt nichts über das Schreiben.
     const trick = playDungeon(door("strategy"), answer, context);
-    expect(trick.step?.run.tally.tasks).toBe(1);
+    expect(trick.step?.run.tally).toEqual({ tasks: 1, correct: 0, missed: [] });
     expect(trick.step?.answer).toBeUndefined();
   });
 

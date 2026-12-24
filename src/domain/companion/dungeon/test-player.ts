@@ -12,7 +12,7 @@ import {
   type Run,
   type RunAction,
 } from "./run";
-import { dungeonWords, firstWords } from "./words";
+import { dungeonWords, starterWords } from "./words";
 
 /**
  * Nur für Tests: ein fast fehlerfrei taktierender Schüler mit fester
@@ -26,7 +26,7 @@ export const TEST_WORDS = dungeonWords(
 const context = {
   words: new Map(TEST_WORDS.map((word) => [word.id, word])),
   standings: [],
-  starters: firstWords(TEST_WORDS),
+  starters: starterWords(TEST_WORDS),
   chest: () => [],
 };
 
