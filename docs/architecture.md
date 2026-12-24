@@ -100,6 +100,10 @@ LernBox, Laufdiktat, Kopfrechnen, Lernwörter und Tastschreiben laufen nativ unt
 
 Der nächste fachliche Schritt ist, Lernwortrunden direkt aus den empfohlenen individuellen Merkstufen zusammenzustellen und Tippsequenzen aus den tatsächlich unsicheren Tasten zu erzeugen. Danach werden lokale Klassenmitgliedschaften und versionierte Klassenpakete anstelle der fest eingebauten Demo-Klasse angebunden. Häuser, Serie und Abzeichen sind gebaut, bleiben aber bis zu einem stabilen Lernkern ausgeschaltet (Entscheidungen 39 und 47); Duelle folgen später.
 
+## Tintenwesen
+
+Level, Werte und Gestalt des Wesens sind eine Projektion der vorhandenen `LearningEventV1` (`src/domain/companion/practice-history.ts`); es gibt keinen zweiten Punktestand. Nur die eigene Wahl des Kindes (Art, Name, Aussehen, Add-ons, Pfad, Beginn der Durchläufe) liegt als `lernraum:personal:wesen:v1` im `localStorage`. Bilder reisen als Text durch die Ansichten (`avatar.ts`); `app/ui/creature-image.tsx` lädt die Zeichnungen einmal nach. In Räumen folgt das Bild allein aus dem anonymen Tiernamen, übertragen wird nichts Neues. Neue Add-ons: `src/domain/companion/addons/ANLEITUNG.md`. Beschluss: Entscheidung 107.
+
 ## Persönliches Matheüben
 
 Matheversuche erweitern `LearningEventV1` additiv um den optionalen `math`-Datensatz. Bestehende Ereignisse bleiben gültig; es entsteht weder eine zweite Datenbank noch eine neue Tabelle. Das Repository prüft gespeicherte Daten zur Laufzeit. Stabile Versuch-IDs verhindern doppelte Einträge bei erneuter Speicherung. Die Projektion lässt sich aus den unveränderten Ereignissen wiederherstellen.

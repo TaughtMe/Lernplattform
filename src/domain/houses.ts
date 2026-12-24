@@ -14,10 +14,10 @@ export const DAILY_POINT_LIMIT = 150;
 export const POINTS_PER_FLOOR = 50;
 
 export const HOUSES = [
-  { id: "phoenix", name: "Phönix", hue: 40, animal: "phoenix" },
-  { id: "orca", name: "Orca", hue: 235, animal: "orca" },
-  { id: "chameleon", name: "Chamäleon", hue: 145, animal: "chameleon" },
-  { id: "einhorn", name: "Einhorn", hue: 305, animal: "einhorn" },
+  { id: "phoenix", name: "Phönix", hue: 40 },
+  { id: "orca", name: "Orca", hue: 235 },
+  { id: "chameleon", name: "Chamäleon", hue: 145 },
+  { id: "einhorn", name: "Einhorn", hue: 305 },
 ] as const;
 
 export const houseIdSchema = z.enum([

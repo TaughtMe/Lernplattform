@@ -137,6 +137,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 102 | Kernwörter sind die Mitte der Rechtschreibung: eigene Wortboxen, Startpunkt, „Mein Stand“, Speichern; `kernwoerter` frei | gültig; ändert 94 und 97 (Stufen des Startpunkts) | Implementiert | Große Wortboxen bleiben zum Weiterüben |
 | 103 | „5 richtig in Folge“ und „2 Fehler weniger als letztes Mal“ beim Üben allein (M24-5) | gültig; im Rahmen von 39 | Implementiert | LernBox, Textbox und Sätze offen; Häuser und Abzeichen bleiben aus |
 | 104 | Satzübungen (`saetze`) für alle frei | gültig; nimmt die Vorschau aus 91 zurück | Implementiert | Satzrunden werden nicht gespeichert |
+| 107 | Tintenwesen statt Tierbilder und Figuren, Level aus den Lernereignissen | gültig; nimmt die Tierbilder aus 47 und die Figuren aus 89 zurück | Implementiert | Dungeon, Münzen und Schlappwerden fehlen; Zahlen nicht erprobt |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
@@ -335,9 +336,6 @@ Entscheidungsprotokoll.
 
 ## Offene Punkte (nicht entschieden)
 
-- **Markenfiguren** (`public/figuren/`): vom Entwickler am 12.11.2026
-  ausdrücklich zurückgestellt; bis zu seiner Klärung bleiben die Figuren
-  unverändert. Offen ist, ob die CC0-Freigabe von Coco Material neben der
-  Zeichnung auch Marken- und Figurenrechte abdeckt. Siehe
-  Entscheidungsprotokoll, Abschnitt 11, und Entscheidung 72.
+- **Markenfiguren:** erledigt; alle Tier- und Figurenbilder sind entfernt
+  (Entscheidung 107).
 - Weitere offene Fragen: [[../25 - Vision/Offene Entscheidungen|Offene Entscheidungen]].

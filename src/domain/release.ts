@@ -24,7 +24,7 @@ type AreaDefinition = {
 /**
  * Standardstufen für den Schulbetrieb: Alle Lernbereiche und der
  * Lehrerbereich sind frei (Entscheidung 48: Schüler erreichen ihren
- * Lernraum über das Tier auf der Startseite). Motivation und Duell sind aus.
+ * Lernraum über das Bild auf der Startseite). Motivation und Duell sind aus.
  * Abweichungen werden per LERNRAUM_FREIGABE gesetzt, z. B.
  * `lernbox=frei,motivation=vorschau`.
  */
@@ -64,6 +64,7 @@ export const RELEASE_AREAS = {
       "/lernen/aufgaben",
       "/lernen/fortschritt",
       "/lernen/einstellungen",
+      "/lernen/wesen",
       "/lernen/material",
       "/lernen/faecher",
     ],

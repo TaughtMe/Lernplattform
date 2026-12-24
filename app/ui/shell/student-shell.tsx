@@ -86,7 +86,8 @@ export function StudentShell({
   const waiting = pending !== undefined && pending.from === activePath;
   const shownPath = waiting ? pending.href : activePath;
   const items = NAV.filter((item) => item.areas.some((a) => visibility[a]));
-  const profileActive = shownPath.startsWith(PROFILE_HREF);
+  const profileActive =
+    shownPath.startsWith(PROFILE_HREF) || shownPath.startsWith("/lernen/wesen");
   let active: NavItem | null = null;
   let length = -1;
   for (const item of items) {

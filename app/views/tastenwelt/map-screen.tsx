@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Icon } from "../../ui/icons";
-import { Animal, cx, type Theme } from "../parts/parts";
+import { CreatureImage } from "../../ui/creature-image";
+import { cx, type Theme } from "../parts/parts";
 import { Keyboard } from "./keyboard";
 import styles from "./map-screen.module.css";
 
@@ -19,7 +20,7 @@ export type MapLesson = {
 export type MapArea = { title: string; lessons: readonly MapLesson[] };
 
 export type MapScreenProps = {
-  animal: string | null;
+  avatar: string | null;
   theme: Theme;
   areas: readonly MapArea[];
   today: { done: number; total: number; nextLabel: string | null };
@@ -233,9 +234,9 @@ export function MapScreen(props: MapScreenProps) {
                         {index + 1}
                       </span>
                     </button>
-                    {lesson.state === "current" && props.animal ? (
-                      <Animal
-                        animal={props.animal}
+                    {lesson.state === "current" && props.avatar ? (
+                      <CreatureImage
+                        avatar={props.avatar}
                         size={46}
                         fluid
                         className={styles.buddy}

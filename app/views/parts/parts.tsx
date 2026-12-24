@@ -4,7 +4,6 @@
  */
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { avatarSrc } from "../../../src/domain/learner-profile";
 import { BrandSymbol } from "../../ui/brand";
 import { Icon, type IconName } from "../../ui/icons";
 import styles from "./parts.module.css";
@@ -124,33 +123,4 @@ export function Eyebrow({
   className?: string;
 }) {
   return <span className={cx(styles.eyebrow, className)}>{children}</span>;
-}
-
-/** Tierbild aus public/animals; ohne `label` rein schmückend. */
-export function Animal({
-  animal,
-  size,
-  label,
-  fluid = false,
-  className,
-}: {
-  animal: string;
-  size: number;
-  label?: string | undefined;
-  /** Größe kommt aus CSS (`className`) statt aus `size`. */
-  fluid?: boolean;
-  className?: string | undefined;
-}) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- Tier-SVG in fester Größe, keine Bildoptimierung nötig
-    <img
-      src={avatarSrc(animal)}
-      width={size}
-      height={size}
-      style={fluid ? undefined : { width: size, height: size }}
-      alt={label ?? ""}
-      aria-hidden={label ? undefined : true}
-      className={cx(styles.animal, className)}
-    />
-  );
 }

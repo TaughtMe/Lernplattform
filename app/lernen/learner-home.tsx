@@ -9,11 +9,10 @@ import {
   hasLearnedNothing,
   homeMainAction,
 } from "../../src/domain/first-contact";
-import { profileAvatar } from "../../src/domain/learner-profile";
 import { todayTasks } from "../../src/domain/today-tasks";
 import { useAreaVisible, useRelease } from "../release/release-context";
 import { useThemeToggle } from "../ui/theme";
-import { useLearnerProfile } from "../ui/use-learner-profile";
+import { useOwnCompanion } from "../ui/use-own-companion";
 import { HomeScreen } from "../views/lernen/home-screen";
 import { planModuleHref, weekStates } from "./dashboard-data";
 import { useLearnerDashboard } from "./use-learner-dashboard";
@@ -29,7 +28,7 @@ const CLOCK_LINK = {
 
 export function LearnerHome() {
   const snapshot = useLearnerDashboard();
-  const profile = useLearnerProfile();
+  const own = useOwnCompanion();
   const { theme, toggleTheme } = useThemeToggle();
   // Serie, Abzeichen und Duell nur mit Freigabe (Entscheidung 47).
   const motivation = useAreaVisible("motivation");
@@ -80,7 +79,7 @@ export function LearnerHome() {
             ? `Klasse ${snapshot.className.replace(/^Klasse\s+/i, "")}`
             : "Lernraum"
         }
-        animal={profileAvatar(profile)}
+        avatar={own?.avatar ?? null}
         theme={theme}
         onToggleTheme={toggleTheme}
         // Tagesziel und „Heute dran“ zählen dieselben Portionselemente; freies
@@ -120,6 +119,11 @@ export function LearnerHome() {
                     href: "/lernen/profil",
                     label: "Mein Stand",
                     icon: "chart",
+                  },
+                  {
+                    href: "/lernen/wesen",
+                    label: "Mein Wesen",
+                    icon: "star",
                   },
                 ]
             : undefined

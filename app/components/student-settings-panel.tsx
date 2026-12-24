@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ChangeEvent } from "react";
-import {
-  learnerDisplayName,
-  profileAvatar,
-} from "../../src/domain/learner-profile";
+import { avatarLabel } from "../../src/domain/companion/avatar";
+import { learnerDisplayName } from "../../src/domain/learner-profile";
 import { backupFailureMessage } from "../../src/integrations/backup/backup-failure";
 import {
   restorePersonalBackupFromFile,
@@ -17,18 +15,20 @@ import {
   writeLastBackup,
 } from "../../src/storage/backup-reminder";
 import { learnerProfileRepository } from "../../src/storage/learner-profile";
+import { ownCompanionRepository } from "../../src/storage/own-companion";
 import { exportPersonalLearningBackup } from "../../src/storage/personal-backup";
 import { serializePersonalLearningBackup } from "../../src/domain/personal-backup";
 import { PersonalLearningDatabase } from "../../src/storage/personal-learning-events";
 import { countUnreadableRecords } from "../../src/storage/unreadable-records";
-import { AnimalImage } from "../ui/animal";
+import { CreatureImage } from "../ui/creature-image";
 import { CloudSyncPanel } from "./cloud-sync-panel";
 import { StudentOnboardingCard } from "./onboarding-tour";
 import { StudentVoiceSettings } from "./speech-voice-settings";
 import { InstallStorageHint } from "./storage-protection";
-import { AnimalPicker } from "../ui/animal-picker";
+import { RoomNamePicker } from "../ui/room-name-picker";
 import { Segmented, Toggle } from "../ui/primitives";
 import { useLearnerProfile } from "../ui/use-learner-profile";
+import { useOwnCompanion } from "../ui/use-own-companion";
 import { useMirrorReading } from "../ui/mirror-reading";
 import { useAreaVisible } from "../release/release-context";
 import { useThemePreference, type ThemePreference } from "../ui/theme";
@@ -41,9 +41,10 @@ const THEME_OPTIONS: ReadonlyArray<{ value: ThemePreference; label: string }> =
     { value: "dark", label: "Dunkel" },
   ];
 
-/** Profil: Tier, Darstellung, Klasse und Datensicherung. */
+/** Profil: Wesen, Raumname, Darstellung, Klasse und Datensicherung. */
 export function StudentSettingsPanel() {
   const profile = useLearnerProfile();
+  const own = useOwnCompanion();
   const hydrated = useHydrated();
   const { preference } = useThemePreference();
   const mirrorVisible = useAreaVisible("spiegelschrift");
@@ -53,20 +54,11 @@ export function StudentSettingsPanel() {
     if (hydrated && !profile) learnerProfileRepository.ensure();
   }, [hydrated, profile]);
 
-  function chooseAnimal(animal: string) {
+  function chooseRoomName(animal: string) {
     const current = profile ?? learnerProfileRepository.ensure();
-    // Ein Tier ersetzt eine gewählte Figur im selben Speichervorgang.
-    learnerProfileRepository.save({ ...current, animal, figure: null });
-  }
-
-  function chooseFigure(figure: string) {
-    const current = profile ?? learnerProfileRepository.ensure();
-    learnerProfileRepository.save({ ...current, figure });
-  }
-
-  function unlockFigures() {
-    const current = profile ?? learnerProfileRepository.ensure();
-    learnerProfileRepository.save({ ...current, figuresUnlocked: true });
+    // Ohne eigene Wahl hängt das Wesen am bisherigen Namen; es soll bleiben.
+    if (own) ownCompanionRepository.save(own.companion);
+    learnerProfileRepository.save({ ...current, animal });
   }
 
   function setTheme(next: ThemePreference) {
@@ -76,36 +68,48 @@ export function StudentSettingsPanel() {
 
   return (
     <div className="ui-profile">
-      <section
-        className="ui-card ui-card--pad ui-stack ui-profile__animal"
-        aria-labelledby="profile-title"
-      >
-        <div className="ui-row">
-          <span className="ui-animal-disc ui-profile__disc">
-            <AnimalImage animal={profileAvatar(profile)} size={84} />
-          </span>
-          <div>
-            <p className="ui-eyebrow">
-              {profile?.figure ? "Deine Figur" : "Dein Tier"}
-            </p>
-            <h2 id="profile-title" className="ui-h-fun">
-              {profile ? learnerDisplayName(profile) : "…"}
-            </h2>
-            <p className="ui-small ui-muted">
-              Dein Tier erscheint in Räumen und im Lernraum. Name und Lernstand
-              bleiben auf diesem Gerät.
-            </p>
+      <div className="ui-stack">
+        <section
+          className="ui-card ui-card--pad ui-stack"
+          aria-labelledby="profile-title"
+        >
+          <div className="ui-row">
+            <span className="ui-creature-disc ui-profile__disc">
+              <CreatureImage avatar={own?.avatar ?? null} size={92} />
+            </span>
+            <div>
+              <p className="ui-eyebrow">Dein Tintenwesen</p>
+              <h2 id="profile-title" className="ui-h-fun">
+                {own ? avatarLabel(own.avatar) : "…"}
+              </h2>
+              <p className="ui-small ui-muted">
+                {own
+                  ? `Level ${own.growth.level}, ${own.growth.stageName}`
+                  : ""}
+              </p>
+            </div>
           </div>
-        </div>
-        <AnimalPicker
-          value={profile?.animal ?? null}
-          onChange={chooseAnimal}
-          figure={profile?.figure ?? null}
-          figuresUnlocked={profile?.figuresUnlocked ?? false}
-          onFigureChange={chooseFigure}
-          onUnlock={unlockFigures}
-        />
-      </section>
+          <Link className="ui-btn ui-btn--primary" href="/lernen/wesen">
+            Ansehen und gestalten
+          </Link>
+        </section>
+        <section
+          className="ui-card ui-card--pad ui-stack ui-profile__room-name"
+          aria-labelledby="room-name-title"
+        >
+          <h2 id="room-name-title" className="ui-h-section">
+            Dein Name in Räumen: {profile ? learnerDisplayName(profile) : "…"}
+          </h2>
+          <p className="ui-small ui-muted">
+            In einem Raum sehen die anderen nur diesen Namen und sein Bild. Dein
+            Wesen und dein Lernstand bleiben auf diesem Gerät.
+          </p>
+          <RoomNamePicker
+            value={profile?.animal ?? null}
+            onChange={chooseRoomName}
+          />
+        </section>
+      </div>
 
       <div className="ui-stack">
         <section

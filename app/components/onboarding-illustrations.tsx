@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ANIMALS } from "../../src/domain/learner-profile";
 import type { OnboardingRole } from "../../src/domain/onboarding";
-import { AnimalImage } from "../ui/animal";
+import { CreatureImage } from "../ui/creature-image";
 import { Icon } from "../ui/icons";
 
 /**
@@ -12,37 +12,35 @@ import { Icon } from "../ui/icons";
 export function TourIllustration({
   audience,
   stepId,
-  animal,
+  avatar,
   practice,
 }: {
   audience: OnboardingRole;
   stepId: string;
-  /** Eigenes Tier (bzw. Figur) des Kindes. */
-  animal: string | null;
+  /** Eigenes Tintenwesen des Kindes. */
+  avatar: string | null;
   /** Freigegebene Übungen unter „Üben“. */
   practice: ReadonlyArray<{ name: string; hint: string }>;
 }) {
   const key = `${audience}:${stepId}`;
   return (
     <div className="ui-tour-ill" aria-hidden="true">
-      {ILLUSTRATIONS[key]?.({ animal, practice }) ?? null}
+      {ILLUSTRATIONS[key]?.({ avatar, practice }) ?? null}
     </div>
   );
 }
 
 type Props = {
-  animal: string | null;
+  avatar: string | null;
   practice: ReadonlyArray<{ name: string; hint: string }>;
 };
 
 const TINTS = ["gold", "plain", "green", "rose", "sand", "gold"] as const;
 
-/** Sechs Tiere, das eigene in der Mitte oben hervorgehoben. */
-function AnimalGrid({ animal }: Props) {
-  const own = animal ?? "Koala";
-  const others = ANIMALS.map((entry) => entry.name)
-    .filter((name) => name !== own)
-    .slice(0, 5);
+/** Sechs Wesen, das eigene in der Mitte oben hervorgehoben. */
+function CreatureGrid({ avatar }: Props) {
+  const own = avatar;
+  const others = ANIMALS.map((entry) => entry.name).slice(0, 5);
   const shown = [others[0], own, ...others.slice(1)];
   return (
     <div className="ui-tour-ill__panel ui-tour-ill__animals">
@@ -53,18 +51,18 @@ function AnimalGrid({ animal }: Props) {
           data-tint={TINTS[index]}
           data-own={name === own ? "" : undefined}
         >
-          <AnimalImage animal={name ?? null} size={64} />
+          <CreatureImage avatar={name ?? null} size={64} />
         </div>
       ))}
     </div>
   );
 }
 
-function OwnAnimal({ animal }: Props) {
+function OwnCreature({ avatar }: Props) {
   return (
     <div className="ui-tour-ill__panel ui-tour-ill__center">
       <span className="ui-tour-ill__disc">
-        <AnimalImage animal={animal} size={132} />
+        <CreatureImage avatar={avatar} size={132} />
       </span>
       <span className="ui-tour-ill__chip">
         <Icon name="gear" size={18} />
@@ -340,8 +338,8 @@ function LocalVoice() {
 }
 
 const ILLUSTRATIONS: Record<string, (props: Props) => ReactNode> = {
-  "schueler:willkommen": AnimalGrid,
-  "schueler:tier": OwnAnimal,
+  "schueler:willkommen": CreatureGrid,
+  "schueler:tier": OwnCreature,
   "schueler:lernen": TodayList,
   "schueler:ueben": PracticeGrid,
   "schueler:raum": RoomCode,
