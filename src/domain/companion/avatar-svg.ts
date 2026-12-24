@@ -16,9 +16,9 @@ import { NO_POINTS, valueLevels, type BaseValueId } from "./values";
  * den auch Schweif, Ohren und der höchste Hut ganz hineinpassen.
  */
 const LOAN_VIEWBOX: Readonly<Record<SpeciesId, string>> = {
-  glut: "-73 -140 147 147",
+  glut: "-76 -140 148 148",
   sturm: "-79 -161 154 154",
-  stein: "-60 -138 144 144",
+  stein: "-63 -138 147 147",
 };
 
 /** Was fliegt oder schwimmt, leiht sich Sturm. */

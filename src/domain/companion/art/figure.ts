@@ -180,34 +180,6 @@ export function waves({ pen, glow }: FigureInput, x: number, y: number) {
   );
 }
 
-/** Sporn an Ferse oder Ellbogen (Tempo ab 2), Spitze nach hinten. */
-export function spur(
-  { pen, glow, speed }: FigureInput,
-  x: number,
-  y: number,
-  size: number,
-  turn = 0,
-): string {
-  if (speed < 2) return "";
-  const grow = size * (0.55 + speed * 0.13);
-  const wind =
-    speed >= 4 && pen.mode === "farbe"
-      ? `<g class="pulsen" style="--t:1.1s;--d:0s;--w:.2"><path d="M-44-6h-20M-40 8h-${speed >= 5 ? 34 : 18}" stroke="${glow}" stroke-width="5" stroke-linecap="round"/></g>`
-      : "";
-  return at(
-    x,
-    y,
-    grow,
-    pen.shape("M6-14L-26-20L-14-8L-38-4L-16 4L-26 16L8 12z", glow, {
-      width: 6,
-      shade: "M8 0L-40 2L-26 16L8 12z",
-      shadeColor: "rgba(12,8,30,.25)",
-    }) + wind,
-    grow,
-    turn,
-  );
-}
-
 /**
  * Metall auf einem Glied (Ausdauer 4), mit Leuchtdioden (5). `area` ist die
  * Fläche, `seams` die Fugen, `lights` Punkte für die Dioden.

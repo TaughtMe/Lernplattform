@@ -9,6 +9,7 @@ import {
   type FigureInput,
 } from "./figure";
 import { at, bob, INK, joint } from "./pen";
+import { fixTo, type Fix, type Points } from "./points";
 
 /** Sturm, halb Rabe, halb Rochen: fliegt, hat keine Beine, dafür den Blitz. */
 export const STURM: Figure = {
@@ -33,6 +34,44 @@ export const STURM: Figure = {
   },
   draw: (input) =>
     input.stage === "schluepfling" ? chick(input) : flying(input),
+};
+
+const HEAD_POINTS = {
+  hut: [204, 80, 1.65, 1.55, -4],
+  hornNah: [200, 86, 1.65, 1.55],
+  hornFern: [214, 82, 1.4, 1.35],
+  brilleNah: [236, 130, 2, 1.75],
+  brilleFern: [236, 129, 0.7, 1.5],
+} as const;
+
+const FLYING: Points = {
+  ...HEAD_POINTS,
+  hals: [204, 196, 1.5],
+  brust: [203, 228, 1.6],
+  ruecken: [202, 206, 1.9],
+  schweif: [180, 266, 1.5],
+  // Im Rahmen des Flügels, Kralle am Handgelenk
+  handNah: [104, -112, 0.95, 0.95, 200],
+  handFern: [104, -112, 0.95, 0.95, 200],
+  waffe: [107, -116, 1.05, 1.05, 12],
+  // Der linke Flügel ist gespiegelt, der Schild darf es nicht sein
+  schild: [104, -112, -1.15, 1.15],
+  fussNah: [186, 372, 1.1],
+  fussFern: [238, 368, 1.1],
+};
+
+const CHICK: Points = {
+  ...FLYING,
+  hals: [200, 198, 1.45],
+  brust: [200, 286, 1.45],
+  ruecken: [198, 272, 1.4],
+  schweif: [178, 300, 1.1],
+  handNah: [104, -112, 1.5, 1.5, 200],
+  handFern: [104, -112, 1.5, 1.5, 200],
+  waffe: [107, -116, 1.9, 1.9, 12],
+  schild: [104, -112, -1.9, 1.9],
+  fussNah: [182, 350, 0.8],
+  fussFern: [222, 348, 0.8],
 };
 
 export function bolt(
@@ -80,27 +119,39 @@ function crest(input: FigureInput): string {
 }
 
 /** Rechter Flügel; Schulter bei 0/0, Kralle am Handgelenk oben. */
-function wing(input: FigureInput, bone: string, web: string): string {
-  const { pen, skin, glow, speed, wear, endurance } = input;
+function wing(
+  input: FigureInput,
+  fix: Fix,
+  side: "links" | "rechts",
+  bone: string,
+  web: string,
+): string {
+  const { pen, skin, glow, speed, endurance, newWings } = input;
+  const right = side === "rechts";
+  // Fremde Flügel ersetzen die Flughaut, die Arme bleiben.
+  const skinPart = newWings
+    ? ""
+    : pen.shape(
+        "M-8-4C14-36 44-70 92-88L100-108L112-90C142-84 160-50 162 6C150-10 138-14 126-8C130 14 124 34 110 52C104 36 94 28 80 30C76 48 62 60 44 64C42 48 30 38 8 40z",
+        web,
+        {
+          shade: "M-10 60L-10 0C40-20 80-30 126-8C130 20 130 60 100 70z",
+          skin: true,
+        },
+      ) +
+      pen.line(
+        "M98-84C104-50 112-26 126-8M96-84C84-40 80 0 80 30M92-86C60-50 48 10 44 60",
+        skin.dark,
+        4.5,
+      ) +
+      pen.line(
+        "M155-6C146-12 136-14 128-8M124-2C124 14 120 28 110 40M104 32C98 24 90 22 80 24M74 32C70 44 60 52 48 54",
+        glow,
+        3 + speed,
+      );
   return (
-    pen.shape(
-      "M-8-4C14-36 44-70 92-88L100-108L112-90C142-84 160-50 162 6C150-10 138-14 126-8C130 14 124 34 110 52C104 36 94 28 80 30C76 48 62 60 44 64C42 48 30 38 8 40z",
-      web,
-      {
-        shade: "M-10 60L-10 0C40-20 80-30 126-8C130 20 130 60 100 70z",
-        skin: true,
-      },
-    ) +
-    pen.line(
-      "M98-84C104-50 112-26 126-8M96-84C84-40 80 0 80 30M92-86C60-50 48 10 44 60",
-      skin.dark,
-      4.5,
-    ) +
-    pen.line(
-      "M155-6C146-12 136-14 128-8M124-2C124 14 120 28 110 40M104 32C98 24 90 22 80 24M74 32C70 44 60 52 48 54",
-      glow,
-      3 + speed,
-    ) +
+    skinPart +
+    (right ? fix("waffe") : "") +
     pen.shape(
       "M-10-10C14-42 46-76 90-94L98-114L112-92C110-80 100-76 92-78C60-62 34-32 14 4C4 20-14 10-10-10z",
       bone,
@@ -125,12 +176,14 @@ function wing(input: FigureInput, bone: string, web: string): string {
         width: 4,
       },
     ) +
-    wear("haende", "front", [104, -112, 0.95, 0.95, 200])
+    fix(right ? "handFern" : "handNah") +
+    (right ? "" : fix("schild"))
   );
 }
 
 function wings(
   input: FigureInput,
+  fix: Fix,
   size: number,
   y: number,
   back: boolean,
@@ -145,9 +198,16 @@ function wings(
       6,
       2.8,
       0,
-      at(168, y, -size, wing(input, skin.dark, skin.base), size),
+      at(168, y, -size, wing(input, fix, "links", skin.dark, skin.base), size),
     ) +
-    joint(236, y, -6, 2.8, 0, at(236, y, size * 0.94, wing(input, bone, web)))
+    joint(
+      236,
+      y,
+      -6,
+      2.8,
+      0,
+      at(236, y, size * 0.94, wing(input, fix, "rechts", bone, web)),
+    )
   );
 }
 
@@ -215,13 +275,13 @@ function beak(input: FigureInput): string {
   );
 }
 
-function head(input: FigureInput): string {
-  const { pen, skin, glow, sight, logic, wear, has } = input;
+function head(input: FigureInput, fix: Fix): string {
+  const { pen, skin, glow, sight, logic, has } = input;
   return [
-    wear("hoerner", "behind", [206, 88, 1.6]),
-    wear("hoerner", "front", [214, 82, 1.4, 1.35], "rechts"),
+    fix("hornNah", "behind"),
+    fix("hornFern"),
     has("kopf") ? "" : crest(input),
-    wear("kopf", "behind", [204, 80, 1.6]),
+    fix("hut", "behind"),
     pen.shape(
       "M150 136C134 122 116 118 92 122C108 104 128 100 144 102C152 80 178 68 206 70C242 72 262 96 264 124C266 150 250 178 222 188L214 206L204 192L190 208L184 190L166 200L166 180C154 168 150 152 150 136z",
       skin.base,
@@ -233,7 +293,7 @@ function head(input: FigureInput): string {
     ),
     logic >= 2
       ? pen.line(
-          `M182 118L166 110L172 92L190 82${logic >= 3 ? "M226 116L236 104L226 90L212 82" : ""}`,
+          `M170 126C160 122 154 116 152 106${logic >= 3 ? "M170 142C152 138 138 124 122 116" : ""}`,
           glow,
           2.5 + logic * 0.5,
           logic >= 4
@@ -250,26 +310,23 @@ function head(input: FigureInput): string {
       brow: "M174 128C188 111 214 110 234 124",
       browWidth: 8,
     }),
-    pen.line(
-      `M160 150l12 6M158 162l13 4${sight >= 3 ? "M162 174l12 1M150 144l10 2" : ""}`,
-      glow,
-      4.5,
-    ),
-    sight >= 4 ? extraEye(input, 226, 164, 0.8, -8) : "",
+    sight >= 3 ? pen.line("M184 154C196 163 216 162 228 150", glow, 4.5) : "",
+    sight >= 4 ? extraEye(input, 172, 160, 0.85, 8) : "",
     sight >= 5 ? extraEye(input, 216, 94, 1.1, 8) : "",
-    wear("hoerner", "front", [200, 86, 1.65, 1.55], "links"),
-    wear("gesicht", "front", [236, 130, 2, 1.75], "links"),
-    wear("gesicht", "front", [236, 129, 0.7, 1.5], "rechts"),
-    wear("kopf", "front", [204, 80, 1.65, 1.55, -4]),
+    fix("hornNah", "front"),
+    fix("brilleNah"),
+    fix("brilleFern"),
+    fix("hut", "front"),
   ].join("");
 }
 
 const FIN =
   "M156 344C140 330 118 332 104 344C118 344 122 350 118 362C134 366 150 360 164 352z";
 
-function ribbon(input: FigureInput, color: string): string {
+function ribbon(input: FigureInput): string {
   const { pen, skin, glow, speed } = input;
-  const fin = 0.8 + speed * 0.14;
+  const fin =
+    0.8 + speed * 0.14 + (from(input.stage, "hoechstform") ? 0.25 : 0);
   const small = (x: number, y: number, turn: number) =>
     at(
       x,
@@ -286,7 +343,7 @@ function ribbon(input: FigureInput, color: string): string {
     (speed >= 5 ? small(196, 290, 170) : "") +
     pen.shape(
       "M176 262C178 300 214 306 214 330C214 352 176 352 150 342C168 366 226 372 242 336C254 304 226 292 226 256z",
-      color,
+      skin.base,
       {
         shade:
           "M160 250L188 256C190 290 226 306 226 332C224 352 200 360 176 358L140 340L150 300z",
@@ -299,18 +356,20 @@ function ribbon(input: FigureInput, color: string): string {
       fin,
       pen.shape(FIN, glow, { width: 5 / fin }),
     ) +
-    (color === skin.dark ? "" : tattoo(input, 226, 316, 14, 1))
+    tattoo(input, 226, 316, 14, 1)
   );
 }
 
-function torso(input: FigureInput): string {
-  const { pen, skin, wear, stage, glow, has } = input;
+function torso(input: FigureInput, fix: Fix): string {
+  const { pen, skin, stage, glow, has } = input;
   return (
     pen.shape(
-      "M160 176C150 214 160 252 176 272C194 286 214 284 226 268C244 244 250 210 240 176z",
+      "M160 176C150 214 160 252 176 272L181 278H225L226 268C244 244 250 210 240 176z",
       skin.base,
       {
-        shade: "M140 170L172 176C166 220 180 262 206 286L140 290z",
+        // Unten offen: Der Rumpf läuft ohne Naht in den Schweif aus.
+        edge: "M178 274C160 252 150 214 160 176M225 270C244 244 250 210 240 176",
+        shade: "M140 170L172 176C166 220 178 256 189 290L140 290z",
         skin: true,
         inside:
           pen.fill(
@@ -321,7 +380,7 @@ function torso(input: FigureInput): string {
             "M210 206c8 5 16 5 23 0M210 222c7 5 14 5 20 0M212 238c5 4 9 4 14 0",
             skin.dark,
           ) +
-          wear("brust", "front", [203, 228, 1.6]),
+          fix("brust", "front"),
       },
     ) +
     (from(stage, "hoechstform") && !has("brust")
@@ -331,55 +390,25 @@ function torso(input: FigureInput): string {
 }
 
 function flying(input: FigureInput): string {
-  const { stage, skin, wear, newWings } = input;
+  const { stage, wear, newWings } = input;
+  const fix = fixTo(FLYING, wear);
   const four = from(stage, "hoechstform");
   const wide =
     { jung: 0.86, koloss: 1.12 }[stage as string] ?? (four ? 1.16 : 1);
   const headScale = stage === "jung" ? 1.2 : 1;
-  const beside = (
-    slot: "rechts" | "links",
-    x: number,
-    y: number,
-    turn: number,
-  ) => {
-    const held =
-      wear(slot, "behind", [x, y, 1.15, 1.15, turn]) +
-      wear(slot, "front", [x, y, 1.15, 1.15, turn]);
-    return bob(8, 2.6, held);
-  };
   return bob(
     10,
     3,
     [
-      newWings
-        ? wear("ruecken", "behind", [202, 212, 2])
-        : wear("ruecken", "behind", [198, 204, 1.7]),
-      four
-        ? joint(
-            200,
-            262,
-            5,
-            3.6,
-            -1,
-            at(
-              402,
-              0,
-              -1,
-              `<g transform="rotate(6 200 262)">${ribbon(input, skin.dark)}</g>`,
-              1,
-            ),
-          )
-        : "",
-      joint(200, 262, 4, 3.6, 0, ribbon(input, skin.base)),
-      four && !newWings ? wings(input, wide * 0.72, 236, true) : "",
-      newWings
-        ? wear("haende", "front", [286, 254, 1.2, 1.2, 20]) +
-          wear("haende", "front", [122, 254, -1.2, 1.2, -20])
-        : wings(input, wide, 194, false),
-      wear("schweif", "behind", [178, 270, 1.5]),
-      torso(input),
-      wear("ruecken", "front", [202, 196, 1.5]),
-      wear("hals", "front", [204, 194, 1.5]),
+      fix("ruecken", "behind"),
+      joint(200, 262, 4, 3.6, 0, ribbon(input)),
+      // Das zweite Flügelpaar trägt nichts.
+      four && !newWings ? wings(input, () => "", wide * 0.72, 236, true) : "",
+      wings(input, fix, newWings ? 0.8 : wide, 194, false),
+      fix("schweif", "behind"),
+      torso(input, fix),
+      fix("ruecken", "front"),
+      fix("hals"),
       bob(
         3,
         3,
@@ -387,84 +416,65 @@ function flying(input: FigureInput): string {
           202 - 202 * headScale,
           190 - 190 * headScale,
           headScale,
-          head(input),
+          head(input, fix),
         ),
       ),
-      wear("fuesse", "front", [186, 372, 1.1]),
-      wear("fuesse", "front", [238, 368, 1.1]),
-      beside("rechts", 292, 322, 18),
-      beside("links", 108, 306, 0),
+      fix("fussNah"),
+      fix("fussFern"),
     ].join(""),
   );
 }
 
-/** Schlüpfling: ein Kopf mit Stummelflügeln. */
+/** Schlüpfling: ein Tropfen mit Stummelflügeln. */
 function chick(input: FigureInput): string {
-  const { pen, skin, wear, newWings } = input;
+  const { pen, skin, wear } = input;
+  const fix = fixTo(CHICK, wear);
+  const flap = (side: "links" | "rechts") => {
+    const x = side === "links" ? 164 : 236;
+    const turn = side === "links" ? 14 : -14;
+    return joint(
+      x,
+      264,
+      turn,
+      0.9,
+      0,
+      at(
+        x,
+        264,
+        side === "links" ? -0.46 : 0.46,
+        side === "links"
+          ? wing(input, fix, side, skin.dark, skin.base)
+          : wing(input, fix, side, skin.base, skin.light),
+        0.46,
+      ),
+    );
+  };
   return bob(
     7,
     1.8,
     [
-      wear("ruecken", "behind", [198, 272, newWings ? 1.5 : 1.2]),
-      joint(
-        200,
-        300,
-        8,
-        3.2,
-        0,
-        pen.shape(
-          "M178 306C180 330 204 334 196 350C220 344 226 322 216 302z",
-          skin.base,
-        ),
-      ),
-      newWings
-        ? wear("haende", "front", [270, 306, 0.9])
-        : joint(
-            160,
-            262,
-            14,
-            0.9,
-            0,
-            at(160, 262, -0.44, wing(input, skin.dark, skin.base), 0.44),
-          ),
-      newWings
-        ? wear("haende", "front", [130, 306, -0.9, 0.9])
-        : joint(
-            240,
-            262,
-            -14,
-            0.9,
-            0,
-            at(240, 262, 0.44, wing(input, skin.base, skin.light)),
-          ),
-      wear("schweif", "behind", [176, 300, 1.1]),
+      fix("ruecken", "behind"),
+      flap("links"),
+      flap("rechts"),
+      fix("schweif", "behind"),
       pen.shape(
-        "M160 250C150 290 176 318 204 316C232 314 248 284 238 250z",
+        "M160 250C152 284 170 304 182 318C190 330 202 338 194 352C222 346 228 326 230 306C242 290 246 270 238 250z",
         skin.base,
         {
-          shade: "M140 240L172 250C172 290 190 306 220 312L190 330L140 320z",
+          shade: "M140 240L172 250C170 286 190 304 204 322L200 356H140z",
           skin: true,
-          inside: wear("brust", "front", [200, 284, 1.45]),
+          inside:
+            pen.fill(
+              "M208 250C200 272 204 296 216 312L240 300V250z",
+              skin.light,
+            ) + fix("brust", "front"),
         },
       ),
-      tattoo(input, 206, 304, 14, 3),
-      wear("ruecken", "front", [200, 280, 1]),
-      bob(
-        3,
-        1.8,
-        at(
-          34,
-          120,
-          0.84,
-          wear("hals", "front", [200, 198, 1.45]) + head(input),
-        ),
-      ),
-      wear("fuesse", "front", [180, 350, 0.8]),
-      wear("fuesse", "front", [224, 348, 0.8]),
-      wear("rechts", "behind", [300, 344, 0.95, 0.95, 14]),
-      wear("rechts", "front", [300, 344, 0.95, 0.95, 14]),
-      wear("links", "behind", [108, 338, 0.95]),
-      wear("links", "front", [108, 338, 0.95]),
+      tattoo(input, 204, 306, 14, 3),
+      fix("ruecken", "front"),
+      bob(3, 1.8, at(34, 120, 0.84, fix("hals") + head(input, fix))),
+      fix("fussNah"),
+      fix("fussFern"),
     ].join(""),
   );
 }

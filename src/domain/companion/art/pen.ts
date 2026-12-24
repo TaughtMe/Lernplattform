@@ -11,10 +11,12 @@ export const INK = "#15131f";
 
 type ShapeOptions = {
   /** Schatten- und Lichtfläche; beides wird an der Form abgeschnitten. */
-  shade?: string;
+  shade?: string | undefined;
   shadeColor?: string;
   light?: string;
   lightColor?: string;
+  /** Offene Kontur: Am Ansatz bleibt sie weg, damit das Glied anwächst. */
+  edge?: string | undefined;
   /** Kontur; 0 zeichnet keine. */
   width?: number;
   /** Zeichnung auf der Form, ebenfalls abgeschnitten. */
@@ -76,7 +78,7 @@ export function createPen(mode: PenMode, edge: string, skin: boolean): Pen {
       const outline =
         width === 0
           ? ""
-          : `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+          : `<path d="${options.edge ?? d}" fill="none" stroke="${INK}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
       return `<path d="${d}" fill="${fill}"/>${inside ? `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${inside}</g>` : ""}${outline}`;
     },
     fill: (d, fill) => (color ? `<path d="${d}" fill="${fill}"/>` : ""),

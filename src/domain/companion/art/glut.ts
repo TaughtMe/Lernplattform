@@ -3,18 +3,18 @@ import {
   eye,
   from,
   metal,
-  spur,
   tattoo,
   waves,
   type Figure,
   type FigureInput,
 } from "./figure";
 import { at, bob, INK, joint, mix } from "./pen";
+import { fixTo, type Fix, type Points } from "./points";
 
 /** Glut, der Fuchskobold: aufrecht, frech, mit glühendem Pinselschweif. */
 export const GLUT: Figure = {
-  center: 160,
-  cub: 206,
+  center: 180,
+  cub: 211,
   feet: 206,
   scale: {
     schluepfling: 0.56,
@@ -36,8 +36,79 @@ export const GLUT: Figure = {
     input.stage === "schluepfling" ? cub(input) : standing(input),
 };
 
+/** Kopfpunkte gelten im Rahmen des Kopfes, er sieht in jeder Stufe gleich aus. */
+const HEAD_POINTS = {
+  hut: [208, 90, 1.55, 1.5, 4],
+  hornNah: [200, 96, 1.75, 1.6],
+  hornFern: [218, 88, 1.5, 1.35],
+  brilleNah: [233, 129, 1.6],
+  brilleFern: [233, 128, 1.4, 1.5],
+} as const;
+
+const STANDING: Points = {
+  ...HEAD_POINTS,
+  hals: [206, 194, 1.5],
+  brust: [217, 234, 1.6, 1.55],
+  ruecken: [184, 214, 1.9],
+  schweif: [160, 288, 1.7],
+  // Im Rahmen des Arms, Schulter bei 0/0
+  handNah: [44, 50, 1.2],
+  handFern: [44, 50, 1.2],
+  waffe: [48, 50, 1.05, 1.05, 44],
+  schild: [22, 42, 1.2, 1.2, -26],
+  fussNah: [182, 364, 1.55],
+  fussFern: [228, 359, 1.55],
+};
+
+const CUB: Points = {
+  ...HEAD_POINTS,
+  // Halsband und Waffe (quer im Maul) sitzen am Kopf
+  hals: [190, 192, 1.25],
+  waffe: [286, 162, 1.1, 1.1, 66],
+  brust: [196, 312, 1.6, 1.1],
+  ruecken: [180, 298, 1.2],
+  schweif: [146, 326, 1.1],
+  schild: [176, 318, 0.85],
+  handNah: [212, 358, 0.8],
+  handFern: [230, 356, 0.75],
+  fussNah: [150, 367, 0.8],
+  fussFern: [168, 366, 0.75],
+};
+/** Schuhe der Vorderpfoten, wenn dort keine Handschuhe sitzen. */
+const FRONT_PAWS = [
+  [224, 366, 0.75],
+  [206, 367, 0.8],
+] as const;
+
 const fireLight = (glow: string) =>
   glow === "#ff6b35" ? "#ffc53d" : mix(glow, "#ffffff", 0.5);
+
+/** Flamme am Knöchel, wächst mit dem Tempo. */
+function ember({ pen, glow, speed }: FigureInput, x: number, y: number) {
+  if (speed < 2) return "";
+  const size = 0.5 + speed * 0.14;
+  return joint(
+    x,
+    y,
+    6,
+    0.9,
+    0,
+    at(
+      x,
+      y,
+      size,
+      pen.shape(
+        "M8-12C-6-20-14-30-16-42C-28-34-34-22-32-10C-38-12-42-16-44-22C-50-4-38 12-18 14C-6 16 4 12 8 6z",
+        glow,
+        {
+          width: 6 / size,
+          light: "M4-4C-8-8-16-14-20-22C-28-8-24 6-8 8z",
+          lightColor: fireLight(glow),
+        },
+      ),
+    ),
+  );
+}
 
 function ear({ pen, glow }: FigureInput, color: string): string {
   return (
@@ -86,7 +157,7 @@ function mouth(input: FigureInput): string {
   const { pen, speech, glow } = input;
   if (speech === 1) {
     return (
-      pen.line("M289 156C272 168 248 170 226 158", INK, 5) +
+      pen.line("M300 152C282 166 252 172 228 162", INK, 5) +
       pen.fill("M243 166l5 14 8-13z", "#fff") +
       pen.line("M243 166l5 14 8-13", INK, 2.5)
     );
@@ -98,7 +169,7 @@ function mouth(input: FigureInput): string {
       : `M230 156l6 ${11 + speech} 8-${9 + speech}zM248 160l5 ${6 + speech} 6-${7 + speech}zM264 160l4 ${7 + speech} 7-${9 + speech}z${speech >= 4 ? `M240 ${179 + deep * 0.6}l5-11 6 11zM256 ${179 + deep * 0.6}l5-11 6 9z` : ""}`;
   return (
     pen.shape(
-      `M288 153C270 163 246 164 222 153C224 ${172 + deep * 0.5} 240 ${180 + deep} 256 ${177 + deep}C272 ${174 + deep} 284 164 288 153z`,
+      `M296 151C274 163 246 165 222 154C224 ${172 + deep * 0.5} 240 ${180 + deep} 256 ${177 + deep}C272 ${174 + deep} 288 164 296 151z`,
       INK,
       {
         width: 4,
@@ -113,13 +184,13 @@ function mouth(input: FigureInput): string {
   );
 }
 
-function head(input: FigureInput): string {
-  const { pen, skin, glow, sight, logic, wear, has } = input;
+function head(input: FigureInput, fix: Fix): string {
+  const { pen, skin, glow, sight, logic, has } = input;
   const horned = has("hoerner");
-  const horns: Parameters<typeof wear>[2] = [212, 92, 1.75, 1.6];
   return [
-    wear("hoerner", "behind", horns),
-    wear("hoerner", "front", [218, 88, 1.5, 1.35], "rechts"),
+    fix("hornNah", "behind"),
+    fix("hornFern", "behind"),
+    fix("hornFern", "front"),
     // Mit Hörnern legt Glut die Ohren an, damit beides Platz hat.
     joint(
       170,
@@ -141,42 +212,37 @@ function head(input: FigureInput): string {
           -1.1,
           at(234, 92, 0.88, ear(input, skin.base), 0.88, 20),
         ),
-    wear("kopf", "behind", [208, 88, 1.55]),
+    fix("hut", "behind"),
     pen.shape(
-      "M144 126C142 96 172 78 206 78C240 78 262 96 266 120C284 126 296 137 294 150C290 170 262 182 238 186C214 192 190 190 174 182L156 204L154 180L126 188L138 164L112 158L140 146z",
+      "M144 126C142 96 172 78 206 78C240 78 262 96 268 118C288 122 306 132 308 144C304 162 272 180 240 188C214 193 190 191 174 183L160 202L154 181L130 188L138 165L116 158L139 146z",
       skin.base,
       {
-        shade: "M100 100L158 88C152 142 190 178 262 176L250 210H100z",
-        light: "M196 78C238 78 260 94 268 122L254 120C244 98 224 88 196 90z",
+        shade: "M100 100L158 92C152 142 190 180 262 178L250 212H100z",
+        light: "M196 78C238 78 260 94 268 118L254 118C244 98 224 88 196 90z",
         skin: true,
       },
     ),
     pen.fill(
-      "M112 158L140 146L146 158L126 164zM126 188L146 170L156 180L140 184z",
-      glow,
-    ),
-    pen.fill(
-      "M240 142C260 134 282 138 292 148C294 162 266 178 240 182C222 180 222 152 240 142z",
+      "M238 146C260 134 286 128 304 140C304 158 268 180 240 185C220 184 216 160 238 146z",
       skin.light,
     ),
     pen.shape(
-      "M278 136C291 134 299 140 297 148C292 154 282 151 279 145z",
+      "M290 131C302 128 312 135 310 144C304 150 294 147 291 140z",
       INK,
       { width: 2 },
     ),
+    // Streifen vom Auge nach hinten
     logic >= 2
       ? pen.line(
-          `M184 118L172 104L182 90L200 86${logic >= 3 ? "M176 142L160 132L162 108L176 96" : ""}`,
+          `M176 124C164 122 156 114 154 104${logic >= 3 ? "M174 140C158 140 150 134 146 124" : ""}`,
           glow,
-          2.5 + logic * 0.5,
+          3 + logic * 0.5,
           logic >= 4
             ? ' class="fliessen" style="--w:-26;--t:1.6s;--d:0s" stroke-dasharray="16 10"'
             : "",
         )
       : "",
-    sight >= 3
-      ? pen.line("M176 142q-10 8-20 6M182 150q-8 9-16 9", glow, 4.5)
-      : "",
+    sight >= 3 ? pen.line("M188 154C198 161 212 160 222 152", glow, 4.5) : "",
     mouth(input),
     eye(input, {
       shape: "M182 128C190 110 214 110 226 130C222 148 196 152 184 142z",
@@ -194,13 +260,13 @@ function head(input: FigureInput): string {
       brow: "M243 116C252 104 264 105 272 114",
       browWidth: 7,
     }),
-    sight >= 4 ? extraEye(input, 166, 128, 0.85, -20) : "",
+    sight >= 4 ? extraEye(input, 170, 160, 0.85, -10) : "",
     has("kopf") ? "" : tuft(input),
     sight >= 5 ? extraEye(input, 236, 100, 1.05, 12) : "",
-    wear("hoerner", "front", [200, 96, 1.75, 1.6], "links"),
-    wear("gesicht", "front", [233, 129, 1.6, 1.6], "links"),
-    wear("gesicht", "front", [233, 128, 1.4, 1.5], "rechts"),
-    wear("kopf", "front", [208, 90, 1.55, 1.5, 4]),
+    fix("hornNah", "front"),
+    fix("brilleNah"),
+    fix("brilleFern"),
+    fix("hut", "front"),
   ].join("");
 }
 
@@ -218,7 +284,8 @@ function arm(input: FigureInput, color: string, lines: boolean): string {
       "M-15-8C-20 10-14 34-2 46C6 54 20 56 30 62C40 68 56 62 60 50C62 40 52 34 42 34C34 34 26 32 21 26C16 18 18 4 14-8C8-18-10-18-15-8z",
       color,
       {
-        shade: "M-24-20L-8-14C-10 14 0 36 40 58L30 80L-30 60z",
+        edge: "M-15-8C-20 10-14 34-2 46C6 54 20 56 30 62C40 68 56 62 60 50C62 40 52 34 42 34C34 34 26 32 21 26C16 18 18 6 15-4",
+        shade: "M-30 4L-14 2C-10 22 2 38 40 58L30 80L-30 60z",
         skin: true,
         inside:
           metal(
@@ -239,96 +306,78 @@ function arm(input: FigureInput, color: string, lines: boolean): string {
   );
 }
 
+/** Kräftiger Schenkel, der oben ohne Naht in den Rumpf übergeht. */
 function leg(input: FigureInput, color: string, near: boolean): string {
   const { pen, glow, stage, endurance, has } = input;
+  const claws = [210, 221].map((x) =>
+    at(x, 366, 0.95, pen.shape(CLAW, "#fff3dc", { width: 3 })),
+  );
   return (
-    (has("fuesse")
-      ? ""
-      : at(238, 366, 1, pen.shape(CLAW, "#fff3dc", { width: 3 })) +
-        at(228, 369, 1, pen.shape(CLAW, "#fff3dc", { width: 3 }), 1, 4)) +
-    spur(input, 180, 340, 0.8, 14) +
+    (has("fuesse") ? "" : claws.join("")) +
+    (near ? ember(input, 160, 350) : "") +
     pen.shape(
-      "M166 256C152 286 164 306 190 318L178 336C174 344 178 350 184 354C188 360 184 372 196 373L232 373C243 372 242 359 230 356L210 350L206 340L224 318C234 302 234 276 222 254z",
+      "M142 266C136 304 148 322 157 334L153 352C151 366 157 373 168 373H212C225 372 224 357 212 354L197 350L199 334C213 318 216 292 204 262z",
       color,
       {
-        shade: near
-          ? "M140 240L176 250C172 290 190 306 200 316L190 336L200 376H160z"
-          : "",
-        light:
-          "M214 254C236 272 238 300 224 318L214 316C226 300 224 278 204 258z",
+        edge: near
+          ? "M141 278C138 306 149 322 157 334L153 352C151 366 157 373 168 373H212C225 372 224 357 212 354L197 350L199 334C211 320 214 304 211 288"
+          : undefined,
+        shade: "M120 255H149C148 312 164 324 172 334L168 352L176 376H140z",
         skin: true,
         inside: metal(
           input,
-          "M150 304L240 318L250 380H160z",
-          "M170 312L226 320M176 338L212 342M186 356L232 358",
+          "M130 328L240 322V380H130z",
+          "M130 331L236 324M140 353L224 351",
           [
-            [196, 328],
-            [208, 364],
+            [182, 340],
+            [196, 363],
           ],
         ),
       },
     ) +
-    pen.line("M216 362v8M226 363v8", INK, 3) +
+    pen.line("M196 363v8M207 364v7", INK, 3) +
     (near && endurance === 3
-      ? pen.line("M196 270q18 10 14 30", input.skin.light, 4.5)
+      ? pen.line("M186 296q12 8 8 20", input.skin.light, 4.5)
       : "") +
     (near && from(stage, "hoechstform")
-      ? pen.line("M186 290l12 8M190 306l10 6", glow, 4.5)
+      ? pen.line("M158 292l14 6M162 308l12 4", glow, 4.5)
       : "")
   );
 }
 
-const BRUSH =
-  "M-16 6C-46-10-58-44-40-78C-30-98-34-112-46-126C-16-126 4-112 12-92C16-100 16-108 12-116C40-92 48-52 34-22C28-8 20 0 14 6z";
-
-function brush({ pen, skin, glow }: FigureInput, size: number): string {
-  return joint(
-    0,
-    0,
-    7,
-    1.3,
-    -0.2,
-    at(
-      0,
-      0,
-      size,
-      pen.shape(BRUSH, skin.base, {
-        width: 6 / size,
-        skin: true,
-        shade: "M-60 20L-60-130L-34-130C-20-90-36-40-6 8z",
-        inside:
-          pen.fill(
-            "M-70-66L-40-52L-30-66L-14-46L2-64L14-44L28-60L60-50V-150H-70z",
-            glow,
-          ) +
-          pen.fill(
-            "M-60-96L-26-84L-12-98L0-80L16-90L40-150H-60z",
-            fireLight(glow),
-          ),
-      }),
-    ),
-  );
-}
-
+/** Buschiger Schweif aus einem Stück; die Spitze glüht. Wurzel bei 172/282. */
 function tail(input: FigureInput, size: number, marked: boolean): string {
-  const { pen, skin, speed } = input;
+  const { pen, skin, glow, speed } = input;
   return joint(
     172,
-    276,
-    5 + speed * 0.8,
+    282,
+    4 + speed * 0.7,
     2.1 - speed * 0.16,
     0,
-    pen.shape(
-      "M182 262C150 292 104 284 92 244C84 214 98 196 90 164L60 172C66 200 52 220 60 254C72 306 134 330 186 292z",
-      skin.base,
-      {
-        shade:
-          "M50 160L74 168C82 200 68 222 76 250C90 292 134 306 184 280L190 320L40 320z",
-        skin: true,
-      },
-    ) +
-      at(78, 172, 1, brush(input, size)) +
-      (marked ? tattoo(input, 77, 206, 18, 1) : ""),
+    at(
+      172 - 172 * size,
+      282 - 282 * size,
+      size,
+      pen.shape(
+        "M178 260C152 268 134 244 132 204C132 168 120 122 80 90C68 102 64 114 66 128C58 126 50 120 46 108C26 136 26 164 36 186C48 214 44 238 62 268C84 302 130 320 184 302z",
+        skin.base,
+        {
+          width: 6 / size,
+          skin: true,
+          shade:
+            "M10 170L46 180C62 214 58 236 76 260C100 292 140 300 190 284V330H10z",
+          inside:
+            pen.fill(
+              "M0 40H150V176L122 192L106 168L88 194L70 170L52 196L20 178z",
+              glow,
+            ) +
+            pen.fill(
+              "M30 60H150V130L114 142L98 118L82 144L64 124L46 152L20 140z",
+              fireLight(glow),
+            ),
+        },
+      ) + (marked ? tattoo(input, 92, 226, 21, 1) : ""),
+    ),
   );
 }
 
@@ -354,100 +403,87 @@ function mane({ pen, glow }: FigureInput): string {
 }
 
 function standing(input: FigureInput): string {
-  const { pen, stage, skin, glow, wear, has, endurance, newWings } = input;
+  const { pen, stage, skin, glow, has, endurance, wear } = input;
+  const fix = fixTo(STANDING, wear);
   const dressed = has("brust");
+  const armed = has("rechts");
   const wild = from(stage, "hoechstform");
   const big = from(stage, "koloss");
-  const muscle = (big ? 1.14 : 0.98) * (endurance >= 3 ? 1.08 : 1);
-  const young = stage === "jung";
-  const headScale = young ? 1.2 : 1;
-  const tails = has("schweif")
-    ? wear("schweif", "behind", [174, 276, 1.7])
-    : (big
-        ? `<g transform="translate(20 -18) rotate(-30 172 276)">${tail(input, stage === "koloss" ? 0.9 : 1, false)}</g>`
-        : "") +
-      tail(
-        input,
-        0.8 + (young ? 0 : 0.2) + (from(stage, "hoechstform") ? 0.12 : 0),
-        true,
-      );
+  const muscle = (big ? 1.18 : 1.05) * (endurance >= 3 ? 1.06 : 1);
+  const headScale = stage === "jung" ? 1.2 : 1;
+  const size = { jung: 0.76, halbstark: 0.92 }[stage as string] ?? 1.02;
   return [
-    tails,
-    wear("ruecken", "behind", [184, 212, 1.9, 1.9, newWings ? -8 : 0]),
+    has("schweif")
+      ? fix("schweif", "behind")
+      : (big
+          ? `<g transform="rotate(-27 172 282)">${tail(input, size * 0.84, false)}</g>`
+          : "") + tail(input, size, true),
+    fix("ruecken", "behind"),
+    wild && dressed ? bob(4, 3.2, mane(input)) : "",
+    // Hinterer Arm: hält die Waffe
     bob(
       2,
       3.2,
       joint(
-        224,
-        206,
+        232,
+        210,
         5,
         3.4,
         -0.6,
         at(
-          224,
-          206,
-          0.94 * muscle,
-          arm(input, skin.dark, false) +
-            wear("haende", "front", [44, 50, 1.15]) +
-            wear("links", "behind", [50, 50, 1.25]) +
-            wear("links", "front", [50, 50, 1.25]),
+          230,
+          212,
+          0.96 * muscle,
+          fix("waffe") + arm(input, skin.dark, false) + fix("handFern"),
+          0.96 * muscle,
+          armed ? -16 : 0,
         ),
       ),
     ),
-    wild && dressed ? bob(4, 3.2, mane(input)) : "",
-    at(
-      36,
-      -4,
-      1,
-      leg(input, skin.dark, false) + wear("fuesse", "front", [204, 366, 1.5]),
-    ),
+    at(46, -5, 1, leg(input, skin.dark, false)),
+    fix("fussFern"),
+    // Rumpf und Hüfte aus einem Stück
     bob(
       2,
       3.2,
-      // Im Shirt steht die Brust breiter, damit der Aufdruck zu sehen ist.
       pen.shape(
-        dressed
-          ? "M168 176C146 208 146 250 162 276C184 294 226 292 242 272C258 246 258 206 240 176z"
-          : "M174 176C156 208 154 250 166 276C184 292 214 290 228 272C240 246 240 206 228 176z",
+        "M164 172C150 200 140 236 141 270C143 304 168 321 198 321C232 321 254 302 253 268C252 234 244 200 234 172z",
         skin.base,
         {
-          shade: "M140 170L178 170C172 220 176 262 200 292L140 300z",
+          shade:
+            "M130 226L150 222C146 262 158 292 200 304C226 308 244 300 256 286V330H130z",
           skin: true,
           inside:
             pen.fill(
-              "M186 186C182 204 188 214 196 224L204 216L212 238L220 218L230 226C236 212 236 196 230 182z",
+              "M204 170C194 208 198 262 218 300C240 292 254 274 254 246V170z",
               skin.light,
-            ) + wear("brust", "front", [217, 228, 1.35, 1.45]),
+            ) + fix("brust", "front"),
         },
       ) +
-        (wild && !dressed
-          ? pen.line("M180 252l12 10 12-10 12 10", glow, 5)
-          : "") +
-        wear("ruecken", "front", [200, 196, 1.5]),
+        (wild && !dressed ? pen.line("M206 262l12 9 12-9 12 9", glow, 5) : "") +
+        fix("ruecken", "front"),
     ),
-    wild && !dressed ? bob(4, 3.2, mane(input)) : "",
     leg(input, skin.base, true),
-    has("schweif") ? tattoo(input, 196, 290, 17, 2) : "",
-    wear("fuesse", "front", [204, 366, 1.5]),
+    has("schweif") ? tattoo(input, 176, 304, 17, 2) : "",
+    fix("fussNah"),
+    wild && !dressed ? bob(4, 3.2, mane(input)) : "",
+    // Vorderer Arm: trägt den Schild; für Shirt und Schild schwingt er zurück
     bob(
-      3,
+      2,
       3.2,
       joint(
-        178,
-        204,
+        176,
+        210,
         6,
         3.4,
         -2,
         at(
-          dressed ? 170 : 178,
-          206,
+          174,
+          214,
           muscle,
-          wear("rechts", "behind", [47, 52, 1.2, 1.2, 38]) +
-            wear("rechts", "front", [47, 52, 1.2, 1.2, 38]) +
-            arm(input, skin.base, from(stage, "hoechstform")) +
-            wear("haende", "front", [44, 50, 1.15]),
+          arm(input, skin.base, wild) + fix("handNah") + fix("schild"),
           muscle,
-          dressed ? 24 : 0,
+          dressed || has("links") ? 26 : 0,
         ),
       ),
     ),
@@ -458,7 +494,7 @@ function standing(input: FigureInput): string {
         200 - 200 * headScale,
         188 - 188 * headScale,
         headScale,
-        wear("hals", "front", [208, 194, 1.45]) + head(input),
+        fix("hals") + head(input, fix),
       ),
     ),
   ].join("");
@@ -467,60 +503,55 @@ function standing(input: FigureInput): string {
 /** Schlüpfling: auf vier Pfoten, die Ohren viel zu groß. */
 function cub(input: FigureInput): string {
   const { pen, skin, wear, has } = input;
-  const paw = (x: number, color: string) =>
-    pen.shape(
-      `M${x - 13} 336C${x - 15} 360 ${x - 16} 373 ${x - 4} 373H${x + 14}C${x + 22} 372 ${x + 18} 360 ${x + 11} 358V336z`,
-      color,
-      {
-        skin: true,
-        inside: metal(input, `M${x - 20} 350h50v30h-50z`, `M${x - 20} 351h50`, [
-          [x, 362],
-        ]),
-      },
-    );
+  const fix = fixTo(CUB, wear);
+  const shoes = (paw: 0 | 1) =>
+    has("haende")
+      ? fix(paw ? "handNah" : "handFern")
+      : wear("fuesse", "front", FRONT_PAWS[paw]);
+  const paw = (x: number, color: string) => {
+    const edge = `M${x - 13} 340C${x - 15} 360 ${x - 16} 373 ${x - 4} 373H${x + 14}C${x + 22} 372 ${x + 18} 360 ${x + 11} 358V340`;
+    return pen.shape(`${edge}V328H${x - 13}z`, color, {
+      edge,
+      skin: true,
+      inside: metal(input, `M${x - 20} 350h50v30h-50z`, `M${x - 20} 351h50`, [
+        [x, 362],
+      ]),
+    });
+  };
   return [
-    wear("ruecken", "behind", [176, 300, 1.1]),
+    fix("ruecken", "behind"),
     has("schweif")
-      ? wear("schweif", "behind", [142, 324, 1.1])
-      : joint(
-          140,
-          330,
-          9,
-          1.8 - input.speed * 0.15,
-          0,
-          pen.shape(
-            "M156 322C132 336 108 324 108 300L126 296C130 310 144 312 154 304z",
-            skin.base,
-          ) + at(116, 302, 1, brush(input, 0.6)),
-        ),
-    paw(166, skin.dark),
-    paw(222, skin.dark),
-    spur(input, 142, 356, 0.6, 10),
+      ? fix("schweif", "behind")
+      : at(66, 182, 0.52, tail(input, 1, false)),
+    paw(168, skin.dark),
+    fix("fussFern"),
+    paw(224, skin.dark),
+    shoes(0),
+    at(48, 122, 0.66, ember(input, 146, 356)),
     pen.shape(
       "M136 320C134 288 170 276 204 282C236 286 244 308 238 334C232 354 158 356 144 346C138 340 136 332 136 320z",
       skin.base,
       {
-        shade: "M120 280L150 290C150 330 180 340 240 338V370H120z",
+        shade: "M120 316H138C146 342 190 346 240 330V370H120z",
         skin: true,
-        inside: wear("brust", "front", [196, 312, 1.6, 1.1]),
+        inside:
+          pen.fill(
+            "M214 280C206 304 210 334 222 352L250 340V280z",
+            skin.light,
+          ) + fix("brust", "front"),
       },
     ),
     paw(150, skin.base),
     paw(206, skin.base),
-    wear("fuesse", "front", [150, 367, 0.8]),
-    has("haende")
-      ? wear("haende", "front", [212, 358, 0.8])
-      : wear("fuesse", "front", [206, 367, 0.8]),
-    tattoo(input, 186, 326, 15, 3),
-    wear("ruecken", "front", [196, 292, 1]),
-    wear("links", "behind", [92, 344, 0.95]),
-    wear("links", "front", [92, 344, 0.95]),
+    fix("fussNah"),
+    shoes(1),
+    has("links") ? "" : tattoo(input, 180, 324, 15, 3),
+    fix("ruecken", "front"),
+    fix("schild"),
     bob(
       3,
       2.4,
-      at(66, 124, 0.86, wear("hals", "front", [184, 190, 1.2]) + head(input)),
+      at(66, 124, 0.86, fix("hals") + head(input, fix) + fix("waffe")),
     ),
-    wear("rechts", "behind", [314, 350, 1, 1, 12]),
-    wear("rechts", "front", [314, 350, 1, 1, 12]),
   ].join("");
 }

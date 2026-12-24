@@ -26,8 +26,9 @@ export { escapeXml } from "./art/figure";
  * wiederholen sich.
  *
  * Alle Wesen blicken nach rechts. Blick: Augen. Gehirn: Glutbüschel, Blitzkamm
- * oder Kristalle. Ausdauer: Muskeln, dann Roboterglieder. Tempo: Sporen und
- * Flossen. Sprache: Maul. Logik: Linien zwischen Auge und Scheitel.
+ * oder Kristalle. Ausdauer: Muskeln, dann Roboterglieder. Tempo: Flammen,
+ * Flossen oder Kristalle an den Füßen. Sprache: Maul. Logik: Leuchtstreifen am
+ * Kopf.
  */
 export type CreatureArt = {
   species: SpeciesId;
@@ -46,10 +47,12 @@ export type CreatureArt = {
   still?: boolean | undefined;
   /** Heller Rand, damit die Tinte auf dunklen Flächen sichtbar bleibt. */
   rim?: boolean | undefined;
-  /** Kleine Wesen formatfüllend, wo ihre Größe nichts erzählen soll. */
-  near?: boolean | undefined;
+  /** Zum Prüfen: zeigt die Befestigungspunkte belegter Plätze. */
+  points?: boolean | undefined;
   /** Fester Ausschnitt statt der ganzen Bühne. */
   viewBox?: string | undefined;
+  /** Kleine Wesen formatfüllend, wo ihre Größe nichts erzählen soll. */
+  near?: boolean | undefined;
 };
 
 export const CREATURE_VIEWBOX = "-140 -285 280 303";
@@ -91,7 +94,7 @@ const FIGURES: Readonly<Record<SpeciesId, Figure>> = {
 };
 
 const SKINS: Readonly<Record<SpeciesId, Skin>> = {
-  glut: { base: "#4a2740", dark: "#341a30", light: "#6b3a54" },
+  glut: { base: "#4a2740", dark: "#341a30", light: "#8a4d66" },
   sturm: { base: "#22457f", dark: "#152c57", light: "#3f6fb5" },
   stein: { base: "#5d6780", dark: "#414a60", light: "#8791a8" },
 };
@@ -307,11 +310,14 @@ function wearing(art: CreatureArt, context: Omit<AddonContext, "size">): Wear {
       svg = `<clipPath id="${id}"><path d="M0-300H${half === "links" ? -300 : 300}V300H0z"/></clipPath><g clip-path="url(#${id})">${drawing}</g>`;
     }
     // Zeiten und Weiten der Gelenke sollen nicht auf das Add-on wirken.
+    const dot = art.points
+      ? `<path d="M0 0V-14" stroke="#fff" stroke-width="3"/><circle r="5" fill="#ff2bd6" stroke="#fff" stroke-width="2"/>`
+      : "";
     return at(
       x,
       y,
       scaleX,
-      `<g style="--o:initial;--t:initial;--d:initial;--w:initial">${svg}</g>`,
+      `<g style="--o:initial;--t:initial;--d:initial;--w:initial">${svg}</g>${dot}`,
       scaleY,
       turn,
     );

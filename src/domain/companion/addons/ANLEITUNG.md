@@ -71,8 +71,14 @@ ersetzt Gluts eigenen, `hoerner` ersetzen Steins eigene, und `ruecken` ohne
 `front` gilt als Flügel und ersetzt Sturms eigene. Beim Stein trägt der vordere
 Arm den Aufdruck von `brust`.
 
-Am Schlüpfling und an Sturm schweben Handteile neben dem Körper; das ist
-gewollt.
+Wo ein Teil sitzt, steht als feste Tabelle am Kopf von `art/glut.ts`, `sturm.ts`
+und `stein.ts` (`Points`, Bedeutung in `art/points.ts`): je Körper ein Punkt mit
+Ort, Größe und Winkel im Rahmen des Körperteils. Neue Orte nur dort eintragen,
+nie im Zeichencode. `creatureSvg({ …, points: true })` zeigt die Punkte an.
+
+Waffen hält Glut in der hinteren Hand, Sturm in der Flügelkralle, Stein in der
+Faust; Schlüpflinge auf vier Beinen tragen sie quer im Maul. Schilde sitzen am
+vorderen Arm, an der Kralle, an der Schulter oder an der Flanke.
 
 ## Stil
 

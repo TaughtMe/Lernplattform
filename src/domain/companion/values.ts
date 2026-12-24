@@ -28,7 +28,7 @@ export const BASE_VALUES = {
   tempo: {
     name: "Tempo",
     from: "Tastschreiben",
-    look: "Sporen und Flossen werden länger",
+    look: "Flammen, Flossen oder Kristalle an den Füßen wachsen",
   },
   sprache: {
     name: "Sprache",
@@ -45,7 +45,7 @@ export const COMBO_VALUES = {
   logik: {
     name: "Logik",
     from: "Steigt mit Gehirn und Blick",
-    look: "Leuchtlinien ziehen sich über den Kopf",
+    look: "Leuchtstreifen ziehen sich über den Kopf",
     parts: ["gehirn", "blick"],
   },
 } as const satisfies Record<

@@ -3,13 +3,13 @@ import {
   eye,
   from,
   metal,
-  spur,
   tattoo,
   waves,
   type Figure,
   type FigureInput,
 } from "./figure";
 import { at, bob, INK, joint, mix } from "./pen";
+import { fixTo, type Fix, type Points } from "./points";
 
 /** Stein, der Widdergorilla: stützt sich auf die Fäuste, trägt Kristalle. */
 export const STEIN: Figure = {
@@ -34,6 +34,45 @@ export const STEIN: Figure = {
   },
   draw: (input) =>
     input.stage === "schluepfling" ? pebble(input) : giant(input),
+};
+
+const HEAD_POINTS = {
+  hut: [222, 92, 2, 1.8, 4],
+  hornNah: [210, 98, 1.75, 1.65],
+  hornFern: [234, 92, 1.5, 1.45],
+  brilleNah: [240, 138, 1.7, 1.6],
+  brilleFern: [240, 138, 1.45, 1.5],
+} as const;
+
+const GIANT: Points = {
+  ...HEAD_POINTS,
+  hals: [226, 204, 1.8],
+  brust: [180, 226, 2.3, 2.7],
+  ruecken: [156, 190, 1.7],
+  schweif: [74, 270, 1.15],
+  // Im Rahmen des Arms, Schulter bei 0/0, Faust bei 6/110
+  handNah: [6, 110, 1.75, 1.6],
+  handFern: [6, 110, 1.75, 1.6],
+  waffe: [28, 112, 1.15, 1.15, 14],
+  schild: [2, 6, 1.45],
+  // Im Rahmen des Beins
+  fussNah: [0, 46, 1.6],
+  fussFern: [0, 46, 1.6],
+};
+
+const PEBBLE: Points = {
+  ...HEAD_POINTS,
+  hals: [212, 326, 1.5],
+  // Quer im Maul
+  waffe: [286, 184, 1.2, 1.2, 66],
+  brust: [196, 326, 1.9, 1.2],
+  ruecken: [166, 300, 1.2],
+  schweif: [126, 332, 1.1],
+  schild: [166, 326, 0.9],
+  handNah: [4, 30, 1.6],
+  handFern: [4, 30, 1.6],
+  fussNah: [0, 46, 1.6],
+  fussFern: [0, 46, 1.6],
 };
 
 const HORN = "#e9d9b4";
@@ -62,29 +101,19 @@ export function crystal(
   );
 }
 
-/** Kristalle auf dem Rücken: werden mit dem Gehirn größer. */
+/** Kristallkamm: sitzt der Reihe nach auf der Rückenkante. */
 function crystals(input: FigureInput): string {
-  const { stage, brain, pen, glow } = input;
-  const grow = 0.7 + brain * 0.1;
-  const big = from(stage, "koloss");
-  const hum =
-    brain >= 4
-      ? pen.raw(
-          `<g class="pulsen" style="--t:1.8s;--d:0s;--w:.25"><path d="M70 96l-10-12M112 52l-4-16${brain >= 5 ? "M40 150l-16-6M158 44l4-14" : ""}" stroke="${glow}" stroke-width="6" stroke-linecap="round"/></g>`,
-        )
-      : "";
-  return joint(
-    120,
-    190,
-    1,
-    4,
-    0,
-    crystal(input, 100, 156, -38, grow * (big ? 1.2 : 0.95)) +
-      crystal(input, 138, 130, -20, grow * (big ? 1.5 : 1.2)) +
-      (big ? crystal(input, 184, 126, -2, grow * 1.15) : "") +
-      crystal(input, 74, 204, -58, grow * (big ? 0.95 : 0.72)) +
-      hum,
-  );
+  const { stage, brain } = input;
+  const grow = 0.62 + brain * 0.1 + (from(stage, "koloss") ? 0.22 : 0);
+  const ridge = [
+    [66, 212, -72, 0.72],
+    [88, 176, -56, 0.95],
+    [122, 150, -36, 1.25],
+    [164, 138, -14, 1],
+  ] as const;
+  return ridge
+    .map(([x, y, turn, size]) => crystal(input, x, y, turn, size * grow))
+    .join("");
 }
 
 /** Widderhorn: Wurzel am Schädel bei 0/0, rollt nach hinten und wieder vor. */
@@ -111,13 +140,19 @@ function horn({ pen }: FigureInput, size: number): string {
   );
 }
 
-function head(input: FigureInput, hornSvg: string): string {
-  const { pen, skin, glow, sight, logic, speech, wear, has } = input;
+function head(
+  input: FigureInput,
+  fix: Fix,
+  hornSvg: string,
+  farHorn: string,
+): string {
+  const { pen, skin, glow, sight, logic, speech, has } = input;
   const tusk = 0.7 + speech * 0.2;
   return [
-    wear("hoerner", "behind", [222, 92, 1.7]),
-    wear("hoerner", "front", [234, 92, 1.5, 1.45], "rechts"),
-    wear("kopf", "behind", [224, 90, 2]),
+    fix("hornNah", "behind"),
+    fix("hornFern"),
+    has("hoerner") ? "" : farHorn,
+    fix("hut", "behind"),
     pen.shape(
       "M158 126L176 92L222 84L262 98L280 128L288 160L272 188L222 200L176 186L158 158z",
       skin.base,
@@ -129,7 +164,7 @@ function head(input: FigureInput, hornSvg: string): string {
     ),
     logic >= 2
       ? pen.line(
-          `M204 126L196 112L176 108L166 122${logic >= 3 ? "M262 124L256 106L236 96L212 100" : ""}`,
+          `M222 100L240 109L257 102${logic >= 3 ? "M226 90L240 97L253 92" : ""}`,
           glow,
           2.5 + logic * 0.5,
           logic >= 4
@@ -185,28 +220,36 @@ function head(input: FigureInput, hornSvg: string): string {
           { width: 5 },
         ),
     pen.line("M240 146l-4 11h11"),
-    sight >= 3 ? pen.line("M192 146l-12 6M194 156l-10 7", glow, 4.5) : "",
-    sight >= 4 ? extraEye(input, 178, 134, 0.85, -10) : "",
+    sight >= 3 ? pen.line("M200 157L229 155M251 153L272 151", glow, 4.5) : "",
+    sight >= 4 ? extraEye(input, 182, 150, 0.85, -10) : "",
     sight >= 5 ? extraEye(input, 242, 106, 1.05, 6) : "",
     has("hoerner") ? "" : hornSvg,
-    wear("hoerner", "front", [210, 98, 1.75, 1.65], "links"),
-    wear("gesicht", "front", [240, 138, 1.7, 1.6], "links"),
-    wear("gesicht", "front", [240, 138, 1.45, 1.5], "rechts"),
-    wear("kopf", "front", [222, 92, 2, 1.8, 4]),
+    fix("hornNah", "front"),
+    fix("brilleNah"),
+    fix("brilleFern"),
+    fix("hut", "front"),
     speech >= 5 ? waves(input, 306, 168) : "",
   ].join("");
 }
 
-function arm(input: FigureInput, color: string, near: boolean): string {
+/** Arm; oben ohne Kontur, damit die Schulter aus dem Rumpf wächst. */
+function arm(
+  input: FigureInput,
+  fix: Fix,
+  color: string,
+  near: boolean,
+): string {
   const { pen, glow, skin, endurance, stage, wear, has } = input;
   return (
-    spur(input, -30, 48, 0.9, 20) +
     pen.shape(
       "M-34-40L10-48L38-24L44 14L36 44L50 92L46 130L30 142H-22L-36 126L-32 88L-22 50L-44 10z",
       color,
       {
-        shade: "M-60-50L-18-40L-20 20L-4 60L-10 142H-60z",
-        light: near ? "M10-48L38-24L44 14L30 12L22-18L4-32z" : "",
+        edge: near
+          ? "M36-18L44 14L36 44L50 92L46 130L30 142H-22L-36 126L-32 88L-22 50L-44 10L-40-10"
+          : undefined,
+        shade: "M-60 0L-24 6L-20 24L-4 60L-10 142H-60z",
+        light: near ? "M36-18L44 14L36 44L24 42L30 12L24-14z" : "",
         skin: true,
         inside:
           pen.line("M-24 46L8 54L38 44M-34 90L4 98L50 92", INK, 4.5) +
@@ -227,21 +270,25 @@ function arm(input: FigureInput, color: string, near: boolean): string {
       },
     ) +
     pen.line("M-12 126v14M6 128v12M24 126v14") +
+    (near ? "" : fix("waffe")) +
+    fix(near ? "handNah" : "handFern") +
     (near && from(stage, "hoechstform") && !has("brust")
       ? pen.line(
           `M-6-20L12-4L4 18L18 34${endurance < 4 ? "M0 62l12 12-6 14" : ""}`,
           glow,
           5,
         )
-      : "")
+      : "") +
+    (near ? fix("schild") : "")
   );
 }
 
-function leg(input: FigureInput, color: string): string {
+function leg(input: FigureInput, color: string, open = true): string {
   const { pen } = input;
   return (
     pen.shape("M-28-40L24-44L34 0L28 30L38 52H-24L-26 20z", color, {
-      shade: "M-40-50L-10-40L-8 60H-40z",
+      edge: open ? "M31-10L34 0L28 30L38 52H-24L-26 20L-30-36" : undefined,
+      shade: "M-40-50L-16-40L-14 0L-10 60H-40z",
       skin: true,
       inside:
         pen.line("M-26 18L30 14") +
@@ -250,33 +297,46 @@ function leg(input: FigureInput, color: string): string {
   );
 }
 
+/** Kristall an der Ferse, wächst mit dem Tempo. */
+function heel(input: FigureInput, x: number, y: number, size: number) {
+  return input.speed < 2
+    ? ""
+    : crystal(input, x, y, -72, size * (0.3 + input.speed * 0.1));
+}
+
 function giant(input: FigureInput): string {
   const { pen, stage, skin, glow, wear, has, endurance } = input;
+  const fix = fixTo(GIANT, wear);
   const big = from(stage, "koloss");
   const lit = from(stage, "hoechstform");
-  const young = stage === "jung";
-  const headScale = young ? 1.16 : 1;
+  const headScale = stage === "jung" ? 1.16 : 1;
   const muscle = (big ? 1.08 : 1) * (endurance >= 3 ? 1.03 : 1);
   // Die Fäuste bleiben am Boden, egal wie kräftig der Arm ist.
   const armAt = (x: number, color: string, near: boolean) =>
-    at(
-      x,
-      372 - 142 * muscle,
-      muscle,
-      arm(input, color, near) + wear("haende", "front", [6, 110, 1.75, 1.6]),
-    );
+    at(x, 372 - 142 * muscle, muscle, arm(input, fix, color, near));
   const hornSize =
-    { jung: 0.62, halbstark: 0.98, koloss: 1.16 }[stage as string] ?? 1.32;
+    { jung: 0.62, halbstark: 0.86, koloss: 0.98 }[stage as string] ?? 1.08;
+  const nearHorn = joint(
+    190,
+    118,
+    1.5,
+    4.4,
+    -0.5,
+    at(190, 118, 1, horn(input, hornSize)),
+  );
+  // Das zweite Horn schaut hinter dem Schädel hervor.
+  const farHorn = at(
+    262,
+    112,
+    -0.62 * hornSize,
+    horn(input, 1),
+    0.72 * hornSize,
+  );
   return [
-    wear("ruecken", "behind", [156, 190, 1.7]),
-    wear("schweif", "behind", [76, 268, 1.15]),
+    fix("ruecken", "behind"),
+    fix("schweif", "behind"),
     has("ruecken") ? "" : crystals(input),
-    at(
-      124,
-      320,
-      0.95,
-      leg(input, skin.dark) + wear("fuesse", "front", [0, 46, 1.6]),
-    ),
+    at(124, 320, 0.95, leg(input, skin.dark, false) + fix("fussFern")),
     joint(282, 230, 1.4, 4.4, -1.2, armAt(278, skin.dark, false)),
     bob(
       3,
@@ -285,28 +345,31 @@ function giant(input: FigureInput): string {
         "M66 286L62 226L88 172L136 138L200 132L250 152L276 196L270 256L226 292L150 314L96 316z",
         skin.base,
         {
-          shade: "M40 200L92 190L110 250L200 280L280 240L240 330L50 330z",
+          shade:
+            "M50 214L74 226L80 290V330H50zM146 262L200 280L280 240L240 330L146 330z",
           light: "M136 138L200 132L250 152L262 176L236 168L196 148L142 154z",
           skin: true,
           inside:
             pen.line(
-              "M92 190L128 206L120 250L150 274M128 206L172 186M120 250L84 268",
+              "M92 190L122 210L112 246",
               lit ? glow : INK,
               lit ? 5 : 4.5,
-            ) + wear("brust", "front", [180, 226, 2.3, 2.7]),
+            ) + fix("brust", "front"),
         },
-      ) + wear("ruecken", "front", [214, 200, 1.8]),
+      ) + fix("ruecken", "front"),
     ),
-    spur(input, 66, 352, 0.9, 6),
-    at(
-      96,
-      322,
-      1,
-      leg(input, skin.base) + wear("fuesse", "front", [0, 46, 1.6]),
+    heel(input, 74, 352, 1),
+    at(96, 322, 1, leg(input, skin.base) + fix("fussNah")),
+    joint(
+      176,
+      220,
+      1.4,
+      4.4,
+      -0.5,
+      armAt(172, skin.base, true) +
+        (has("brust") || has("links") ? "" : tattoo(input, 172, 262, 24, 2)),
     ),
-    joint(176, 220, 1.4, 4.4, -0.5, armAt(172, skin.base, true)),
-    has("brust") ? "" : tattoo(input, 172, 262, 24, 2),
-    wear("hals", "front", [226, 204, 1.8]),
+    fix("hals"),
     bob(
       4,
       4.4,
@@ -314,82 +377,75 @@ function giant(input: FigureInput): string {
         180 - 180 * headScale,
         190 - 190 * headScale,
         headScale,
-        head(
-          input,
-          joint(
-            190,
-            118,
-            1.5,
-            4.4,
-            -0.5,
-            at(190, 118, 1, horn(input, hornSize)),
-          ),
-        ),
+        head(input, fix, nearHorn, farHorn),
       ),
     ),
-    // Schild an der Schulter, Waffe in der vorderen Faust
-    wear("links", "behind", [160, 244, 1.6]),
-    wear("links", "front", [160, 244, 1.6]),
-    wear("rechts", "behind", [308, 342, 1.35, 1.35, 12]),
-    wear("rechts", "front", [308, 342, 1.35, 1.35, 12]),
   ].join("");
 }
 
-/** Schlüpfling: ein Kiesel auf kurzen Beinen, mit einem Hornstummel. */
+/** Schlüpfling: ein Kiesel auf kurzen Beinen, mit zwei Hornstummeln. */
 function pebble(input: FigureInput): string {
   const { pen, skin, wear, has, brain } = input;
+  const fix = fixTo(PEBBLE, wear);
   const grow = 0.8 + brain * 0.12;
-  const stub = at(
-    186,
-    108,
-    1,
-    pen.shape("M-14 14C-28 4-32-14-22-28C-16-16-4-14 10-4z", HORN, {
-      shade: "M-34-30C-24-6-10 4 0 8L-14 20L-40 10z",
-      shadeColor: HORN_SHADE,
-    }),
-    1,
-    20,
-  );
+  const stub = (x: number, y: number, turn: number, size: number) =>
+    at(
+      x,
+      y,
+      size,
+      pen.shape("M-14 14C-28 4-32-14-22-28C-16-16-4-14 10-4z", HORN, {
+        shade: "M-34-30C-24-6-10 4 0 8L-14 20L-40 10z",
+        shadeColor: HORN_SHADE,
+        width: 6 / size,
+      }),
+      size,
+      turn,
+    );
+  const legAt = (x: number, near: boolean, front: boolean) =>
+    at(
+      x,
+      346,
+      0.52,
+      leg(input, near ? skin.base : skin.dark, near) +
+        (front && has("haende")
+          ? fix(near ? "handNah" : "handFern")
+          : fix(near ? "fussNah" : "fussFern")),
+    );
   return [
-    wear("ruecken", "behind", [160, 300, 1.2]),
-    wear("schweif", "behind", [126, 330, 1.1]),
-    at(228, 346, 0.5, leg(input, skin.dark)),
-    at(164, 346, 0.5, leg(input, skin.dark)),
+    fix("ruecken", "behind"),
+    fix("schweif", "behind"),
+    legAt(230, false, true),
+    legAt(164, false, false),
     has("ruecken")
       ? ""
-      : crystal(input, 136, 302, -32, 0.45 * grow) +
-        crystal(input, 158, 288, -16, 0.6 * grow),
+      : crystal(input, 130, 306, -52, 0.42 * grow) +
+        crystal(input, 148, 294, -34, 0.56 * grow) +
+        crystal(input, 170, 288, -14, 0.46 * grow),
     pen.shape(
       "M124 346L120 316L142 292L190 284L236 300L246 336L232 354L144 358z",
       skin.base,
       {
-        shade: "M100 300L146 310L160 340L250 340V370H100z",
+        shade: "M100 322L140 326L160 344L250 344V370H100z",
         skin: true,
-        inside: wear("brust", "front", [196, 326, 1.9, 1.2]),
+        inside: fix("brust", "front"),
       },
     ),
-    at(
-      144,
-      346,
-      0.52,
-      leg(input, skin.base) + wear("fuesse", "front", [0, 46, 1.6]),
+    legAt(144, true, false),
+    legAt(212, true, true),
+    has("links") ? "" : tattoo(input, 172, 326, 14, 2),
+    fix("ruecken", "front"),
+    fix("schild"),
+    fix("hals"),
+    bob(
+      3,
+      2.8,
+      at(
+        48,
+        176,
+        0.8,
+        head(input, fix, stub(186, 108, 20, 1), stub(252, 98, 62, 0.8)) +
+          fix("waffe"),
+      ),
     ),
-    at(
-      212,
-      346,
-      0.52,
-      leg(input, skin.base) +
-        (has("haende")
-          ? wear("haende", "front", [4, 30, 1.6])
-          : wear("fuesse", "front", [0, 46, 1.6])),
-    ),
-    tattoo(input, 170, 336, 14, 2),
-    wear("ruecken", "front", [186, 300, 1.1]),
-    wear("hals", "front", [212, 326, 1.5]),
-    bob(3, 2.8, at(48, 176, 0.8, head(input, stub))),
-    wear("links", "behind", [104, 344, 1]),
-    wear("links", "front", [104, 344, 1]),
-    wear("rechts", "behind", [300, 350, 1, 1, 12]),
-    wear("rechts", "front", [300, 350, 1, 1, 12]),
   ].join("");
 }
