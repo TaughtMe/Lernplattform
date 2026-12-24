@@ -2,8 +2,23 @@ import { ANIMALS } from "../learner-profile";
 import { ADDONS, addonSlot } from "./addons";
 import { readHouseAvatar, readOwnAvatar } from "./avatar";
 import { creatureSvg, type CreatureArt } from "./creature-art";
-import { LOOK_OPTIONS, SPECIES_IDS, type Look } from "./creatures";
+import {
+  LOOK_OPTIONS,
+  SPECIES_IDS,
+  type Look,
+  type SpeciesId,
+} from "./creatures";
 import { NO_POINTS, valueLevels, type BaseValueId } from "./values";
+
+/**
+ * Eng geschnitten, denn in Räumen ist das Bild oft nur 30 Pixel groß. Sturm
+ * schwebt, Stein steht flach: Jedes Wesen braucht seinen eigenen Ausschnitt.
+ */
+const LOAN_VIEWBOX: Readonly<Record<SpeciesId, string>> = {
+  glut: "-62 -138 144 144",
+  sturm: "-58 -152 144 144",
+  stein: "-65 -126 134 134",
+};
 
 /**
  * Leihwesen für Räume: Aus dem anonymen Namen („Fuchs“) folgt auf jedem Gerät
@@ -21,8 +36,9 @@ export function loanArt(token: string): CreatureArt {
     Math.floor(index / 3) % 3
   ]!;
   const addon = ADDONS[slot][Math.floor(index / 6) % ADDONS[slot].length]!;
+  const species = SPECIES_IDS[index % SPECIES_IDS.length]!;
   return {
-    species: SPECIES_IDS[index % SPECIES_IDS.length]!,
+    species,
     stage: "schluepfling",
     look: {
       color: colors[Math.floor(index / 3) % colors.length]!,
@@ -30,8 +46,7 @@ export function loanArt(token: string): CreatureArt {
       addons: { [slot]: addon.id },
     },
     levels: valueLevels(NO_POINTS),
-    // Eng geschnitten: In Räumen ist das Bild oft nur 30 Pixel groß.
-    viewBox: "-64 -120 128 128",
+    viewBox: LOAN_VIEWBOX[species],
   };
 }
 

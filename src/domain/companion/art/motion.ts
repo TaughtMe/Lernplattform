@@ -5,7 +5,8 @@
  *   <g class="schweben" style="--t:3s;--d:-1s"> … </g>
  *
  * `--t` Dauer, `--d` Versatz, `--o` Drehpunkt (Standard: Mitte des Elements),
- * `--w` Weite. Ein Element mit Klasse darf kein eigenes `transform` haben.
+ * `--w` Weite. `gelenk` dreht um den Nullpunkt der Gruppe (`joint` in
+ * `pen.ts`) statt um die Mitte. Ein Element mit Klasse darf kein eigenes `transform` haben.
  */
 export const MOTIONS = [
   "schweben",
@@ -19,6 +20,7 @@ export const MOTIONS = [
   "fallen",
   "steigen",
   "atmen",
+  "gelenk",
 ] as const;
 
 const time = (name: string, seconds: number, extra = "ease-in-out") =>
@@ -47,6 +49,9 @@ export const MOTION_STYLE = `<style>${MOTIONS.map((name) => `.${name}`).join(","
   "@keyframes steigen{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(calc(var(--w,40px)*-1));opacity:0}}",
   time("atmen", 3.4),
   "@keyframes atmen{50%{transform:scaleY(1.02)}}",
+  ".gelenk{transform-box:view-box;transform-origin:0 0}",
+  time("gelenk", 3),
+  "@keyframes gelenk{0%,100%{transform:rotate(calc(var(--w,4deg)*-1))}50%{transform:rotate(var(--w,4deg))}}",
   // Einstellungen des ganzen Wesens sollen sich nicht auf seine Teile vererben.
   ".atmen>*{--o:initial;--t:initial;--d:initial;--w:initial}",
 ].join(

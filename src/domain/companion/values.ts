@@ -13,22 +13,22 @@ export const BASE_VALUES = {
   blick: {
     name: "Blick",
     from: "Rechtschreibung und Wortspeicher",
-    look: "Aus einem Auge werden zwei, später drei",
+    look: "Die Augen bekommen zwei Pupillen, später wachsen neue dazu",
   },
   gehirn: {
     name: "Gehirn",
     from: "Wiederholen, Texte auswendig, Kopfrechnen",
-    look: "Das Gehirn wächst leuchtend aus dem Kopf",
+    look: "Glutbüschel, Blitz oder Kristalle wachsen und leuchten",
   },
   ausdauer: {
     name: "Ausdauer",
     from: "Regelmäßig üben, auch mit Pausen dazwischen",
-    look: "Arme und Beine wachsen, dann werden sie zu Robotergliedern",
+    look: "Muskeln wachsen, dann werden sie zu Robotergliedern",
   },
   tempo: {
     name: "Tempo",
     from: "Tastschreiben",
-    look: "Schweif und Sporen werden länger",
+    look: "Sporen und Flossen werden länger",
   },
   sprache: {
     name: "Sprache",
@@ -45,7 +45,7 @@ export const COMBO_VALUES = {
   logik: {
     name: "Logik",
     from: "Steigt mit Gehirn und Blick",
-    look: "Leuchtlinien verbinden Augen und Gehirn",
+    look: "Leuchtlinien ziehen sich über den Kopf",
     parts: ["gehirn", "blick"],
   },
 } as const satisfies Record<

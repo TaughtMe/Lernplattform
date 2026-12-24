@@ -33,6 +33,15 @@ function drawings(addon: Addon): string[] {
   );
 }
 
+/** Längste Form der größten Fassung: Sie hängt nicht von den Farben ab. */
+function longestShape(addon: Addon): string {
+  const largest = drawings(addon)[addon.grows ? 5 : 3]!;
+  const shapes = largest
+    .match(/\s(?:d|transform|cx)="[^"]+"/g)!
+    .sort((a, b) => b.length - a.length);
+  return shapes[0]!;
+}
+
 /** Jedes Element geschlossen, keine kaputten Attribute. */
 function problems(svg: string): string[] {
   const open: string[] = [];
@@ -104,6 +113,7 @@ describe("Add-ons", () => {
       sprache: 900,
     });
     for (const { slot, addon } of ALL) {
+      const shape = longestShape(addon);
       for (const species of SPECIES_IDS) {
         for (const stage of STAGES) {
           const art = { species, stage: stage.id, levels, still: true };
@@ -114,7 +124,10 @@ describe("Add-ons", () => {
             look: { ...look, addons: { [slot]: addon.id } },
             worn: { [addon.id]: GROW_DAYS[2] },
           });
-          expect(worn.length).toBeGreaterThan(bare.length);
+          // Schweif, Hörner und Flügel ersetzen eigene Teile: Nicht die Länge
+          // zählt, sondern dass die Zeichnung des Teils im Bild steht.
+          expect(bare).not.toContain(shape);
+          expect(worn).toContain(shape);
           expect(problems(worn)).toEqual([]);
         }
       }

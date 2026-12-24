@@ -63,8 +63,16 @@ rechts im Bild. Die Maße gelten vor der Skalierung durch den Kern.
 
 Das ganze Bild reicht von x -140 bis 140 und y -285 bis 18.
 
-Ohne Arme (Schlüpfling) schweben Handteile und Handschuhe neben dem Körper; das
-ist gewollt.
+Die Wesen blicken schräg nach rechts, du zeichnest trotzdem von vorn. Der Kern
+teilt `hoerner` und `gesicht` in der Mitte und setzt die hintere Hälfte schmaler,
+bei Hörnern hinter den Kopf. Was genau auf x = 0 sitzt, wird dort geteilt: keine
+Schrift über die Mitte. `eyes` ist seit den Tintentieren immer 2. Ein `schweif`
+ersetzt Gluts eigenen, `hoerner` ersetzen Steins eigene, und `ruecken` ohne
+`front` gilt als Flügel und ersetzt Sturms eigene. Beim Stein trägt der vordere
+Arm den Aufdruck von `brust`.
+
+Am Schlüpfling und an Sturm schweben Handteile neben dem Körper; das ist
+gewollt.
 
 ## Stil
 
