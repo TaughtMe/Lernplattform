@@ -10,7 +10,7 @@ import {
   readHouseAvatar,
   readOwnAvatar,
 } from "./avatar";
-import { avatarSvg } from "./avatar-svg";
+import { avatarSvg, loanArt } from "./avatar-svg";
 import { toggleAddon } from "./creatures";
 import { offeredAddons, ownedAddons } from "./finds";
 import {
@@ -286,5 +286,15 @@ describe("Bilder", () => {
       pictures[names.indexOf("Fuchs")],
     );
     expect(avatarSvg(null)).toBe(avatarSvg("unbekannt"));
+  });
+
+  it("leiht jedem Tiernamen ein Wesen, das dazu passt", () => {
+    expect(loanArt("Fuchs").species).toBe("glut");
+    expect(loanArt("Taube").species).toBe("sturm");
+    expect(loanArt("Elefant").species).toBe("stein");
+    // Vertippte oder fehlende Namen in den Listen verschieben die Verteilung.
+    const count = (species: string) =>
+      ANIMALS.filter(({ name }) => loanArt(name).species === species).length;
+    expect(["glut", "sturm", "stein"].map(count)).toEqual([20, 20, 20]);
   });
 });
