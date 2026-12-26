@@ -2501,47 +2501,6 @@ body:has(.ui-dictation.is-active-round) .ui-footer {
 .ui-ws__results strong {
   font-size: 24px;
 }
-.ui-ws__slots-answer {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-  margin-block: 24px 10px;
-}
-.ui-ws__slots-answer > span:first-child {
-  color: var(--ink2);
-  font-size: 12.5px;
-}
-.ui-ws__slots {
-  display: flex;
-  justify-content: center;
-  gap: clamp(5px, 1.2vw, 12px);
-}
-.ui-ws__slots i {
-  display: grid;
-  place-items: end center;
-  width: clamp(28px, 6vw, 58px);
-  min-height: clamp(52px, 9vw, 82px);
-  border-bottom: clamp(3px, 0.5vw, 6px) solid var(--accent);
-  color: var(--ink);
-  font-size: clamp(32px, 6vw, 70px);
-  font-style: normal;
-  line-height: 1;
-}
-.ui-ws__slots i.is-active {
-  border-color: var(--green);
-  animation: ui-caret 0.9s steps(1) infinite;
-}
-.ui-ws__slots-answer:focus-within .ui-ws__slots {
-  outline: 3px solid var(--accent);
-  outline-offset: 10px;
-  border-radius: 8px;
-}
-@keyframes ui-caret {
-  50% {
-    border-color: transparent;
-  }
-}
 @media (min-width: 900px) {
   .ui-ws {
     padding: 22px 30px 30px;
@@ -2558,17 +2517,6 @@ body:has(.ui-dictation.is-active-round) .ui-footer {
     font-size: 38px;
   }
 }
-/* Unsichtbares Eingabefeld über den Längenstrichen (Stufe 4). */
-.ui .ui-ws__slot-input {
-  position: absolute;
-  inset: 30px 0 0;
-  opacity: 0.01;
-  cursor: text;
-  color: transparent;
-  caret-color: transparent;
-  background: transparent;
-}
-
 /* ============ Tastenwelt (Design 6a–6c) ============ */
 .ui-tw {
   display: flex;
@@ -3446,6 +3394,15 @@ body:has(.ui-dictation.is-active-round) .ui-footer {
 .ui-math__answer .ui-field {
   flex: 1;
   text-align: center;
+}
+/* Mit der Taste „+/−“ bliebe auf schmalen Handys kein Platz für „−72“. */
+@media (max-width: 379px) {
+  .ui-math__answer:has(.ui-math__sign) {
+    flex-wrap: wrap;
+  }
+  .ui-math__answer:has(.ui-math__sign) .ui-btn[type="submit"] {
+    flex: 1 0 100%;
+  }
 }
 .ui-math__feedback {
   display: flex;

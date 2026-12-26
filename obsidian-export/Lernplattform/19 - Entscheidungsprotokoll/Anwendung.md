@@ -319,7 +319,7 @@ Diese Entscheidung ersetzt Entscheidung 25 vollständig und präzisiert Entschei
 - Enter bestätigt Antworten. Muss eine Vorlage zuerst bewusst verdeckt werden, führt Enter von der Merkanzeige zur fokussierten Eingabe.
 - Richtige Antworten zeigen nur eine kurze positive Bestätigung und wechseln automatisch zur nächsten sinnvollen Ansicht.
 - Fehler bleiben sichtbar und benötigen einen bewussten erneuten verdeckten Abruf; Enter startet diesen ohne Mausweg.
-- In Merkstufe 4 wird unmittelbar auf den Längenstrichen geschrieben. Die Striche sind funktionaler Eingaberaum und keine davon getrennte Dekoration.
+- In Merkstufe 4 wird unmittelbar auf den Längenstrichen geschrieben. Die Striche sind funktionaler Eingaberaum und keine davon getrennte Dekoration. (Zurückgenommen mit Entscheidung 109.)
 - Der Deutschbereich erhält schrittweise feste Lernwortsammlungen mit Rechtschreibphänomen und den Strategien Silbieren, Verlängern, Ableiten und Merken.
 
 ## 30. Große Wortbanken, kleine Lernrunden und echte Merkwörter – 13. August 2026
@@ -1145,7 +1145,7 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Nicht wieder einbauen:** Lückenwörter, die das Kind vorher weder gesehen noch gehört hat.
 
-**Offen:** Stufe 4 zeigt weiter Längenstriche (Rest von R20-10).
+**Offen:** Stufe 4 zeigt weiter Längenstriche (Rest von R20-10). Erledigt mit Entscheidung 109.
 
 ## 100. Kernwörter: Tipp nennt bei ck, tz und Doppelkonsonant den Vokal davor – 22. Dezember 2026
 
@@ -1284,6 +1284,34 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Speicher:** Neuer Eintrag `lernraum:personal:dungeon:v1` im `localStorage` (laufender Lauf, ausgegebene Münzen, Funde, Schwierigkeit, Schreibzeiten der letzten zehn Aufgaben). Keine Migration in Dexie oder Supabase, keine Übertragung. Der Gastmodus löscht den Eintrag mit.
 
 **Bekannte Grenzen:** Der Eintrag steht nicht in der Sicherungsdatei. Die Aufgabe „Trick finden“ wird nicht als Lernereignis gespeichert. Schlappwerden, Karten für Mathe und Vokabeln sowie Duelle fehlen. Zahlen und Lernwirkung sind im Unterricht noch nicht erprobt.
+
+## 109. Merkstufe 4 ohne Längenstriche – 24. Dezember 2026
+
+**Beschlossen:** Rest von R20-10 aus dem Plan der Etappe 3; gilt mit der Übernahme des Pull Requests durch den Entwickler. In Stufe 4 („Ansehen & verdecken“) sieht das Kind das Wort, verdeckt es und schreibt es in ein leeres Eingabefeld. Nichts zeigt die Wortlänge, und längere Eingaben werden nicht mehr abgeschnitten.
+
+**Zurückgenommen:** Aus Entscheidung 29 das Schreiben auf den Längenstrichen.
+
+**Begründung:** Bei Doppelkonsonant, ie, Dehnungs-h und ß unterscheidet sich der typische Fehler durch die Buchstabenzahl („Schif“, „Bine“, „Strasse“). Die Striche haben diese Frage beantwortet, und „Strasse“ wurde zu „Strass“ gekürzt (Befund D-002). Stufe 4 zählt als freier Abruf und hebt die Box; sie muss die Schreibung deshalb wirklich prüfen.
+
+**Nicht wieder einbauen:** Längenstriche, Kästchen je Buchstabe oder eine Längenbegrenzung in Stufe 4.
+
+**Bekannte Grenzen:** Stufe 4 wird dadurch schwerer; Bestwerte von früher sind nicht ganz vergleichbar. Als Hilfe bleibt „Wort zeigen“ (hemmt den Aufstieg), darunter liegt Stufe 3 mit Lücken. Die Längenstriche als abschaltbare Hilfe (Bericht 31) sind nicht gebaut.
+
+## 110. Kopfrechnen: Schritte über den Kommazahlen – 26. Dezember 2026
+
+**Beschlossen:** Auf die Frage, ob die Reihenfolge Rechenregeln, Komma mal und geteilt, negative Zahlen für seine 8. Klasse passt, hat der Entwickler am 26.12.2026 mit „passt“ geantwortet. Die drei Schritte folgen auf „Komma und Geld“ und sind auch als Aufgabenart im freien Üben und in Aufträgen wählbar:
+
+1. **Rechenregeln:** 4 + 3 · 6, 7 · (12 − 4). Jede Aufgabe geht von links nach rechts gerechnet falsch aus; diesen Fehler erkennt der Tipp.
+2. **Komma mal und geteilt:** 0,6 · 7, 0,3 · 0,4, 3 · 2,50 €, 4,8 : 6, mal und geteilt durch 10 und 100.
+3. **Negative Zahlen:** −8 + 15, 6 − 14, 5 − (−3), −6 · 7. Die Taste „+/−“ setzt das Vorzeichen, weil die Zahlentastatur auf iPhone und iPad kein Minus hat.
+
+Vorschlag aus der Umsetzung, nicht einzeln bestätigt: Der Startpunkt beginnt weiter bei den Geteilt-Aufgaben und nicht in der neuen Mitte (Abweichung von Entscheidung 94, nur Kopfrechnen). So machen schwache Kinder nicht mehr Fehler als bisher.
+
+**Begründung:** Starke Achtklässler waren mit den Kommazahlen am Ende (Entscheidung 106). Der Umfang bleibt „Grundrechnen bis Klasse 9“, ohne Geometrie und Prüfungsstoff.
+
+**Speicher:** Keine Migration. Aufgaben tragen neue Werte im Feld `kind`; eine ältere App-Version kann Sicherungen damit erst nach der Aktualisierung lesen.
+
+**Bekannte Grenzen:** Brüche und Prozent fehlen weiter. Im Live-Raum gibt es die neuen Arten nicht.
 
 ## 112. Komma-Übungen als Vorschau – 26. Dezember 2026
 

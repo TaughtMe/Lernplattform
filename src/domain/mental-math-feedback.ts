@@ -39,6 +39,7 @@ export type MentalMathErrorKind =
   | "zero-rule"
   | "smaller-from-larger"
   | "hundreds-bridge"
+  | "order-rule"
   | "unknown";
 
 /**
@@ -60,6 +61,7 @@ export const MENTAL_MATH_ERROR_LABELS: Readonly<
   "zero-rule": "Null-Regel",
   "smaller-from-larger": "stellenweise kleiner von größer",
   "hundreds-bridge": "Übertrag bei Hundertern",
+  "order-rule": "Rechenregeln nicht beachtet",
 };
 
 /** Toleranz für Vergleiche von Dezimalzahlen (Aufgaben rechnen mit 1e-9). */
@@ -110,6 +112,21 @@ function isZeroRule(parts: MentalMathExpression, given: number) {
   return operator === "/" && left === 0 && right !== 0 && same(given, right);
 }
 
+/** Ergebnis stur von links nach rechts, ohne Klammern und Punkt vor Strich. */
+function leftToRight(source: string) {
+  const [first = "", ...rest] = source.replace(/[()]/g, "").split(/\s+/);
+  let value = Number(first);
+  for (let index = 0; index + 1 < rest.length; index += 2) {
+    const right = Number(rest[index + 1]);
+    const sign = rest[index];
+    if (sign === "+") value += right;
+    else if (sign === "−") value -= right;
+    else if (sign === "·") value *= right;
+    else value /= right;
+  }
+  return value;
+}
+
 function swappedAdjacentDigits(expected: number, given: number) {
   if (!Number.isInteger(expected) || !Number.isInteger(given)) return false;
   if (expected < 0 !== given < 0) return false;
@@ -128,6 +145,8 @@ function swappedAdjacentDigits(expected: number, given: number) {
  * Vermutete Fehlerart einer falschen Antwort. Die Regeln laufen von der
  * spezifischsten zur häufigsten; die erste passende gewinnt:
  *
+ * 0. `order-rule`: nur bei der Art „Rechenregeln“, stur von links nach rechts
+ *    gerechnet (4 + 3 · 6 = 42 statt 22).
  * 1. `sign`: richtige Zahl, falsches Vorzeichen.
  * 2. `digit-swap`: zwei benachbarte Ziffern vertauscht (54 statt 45).
  * 3. `place-value` / `decimal-point`: Faktor 10 oder 100 daneben, ohne bzw.
@@ -160,6 +179,9 @@ export function classifyMentalMathError(
   if (given === null || same(given, expected)) return "unknown";
   const parts = partsOf(task);
   const difference = given - expected;
+
+  if (task.kind === "order" && same(given, leftToRight(task.source)))
+    return "order-rule";
 
   if (expected !== 0 && same(given, -expected)) return "sign";
   if (swappedAdjacentDigits(expected, given)) return "digit-swap";
@@ -289,6 +311,9 @@ export function mentalMathHint(
       mathKindHint(task) ??
       "Rechne Schritt für Schritt: Klammern zuerst, Punkt vor Strich."
     );
+  // Bei negativen Zahlen passen die Tipps zu Zehnern und Reihen nicht.
+  if (task.kind === "negative" && errorKind !== "digit-swap")
+    return mathKindHint(task);
   if (task.gap && errorKind !== "digit-swap")
     return "Setze deine Zahl in die Lücke und rechne zur Probe nach.";
   switch (errorKind) {
@@ -316,6 +341,8 @@ export function mentalMathHint(
         : "Denke an die Null: Was bleibt übrig, wenn du etwas null Mal nimmst?";
     case "smaller-from-larger":
       return `Du darfst in jeder Stelle nicht einfach die kleinere Zahl von der größeren abziehen. ${bridgeHint(parts) ?? "Rechne in Schritten über den vollen Zehner."}`;
+    case "order-rule":
+      return MIXED_STRATEGY;
     case "hundreds-bridge":
       return "Achte auf den Übertrag bei den Hundertern: Rechne zuerst bis zum vollen Hunderter und dann den Rest.";
   }

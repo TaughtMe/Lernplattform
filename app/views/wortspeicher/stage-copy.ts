@@ -16,7 +16,7 @@ export const STAGE_COPY: Record<
   },
   4: {
     title: "Ansehen & verdecken",
-    detail: "Danach hilft nur noch die Wortlänge.",
+    detail: "Danach schreibst du das ganze Wort aus dem Kopf.",
   },
   5: {
     title: "Wörter merken",

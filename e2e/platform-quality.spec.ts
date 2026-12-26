@@ -509,7 +509,8 @@ test("the learning-word path can be tried without an account", async ({
   await page.keyboard.press("Enter");
   const answer = page.getByRole("textbox", { name: "Deine Lösung" });
   await expect(answer).toBeFocused();
-  await expect(page.locator("i[data-active]")).toHaveCount(8);
+  // Nichts verrät die Wortlänge, nichts wird abgeschnitten (Entscheidung 109).
+  await expect(answer).not.toHaveAttribute("maxlength");
   await answer.fill("Schulweck");
   await page.keyboard.press("Enter");
   await expect(

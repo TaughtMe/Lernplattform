@@ -337,6 +337,9 @@ const MATH_KIND_FAMILY_LABEL: Record<string, string> = {
   runden: "Runden",
   komma: "Geld und Komma",
   groessen: "Größen umrechnen",
+  regeln: "Rechenregeln",
+  "komma-mal": "Komma mal und geteilt",
+  negativ: "Negative Zahlen",
 };
 
 /** Lesbarer Name einer Aufgabenfamilie (`mathFamilyKey`), z. B. „Mal: Reihe 7“. */
