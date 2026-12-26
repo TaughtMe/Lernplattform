@@ -265,3 +265,75 @@ test("Üben mit Uhr: Startpunkt stellt ein, dann läuft die Uhr in der Übung", 
   await clock.getByRole("button", { name: "Uhr beenden" }).click();
   await expect(clock).toHaveCount(0);
 });
+
+/** Rechnet „7 + 8 = _“ aus dem sichtbaren Aufgabentext aus. */
+function solve(text: string) {
+  const [, left, sign, right] = text.match(/(\d+)\s*([+−-])\s*(\d+)/)!;
+  return String(
+    sign === "+" ? Number(left) + Number(right) : Number(left) - Number(right),
+  );
+}
+
+test("Startpunkt steigt mit: zehn Aufgaben, zwei Probeaufgaben, nächster Schritt bleibt gemerkt", async ({
+  page,
+}) => {
+  test.slow();
+  await page.goto("/lernen/startpunkt");
+  await startSearch(page, 1);
+  await failMath(page);
+  await page.getByRole("link", { name: "Los geht's" }).click();
+
+  // Eine ganze Runde in der eingestellten Übung, alles auf Anhieb richtig.
+  await expect(page.getByTestId("card-note")).toBeVisible();
+  await (
+    await hydrated(page.getByRole("button", { name: "Runde starten" }))
+  ).click();
+  const result = page.getByRole("textbox", { name: "Dein Ergebnis" });
+  for (let index = 1; index <= 10; index += 1) {
+    await expect(page.getByText(`Aufgabe ${index} von 10`)).toBeVisible();
+    await result.fill(solve(await page.locator("main").innerText()));
+    await result.press("Enter");
+  }
+  const offer = page.getByRole("region", { name: "Nächster Schritt" });
+  await expect(offer).toContainText("Plus und Minus bis 20");
+  expect((await analyzeAccessibility(page)).violations).toEqual([]);
+  await expectNoHorizontalScroll(page);
+  await page.screenshot({
+    path: test.info().outputPath("angebot.png"),
+    fullPage: true,
+  });
+  await offer.getByRole("link", { name: "Nächsten Schritt probieren" }).click();
+
+  const probe = page.getByRole("button", {
+    name: "Nächsten Schritt probieren: Plus und Minus bis 20",
+  });
+  await expect(probe).toBeVisible();
+  expect((await analyzeAccessibility(page)).violations).toEqual([]);
+  await expectNoHorizontalScroll(page);
+  await page.screenshot({
+    path: test.info().outputPath("auswahl.png"),
+    fullPage: true,
+  });
+  await probe.click();
+  for (let index = 1; index <= 2; index += 1) {
+    await expect(page.getByText(`Aufgabe ${index}`)).toBeVisible();
+    await answerWrong(page, solve(await page.locator("main").innerText()));
+  }
+  await expect(
+    page.getByRole("heading", { name: "Plus und Minus bis 20" }),
+  ).toBeVisible();
+  await expect(page.getByText(/Ab jetzt übst du hier weiter/)).toBeVisible();
+  await page.screenshot({
+    path: test.info().outputPath("geschafft.png"),
+    fullPage: true,
+  });
+
+  // Gemerkt: auch nach dem Neuladen.
+  await page.goto("/lernen/startpunkt");
+  await expect(
+    page.getByRole("link", { name: "Weiter üben: Plus und Minus bis 20" }),
+  ).toHaveAttribute(
+    "href",
+    "/frei/mathematics?rechnen=plus,minus&bis=20&von=startpunkt",
+  );
+});

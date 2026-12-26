@@ -5,6 +5,7 @@ import {
   typingStatsSchema,
 } from "./progress-schema";
 import type { DailyPlan } from "../domain/daily-plan";
+import type { PracticeLevel } from "../domain/practice-level";
 import type { PersonalBackupRecoveryRecord } from "../domain/personal-backup";
 import type { TextboxSession } from "../domain/textbox-session";
 import { getLearningWordCollection } from "../domain/german-learning-content";
@@ -88,6 +89,8 @@ export class PersonalLearningDatabase extends Dexie {
   wordRounds!: Table<WordRoundRecord, string>;
   /** Tagesportion je lokalem Tag; kurzlebig und nicht Teil der Sicherung. */
   dailyPlans!: Table<DailyPlan, string>;
+  /** Gemerkter Startpunkt je Bereich (`spelling`, `math`). */
+  practiceLevels!: Table<PracticeLevel, string>;
   /** Unverstandene Sicherungs-Originale; niemals im Lernbetrieb auswerten. */
   backupRecovery!: Table<PersonalBackupRecoveryRecord & { id: string }, string>;
 
@@ -163,6 +166,8 @@ export class PersonalLearningDatabase extends Dexie {
       dailyPlans: "day",
     });
     this.version(8).stores({ backupRecovery: "id, table, recordId" });
+    // Gemerkter Startpunkt je Bereich (Entscheidung 106); nur eine neue Tabelle.
+    this.version(9).stores({ practiceLevels: "id" });
   }
 }
 

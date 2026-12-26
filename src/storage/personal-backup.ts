@@ -19,6 +19,7 @@ import type {
   LearningBoxDeck,
   LearningBoxSourceLink,
 } from "../domain/learning-box";
+import { furtherLevel, practiceLevelSchema } from "../domain/practice-level";
 import { readOneTolerant } from "../domain/tolerant-read";
 import type { QuarantinedRecord } from "../domain/tolerant-read";
 import { WORD_BOX_LIMITS, wordKey, type WordBox } from "../domain/word-box";
@@ -36,7 +37,8 @@ export type PersonalBackupRestoreConflict = {
     | "typingProgress"
     | "textboxSessions"
     | "wordBoxes"
-    | "wordRounds";
+    | "wordRounds"
+    | "practiceLevels";
   id: string;
 };
 
@@ -217,6 +219,7 @@ export async function restorePersonalLearningBackupRead(
       database.textboxSessions,
       database.wordBoxes,
       database.wordRounds,
+      database.practiceLevels,
       database.backupRecovery,
     ],
     async () => {
@@ -455,6 +458,26 @@ export async function restorePersonalLearningBackupRead(
         } else {
           // Abgeschlossene Runden sind unveränderlich: Inhalt weicht ab.
           result.conflicts.push({ collection: "wordRounds", id: round.id });
+        }
+      }
+
+      for (const level of backup.data.practiceLevels) {
+        const current = readOneTolerant(
+          practiceLevelSchema,
+          await database.practiceLevels.get(level.id),
+        );
+        // Der weitere Schritt gilt; ein älterer Stand stuft nie zurück.
+        if (!current) {
+          await database.practiceLevels.put(level);
+          result.added += 1;
+        } else if (
+          sameJson(current, level) ||
+          furtherLevel(current, level) === current
+        ) {
+          result.unchanged += 1;
+        } else {
+          await database.practiceLevels.put(level);
+          result.updated += 1;
         }
       }
     },

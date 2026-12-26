@@ -78,7 +78,7 @@ describe("verlustfreie Sicherung unbekannter Originaldaten", () => {
     }
     expect(await target.learningBoxFolders.get(folder.id)).toEqual(folder);
     expect(await target.backupRecovery.count()).toBe(0);
-    expect(target.verno).toBe(8);
+    expect(target.verno).toBe(9);
   });
 
   it("bewahrt unbekannte lokale Felder vor dem Ersetzen durch einen neueren Import", async () => {

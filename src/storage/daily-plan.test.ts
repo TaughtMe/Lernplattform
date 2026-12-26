@@ -592,10 +592,10 @@ describe("Tagesportion im Speicher", () => {
     );
   });
 
-  it("erhält die Tabelle mit Version 8 und nimmt sie nicht in die Sicherung auf", async () => {
+  it("erhält die Tabelle in der aktuellen Version und nimmt sie nicht in die Sicherung auf", async () => {
     const database = createDatabase();
     await database.open();
-    expect(database.verno).toBe(8);
+    expect(database.verno).toBe(9);
     expect(database.tables.map((table) => table.name)).toContain("dailyPlans");
     await createDailyPlanRepository(database).today(NOW);
     const backup = await exportPersonalLearningBackup(database, NOW);
