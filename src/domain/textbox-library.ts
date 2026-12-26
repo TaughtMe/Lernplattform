@@ -11,9 +11,9 @@ type LibraryEntry = TextboxText & { review: TextboxReview };
 
 /**
  * Welle 1 (TXT-001 bis TXT-015) und Welle 2 (TXT-016 bis TXT-050). Die Texte
- * sind Entwürfe eines KI-Agenten und fachlich **nicht** geprüft (siehe
- * docs/inhalte/textbox.md). Die bekannten Fehler (TXT-002, 011, 024, 034, 046)
- * sind am 14.11.2026 korrigiert; geprüft ist damit noch kein Text.
+ * sind Entwürfe eines KI-Agenten. 38 davon sind am 26.12.2026 fachlich
+ * freigegeben; 12 sind für die Mittelschule zu kindlich und zurückgestellt,
+ * sie bleiben „ungeprüft“ (Liste in docs/inhalte/textbox.md).
  */
 const DRAFT_TEXTS: readonly LibraryEntry[] = [
   // ── Leicht ────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Wir spielen am Bach. Das Wasser ist kalt und klar. Unser Drachen fliegt hoch über die Wiese. Ich sehe eine Biene und ein kleines Tier im Gras. Es ist ein schöner Tag und wir haben viel Spaß.",
     targetWords: ["spielen", "fliegt", "Wiese", "Biene", "Tier", "viel"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-004",
@@ -59,7 +59,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Heute gehe ich zum Bäcker. Ich muss Brot und süße Brötchen kaufen. Die Straße ist heiß und der Laden ist voll. Die Bäckerin lässt mich ein Stück probieren. Es schmeckt sehr gut. Ich esse es auf und trage die Tüte nach Hause. Dort essen wir alle zusammen.",
     targetWords: ["muss", "süße", "Straße", "heiß", "lässt", "esse", "essen"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-005",
@@ -70,7 +70,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Im Wald lebt ein Hase. Er hat ein weiches Fell und lange Ohren. Am Tag versteckt er sich im Gras. Abends geht er auf Futtersuche. Er läuft über den Weg bis zum Feld am Berg. Ein Hund kann ihn nur schwer finden. Das Kind sieht ihn manchmal von weitem.",
     targetWords: ["Wald", "Tag", "Weg", "Feld", "Berg", "Hund", "Kind"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   // ── Mittel ────────────────────────────────────────────────────────────
   {
@@ -95,7 +95,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "gewinnen",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-007",
@@ -115,7 +115,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "wieder",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-008",
@@ -161,7 +161,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Blütenstaub",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-010",
@@ -182,7 +182,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Nachmittag",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   // ── Schwer ────────────────────────────────────────────────────────────
   {
@@ -207,7 +207,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Bett",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-012",
@@ -230,7 +230,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Futter",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-013",
@@ -256,7 +256,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Gemüsegarten",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-014",
@@ -283,7 +283,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "begleiten",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-015",
@@ -316,7 +316,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Verkäufer",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-016",
@@ -368,7 +368,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Im Sommer ist es heiß. Wir gehen ins Schwimmbad und springen ins Wasser. Das Wasser ist nass und kalt. Auf der Wiese essen wir ein großes Eis. Papa isst eine Brezel. Ich muss mein Handtuch auswringen, weil es ganz nass ist. Am Abend gehen wir müde nach Hause.",
     targetWords: ["heiß", "Wasser", "nass", "essen", "großes", "isst", "muss"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-019",
@@ -397,7 +397,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Die Biene ist ein kleines Tier. Sie fliegt von Blume zu Blume und sammelt süßen Nektar. Viele Bienen leben in einem Stock. Im Frühling und im Sommer sind sie sehr fleißig. Ohne die Bienen gäbe es nicht so viel Obst.",
     targetWords: ["Biene", "Tier", "fliegt", "Viele", "Bienen", "viel"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-021",
@@ -416,7 +416,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Kasse",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-022",
@@ -446,7 +446,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Auf dem Weg zur Schule gehe ich am Wald vorbei. Mein Freund Jan wartet an der Ecke. Er hat ein neues Rad. Wir gehen zusammen, bis wir am Hof ankommen. Im Unterricht malt er ein Bild von einem Berg. Seine Hand ist schnell und sicher.",
     targetWords: ["Weg", "Wald", "Freund", "Rad", "Bild", "Berg", "Hand"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-024",
@@ -457,7 +457,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Am Sonntag fahren wir mit dem Fahrrad zum See. Papa nimmt eine Karte mit, damit wir den Weg nicht verlieren. Unterwegs sehen wir ein Reh. Am See ist das Wasser schon kühl. Mama holt aus der Tasche eine Banane. Ich esse sie schnell auf, weil ich sehr hungrig bin. Um fünf Uhr fahren wir wieder nach Hause.",
     targetWords: ["fahren", "Fahrrad", "kühl", "sehr", "Uhr"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-025",
@@ -475,7 +475,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Sandkasten",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-026",
@@ -486,7 +486,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Im Herbst fallen die Blätter von den Bäumen. Wir ziehen warme Jacken an und gehen in den Wald. Dort sammeln wir Kastanien und Eicheln. Unser Drachen fliegt hoch über das Feld. Danach trinken wir zu Hause heißen Tee und essen Kuchen. Am Abend zünden wir eine Kerze an.",
     targetWords: ["fallen", "Blätter", "ziehen", "sammeln", "fliegt", "essen"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-027",
@@ -510,7 +510,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "liegt",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-028",
@@ -531,7 +531,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "nass",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-029",
@@ -556,7 +556,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Erfahrung",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-030",
@@ -645,7 +645,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Abend",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-034",
@@ -667,7 +667,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "fühle",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-035",
@@ -687,7 +687,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Waldspielplatz",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-036",
@@ -708,7 +708,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "denn",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-037",
@@ -729,7 +729,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Futter",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-038",
@@ -752,7 +752,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Wohnung",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-039",
@@ -777,7 +777,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "viel",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-040",
@@ -803,7 +803,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "vergaß",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-041",
@@ -887,7 +887,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "alle",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-044",
@@ -921,7 +921,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Ästen",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-045",
@@ -943,7 +943,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Bild",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-046",
@@ -968,7 +968,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "fehlt",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-047",
@@ -997,7 +997,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Waldkauz",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-048",
@@ -1022,7 +1022,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "sehr",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-049",
@@ -1056,7 +1056,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "verabschiedet",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-050",
@@ -1081,7 +1081,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "dass",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
 ];
 

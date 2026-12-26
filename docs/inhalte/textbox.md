@@ -50,16 +50,25 @@ Die Texte stehen in `src/domain/textbox-library.ts` und werden beim Laden mit
 ## Stand
 
 Welle 1 (`TXT-001` bis `TXT-015`) und Welle 2 (`TXT-016` bis `TXT-050`) sind
-**Entwürfe**. Sie wurden von einem KI-Agenten verfasst und sind noch **nicht**
-fachlich geprüft. Aufteilung: je Schwierigkeit mindestens 10 Texte (aktuell 16
+von einem KI-Agenten verfasst. 38 Texte sind fachlich freigegeben, 12
+zurückgestellt (siehe unten). Aufteilung: je Schwierigkeit mindestens 10 Texte (aktuell 16
 leicht, 17 mittel, 17 schwer), jeder Schwerpunkt in mindestens 2 Texten.
 
 **Prüfvermerk (Entscheidung vom 12.11.2026).** Die Texte bleiben sichtbar.
 Jeder Text trägt in `textbox-library.ts` das interne Feld `review`
 (`"ungeprüft"` oder `"geprüft"`), abrufbar über `textboxReview(id)`. Das Feld
 geht nicht in `TextboxText` ein und erscheint nicht in der Oberfläche. Nach
-der Prüfung eines Textes setzt die Lehrkraft es auf `"geprüft"`. Heute sind
-alle 50 Texte `"ungeprüft"`.
+der Freigabe eines Textes wird es auf `"geprüft"` gesetzt.
+
+**Freigabe vom 26.12.2026.** 38 Texte sind `"geprüft"`. Zurückgestellt und
+weiter `"ungeprüft"` sind 12 Texte, die für die Mittelschule zu kindlich sind:
+TXT-001, 002, 008, 016, 017, 019, 022, 030, 031, 032, 041 und 042. Sie bleiben
+sichtbar und sollen später durch Texte für Jugendliche ersetzt werden.
+
+Dabei korrigiert: TXT-010, 013, 014, 027, 028, 039, 044 und 046 (Widersprüche,
+Sachfehler, schiefe Formulierungen). Neue Zielwörter sind „verstauten“ statt
+„verpackten“ (TXT-014) und „Schneemann“ statt „Mann“ (TXT-027). Bei TXT-036
+entfällt der Schwerpunkt „ie“, weil kein Zielwort ein ie enthält.
 
 **Korrekturen vom 14.11.2026** (Bericht 10, Abschnitt 2.2; Bericht 20, F11):
 Silbentrennendes h (se-hen, Reh, na-he) war als Dehnungs-h ausgezeichnet. Der
