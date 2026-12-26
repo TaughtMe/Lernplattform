@@ -144,6 +144,14 @@ test("Fehler aus dem Startpunkt erscheinen im Profil und im Tagestraining", asyn
   expect((await analyzeAccessibility(page)).violations).toEqual([]);
   await expectNoHorizontalScroll(page);
 
+  // Der gemerkte Schritt steht in der Ansicht für die Lehrkraft.
+  await page.getByRole("button", { name: "Meinen Stand zeigen" }).click();
+  await expect(
+    page.getByRole("region", { name: "Mein Schritt" }),
+  ).toContainText("Plus und Minus bis 10");
+  expect((await analyzeAccessibility(page)).violations).toEqual([]);
+  await expectNoHorizontalScroll(page);
+
   // Tagestraining: Die Fehler kommen zuerst.
   await page.goto("/lernen/training");
   await expect(

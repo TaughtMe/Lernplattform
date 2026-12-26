@@ -52,3 +52,18 @@
 .showLevel {
   font-size: 18px;
 }
+.showStep {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 22px;
+  font-weight: 800;
+}
+.showStepMeta {
+  font-size: 18px;
+  font-weight: 600;
+}

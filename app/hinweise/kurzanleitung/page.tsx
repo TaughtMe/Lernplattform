@@ -71,6 +71,11 @@ export default function KurzanleitungPage() {
           dann täglich eine kurze Portion: eigene Fehler, Wiederholungen und
           Neues. Kopfrechnen braucht kein Material.
         </p>
+        <p>
+          Wie weit ein Kind ist, zeigt es Ihnen auf seinem Gerät: „Mein Stand“,
+          dann „Meinen Stand zeigen“. Dort stehen der Schritt in Rechtschreibung
+          und Kopfrechnen und das Ergebnis der letzten Übungen.
+        </p>
       </section>
 
       <section>

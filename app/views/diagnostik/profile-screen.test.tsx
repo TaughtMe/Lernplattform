@@ -1,8 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CompetenceEntry } from "../../../src/domain/competence-profile";
-import { competenceExplanation, profileGroups } from "./profile-copy";
+import {
+  competenceExplanation,
+  profileGroups,
+  profileSteps,
+} from "./profile-copy";
 import { ProfileScreen } from "./profile-screen";
+import { MATH_LEVELS, SPELLING_LEVELS } from "../../../src/domain/start-point";
 
 function entry(input: Partial<CompetenceEntry> = {}): CompetenceEntry {
   return {
@@ -236,5 +241,64 @@ describe("Kompetenzprofil: Meinen Stand zeigen (L25-7)", () => {
     expect(
       screen.queryByRole("button", { name: "Meinen Stand zeigen" }),
     ).toBeNull();
+  });
+});
+
+describe("Meinen Stand zeigen: gemerkter Schritt", () => {
+  const since = "2026-12-01T08:00:00.000Z";
+  const spelling = {
+    level: {
+      id: "spelling" as const,
+      levelId: SPELLING_LEVELS[1]!.collectionId,
+      since,
+    },
+    progress: { counted: 10, clean: 8, ready: false },
+  };
+
+  it("nennt Schritt, Platz und das Ergebnis der letzten Übungen", () => {
+    const math = {
+      level: { id: "math" as const, levelId: MATH_LEVELS[0]!.id, since },
+      progress: { counted: 0, clean: 0, ready: false },
+    };
+    expect(profileSteps([spelling, math])).toMatchObject([
+      {
+        subject: "Rechtschreibung",
+        position: `Schritt 2 von ${SPELLING_LEVELS.length}`,
+        result: "Zuletzt 8 von 10 Wörtern auf Anhieb richtig",
+      },
+      {
+        subject: "Kopfrechnen",
+        title: MATH_LEVELS[0]!.label,
+        position: `Schritt 1 von ${MATH_LEVELS.length}`,
+        result: "Noch kein neues Ergebnis",
+      },
+    ]);
+  });
+
+  it("lässt Bereiche ohne Startpunkt und unbekannte Schritte weg", () => {
+    expect(
+      profileSteps([
+        undefined,
+        { ...spelling, level: { ...spelling.level, levelId: "gibt-es-nicht" } },
+      ]),
+    ).toEqual([]);
+  });
+
+  it("steht nur in der Ansicht zum Zeigen", async () => {
+    const { default: userEvent } = await import("@testing-library/user-event");
+    render(
+      <ProfileScreen
+        status="ready"
+        groups={profileGroups([entry()])}
+        steps={profileSteps([spelling])}
+      />,
+    );
+    expect(screen.queryByText(/^Zuletzt/)).toBeNull();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Meinen Stand zeigen" }),
+    );
+    const section = screen.getByRole("region", { name: "Mein Schritt" });
+    expect(section).toHaveTextContent(/Zuletzt 8 von 10 Wörtern/);
+    expect(section).not.toHaveTextContent("%");
   });
 });
