@@ -1284,3 +1284,15 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Speicher:** Neuer Eintrag `lernraum:personal:dungeon:v1` im `localStorage` (laufender Lauf, ausgegebene Münzen, Funde, Schwierigkeit, Schreibzeiten der letzten zehn Aufgaben). Keine Migration in Dexie oder Supabase, keine Übertragung. Der Gastmodus löscht den Eintrag mit.
 
 **Bekannte Grenzen:** Der Eintrag steht nicht in der Sicherungsdatei. Die Aufgabe „Trick finden“ wird nicht als Lernereignis gespeichert. Schlappwerden, Karten für Mathe und Vokabeln sowie Duelle fehlen. Zahlen und Lernwirkung sind im Unterricht noch nicht erprobt.
+
+## 112. Komma-Übungen als Vorschau – 26. Dezember 2026
+
+**Beschlossen:** Der Entwickler hat 72 Sätze und 6 Hinweise zum Komma (Stufe F) am 26.12.2026 geprüft („passt“). Sie stehen auf der Seite „Sätze üben“, Bereich `kommas` auf `vorschau`.
+
+1. **Pakete:** „Komma in Aufzählungen“ (mit und/oder, aber, sondern) und „Komma beim Nebensatz“, je 36 Sätze. An 32 der 72 Stellen ist kein Komma richtig.
+2. **Formate:** „Entscheide im Satz“ (Komma oder kein Komma) und „Kommas setzen“ (das Wort antippen, nach dem ein Komma steht). Lückensatz und Diktat gibt es dafür nicht.
+3. **Proben:** Und-Probe bei Aufzählungen, Verbprobe beim Nebensatz.
+
+**Begründung:** Komma fehlte im Lernraum ganz (Entscheidung 104, „Bekannte Grenzen“). Die Gegenbeispiele folgen Entscheidung 101: Raten soll nicht reichen.
+
+**Bekannte Grenzen:** Runden werden nicht gespeichert (G-3). Eingeschobene Nebensätze, wörtliche Rede, „denn“ und Infinitivgruppen fehlen. Im Unterricht noch nicht erprobt.

@@ -227,8 +227,8 @@ Unterricht (Entscheidung 104); G-3 gilt weiter, gespeichert wird nichts.
 
 ## 14. Ergänzung vom 24.12.2026: Komma (Stufe F, Vorschau)
 
-Zwei Satzpakete auf derselben Seite, Bereich `kommas` auf `vorschau`. Die Sätze sind Entwurf (`review: null`) und
-erscheinen erst nach der Prüfung durch den Entwickler, auch in der Vorschau. Gespeichert wird nichts.
+Zwei Satzpakete auf derselben Seite, Bereich `kommas` auf `vorschau`. Sätze und Hinweise hat der
+Entwickler am 26.12.2026 geprüft (Entscheidung 112). Gespeichert wird nichts.
 
 | Teilkompetenz | Inhalt                             | Komma | Sätze |
 | ------------- | ---------------------------------- | ----- | ----- |

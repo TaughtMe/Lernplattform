@@ -140,6 +140,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 105 | Kernwörter: nur hören, dann schreiben; ohne Ton Lücke mit Auswahl | gültig | Implementiert | Ohne Ton weiter Auswahl aus zwei |
 | 106 | Startpunkt wird je Bereich gemerkt und steigt beim Üben mit (9 von 10, zwei Probeaufgaben) | gültig; nimmt den einmaligen Vorschlag aus 94 zurück | Implementiert | Zahlen sind Vorschlag; keine Lehrersicht |
 | 107 | Tintenwesen statt Tierbilder und Figuren, Level aus den Lernereignissen | gültig; nimmt die Tierbilder aus 47 und die Figuren aus 89 zurück | Implementiert | Dungeon, Münzen und Schlappwerden fehlen; Zahlen nicht erprobt |
+| 112 | Komma-Übungen mit zwei Satzpaketen als Vorschau (`kommas`) | gültig; ergänzt 91 und 104 | Implementiert | Wörtliche Rede und eingeschobene Nebensätze offen |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

@@ -53,7 +53,7 @@ const SOURCES: readonly unknown[] = [
   // Großschreibung im Satz (Entwurf).
   deSatzGrossNomen,
   deSatzGrossNominalisierung,
-  // Komma (Stufe F), Vorschau im Bereich `kommas` (Entwurf, Prüfung offen).
+  // Komma (Stufe F), Vorschau im Bereich `kommas` (geprüft 26.12.).
   deSatzKommaAufzaehlung,
   deSatzKommaNebensatz,
   // R20-2/R20-3: erstes Kernwortpaket, Auslaut (Entwurf, Prüfzeit messen).
