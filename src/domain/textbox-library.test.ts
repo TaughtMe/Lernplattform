@@ -117,9 +117,26 @@ describe("Textbibliothek", () => {
   });
 
   it("trägt je Text einen internen Prüfvermerk, der nicht an die Oberfläche geht", () => {
-    // Entscheidung vom 12.11.2026: Texte bleiben sichtbar, intern „ungeprüft“.
+    // Entscheidung vom 12.11.2026: Alle Texte bleiben sichtbar. Freigabe vom
+    // 26.12.2026: 38 Texte geprüft, diese 12 zurückgestellt (zu kindlich).
+    const zurueckgestellt = new Set([
+      "TXT-001",
+      "TXT-002",
+      "TXT-008",
+      "TXT-016",
+      "TXT-017",
+      "TXT-019",
+      "TXT-022",
+      "TXT-030",
+      "TXT-031",
+      "TXT-032",
+      "TXT-041",
+      "TXT-042",
+    ]);
     for (const text of TEXTBOX_TEXTS) {
-      expect(textboxReview(text.id), text.id).toBe("ungeprüft");
+      expect(textboxReview(text.id), text.id).toBe(
+        zurueckgestellt.has(text.id) ? "ungeprüft" : "geprüft",
+      );
       expect(Object.keys(text), text.id).not.toContain("review");
     }
     expect(textboxReview("TXT-999")).toBeUndefined();

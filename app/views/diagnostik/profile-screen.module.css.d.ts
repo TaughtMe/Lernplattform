@@ -7,6 +7,8 @@ declare const styles: {
   readonly showLevel: string;
   readonly showList: string;
   readonly showRow: string;
+  readonly showStep: string;
+  readonly showStepMeta: string;
   readonly showTitle: string;
 };
 export default styles;

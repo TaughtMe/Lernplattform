@@ -81,6 +81,14 @@ export function levelPosition(level: Pick<PracticeLevel, "id" | "levelId">) {
   return levelIds(level.id).indexOf(level.levelId);
 }
 
+/** „Schritt 4 von 9“: Platz in der Stufenfolge; `undefined` bei unbekanntem Schritt. */
+export function levelStep(level: Pick<PracticeLevel, "id" | "levelId">) {
+  const position = levelPosition(level);
+  return position < 0
+    ? undefined
+    : { step: position + 1, total: levelIds(level.id).length };
+}
+
 /** Der nächste Schritt; beim letzten `undefined`. */
 export function nextLevelId(
   level: Pick<PracticeLevel, "id" | "levelId">,

@@ -1313,6 +1313,20 @@ Vorschlag aus der Umsetzung, nicht einzeln bestätigt: Der Startpunkt beginnt we
 
 **Bekannte Grenzen:** Brüche und Prozent fehlen weiter. Im Live-Raum gibt es die neuen Arten nicht.
 
+## 111. Der Schritt steht in „Meinen Stand zeigen“ – 26. Dezember 2026
+
+**Beschlossen:** Der Entwickler hat der Übernahme am 26.12.2026 zugestimmt, einschließlich der Ergebniszahlen und des Absatzes in der Kurzanleitung. Der gemerkte Schritt aus Entscheidung 106 steht in „Meinen Stand zeigen“ (L25-7). Der Schüler zeigt der Lehrkraft auf dem eigenen Gerät je Bereich den Schritt, seinen Platz in der Stufenfolge und das Ergebnis der letzten bis zu zehn Aufgaben. Anlass ist der Hinweis des Entwicklers vom 26.12.2026, den Stand eher anhand der Übungen zu beurteilen.
+
+1. **Datenfluss:** Es wird nichts übertragen und nichts zusätzlich gespeichert. Server, Live-Raum und Lehrergerät erhalten den Schritt nicht.
+2. **Ergebnis:** Es zählen dieselben Aufgaben wie für das Aufrücken (Entscheidung 106). Abschreiben, Lückenwörter und Auswahl zählen nicht.
+3. **Ansicht:** Der Schritt steht nur in der Ansicht zum Zeigen, ohne Prozentzahl und ohne Fehlerwörter.
+
+**Ändert:** L25-7 zeigte bisher keine Zahlen.
+
+**Verworfen, solange die Klärung mit der Schulleitung (S1) offen ist:** ein Kurzbericht per QR an das Lehrergerät (L25-13) und der Schritt im Live-Raum. Beide übertragen Lernstände einzelner Schüler.
+
+**Bekannte Grenzen:** Die Lehrkraft muss zum Gerät gehen; eine Klassenübersicht gibt es nicht. Ohne Startpunkt fehlt der Schritt.
+
 ## 112. Komma-Übungen als Vorschau – 26. Dezember 2026
 
 **Beschlossen:** Der Entwickler hat 72 Sätze und 6 Hinweise zum Komma (Stufe F) am 26.12.2026 geprüft („passt“). Sie stehen auf der Seite „Sätze üben“, Bereich `kommas` auf `vorschau`.

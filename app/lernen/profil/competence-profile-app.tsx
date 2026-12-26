@@ -3,16 +3,31 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CompetenceProfile } from "../../../src/domain/competence-profile";
 import { createCompetenceProfileRepository } from "../../../src/storage/competence-profile";
-import { profileGroups } from "../../views/diagnostik/profile-copy";
+import {
+  profileGroups,
+  profileSteps,
+} from "../../views/diagnostik/profile-copy";
 import { ProfileScreen } from "../../views/diagnostik/profile-screen";
+import {
+  usePracticeLevels,
+  type PracticeLevelStore,
+} from "../startpunkt/use-practice-levels";
 
 type Load = () => Promise<CompetenceProfile>;
 
 /**
  * Container für „Mein Stand“: lädt den Lernstand einmal und zeigt das
- * Profil. Gespeichert wird nichts. `load` ist für Tests einspeisbar.
+ * Profil, dazu den gemerkten Schritt je Bereich. Gespeichert und übertragen
+ * wird nichts. `load` und `levelStore` sind für Tests einspeisbar.
  */
-export function CompetenceProfileApp({ load }: { load?: Load | undefined }) {
+export function CompetenceProfileApp({
+  load,
+  levelStore,
+}: {
+  load?: Load | undefined;
+  levelStore?: PracticeLevelStore | undefined;
+}) {
+  const { levels } = usePracticeLevels(levelStore);
   const loadProfile = useMemo<Load>(
     () => load ?? (() => createCompetenceProfileRepository().load()),
     [load],
@@ -43,6 +58,7 @@ export function CompetenceProfileApp({ load }: { load?: Load | undefined }) {
       groups={
         state.status === "ready" ? profileGroups(state.profile.entries) : []
       }
+      steps={profileSteps([levels.spelling, levels.math])}
     />
   );
 }
