@@ -172,12 +172,6 @@ export function buildLearningWordPattern(word: string, stage: 2 | 3): string {
     .join("");
 }
 
-export function buildLearningWordLengthPattern(word: string): string {
-  return Array.from(word)
-    .map((letter) => (letterPattern.test(letter) ? "_" : letter))
-    .join(" ");
-}
-
 export type LearningWordBlockWord = {
   word: string;
   correct: boolean;
