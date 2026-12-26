@@ -13,6 +13,7 @@ import {
   checkMentalMathAnswer,
   evaluateMentalMathExpression,
   parseMentalMathExpression,
+  spokenMathTask,
   stripAnswerUnit,
   toggleAnswerSign,
   type MentalMathTask,
@@ -28,6 +29,7 @@ import {
   generateMathTasks,
   groupedNumber,
   mathKindHint,
+  parsePercentTask,
   roundToPlace,
   type MathKindId,
 } from "./mental-math-kinds";
@@ -394,6 +396,59 @@ describe("Negative Zahlen", () => {
   });
 });
 
+describe("Prozent", () => {
+  const percent = (source: string, answer: number): MentalMathTask => ({
+    id: "p",
+    prompt: source,
+    source,
+    answer,
+    operation: "mixed-expression",
+    kind: "percent",
+    skillId: "math:percent:20",
+  });
+
+  it("hat ganze Ergebnisse und bequeme Prozentsätze", () => {
+    for (const task of tasksOf("percent", 200)) {
+      const { rate, base } = parsePercentTask(task)!;
+      expect([1, 5, 10, 20, 25, 30, 50, 75]).toContain(rate);
+      expect(task.answer).toBe((rate * base) / 100);
+      expect(Number.isInteger(task.answer)).toBe(true);
+      expect(checkMentalMathAnswer(task, String(task.answer))).toBe(true);
+      expect(mentalMathSolutionSteps(task).at(-1)).toMatch(
+        /^Jetzt rechnest du zu Ende: /,
+      );
+    }
+  });
+
+  it("nimmt bei Geld die Antwort mit und ohne Euro", () => {
+    const task = tasksOf("percent", 60).find((entry) =>
+      entry.prompt.endsWith(" €"),
+    )!;
+    expect(checkMentalMathAnswer(task, `${task.answer} €`)).toBe(true);
+    expect(checkMentalMathAnswer(task, `${task.answer} %`)).toBe(false);
+  });
+
+  it("erkennt das Teilen durch die Prozentzahl und zeigt leichte Anteile", () => {
+    const task = percent("20 % von 60", 12);
+    expect(classifyMentalMathError(task, "3")).toBe("percent-divisor");
+    expect(mentalMathHint(task, "percent-divisor")).toContain("ein Zehntel");
+    expect(classifyMentalMathError(percent("10 % von 70", 7), "7")).toBe(
+      "unknown",
+    );
+  });
+
+  it("zeigt den Weg ohne das Ergebnis und liest „Prozent“ vor", () => {
+    const steps = (source: string, answer: number) =>
+      mentalMathSolutionSteps(percent(source, answer)).join(" ");
+    expect(steps("20 % von 60", 12)).toContain("2 · 6");
+    expect(steps("20 % von 60", 12)).not.toContain("12");
+    expect(steps("75 % von 80", 60)).toContain("3 · 20");
+    expect(steps("75 % von 80", 60)).not.toContain("60");
+    expect(steps("5 % von 80", 4)).toContain("8 : 2");
+    expect(spokenMathTask("25 % von 80")).toBe("25 Prozent von 80");
+  });
+});
+
 describe("Runde mit mehreren Arten", () => {
   it("ist mit festem Zufall reproduzierbar und enthält jede gewählte Art", () => {
     const first = generateMathKindTasks(
@@ -484,6 +539,7 @@ describe("Speicherformat und Familien", () => {
       "Rechenregeln",
       "Komma mal und geteilt",
       "Negative Zahlen",
+      "Prozent",
     ]);
   });
 

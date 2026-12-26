@@ -522,6 +522,7 @@ export function spokenMathText(input: string) {
   }
   return text
     .replace(/\^\s*(-?\d+)/g, " hoch $1 ")
+    .replace(/%/g, " Prozent ")
     .replace(/\+/g, " plus ")
     .replace(/[-−]/g, " minus ")
     .replace(/[*×·]/g, " mal ")
@@ -1003,7 +1004,9 @@ export function expectedAnswerUnit(task: {
   if (task.kind === "units")
     return task.prompt.match(/=\s*_\s*(\S+)\s*$/)?.[1] ?? null;
   if (
-    (task.kind === "decimal" || task.kind === "decimalTimes") &&
+    (task.kind === "decimal" ||
+      task.kind === "decimalTimes" ||
+      task.kind === "percent") &&
     task.prompt.includes("€")
   )
     return "€";

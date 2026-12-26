@@ -340,6 +340,7 @@ const MATH_KIND_FAMILY_LABEL: Record<string, string> = {
   regeln: "Rechenregeln",
   "komma-mal": "Komma mal und geteilt",
   negativ: "Negative Zahlen",
+  prozent: "Prozent",
 };
 
 /** Lesbarer Name einer Aufgabenfamilie (`mathFamilyKey`), z. B. „Mal: Reihe 7“. */

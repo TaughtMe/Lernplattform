@@ -9,7 +9,11 @@ import {
   type MentalMathTask,
 } from "./mental-math";
 import { expressionSteps } from "./mental-math-expression-steps";
-import { mathKindHint, mathKindSolutionSteps } from "./mental-math-kinds";
+import {
+  mathKindHint,
+  mathKindSolutionSteps,
+  parsePercentTask,
+} from "./mental-math-kinds";
 import {
   digitwiseSubtraction,
   hasHundredsBridge,
@@ -40,6 +44,7 @@ export type MentalMathErrorKind =
   | "smaller-from-larger"
   | "hundreds-bridge"
   | "order-rule"
+  | "percent-divisor"
   | "unknown";
 
 /**
@@ -62,6 +67,7 @@ export const MENTAL_MATH_ERROR_LABELS: Readonly<
   "smaller-from-larger": "stellenweise kleiner von größer",
   "hundreds-bridge": "Übertrag bei Hundertern",
   "order-rule": "Rechenregeln nicht beachtet",
+  "percent-divisor": "durch die Prozentzahl geteilt",
 };
 
 /** Toleranz für Vergleiche von Dezimalzahlen (Aufgaben rechnen mit 1e-9). */
@@ -147,6 +153,8 @@ function swappedAdjacentDigits(expected: number, given: number) {
  *
  * 0. `order-rule`: nur bei der Art „Rechenregeln“, stur von links nach rechts
  *    gerechnet (4 + 3 · 6 = 42 statt 22).
+ *    `percent-divisor`: nur bei „Prozent“, durch die Prozentzahl geteilt
+ *    (20 % von 60 = 3 statt 12).
  * 1. `sign`: richtige Zahl, falsches Vorzeichen.
  * 2. `digit-swap`: zwei benachbarte Ziffern vertauscht (54 statt 45).
  * 3. `place-value` / `decimal-point`: Faktor 10 oder 100 daneben, ohne bzw.
@@ -182,6 +190,9 @@ export function classifyMentalMathError(
 
   if (task.kind === "order" && same(given, leftToRight(task.source)))
     return "order-rule";
+  const percent = task.kind === "percent" ? parsePercentTask(task) : null;
+  if (percent && same(given, percent.base / percent.rate))
+    return "percent-divisor";
 
   if (expected !== 0 && same(given, -expected)) return "sign";
   if (swappedAdjacentDigits(expected, given)) return "digit-swap";
@@ -343,6 +354,8 @@ export function mentalMathHint(
       return `Du darfst in jeder Stelle nicht einfach die kleinere Zahl von der größeren abziehen. ${bridgeHint(parts) ?? "Rechne in Schritten über den vollen Zehner."}`;
     case "order-rule":
       return MIXED_STRATEGY;
+    case "percent-divisor":
+      return mathKindHint(task);
     case "hundreds-bridge":
       return "Achte auf den Übertrag bei den Hundertern: Rechne zuerst bis zum vollen Hunderter und dann den Rest.";
   }

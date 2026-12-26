@@ -100,7 +100,7 @@ Unabhängig von jeder Vision. Alles ist klein. Geordnet nach Schaden für Kinder
 | --- | --- | --- |
 | **Leseverständnis** | L21-5, L21-6, L21-8, L21-10 | neuer Bereich mit viel Prüfzeit. Lautlese-Formate höchstens als Zusatz |
 | Englisch-Ausbau, Hörmodus, Formenreihen | R23-3, R23-5, R23-6, R23-8 bis R23-12 | erst den Grundwortschatz erproben |
-| Brüche und Prozent; Bilder als Hilfe | MA-12, MA-6 bis MA-9 | erst bei belegtem Bedarf |
+| Brüche; Bilder als Hilfe | MA-12 (Prozent ist umgesetzt, Entscheidung 113), MA-6 bis MA-9 | erst bei belegtem Bedarf |
 | Klasse gegen die Uhr, Teams, weitere Live-Formate | M24-2, M24-3, M24-7, M24-8, R23-20, MA-10 | nach Erprobung von Battle und Klassenziel |
 | **Gruppen-Memory / Zuordnen-Duell im Live-Raum** | neu (Idee des Entwicklers vom 15.11.2026) | Paare finden gegeneinander oder in Gruppen, auf mehreren Geräten im Live-Raum; nach Erprobung von Battle und Zuordnen |
 | Klassengerät-Modus | L25-8 | nach Erprobung des Schnellstarts |

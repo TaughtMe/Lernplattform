@@ -17,10 +17,11 @@ function task(source: string, gap?: MathGapSlot) {
 
 /**
  * Testkatalog (Erfolgskriterium D-008): je Fehlerart drei Beispiele.
- * `order-rule` gibt es nur bei der Art „Rechenregeln“ (mental-math-kinds.test.ts).
+ * `order-rule` und `percent-divisor` gibt es nur bei den Arten „Rechenregeln“ und
+ * „Prozent“ (mental-math-kinds.test.ts).
  */
 const catalogue: Record<
-  Exclude<MentalMathErrorKind, "order-rule">,
+  Exclude<MentalMathErrorKind, "order-rule" | "percent-divisor">,
   [source: string, given: string, gap?: MathGapSlot][]
 > = {
   "tens-bridge": [
@@ -577,6 +578,7 @@ describe("Bezeichnungen für Lehrkräfte", () => {
       "smaller-from-larger": "stellenweise kleiner von größer",
       "hundreds-bridge": "Übertrag bei Hundertern",
       "order-rule": "Rechenregeln nicht beachtet",
+      "percent-divisor": "durch die Prozentzahl geteilt",
     });
   });
 });

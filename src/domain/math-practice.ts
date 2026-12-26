@@ -364,6 +364,7 @@ const MATH_KIND_FAMILY = {
   order: "regeln",
   decimalTimes: "komma-mal",
   negative: "negativ",
+  percent: "prozent",
 } as const;
 
 function baseMathFamilyKey(

@@ -1338,3 +1338,17 @@ Vorschlag aus der Umsetzung, nicht einzeln bestätigt: Der Startpunkt beginnt we
 **Begründung:** Komma fehlte im Lernraum ganz (Entscheidung 104, „Bekannte Grenzen“). Die Gegenbeispiele folgen Entscheidung 101: Raten soll nicht reichen.
 
 **Bekannte Grenzen:** Runden werden nicht gespeichert (G-3). Eingeschobene Nebensätze, wörtliche Rede, „denn“ und Infinitivgruppen fehlen. Im Unterricht noch nicht erprobt.
+
+## 113. Prozent im Kopf als weiterer Schritt – 26. Dezember 2026
+
+**Beschlossen:** Auf die Frage „Prozent im Kopf jetzt schon als weiteren Schritt aufnehmen?“ hat der Entwickler am 26.12.2026 „Ja, Prozent jetzt aufnehmen“ gewählt. „Prozent“ folgt als letzter Schritt auf „Negative Zahlen“ und ist auch als Aufgabenart im freien Üben und in Aufträgen wählbar.
+
+Vorschlag aus der Umsetzung, nicht einzeln bestätigt: Gefragt ist nur der Prozentwert („25 % von 80“, „20 % von 60 €“) mit den Sätzen 1, 5, 10, 20, 25, 30, 50 und 75 %. Alle Ergebnisse sind ganze Zahlen. Der Lösungsweg geht über leichte Anteile (Hälfte, Viertel, Zehntel). Wer durch die Prozentzahl teilt (20 % von 60 = 3), bekommt den passenden Tipp.
+
+**Zurückgenommen:** Aus Entscheidung 69 das „später“ für Prozent im Kopf und aus der Roadmap die Bedingung „erst bei belegtem Bedarf“, beides nur für Prozent. Brüche bleiben draußen.
+
+**Begründung:** Prozent ist Kernstoff der Klassen 7 bis 9.
+
+**Speicher:** Keine Migration. Aufgaben tragen den neuen Wert `percent` im Feld `kind`; eine ältere App-Version kann Sicherungen damit erst nach der Aktualisierung lesen.
+
+**Bekannte Grenzen:** Prozentsatz, Grundwert und Rabattaufgaben fehlen. Im Live-Raum gibt es die Art nicht.

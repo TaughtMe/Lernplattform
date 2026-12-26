@@ -296,8 +296,8 @@ describe("Startpunkt: Kopfrechnen (MA-4)", () => {
       tasks.map(() => true),
     );
     expect(mathSuggestion(tasks, given)).toMatchObject({
-      levelId: "negativ",
-      practice: { mathKinds: ["negative"] },
+      levelId: "prozent",
+      practice: { mathKinds: ["percent"] },
       reason: "all-correct",
     });
   });

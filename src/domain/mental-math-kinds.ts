@@ -27,6 +27,7 @@ export const MATH_KINDS = [
   "order",
   "decimalTimes",
   "negative",
+  "percent",
 ] as const;
 export type MathKindId = (typeof MATH_KINDS)[number];
 
@@ -40,6 +41,7 @@ export const MATH_KIND_LABELS: Record<MathKindId, string> = {
   order: "Rechenregeln",
   decimalTimes: "Komma mal und geteilt",
   negative: "Negative Zahlen",
+  percent: "Prozent",
 };
 
 /** Beispiele für die Einstellung, ohne Lösung. */
@@ -52,6 +54,7 @@ export const MATH_KIND_EXAMPLES: Record<MathKindId, string> = {
   order: "4 + 3 · 6",
   decimalTimes: "0,6 · 7",
   negative: "−8 + 15",
+  percent: "25 % von 80",
 };
 
 /**
@@ -478,6 +481,52 @@ function negativeTask(random: Random, index: number): MentalMathTask {
   return withKind(task, "negative", task.operation, minusSigns(task.prompt));
 }
 
+/**
+ * Prozentsätze im Kopf. Der Grundwert ist ein Vielfaches von `step`, damit das
+ * Ergebnis eine ganze Zahl ist.
+ */
+const PERCENT_RATES = [
+  { rate: 50, step: 2, low: 5, high: 100 },
+  { rate: 25, step: 4, low: 2, high: 30 },
+  { rate: 75, step: 4, low: 2, high: 25 },
+  { rate: 10, step: 10, low: 2, high: 90 },
+  { rate: 20, step: 10, low: 2, high: 40 },
+  { rate: 30, step: 10, low: 2, high: 20 },
+  { rate: 5, step: 20, low: 1, high: 20 },
+  { rate: 1, step: 100, low: 2, high: 30 },
+] as const;
+
+/** Prozentaufgabe „25 % von 80“ (auch mit Euro). Die Zeile hat kein Rechenzeichen. */
+export function buildPercentTask(
+  rate: number,
+  base: number,
+  index: number,
+  money = false,
+): MentalMathTask {
+  return {
+    id: `math-${index}-percent-${rate}-${base}`,
+    prompt: `${rate} % von ${groupedNumber(base)}${money ? " €" : ""}`,
+    source: `${rate} % von ${base}`,
+    answer: exact((rate * base) / 100),
+    operation: "mixed-expression",
+    kind: "percent",
+    skillId: `math:percent:${rate}`,
+  };
+}
+
+/** Zerlegte Prozentaufgabe („25 % von 80“). */
+export function parsePercentTask(task: Pick<MentalMathTask, "source">) {
+  const match = task.source.match(/^(\d+)\s*% von (\d+)$/);
+  return match ? { rate: Number(match[1]), base: Number(match[2]) } : null;
+}
+
+/** Prozent: der Prozentwert zu bequemen Sätzen, jede vierte Aufgabe mit Euro. */
+function percentTask(random: Random, index: number): MentalMathTask {
+  const { rate, step, low, high } = pick(random, PERCENT_RATES);
+  const base = randomInteger(random, low, high) * step;
+  return buildPercentTask(rate, base, index, random() < 0.25);
+}
+
 const KIND_GENERATORS: Record<
   MathKindId,
   (random: Random, index: number) => MentalMathTask
@@ -490,6 +539,7 @@ const KIND_GENERATORS: Record<
   order: orderTask,
   decimalTimes: decimalTimesTask,
   negative: negativeTask,
+  percent: percentTask,
 };
 
 /**
@@ -647,9 +697,39 @@ function negativeSteps(
   return [...steps, finish(`${left} ${plus ? "+" : "−"} ${amount}`)];
 }
 
+/** Anteil zuerst, dann der Rest: 20 % sind zwei Mal 10 %, 5 % die Hälfte davon. */
+function percentSteps(
+  { rate, base }: { rate: number; base: number },
+  finish: (rest?: string) => string,
+) {
+  const shown = groupedNumber(base);
+  const tenth = groupedNumber(base / 10);
+  if (rate === 50) return ["50 % sind die Hälfte.", finish(`${shown} : 2`)];
+  if (rate === 25) return ["25 % sind ein Viertel.", finish(`${shown} : 4`)];
+  if (rate === 75)
+    return [
+      `25 % sind ein Viertel: ${shown} : 4 = ${groupedNumber(base / 4)}.`,
+      "75 % sind drei Viertel, also drei Mal so viel.",
+      finish(`3 · ${groupedNumber(base / 4)}`),
+    ];
+  if (rate === 10) return ["10 % sind ein Zehntel.", finish(`${shown} : 10`)];
+  if (rate === 1) return ["1 % ist ein Hundertstel.", finish(`${shown} : 100`)];
+  if (rate === 5)
+    return [
+      `10 % sind ein Zehntel: ${shown} : 10 = ${tenth}.`,
+      "5 % sind die Hälfte davon.",
+      finish(`${tenth} : 2`),
+    ];
+  return [
+    `10 % sind ein Zehntel: ${shown} : 10 = ${tenth}.`,
+    `${rate} % sind ${rate / 10} Mal so viel.`,
+    finish(`${rate / 10} · ${tenth}`),
+  ];
+}
+
 /**
  * Lösungsweg der Arten, die einen eigenen Weg brauchen (Runden, Größen,
- * Zehnereinmaleins, Komma mal und geteilt, negative Zahlen); sonst `null`. Er zeigt nie das Endergebnis.
+ * Zehnereinmaleins, Komma mal und geteilt, negative Zahlen, Prozent); sonst `null`. Er zeigt nie das Endergebnis.
  */
 export function mathKindSolutionSteps(
   task: MentalMathTask,
@@ -682,6 +762,10 @@ export function mathKindSolutionSteps(
         `${displayMathNumber(value)} ${conversion.multiply ? "·" : ":"} ${conversion.factor}`,
       ),
     ];
+  }
+  if (task.kind === "percent") {
+    const parsed = parsePercentTask(task);
+    return parsed && percentSteps(parsed, finish);
   }
   if (task.kind === "decimalTimes" || task.kind === "negative") {
     const parts = parseMentalMathExpression(task.source);
@@ -727,6 +811,8 @@ export function mathKindHint(task: MentalMathTask): string | null {
       ? `Überlege zuerst: Wie viele ${parsed.conversion.to} sind 1 ${parsed.conversion.from}, oder umgekehrt?`
       : "Überlege zuerst, wie viele der kleinen Einheit in eine große passen.";
   }
+  if (task.kind === "percent")
+    return "Denke an leichte Anteile: 50 % sind die Hälfte, 25 % ein Viertel, 10 % ein Zehntel.";
   if (task.kind === "negative")
     return task.operation === "multiply" || task.operation === "divide"
       ? "Schau auf die Vorzeichen: Zwei gleiche ergeben Plus, zwei verschiedene ergeben Minus."
