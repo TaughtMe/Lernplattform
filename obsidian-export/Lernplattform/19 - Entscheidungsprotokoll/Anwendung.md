@@ -1212,6 +1212,40 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Satzrunden werden weiterhin nicht gespeichert (G-3). Komma (Stufe F) fehlt.
 
+## 105. Kernwörter: nur hören, dann schreiben; ohne Ton die Lücke – 22. Dezember 2026
+
+**Beschlossen:** „Entscheide im Wort“ ist sehr einfach, solange das Kind das Wort sieht (Rückmeldung des Entwicklers, 22.12.2026). Darum gibt es für jedes Kernwortpaket zuerst „Hören und schreiben“: Das Kind hört das Wort, sieht nichts davon und schreibt es ganz. Ohne Stimme auf dem Gerät bleibt die Lücke, und das Kind wählt aus, was hineingehört.
+
+1. **Zählen:** Die Antwort zählt wie Merkstufe 6 (Hören und schreiben), als freies Üben. Die Box steigt nicht (Entscheidung 102).
+2. **Rückmeldung:** Strategie und Beweiswort wie bisher. Stimmt nur die Großschreibung nicht oder liegt der Fehler neben der geübten Stelle, sagt der Hinweis das.
+3. **Satz mit Lücke:** Unter „Anhören“ steht der geprüfte Beispielsatz des Wortes mit einer Lücke. Nur gehört sind „bunt“ und „Bund“ oder „Mann“ und „man“ gleich, und die Großschreibung ist nicht zu hören. Der Satz klärt beides und verrät keinen Buchstaben des Wortes.
+
+**Begründung:** Bei zwei Knöpfen trifft Raten jedes zweite Mal. Schreiben aus dem Gehör verlangt die Regel und das ganze Wortbild.
+
+**Verworfen:** Ohne Ton das Wort kurz zeigen, verdecken und schreiben lassen. Das gibt es im Wortspeicher (Stufe 4 und 5).
+
+**Bekannte Grenzen:** Ohne Ton bleibt die Übung eine Auswahl aus zwei Möglichkeiten.
+
+## 106. Der Startpunkt wird gemerkt und steigt beim Üben mit – 23. Dezember 2026
+
+**Beschlossen:** Auf die Frage „Dass sich der Startpunkt die Stufe merkt und beim Üben mitsteigt, steht bisher nur im Konzept. Soll das als Nächstes in die Basis?“ hat der Entwickler am 23.12.2026 mit „Ja“ geantwortet. Die Zahlen und die Einzelregeln sind der Vorschlag aus dem Konzept; er hat sie nicht einzeln festgelegt.
+
+1. **Je Bereich gemerkt:** Für Rechtschreibung und Kopfrechnen merkt sich das Gerät den Schritt in der Stufenfolge des Startpunkts (Entscheidungen 94 und 102). Maßstab ist der einzelne Schüler, nicht die Jahrgangsstufe.
+2. **Aufrücken:** Sind neun der letzten zehn Aufgaben dieses Schritts (bei Wörtern: zehn verschiedene) auf Anhieb und ohne Hilfe richtig, bietet Lernraum nach der Runde und auf der Seite „Startpunkt“ zwei Probeaufgaben des nächsten Schritts an. Stimmen beide, rückt das Kind auf. Beim ersten Fehler endet die Probe, und zehn neue Aufgaben zählen.
+3. **Was zählt:** Rechtschreibung ab Merkstufe 4 (aus dem Kopf oder nach dem Hören), egal ob im freien Üben oder in der Wiederholung. Abschreiben, Lückenwörter und Auswahl zählen nicht. Kopfrechnen in der Einstellung des Schritts oder schwerer; einzelne Einmaleins-Reihen oder nur eine von zwei Rechenarten zählen nicht.
+4. **Nie zurück:** Die App stuft nicht zurück. Ein neuer Startpunkt hebt nur an; ein schwächeres Ergebnis stellt nur diese eine Übung ein.
+5. **Weiter üben:** Die Seite „Startpunkt“ zeigt, wo das Kind steht, und öffnet die passende Übung eingestellt, auch über „Üben mit Uhr“. Das Kind startet weiter selbst (Entscheidung 86).
+
+**Zurückgenommen:** Aus Entscheidung 94, dass der Startpunkt nur ein einmaliger Vorschlag ist und nichts davon gespeichert wird.
+
+**Begründung:** Wer nach dem Startpunkt alles richtig machte, blieb trotzdem auf seinem Schritt, bis er selbst eine andere Übung wählte.
+
+**Nicht wieder einbauen:** Rückstufung durch die App. Ein Aufstieg allein durch Abschreiben, Auswahl oder durch dasselbe Wort mehrmals.
+
+**Speicher:** Neue Tabelle `practiceLevels` (Dexie-Version 9), höchstens zwei Einträge; vorhandene Daten ändern sich nicht. Sie steht in der Sicherung; beim Einspielen gilt der weitere Schritt. Ältere App-Versionen lehnen eine neue Sicherung ab, bis sie aktualisiert sind.
+
+**Bekannte Grenzen:** Über „ss, ß oder s“ und den Kommazahlen gibt es keinen weiteren Schritt; neue Inhalte folgen nach und nach. Die Lehrkraft sieht den Schritt nicht und kann ihn nicht ändern. Im Gastmodus endet er mit dem Gastmodus. „Entscheide im Wort“ und „Erst Beweiswort, dann Wort“ zählen nicht, weil dort ein Teil des Wortes zu sehen ist. Die Zahlen sind im Unterricht noch nicht erprobt.
+
 ## 107. Tintenwesen statt Tierbilder und Figuren – 23. Dezember 2026
 
 **Beschlossen:** Der Entwickler hat am 23.12.2026 beauftragt, das Tintenwesen als Figur in den Lernraum zu bauen; es ersetzt die Tierbilder. Sichtbare Entwicklungsstufen, Entwicklungspfade und Add-ons gehören dazu. Alle Figuren von Coco Material fallen weg. Die Leitlinie bleibt: Der pädagogische Mehrwert kommt zuerst.

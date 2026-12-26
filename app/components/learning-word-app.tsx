@@ -67,7 +67,7 @@ import { useRoundGuard } from "../ui/round-guard";
 import { useRoundSnapshot } from "../ui/use-round-snapshot";
 import { ResumeOffer } from "../views/shell/resume-offer";
 import { ListenAnswer } from "../views/wortspeicher/listen-answer";
-import { ButtonLink, EmptyState } from "../ui/primitives";
+import { EmptyState } from "../ui/primitives";
 import { StudentPage } from "../ui/shell/student-page";
 import { HistoryScreen } from "../views/wortspeicher/history-screen";
 import { BoxEditorScreen } from "../views/wortspeicher/box-editor-screen";
@@ -79,6 +79,8 @@ import {
 import { RoundScreen } from "../views/wortspeicher/round-screen";
 import type { RoundSize } from "../views/wortspeicher/stage-copy";
 import { useCardStage } from "./learning-word-card-stage";
+import { LevelUpOffer } from "./level-up-offer";
+import { TextSuggestionCard } from "../views/wortspeicher/text-suggestion-card";
 import { StartSheet } from "../views/wortspeicher/start-sheet";
 import {
   TEXTBOX_BOX_TITLE,
@@ -133,6 +135,8 @@ type Completion = {
   /** Vergleich mit der letzten gleichen Runde, nur wenn sie besser war. */
   comparison?: string | undefined;
   notice?: string;
+  /** Alle Antworten der Runde stehen in der Datenbank. */
+  saved?: true;
 };
 
 /** Nur echte Wortboxen zeigen den Box-Fortschritt, nicht „heute“, Textbox oder Fehlerwörter. */
@@ -509,6 +513,9 @@ export function LearningWordApp({
     await pendingWrites.current;
     try {
       await store.saveRound(record);
+      setCompletion((shown) =>
+        shown?.results === base.results ? { ...shown, saved: true } : shown,
+      );
     } catch {
       setCompletion({ ...base, notice: SAVE_ISSUE });
     } finally {
@@ -883,22 +890,12 @@ export function LearningWordApp({
         coverage={completion.coverage}
         comparison={completion.comparison}
         notice={completion.notice ?? notice}
+        nextStep={
+          completion.saved ? <LevelUpOffer subject="spelling" /> : undefined
+        }
         textSuggestion={
-          best ? (
-            <section
-              className="ui-card ui-card--pad ui-stack"
-              aria-label="Passender Text"
-            >
-              <p className="ui-eyebrow">Passender Text in der Textbox</p>
-              <p className="ui-h-section">{best.title}</p>
-              <p className="ui-small ui-muted">
-                {best.difficulty} · enthält {best.matches} deiner {best.total}{" "}
-                Wörter
-              </p>
-              <ButtonLink variant="gold" href={best.href!}>
-                Text üben
-              </ButtonLink>
-            </section>
+          best?.href ? (
+            <TextSuggestionCard {...best} href={best.href} />
           ) : undefined
         }
         textboxHref={

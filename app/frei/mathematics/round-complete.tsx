@@ -1,4 +1,5 @@
 import type { LearningEventV1 } from "../../../src/domain/learning-bundle";
+import { LevelUpOffer } from "../../components/level-up-offer";
 import { Icon } from "../../ui/icons";
 import { Button, ButtonLink } from "../../ui/primitives";
 
@@ -48,6 +49,7 @@ export function RoundComplete({
             <strong>{comparison}</strong>
           </p>
         ) : null}
+        <LevelUpOffer subject="math" />
         {onErrorPractice ? (
           <Button block onClick={onErrorPractice}>
             Passende Aufgaben zu meinen Fehlern

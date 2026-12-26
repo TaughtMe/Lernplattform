@@ -19,6 +19,8 @@ import {
   createWordBoxRepository,
   createWordRoundRepository,
 } from "../../src/storage/personal-learning-events";
+import { createPracticeLevelRepository } from "../../src/storage/practice-level";
+import { getLearningWordCollection } from "../../src/domain/german-learning-content";
 import { ReleaseProvider } from "../release/release-context";
 import { LearningWordApp } from "./learning-word-app";
 
@@ -464,6 +466,41 @@ describe("Runden", () => {
       percent: 100,
       boxTitle: "Test",
     });
+  });
+
+  it("bietet nach der Runde den nächsten Schritt an, wenn das Kind so weit ist", async () => {
+    // Das Angebot liest die Datenbank des Geräts, nicht die der Testspeicher.
+    const device = new PersonalLearningDatabase();
+    databases.push(device);
+    await createPracticeLevelRepository(device).saveStartPoint(
+      { id: "spelling", levelId: "kern-ck", stage: 2 },
+      "2026-12-01T08:00:00.000Z",
+    );
+    const words = createLearningWordProgressRepository(device);
+    for (const word of getLearningWordCollection("kern-ck")!.words.slice(
+      0,
+      10,
+    )) {
+      await words.recordAttempt({
+        words: [word],
+        correct: true,
+        usedHelp: false,
+        selfCorrected: false,
+        stage: 5,
+        roundId: "frueher",
+        attemptId: word,
+      });
+    }
+    const user = userEvent.setup();
+    await oneWordBox();
+    await openBox(user, "Test");
+    await startRound(user, 1);
+    await answer(user, "Ball");
+    await screen.findByRole("heading", { name: "Geschafft!" }, SLOW);
+    const offer = await screen.findByRole("region", {
+      name: "Nächster Schritt",
+    });
+    expect(offer).toHaveTextContent("„tz oder z“");
   });
 
   it("nennt nach einer besseren Runde den Vergleich mit der letzten (M24-5)", async () => {

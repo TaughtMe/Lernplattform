@@ -29,6 +29,7 @@ export function CompletionScreen({
   coverage,
   comparison,
   notice,
+  nextStep,
   textSuggestion,
   textboxHref,
   onAgain,
@@ -56,6 +57,8 @@ export function CompletionScreen({
   /** Nur bei einer besseren Runde: „2 Fehler weniger als letztes Mal!“ (M24-5). */
   comparison?: string | undefined;
   notice?: string | undefined;
+  /** Angebot, den nächsten Schritt zu probieren (Entscheidung 106). */
+  nextStep?: ReactNode;
   /** Karte mit dem besten passenden Text der Textbox (nur bei sichtbarer Textbox). */
   textSuggestion?: ReactNode;
   /** Rückfall ohne passenden Text: „Mit einem Text weiterüben“. */
@@ -134,6 +137,8 @@ export function CompletionScreen({
           {notice}
         </p>
       ) : null}
+
+      {nextStep}
 
       <ul className={styles.counts} aria-label="Ergebnis der Runde">
         <li className={styles.count}>

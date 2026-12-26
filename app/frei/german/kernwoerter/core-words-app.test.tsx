@@ -261,7 +261,42 @@ describe("CoreWordsApp", () => {
     );
   });
 
-  it("bietet ohne Stimme keinen Zweischritt an", () => {
+  it("Nur hören: zeigt nichts vom Wort und zählt wie Hören und Schreiben", async () => {
+    const user = userEvent.setup();
+    render(
+      <CoreWordsApp repository={store} packages={[pkg]} random={keepOrder} />,
+    );
+    await user.click(
+      screen.getByRole("button", {
+        name: "Hören und schreiben: Auslaut",
+      }),
+    );
+    expect(speech.prepare).toHaveBeenCalled();
+    expect(speech.say).toHaveBeenLastCalledWith("bunt");
+    expect(document.body).not.toHaveTextContent(/bunt/);
+    // Der Satz klärt Bedeutung und Großschreibung (bunt oder Bund).
+    expect(document.body).toHaveTextContent("Die Wand ist _____Lücke.");
+    const input = screen.getByRole("textbox", { name: "Das Wort" });
+    expect(input).toHaveFocus();
+    await user.type(input, "bund{Enter}");
+    expect(
+      screen.getByText("Verlängern: bunte. Darum schreibst du t."),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(speech.say).toHaveBeenLastCalledWith("Hund");
+    await user.type(screen.getByRole("textbox"), "hund{Enter}");
+    expect(
+      screen.getByText("Fast! Nur die Groß- und Kleinschreibung stimmt nicht."),
+    ).toBeInTheDocument();
+    expect(
+      store.recordAttempt.mock.calls.map(([input]) => input),
+    ).toMatchObject([
+      { words: ["bunt"], correct: false, stage: 6, answerMode: "typed" },
+      { words: ["Hund"], correct: false, stage: 6, mode: "free" },
+    ]);
+  });
+
+  it("bietet ohne Stimme nur die Auswahl mit der Lücke an", () => {
     speech.hasVoice = false;
     render(<CoreWordsApp repository={store} packages={[pkg]} />);
     expect(
@@ -270,7 +305,13 @@ describe("CoreWordsApp", () => {
       }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByText(/braucht eine Stimme auf diesem Gerät/),
+      screen.queryByRole("button", { name: /^Hören und schreiben/ }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Entscheide im Wort: Auslaut" }),
+    ).toBeEnabled();
+    expect(
+      screen.getByText(/brauchen eine Stimme auf diesem Gerät/),
     ).toBeInTheDocument();
   });
 });
