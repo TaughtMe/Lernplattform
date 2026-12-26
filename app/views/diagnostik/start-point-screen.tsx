@@ -3,6 +3,7 @@
 import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { Button, ButtonLink, Card, PageHeader } from "../../ui/primitives";
 import { ReadAloudButton } from "../../ui/read-aloud-button";
+import { SignButton } from "../../ui/sign-button";
 
 export type StartPointChoice = {
   id: "spelling" | "math";
@@ -44,6 +45,8 @@ export type StartPointScreenProps =
       prompt: ReactNode;
       /** Eingabe gleich aktivieren: nach dem Verdecken geht es ohne Tippen weiter. */
       focusInput?: boolean | undefined;
+      /** Taste „+/−“ für Aufgaben mit negativen Zahlen. */
+      signButton?: boolean | undefined;
       value: string;
       speaking: boolean;
       /** Nur bei „Hören und schreiben“. */
@@ -229,6 +232,16 @@ export function StartPointScreen(props: StartPointScreenProps) {
               </p>
             ) : null}
             <div className="ui-row ui-wrap">
+              {props.signButton ? (
+                <SignButton
+                  value={props.value}
+                  disabled={props.busy}
+                  onChange={(next) => {
+                    props.onChange(next);
+                    input.current?.focus();
+                  }}
+                />
+              ) : null}
               <Button
                 type="submit"
                 disabled={props.busy || props.value.trim() === ""}

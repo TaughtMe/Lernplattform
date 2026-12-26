@@ -24,7 +24,7 @@ function tone(level: ProfileRow["level"]) {
 /**
  * „Meinen Stand zeigen“ (L25-7): Das Kind zeigt der Lehrkraft am eigenen
  * Gerät, wie weit es ist: zuerst der gemerkte Schritt je Bereich mit dem
- * Ergebnis der letzten Übungen (Entscheidung 110), dann Bereiche und Stand.
+ * Ergebnis der letzten Übungen (Entscheidung 111), dann Bereiche und Stand.
  * Groß und ruhig; keine Fehlerwörter, keine Knöpfe zum Üben. Es wird nichts
  * übermittelt.
  */

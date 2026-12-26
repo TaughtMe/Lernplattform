@@ -15,9 +15,12 @@ function task(source: string, gap?: MathGapSlot) {
   return parsed;
 }
 
-/** Testkatalog (Erfolgskriterium D-008): je Fehlerart drei Beispiele. */
+/**
+ * Testkatalog (Erfolgskriterium D-008): je Fehlerart drei Beispiele.
+ * `order-rule` gibt es nur bei der Art „Rechenregeln“ (mental-math-kinds.test.ts).
+ */
 const catalogue: Record<
-  MentalMathErrorKind,
+  Exclude<MentalMathErrorKind, "order-rule">,
   [source: string, given: string, gap?: MathGapSlot][]
 > = {
   "tens-bridge": [
@@ -573,6 +576,7 @@ describe("Bezeichnungen für Lehrkräfte", () => {
       "zero-rule": "Null-Regel",
       "smaller-from-larger": "stellenweise kleiner von größer",
       "hundreds-bridge": "Übertrag bei Hundertern",
+      "order-rule": "Rechenregeln nicht beachtet",
     });
   });
 });
