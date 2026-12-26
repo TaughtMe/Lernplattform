@@ -138,8 +138,9 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 103 | „5 richtig in Folge“ und „2 Fehler weniger als letztes Mal“ beim Üben allein (M24-5) | gültig; im Rahmen von 39 | Implementiert | LernBox, Textbox und Sätze offen; Häuser und Abzeichen bleiben aus |
 | 104 | Satzübungen (`saetze`) für alle frei | gültig; nimmt die Vorschau aus 91 zurück | Implementiert | Satzrunden werden nicht gespeichert |
 | 105 | Kernwörter: nur hören, dann schreiben; ohne Ton Lücke mit Auswahl | gültig | Implementiert | Ohne Ton weiter Auswahl aus zwei |
-| 106 | Startpunkt wird je Bereich gemerkt und steigt beim Üben mit (9 von 10, zwei Probeaufgaben) | gültig; nimmt den einmaligen Vorschlag aus 94 zurück | Implementiert | Zahlen sind Vorschlag; keine Lehrersicht |
+| 106 | Startpunkt wird je Bereich gemerkt und steigt beim Üben mit (9 von 10, zwei Probeaufgaben) | gültig; nimmt den einmaligen Vorschlag aus 94 zurück | Implementiert | Zahlen sind Vorschlag; Lehrersicht siehe 110 |
 | 107 | Tintenwesen statt Tierbilder und Figuren, Level aus den Lernereignissen | gültig; nimmt die Tierbilder aus 47 und die Figuren aus 89 zurück | Implementiert | Dungeon, Münzen und Schlappwerden fehlen; Zahlen nicht erprobt |
+| 110 | Gemerkter Schritt mit Ergebnis der letzten Übungen in „Meinen Stand zeigen“, ohne Übertragung | Vorschlag; L25-7 zeigte bisher keine Zahlen | Implementiert | Keine Klassenübersicht; QR-Kurzbericht erst nach S1 |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

@@ -1284,3 +1284,17 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Speicher:** Neuer Eintrag `lernraum:personal:dungeon:v1` im `localStorage` (laufender Lauf, ausgegebene Münzen, Funde, Schwierigkeit, Schreibzeiten der letzten zehn Aufgaben). Keine Migration in Dexie oder Supabase, keine Übertragung. Der Gastmodus löscht den Eintrag mit.
 
 **Bekannte Grenzen:** Der Eintrag steht nicht in der Sicherungsdatei. Die Aufgabe „Trick finden“ wird nicht als Lernereignis gespeichert. Schlappwerden, Karten für Mathe und Vokabeln sowie Duelle fehlen. Zahlen und Lernwirkung sind im Unterricht noch nicht erprobt.
+
+## 110. Der Schritt steht in „Meinen Stand zeigen“ – 26. Dezember 2026 (Vorschlag)
+
+**Vorschlag, noch nicht entschieden:** Der gemerkte Schritt aus Entscheidung 106 steht in „Meinen Stand zeigen“ (L25-7). Der Schüler zeigt der Lehrkraft auf dem eigenen Gerät je Bereich den Schritt, seinen Platz in der Stufenfolge und das Ergebnis der letzten bis zu zehn Aufgaben. Anlass ist der Hinweis des Entwicklers vom 26.12.2026, den Stand eher anhand der Übungen zu beurteilen.
+
+1. **Datenfluss:** Es wird nichts übertragen und nichts zusätzlich gespeichert. Server, Live-Raum und Lehrergerät erhalten den Schritt nicht.
+2. **Ergebnis:** Es zählen dieselben Aufgaben wie für das Aufrücken (Entscheidung 106). Abschreiben, Lückenwörter und Auswahl zählen nicht.
+3. **Ansicht:** Der Schritt steht nur in der Ansicht zum Zeigen, ohne Prozentzahl und ohne Fehlerwörter.
+
+**Ändert:** L25-7 zeigte bisher keine Zahlen.
+
+**Verworfen, solange die Klärung mit der Schulleitung (S1) offen ist:** ein Kurzbericht per QR an das Lehrergerät (L25-13) und der Schritt im Live-Raum. Beide übertragen Lernstände einzelner Schüler.
+
+**Bekannte Grenzen:** Die Lehrkraft muss zum Gerät gehen; eine Klassenübersicht gibt es nicht. Ohne Startpunkt fehlt der Schritt.
