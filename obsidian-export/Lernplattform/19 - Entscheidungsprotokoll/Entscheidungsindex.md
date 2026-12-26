@@ -101,7 +101,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 66  | Battle: Störangriffe aus, Ladung über Genauigkeit | gültig bis auf „Störangriffe aus“ (durch 78 zurückgenommen); ändert Standard aus 37 | Geplant | – |
 | 67  | Lesen: Verständnis vor Lautlesen | gültig; nimmt Antwort vom 10.11. zurück | Geplant (nach den drei Etappen) | – |
 | 68  | Rechtschreib-Kernbestand von etwa 30 Wörtern | gültig; ergänzt 30 | Geplant | – |
-| 69  | Mathe: Grundrechnen bis Klasse 9 | gültig; erweitert 38 | Geplant | – |
+| 69  | Mathe: Grundrechnen bis Klasse 9 | gültig; erweitert 38; „später“ für Prozent durch 113 beendet | Geplant | – |
 | 70  | Klassentempo ohne Rangliste | gültig | Geplant (nach Erprobung) | Ob gebaut wird, ist offen (Offene Entscheidungen, Nr. 11) |
 | 71  | Vorlesen in Aufgaben, nur Gerätestimmen | gültig; ergänzt 58; Lernraum-Stimme vorrangig durch 82 | Geplant | – |
 | 72  | Lizenz EUPL-1.2 und CC BY-SA 4.0 | gültig | Geplant (Etappe 1) | Name/Logo und Markenfiguren offen |
@@ -144,6 +144,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 110 | Kopfrechnen: Rechenregeln, Komma mal und geteilt, negative Zahlen als Schritte über den Kommazahlen | gültig; Einstieg im Kopfrechnen abweichend von 94 | Implementiert | erweitert 106; Brüche und Prozent fehlen weiter |
 | 111 | Gemerkter Schritt mit Ergebnis der letzten Übungen in „Meinen Stand zeigen“, ohne Übertragung | gültig; L25-7 zeigte bisher keine Zahlen | Implementiert | Keine Klassenübersicht; QR-Kurzbericht erst nach S1 |
 | 112 | Komma-Übungen mit zwei Satzpaketen als Vorschau (`kommas`) | gültig; ergänzt 91 und 104 | Implementiert | Wörtliche Rede und eingeschobene Nebensätze offen |
+| 113 | Prozent im Kopf als letzter Schritt des Kopfrechnens (nur Prozentwert) | gültig; nimmt „später“ aus 69 für Prozent zurück | Implementiert | Brüche bleiben draußen; Prozentsatz und Grundwert fehlen |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 

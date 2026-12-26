@@ -92,7 +92,8 @@ Der Entwickler hat zugestimmt, dass Mathe über das Kopfrechnen der Grundschule 
 | Zehnereinmaleins | 30 · 4, 560 : 8 | fehlt | Etappe 2 |
 | Große Zahlen | Stellenwert, Runden | fehlt | Etappe 2 |
 | Komma, Geld, Größen | m und cm, kg und g, h und min | fehlt | Etappe 2 |
-| Brüche und Prozent im Kopf | ½ = 0,5 = 50 % | fehlt; Brüche lassen sich nicht als Bruch eingeben | **nicht enthalten**; später, erst bei belegtem Bedarf |
+| Prozent im Kopf | 25 % von 80 | vorhanden seit Entscheidung 113 (nur Prozentwert) | – |
+| Brüche im Kopf | ½ = 0,5 | fehlt; Brüche lassen sich nicht als Bruch eingeben | **nicht enthalten**; später, erst bei belegtem Bedarf |
 
 **Heute.** Der Generator zieht Zahlen gleichverteilt und weiß nicht, ob eine Aufgabe einen Zehnerübergang hat. Der Startpunkt endet bei „Plus und Minus bis 1000“. Lernraum zählt nur Richtigkeit: Wer 8 + 7 an den Fingern abzählt, gilt als sicher.
 

@@ -9,8 +9,10 @@ import {
 } from "./mental-math";
 import {
   MATH_KIND_LABELS,
+  buildPercentTask,
   groupedNumber,
   minusSigns,
+  parsePercentTask,
   withKind,
   type MathKindId,
 } from "./mental-math-kinds";
@@ -376,11 +378,17 @@ export const MATH_LEVELS: readonly MathLevel[] = [
     tasks: ["-8 + 15", "6 − 14"],
     practice: { mathKinds: ["negative"] },
   },
+  {
+    id: "prozent",
+    label: MATH_KIND_LABELS.percent,
+    tasks: ["10 % von 70", "25 % von 80"],
+    practice: { mathKinds: ["percent"] },
+  },
 ];
 
 /**
  * Der Einstieg bleibt bei den Geteilt-Aufgaben, auch wenn oben Stufen
- * dazukommen (Rechenregeln bis negative Zahlen). Sonst begännen schwache
+ * dazukommen (Rechenregeln bis Prozent). Sonst begännen schwache
  * Kinder mit schwereren Aufgaben und machten mehr Fehler, bis es passt.
  */
 const MATH_ENTRY_LEVEL_ID = "geteilt";
@@ -394,6 +402,8 @@ function fixedMathTask(source: string, index: number, level?: MathLevel) {
     level && "mathKinds" in level.practice
       ? level.practice.mathKinds[0]
       : undefined;
+  const percent = kind === "percent" && parsePercentTask({ source });
+  if (percent) return buildPercentTask(percent.rate, percent.base, index);
   if (!task || (task.operation === "mixed-expression" && kind !== "order")) {
     throw new Error(`Startpunkt: Aufgabe „${source}“ ist ungültig.`);
   }
