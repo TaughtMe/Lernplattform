@@ -3447,6 +3447,15 @@ body:has(.ui-dictation.is-active-round) .ui-footer {
   flex: 1;
   text-align: center;
 }
+/* Mit der Taste „+/−“ bliebe auf schmalen Handys kein Platz für „−72“. */
+@media (max-width: 379px) {
+  .ui-math__answer:has(.ui-math__sign) {
+    flex-wrap: wrap;
+  }
+  .ui-math__answer:has(.ui-math__sign) .ui-btn[type="submit"] {
+    flex: 1 0 100%;
+  }
+}
 .ui-math__feedback {
   display: flex;
   align-items: center;

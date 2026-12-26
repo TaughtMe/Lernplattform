@@ -24,7 +24,8 @@ import {
  *
  * 1. Zuerst eine leichte Aufwärmaufgabe (I31-8). Sie zählt nicht für den
  *    Vorschlag.
- * 2. Dann beginnt der Einstieg in der Mitte der Stufen.
+ * 2. Dann beginnt der Einstieg in der Mitte der Stufen (Kopfrechnen: bei den
+ *    Geteilt-Aufgaben, Entscheidung 110).
  * 3. Zwei richtige Aufgaben auf einer Stufe: eine Stufe höher. Ist es die
  *    oberste, endet der Einstieg dort.
  * 4. Die erste Aufgabe einer Stufe falsch: eine Stufe tiefer, bis eine Stufe

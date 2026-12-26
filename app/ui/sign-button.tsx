@@ -18,6 +18,7 @@ export function SignButton({
     <Button
       variant="soft"
       size="lg"
+      className="ui-math__sign"
       disabled={disabled}
       aria-label="Vorzeichen wechseln"
       onClick={() => onChange(toggleAnswerSign(value))}

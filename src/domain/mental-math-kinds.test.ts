@@ -315,6 +315,16 @@ describe("Komma mal und geteilt", () => {
     const answer = task.answer.toFixed(2).replace(".", ",");
     expect(checkMentalMathAnswer(task, answer)).toBe(true);
     expect(checkMentalMathAnswer(task, `${answer} €`)).toBe(true);
+    const steps = mentalMathSolutionSteps({
+      ...task,
+      source: "5 · 2,5",
+      prompt: "5 · 2,50 €",
+      answer: 12.5,
+    });
+    expect(steps[0]).toBe(
+      "Rechne Euro und Cent getrennt: 5 · 2 € und 5 · 50 Cent.",
+    );
+    expect(steps.join(" ")).not.toContain("12,5");
   });
 
   it("zeigt den Weg ohne das Ergebnis", () => {
@@ -328,7 +338,7 @@ describe("Komma mal und geteilt", () => {
       }).join(" ");
     };
     expect(steps("0,3 · 0,4")).toContain("3 · 4");
-    expect(steps("0,3 · 0,4")).toContain("2 Stellen");
+    expect(steps("0,3 · 0,4")).toContain("zwei Stellen");
     expect(steps("0,3 · 0,4")).not.toContain("0,12");
     expect(steps("4,8 : 6")).toContain("48 : 6");
     expect(steps("4,8 : 6")).not.toContain("0,8");
@@ -345,6 +355,7 @@ describe("Negative Zahlen", () => {
       expect(Number.isInteger(task.answer)).toBe(true);
       expect(Math.min(parts.left, parts.right, parts.result)).toBeLessThan(0);
       expect(task.prompt).not.toContain("-");
+      expect(task.answer).not.toBe(0);
       expect(checkMentalMathAnswer(task, String(task.answer))).toBe(true);
     }
   });

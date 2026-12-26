@@ -388,9 +388,11 @@ function decimalTimesTask(random: Random, index: number): MentalMathTask {
     left = digit() / 10;
     right = digit() / 10;
   } else if (form === 2) {
-    // Preis mal Menge, in 50-Cent-Schritten bis 4,50 €.
+    // Preis mal Menge, nie ein glatter Eurobetrag.
     left = randomInteger(random, 2, 6);
-    right = randomInteger(random, 1, 9) / 2;
+    right =
+      (randomInteger(random, 0, 4) * 100 + pick(random, [20, 50, 50, 80])) /
+      100;
     prompt = `${left} · ${euro(right * 100)}`;
   } else if (form === 3) {
     // 4,8 : 6; ohne Aufgaben wie 3 : 6, deren erste Zahl kein Komma hat.
@@ -459,6 +461,8 @@ function negativeTask(random: Random, index: number): MentalMathTask {
     left = signs[0] * (operator === "*" ? first : first * second);
     right = signs[1] * second;
   }
+  // Kein Ergebnis 0: Dort gäbe es über das Vorzeichen nichts zu entscheiden.
+  if (operator === "+" ? left === -right : left === right) left -= 1;
   const result =
     operator === "+"
       ? left + right
@@ -562,24 +566,36 @@ function withoutComma(value: number) {
 
 function decimalTimesSteps(
   { left, operator, right }: MentalMathExpression,
+  money: boolean,
   finish: (rest?: string) => string,
 ) {
+  if (money) {
+    const euros = Math.floor(right);
+    const cents = Math.round((right - euros) * 100);
+    return [
+      euros === 0
+        ? `Rechne in Cent: ${left} · ${cents} Cent.`
+        : `Rechne Euro und Cent getrennt: ${left} · ${euros} € und ${left} · ${cents} Cent.`,
+      "100 Cent sind 1 €.",
+      finish(euros === 0 ? undefined : "Zähle beides zusammen"),
+    ];
+  }
   if (right === 10 || right === 100) {
     const places = right === 10 ? "eine Stelle" : "zwei Stellen";
     return [
-      operator === "*"
-        ? `Mal ${right} heißt: Alles wird größer. Das Komma rückt ${places} nach rechts.`
-        : `Geteilt durch ${right} heißt: Alles wird kleiner. Das Komma rückt ${places} nach links.`,
       ...(Number.isInteger(left)
         ? [`Denke dir das Komma hinter der letzten Ziffer: ${left},0.`]
         : []),
+      operator === "*"
+        ? `Mal ${right}: Die Zahl wird größer, das Komma rückt ${places} nach rechts.`
+        : `Geteilt durch ${right}: Die Zahl wird kleiner, das Komma rückt ${places} nach links.`,
       finish(),
     ];
   }
   const first = withoutComma(left);
   const second = withoutComma(right);
   const places = first.places + second.places;
-  const word = places === 1 ? "eine Stelle" : `${places} Stellen`;
+  const word = places === 1 ? "eine Stelle" : "zwei Stellen";
   return [
     `Rechne zuerst ohne Komma: ${first.digits} ${mathOperatorSymbol(operator)} ${second.digits}.`,
     operator === "*"
@@ -626,7 +642,7 @@ function negativeSteps(
     return [
       ...steps,
       `Du gehst von ${show(left)} aus nach oben, aber nicht über die Null.`,
-      finish(`Rechne ${-left} − ${amount} und überlege dir das Vorzeichen`),
+      finish(`${-left} − ${amount}, dann überlege dir das Vorzeichen`),
     ];
   return [...steps, finish(`${left} ${plus ? "+" : "−"} ${amount}`)];
 }
@@ -672,7 +688,7 @@ export function mathKindSolutionSteps(
     if (!parts) return null;
     return task.kind === "negative"
       ? negativeSteps(parts, finish)
-      : decimalTimesSteps(parts, finish);
+      : decimalTimesSteps(parts, task.prompt.includes("€"), finish);
   }
   if (task.kind === "tens") {
     const parts = parseMentalMathExpression(task.source);
