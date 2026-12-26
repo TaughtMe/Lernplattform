@@ -205,3 +205,54 @@ test("a fraction task is typeset and its help never shows the result", async ({
     page.getByRole("heading", { name: "Gut gerechnet" }),
   ).toBeVisible();
 });
+
+test("negative numbers can be answered without a minus key on the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/frei/mathematics?arten=negative");
+  await page.getByRole("combobox", { name: "Anzahl" }).selectOption("5");
+  await page
+    .getByRole("button", { name: "Aufgaben erzeugen", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Runde starten" }).click();
+  const answer = page.getByRole("textbox", { name: "Dein Ergebnis" });
+  const sign = page.getByRole("button", { name: "Vorzeichen wechseln" });
+
+  // Die Taste setzt das Minus, nimmt es wieder weg und lässt den Fokus im Feld.
+  await answer.fill("999");
+  await sign.click();
+  await expect(answer).toHaveValue("−999");
+  await expect(answer).toBeFocused();
+  await sign.click();
+  await expect(answer).toHaveValue("999");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: test.info().outputPath("math-negative.png"),
+    fullPage: true,
+  });
+
+  const prompt = await page.locator("#math-task-title").innerText();
+  const [, left = "", operator = "", right = ""] =
+    prompt
+      .replace(/−/g, "-")
+      .replace(/[()]/g, "")
+      .match(/^(-?\d+)\s*([-+·:])\s*(-?\d+)$/) ?? [];
+  const [a, b] = [Number(left), Number(right)];
+  const result =
+    operator === "+"
+      ? a + b
+      : operator === "-"
+        ? a - b
+        : operator === "·"
+          ? a * b
+          : a / b;
+  await answer.fill(String(Math.abs(result)));
+  if (result < 0) await sign.click();
+  await answer.press("Enter");
+  await expect(page.getByText("Aufgabe 2 von 5")).toBeVisible();
+});

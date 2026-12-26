@@ -523,7 +523,7 @@ describe("Runden", () => {
     ).toBeInTheDocument();
   });
 
-  it("spielt Stufe 4 mit Merken und Eingabe auf den Strichen", async () => {
+  it("spielt Stufe 4 mit Merken und freier Eingabe", async () => {
     const user = userEvent.setup();
     await oneWordBox();
     await openBox(user, "Test");

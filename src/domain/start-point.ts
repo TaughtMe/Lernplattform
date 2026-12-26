@@ -10,6 +10,7 @@ import {
 import {
   MATH_KIND_LABELS,
   groupedNumber,
+  minusSigns,
   withKind,
   type MathKindId,
 } from "./mental-math-kinds";
@@ -23,7 +24,8 @@ import {
  *
  * 1. Zuerst eine leichte Aufwärmaufgabe (I31-8). Sie zählt nicht für den
  *    Vorschlag.
- * 2. Dann beginnt der Einstieg in der Mitte der Stufen.
+ * 2. Dann beginnt der Einstieg in der Mitte der Stufen (Kopfrechnen: bei den
+ *    Geteilt-Aufgaben, Entscheidung 110).
  * 3. Zwei richtige Aufgaben auf einer Stufe: eine Stufe höher. Ist es die
  *    oberste, endet der Einstieg dort.
  * 4. Die erste Aufgabe einer Stufe falsch: eine Stufe tiefer, bis eine Stufe
@@ -49,6 +51,8 @@ export type StartPointTask<Payload> = {
   id: string;
   /** Stufe, null-basiert, aufsteigend schwerer. Die Aufwärmaufgabe hat -1. */
   level: number;
+  /** Hier beginnt der Einstieg; ohne Angabe in der Mitte der Stufen. */
+  entry?: boolean | undefined;
   payload: Payload;
 };
 
@@ -122,7 +126,9 @@ export function startPointProgress<Payload>(
 
   if (warmUp && !take()) return running(warmUp);
 
-  let level = startPointStartLevel(levelCount);
+  const startLevel =
+    tasks.find((task) => task.entry)?.level ?? startPointStartLevel(levelCount);
+  let level = startLevel;
   let descending = false;
   for (;;) {
     const [first, second] = byLevel[level] ?? [];
@@ -131,10 +137,7 @@ export function startPointProgress<Payload>(
     if (!a) return running(first);
     if (!a.correct) {
       // Abwärts, solange es tiefer geht; aufwärts endet der Einstieg hier.
-      if (
-        level === 0 ||
-        (level > startPointStartLevel(levelCount) && !descending)
-      ) {
+      if (level === 0 || (level > startLevel && !descending)) {
         return finished({ level, reason: "stopped" });
       }
       descending = true;
@@ -355,22 +358,47 @@ export const MATH_LEVELS: readonly MathLevel[] = [
     tasks: ["2,25 + 1,35", "7,5 − 2,8"],
     practice: { mathKinds: ["decimal"] },
   },
+  {
+    id: "rechenregeln",
+    label: MATH_KIND_LABELS.order,
+    tasks: ["4 + 3 · 6", "7 · (12 − 4)"],
+    practice: { mathKinds: ["order"] },
+  },
+  {
+    id: "komma-mal",
+    label: MATH_KIND_LABELS.decimalTimes,
+    tasks: ["0,6 · 7", "4,8 : 6"],
+    practice: { mathKinds: ["decimalTimes"] },
+  },
+  {
+    id: "negativ",
+    label: MATH_KIND_LABELS.negative,
+    tasks: ["-8 + 15", "6 − 14"],
+    practice: { mathKinds: ["negative"] },
+  },
 ];
+
+/**
+ * Der Einstieg bleibt bei den Geteilt-Aufgaben, auch wenn oben Stufen
+ * dazukommen (Rechenregeln bis negative Zahlen). Sonst begännen schwache
+ * Kinder mit schwereren Aufgaben und machten mehr Fehler, bis es passt.
+ */
+const MATH_ENTRY_LEVEL_ID = "geteilt";
 
 export type MathStartTask = { task: MentalMathTask; levelId: string };
 
 /** Feste Aufgabe als Rechenaufgabe; Mittelschul-Arten tragen ihre Art. */
 function fixedMathTask(source: string, index: number, level?: MathLevel) {
   const task = parseMentalMathTask(source, index);
-  if (!task || task.operation === "mixed-expression") {
-    throw new Error(`Startpunkt: Aufgabe „${source}“ ist ungültig.`);
-  }
   const kind =
     level && "mathKinds" in level.practice
       ? level.practice.mathKinds[0]
       : undefined;
+  if (!task || (task.operation === "mixed-expression" && kind !== "order")) {
+    throw new Error(`Startpunkt: Aufgabe „${source}“ ist ungültig.`);
+  }
   if (!kind) return task;
-  const prompt = task.prompt.replace(/\d{4,}/g, (digits) =>
+  const prompt = minusSigns(task.prompt).replace(/\d{4,}/g, (digits) =>
     groupedNumber(Number(digits)),
   );
   return withKind(
@@ -397,6 +425,7 @@ export function buildMathStartPoint(): StartPointTask<MathStartTask>[] {
       level.tasks.map((source, index) => ({
         id: `math:${levelIndex}:${index}`,
         level: levelIndex,
+        ...(level.id === MATH_ENTRY_LEVEL_ID ? { entry: true } : {}),
         payload: {
           task: fixedMathTask(source, levelIndex * 2 + index + 1, level),
           levelId: level.id,

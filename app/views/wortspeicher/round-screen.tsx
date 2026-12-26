@@ -17,7 +17,6 @@ import { Icon } from "../../ui/icons";
 import { Button, IconButton, ProgressBar } from "../../ui/primitives";
 import { Streak } from "../../ui/streak";
 import { ReadAloudButton } from "../../ui/read-aloud-button";
-import { CoverAnswer } from "./cover-answer";
 import { FeedbackPanel } from "./feedback-panel";
 import { strictInputProps } from "./input-guards";
 import { MemoryBlock } from "./memory-block";
@@ -44,7 +43,7 @@ export function memorizeInstruction(stage: LearningWordStage) {
     return "Merke dir alle Wörter. Beim Eingeben ist die Reihenfolge egal.";
   }
   return stage === 4
-    ? "Präge dir das Wort ein. Danach bleibt nur seine Länge sichtbar."
+    ? "Präge dir das Wort ein. Danach schreibst du es aus dem Kopf."
     : "Präge dir das Wort ein. Danach fehlen Buchstaben.";
 }
 
@@ -194,9 +193,7 @@ export function RoundScreen({
                 <span className={styles.helpWord}>{block.join(" · ")}</span>
               </div>
             ) : null}
-            {stage === 4 ? (
-              <CoverAnswer word={word} value={answer} onChange={setAnswer} />
-            ) : isBlock ? (
+            {isBlock ? (
               <MemoryBlock
                 count={block.length}
                 value={answer}

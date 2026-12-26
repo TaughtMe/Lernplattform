@@ -36,9 +36,6 @@ declare const styles: {
   readonly screen: string;
   readonly sectionHead: string;
   readonly settings: string;
-  readonly slotInput: string;
-  readonly slots: string;
-  readonly slotsAnswer: string;
   readonly stageBest: string;
   readonly stageCard: string;
   readonly stageNumber: string;
