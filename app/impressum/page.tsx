@@ -5,6 +5,13 @@ export const metadata: Metadata = { title: "Impressum" };
 
 const CONTACT_EMAIL = "toby.bryson@sksbg.de";
 
+/** Ladungsfähige Anschrift (c/o), Zeilen nach dem Namen. */
+const IMPRINT_ADDRESS = [
+  "c/o [Vorname] Bryson",
+  "[Straße Hausnummer]",
+  "[PLZ Ort]",
+];
+
 export default function ImpressumPage() {
   return (
     <LegalPage
@@ -13,35 +20,41 @@ export default function ImpressumPage() {
       intro="Angaben zum verantwortlichen Anbieter des Lernraums."
     >
       <aside className="ui-legal__beta" aria-labelledby="impressum-beta-title">
-        <h2 id="impressum-beta-title">
-          Beta-Betrieb in einzelnen Schulklassen
-        </h2>
+        <h2 id="impressum-beta-title">Kostenloses Bildungsprojekt</h2>
         <p>
-          Der Lernraum ist in einer Beta-Phase. Er wird in einzelnen
-          Schulklassen im Unterricht erprobt. Verantwortlich ist eine
-          Privatperson, keine Schule, kein Schulträger und kein Unternehmen.
+          Der Lernraum wird von einer Privatperson entwickelt und betrieben,
+          nicht von einer Schule, einem Schulträger oder einem Unternehmen. Er
+          ist kostenlos und zeigt keine Werbung.
         </p>
         <p>
-          Der Lernraum ist kostenlos und zeigt keine Werbung. Er ist nicht von
-          einer Schulbehörde geprüft oder freigegeben. Eine
-          Auftragsverarbeitungsvereinbarung (AVV) liegt nicht vor. Bitte gib
-          deshalb keine echten Namen von Schülerinnen und Schülern und keine
-          Angaben zu Förderbedarf oder LRS ein.
+          Der Lernraum ist nicht von einer Schulbehörde geprüft oder
+          freigegeben. Schulen setzen ihn in eigener Verantwortung ein; einen
+          Vertrag zur Auftragsverarbeitung für Live-Räume und Übergaben gibt es
+          auf Anfrage (siehe Datenschutzerklärung). Bitte gib keine echten Namen
+          von Schülerinnen und Schülern und keine Angaben zu Förderbedarf oder
+          LRS ein, solange deine Schule das nicht geklärt hat.
         </p>
       </aside>
 
       <section>
         <h2>Angaben gemäß § 5 DDG und § 18 MStV</h2>
         <p>
-          <strong>Verantwortlich:</strong> Toby Bryson
+          Toby Bryson
+          <br />
+          {IMPRINT_ADDRESS.map((line) => (
+            <span key={line}>
+              {line}
+              <br />
+            </span>
+          ))}
         </p>
         <p>
           <strong>Kontakt:</strong>{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
         <p>
-          Nicht-kommerzielles Bildungsprojekt. Eine vollständige Anschrift wird
-          auf Anfrage über die genannte E-Mail-Adresse mitgeteilt.
+          <strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong>{" "}
+          Toby Bryson, Anschrift wie oben
         </p>
       </section>
 
