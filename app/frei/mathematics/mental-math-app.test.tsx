@@ -99,6 +99,9 @@ describe("MentalMathApp", () => {
       expect.stringContaining("Runden"),
       expect.stringContaining("Komma und Geld"),
       expect.stringContaining("Größen umrechnen"),
+      expect.stringContaining("Rechenregeln"),
+      expect.stringContaining("Komma mal und geteilt"),
+      expect.stringContaining("Negative Zahlen"),
     ]);
     // Nichts ist vorgewählt, auch nicht nach Jahrgang.
     for (const button of buttons)

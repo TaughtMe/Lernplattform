@@ -361,6 +361,9 @@ const MATH_KIND_FAMILY = {
   round: "runden",
   decimal: "komma",
   units: "groessen",
+  order: "regeln",
+  decimalTimes: "komma-mal",
+  negative: "negativ",
 } as const;
 
 function baseMathFamilyKey(

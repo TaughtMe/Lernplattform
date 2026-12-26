@@ -1296,3 +1296,19 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 **Nicht wieder einbauen:** Längenstriche, Kästchen je Buchstabe oder eine Längenbegrenzung in Stufe 4.
 
 **Bekannte Grenzen:** Stufe 4 wird dadurch schwerer; Bestwerte von früher sind nicht ganz vergleichbar. Als Hilfe bleibt „Wort zeigen“ (hemmt den Aufstieg), darunter liegt Stufe 3 mit Lücken. Die Längenstriche als abschaltbare Hilfe (Bericht 31) sind nicht gebaut.
+
+## 110. Kopfrechnen: Schritte über den Kommazahlen – 26. Dezember 2026
+
+**Beschlossen:** Auf die Frage, ob die Reihenfolge Rechenregeln, Komma mal und geteilt, negative Zahlen für seine 8. Klasse passt, hat der Entwickler am 26.12.2026 mit „passt“ geantwortet. Die drei Schritte folgen auf „Komma und Geld“ und sind auch als Aufgabenart im freien Üben und in Aufträgen wählbar:
+
+1. **Rechenregeln:** 4 + 3 · 6, 7 · (12 − 4). Jede Aufgabe geht von links nach rechts gerechnet falsch aus; diesen Fehler erkennt der Tipp.
+2. **Komma mal und geteilt:** 0,6 · 7, 0,3 · 0,4, 3 · 2,50 €, 4,8 : 6, mal und geteilt durch 10 und 100.
+3. **Negative Zahlen:** −8 + 15, 6 − 14, 5 − (−3), −6 · 7. Die Taste „+/−“ setzt das Vorzeichen, weil die Zahlentastatur auf iPhone und iPad kein Minus hat.
+
+Vorschlag aus der Umsetzung, nicht einzeln bestätigt: Der Startpunkt beginnt weiter bei den Geteilt-Aufgaben und nicht in der neuen Mitte (Abweichung von Entscheidung 94, nur Kopfrechnen). So machen schwache Kinder nicht mehr Fehler als bisher.
+
+**Begründung:** Starke Achtklässler waren mit den Kommazahlen am Ende (Entscheidung 106). Der Umfang bleibt „Grundrechnen bis Klasse 9“, ohne Geometrie und Prüfungsstoff.
+
+**Speicher:** Keine Migration. Aufgaben tragen neue Werte im Feld `kind`; eine ältere App-Version kann Sicherungen damit erst nach der Aktualisierung lesen.
+
+**Bekannte Grenzen:** Brüche und Prozent fehlen weiter. Im Live-Raum gibt es die neuen Arten nicht.

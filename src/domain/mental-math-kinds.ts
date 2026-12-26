@@ -18,7 +18,16 @@ import {
   type MentalMathTask,
 } from "./mental-math";
 
-export const MATH_KINDS = ["tens", "big", "round", "decimal", "units"] as const;
+export const MATH_KINDS = [
+  "tens",
+  "big",
+  "round",
+  "decimal",
+  "units",
+  "order",
+  "decimalTimes",
+  "negative",
+] as const;
 export type MathKindId = (typeof MATH_KINDS)[number];
 
 /** Namen für Einstellungen (Lehrkraft und Kind). */
@@ -28,6 +37,9 @@ export const MATH_KIND_LABELS: Record<MathKindId, string> = {
   round: "Runden",
   decimal: "Komma und Geld",
   units: "Größen umrechnen",
+  order: "Rechenregeln",
+  decimalTimes: "Komma mal und geteilt",
+  negative: "Negative Zahlen",
 };
 
 /** Beispiele für die Einstellung, ohne Lösung. */
@@ -37,6 +49,9 @@ export const MATH_KIND_EXAMPLES: Record<MathKindId, string> = {
   round: "Runde 4 678 auf Hunderter",
   decimal: "2,50 € + 1,75 €",
   units: "3 m = _ cm",
+  order: "4 + 3 · 6",
+  decimalTimes: "0,6 · 7",
+  negative: "−8 + 15",
 };
 
 /**
@@ -301,6 +316,168 @@ function unitsTask(random: Random, index: number): MentalMathTask {
   };
 }
 
+/**
+ * Rechenregeln: Punkt vor Strich und Klammern zuerst. Stur von links nach
+ * rechts (ohne auf die Klammer zu achten) kommt immer etwas anderes heraus.
+ */
+function orderTask(random: Random, index: number): MentalMathTask {
+  const factor = randomInteger(random, 2, 9);
+  const other = randomInteger(random, 2, 9);
+  const product = factor * other;
+  const form = randomInteger(random, 0, 5);
+  let source: string;
+  let answer: number;
+  if (form === 0) {
+    const start = randomInteger(random, 2, 40);
+    source = `${start} + ${factor} · ${other}`;
+    answer = start + product;
+  } else if (form === 1) {
+    const start = product + randomInteger(random, 1, 30);
+    source = `${start} − ${factor} · ${other}`;
+    answer = start - product;
+  } else if (form === 2) {
+    const start = randomInteger(random, 2, 40);
+    source = `${start} + ${product} : ${factor}`;
+    answer = start + other;
+  } else if (form === 3) {
+    const start = other + randomInteger(random, 1, 30);
+    source = `${start} − ${product} : ${factor}`;
+    answer = start - other;
+  } else {
+    // Die Klammer steht hinten, sonst ginge es auch von links nach rechts.
+    const sum = randomInteger(random, 3, 10);
+    const part = randomInteger(random, 1, sum - 1);
+    source =
+      form === 4
+        ? `${factor} · (${part} + ${sum - part})`
+        : `${factor} · (${sum + part} − ${part})`;
+    answer = factor * sum;
+  }
+  return {
+    id: `math-${index}-order-${source.replace(/\s/g, "")}`,
+    prompt: source,
+    source,
+    answer,
+    operation: "mixed-expression",
+    kind: "order",
+    skillId: `math:order:${form < 4 ? "precedence" : "brackets"}`,
+  };
+}
+
+/** Rechnet Hundertstel und Tausendstel ohne Rundungsreste. */
+function exact(value: number) {
+  return Math.round(value * 1e6) / 1e6;
+}
+
+/**
+ * Komma mal und geteilt: 0,6 · 7, 0,3 · 0,4, 3 · 2,50 €, 4,8 : 6, 3,75 · 10,
+ * 45 : 100. Das Ergebnis hat höchstens drei Nachkommastellen.
+ */
+function decimalTimesTask(random: Random, index: number): MentalMathTask {
+  const form = randomInteger(random, 0, 5);
+  const digit = () => randomInteger(random, 2, 9);
+  let left: number;
+  let right: number;
+  let operator: "*" | "/" = "*";
+  let prompt: string | undefined;
+  if (form === 0) {
+    left = digit() / 10;
+    right = digit();
+    if (random() < 0.5) [left, right] = [right, left];
+  } else if (form === 1) {
+    left = digit() / 10;
+    right = digit() / 10;
+  } else if (form === 2) {
+    // Preis mal Menge, nie ein glatter Eurobetrag.
+    left = randomInteger(random, 2, 6);
+    right =
+      (randomInteger(random, 0, 4) * 100 + pick(random, [20, 50, 50, 80])) /
+      100;
+    prompt = `${left} · ${euro(right * 100)}`;
+  } else if (form === 3) {
+    // 4,8 : 6; ohne Aufgaben wie 3 : 6, deren erste Zahl kein Komma hat.
+    operator = "/";
+    let quotient = digit();
+    right = digit();
+    while ((quotient * right) % 10 === 0) {
+      quotient = digit();
+      right = digit();
+    }
+    left = exact((quotient * right) / 10);
+  } else {
+    operator = form === 4 ? "*" : "/";
+    right = random() < 0.5 ? 10 : 100;
+    const digits = randomInteger(random, 11, 999);
+    left =
+      form === 4
+        ? (digits % 10 === 0 ? digits + 1 : digits) / 100
+        : randomInteger(random, 2, 99);
+  }
+  const result = exact(operator === "*" ? left * right : left / right);
+  const task = buildMentalMathTask(
+    expression(left, operator, right, result),
+    index,
+  );
+  return withKind(task, "decimalTimes", task.operation, prompt);
+}
+
+/** Richtiges Minuszeichen vor negativen Zahlen („−8 + 15“ statt „-8 + 15“). */
+export function minusSigns(prompt: string) {
+  return prompt.replace(/-/g, "−");
+}
+
+/**
+ * Negative Zahlen: zur Hälfte Plus und Minus über die Null oder darunter
+ * (−8 + 15, 6 − 14), sonst mit negativer zweiter Zahl (5 − (−3)) oder Mal und
+ * Geteilt mit Vorzeichen (−6 · 7, 42 : (−6)).
+ */
+function negativeTask(random: Random, index: number): MentalMathTask {
+  const share = random();
+  let left: number;
+  let right: number;
+  let operator: MentalMathExpression["operator"];
+  if (share < 0.75) {
+    operator = random() < 0.5 ? "+" : "-";
+    right = randomInteger(random, 2, 20);
+    if (share < 0.5) {
+      // Plus startet unter null, Minus unter null oder mit zu kleiner Zahl.
+      left =
+        operator === "-" && random() < 0.5
+          ? randomInteger(random, 1, right - 1)
+          : -randomInteger(random, 2, 20);
+    } else {
+      right = -randomInteger(random, 2, 12);
+      left = randomInteger(random, 2, 15) * (random() < 0.5 ? 1 : -1);
+    }
+  } else {
+    const first = randomInteger(random, 2, 9);
+    const second = randomInteger(random, 2, 9);
+    const signs = pick(random, [
+      [-1, 1],
+      [1, -1],
+      [-1, -1],
+    ] as const);
+    operator = random() < 0.5 ? "*" : "/";
+    left = signs[0] * (operator === "*" ? first : first * second);
+    right = signs[1] * second;
+  }
+  // Kein Ergebnis 0: Dort gäbe es über das Vorzeichen nichts zu entscheiden.
+  if (operator === "+" ? left === -right : left === right) left -= 1;
+  const result =
+    operator === "+"
+      ? left + right
+      : operator === "-"
+        ? left - right
+        : operator === "*"
+          ? left * right
+          : left / right;
+  const task = buildMentalMathTask(
+    expression(left, operator, right, result),
+    index,
+  );
+  return withKind(task, "negative", task.operation, minusSigns(task.prompt));
+}
+
 const KIND_GENERATORS: Record<
   MathKindId,
   (random: Random, index: number) => MentalMathTask
@@ -310,6 +487,9 @@ const KIND_GENERATORS: Record<
   round: roundTask,
   decimal: decimalTask,
   units: unitsTask,
+  order: orderTask,
+  decimalTimes: decimalTimesTask,
+  negative: negativeTask,
 };
 
 /**
@@ -378,9 +558,98 @@ function trailingZeros(value: number) {
   return zeros;
 }
 
+/** Rechnet mit natürlichen Zahlen; dafür fällt das Komma weg (0,25 wird 25). */
+function withoutComma(value: number) {
+  const places = displayMathNumber(value).split(",")[1]?.length ?? 0;
+  return { digits: Math.round(value * 10 ** places), places };
+}
+
+function decimalTimesSteps(
+  { left, operator, right }: MentalMathExpression,
+  money: boolean,
+  finish: (rest?: string) => string,
+) {
+  if (money) {
+    const euros = Math.floor(right);
+    const cents = Math.round((right - euros) * 100);
+    return [
+      euros === 0
+        ? `Rechne in Cent: ${left} · ${cents} Cent.`
+        : `Rechne Euro und Cent getrennt: ${left} · ${euros} € und ${left} · ${cents} Cent.`,
+      "100 Cent sind 1 €.",
+      finish(euros === 0 ? undefined : "Zähle beides zusammen"),
+    ];
+  }
+  if (right === 10 || right === 100) {
+    const places = right === 10 ? "eine Stelle" : "zwei Stellen";
+    return [
+      ...(Number.isInteger(left)
+        ? [`Denke dir das Komma hinter der letzten Ziffer: ${left},0.`]
+        : []),
+      operator === "*"
+        ? `Mal ${right}: Die Zahl wird größer, das Komma rückt ${places} nach rechts.`
+        : `Geteilt durch ${right}: Die Zahl wird kleiner, das Komma rückt ${places} nach links.`,
+      finish(),
+    ];
+  }
+  const first = withoutComma(left);
+  const second = withoutComma(right);
+  const places = first.places + second.places;
+  const word = places === 1 ? "eine Stelle" : "zwei Stellen";
+  return [
+    `Rechne zuerst ohne Komma: ${first.digits} ${mathOperatorSymbol(operator)} ${second.digits}.`,
+    operator === "*"
+      ? `Zähle die Stellen hinter dem Komma bei beiden Zahlen zusammen: ${word}. So viele hat auch das Ergebnis; Nullen am Ende darfst du weglassen.`
+      : `Setze das Komma wieder: ${displayMathNumber(left)} hat ${word} hinter dem Komma, das Ergebnis auch.`,
+    finish(),
+  ];
+}
+
+function negativeSteps(
+  { left, operator, right }: MentalMathExpression,
+  finish: (rest?: string) => string,
+) {
+  const show = (value: number) => minusSigns(displayMathNumber(value));
+  if (operator === "*" || operator === "/")
+    return [
+      `Rechne zuerst ohne Vorzeichen: ${Math.abs(left)} ${mathOperatorSymbol(operator)} ${Math.abs(right)}.`,
+      "Zwei gleiche Vorzeichen ergeben Plus, zwei verschiedene ergeben Minus.",
+      finish("Setze das Vorzeichen"),
+    ];
+  const steps: string[] = [];
+  let plus = operator === "+";
+  const amount = Math.abs(right);
+  if (right < 0) {
+    plus = !plus;
+    steps.push(
+      `${operator === "+" ? "Plus eine negative Zahl heißt Minus" : "Minus eine negative Zahl heißt Plus"}: ${show(left)} ${plus ? "+" : "−"} ${amount}.`,
+    );
+  }
+  if (left < 0 && !plus)
+    return [
+      ...steps,
+      `Du startest unter null und gehst weiter nach unten. Rechne ${-left} + ${amount}.`,
+      finish("Setze ein Minus davor"),
+    ];
+  // Über die Null: erst bis zur Null, dann den Rest.
+  if (left < 0 ? amount > -left : !plus && amount > left)
+    return [
+      ...steps,
+      `Geh zuerst bis zur Null. Das sind ${Math.abs(left)} von ${amount} Schritten.`,
+      finish("Geh von der Null aus die restlichen Schritte"),
+    ];
+  if (left < 0)
+    return [
+      ...steps,
+      `Du gehst von ${show(left)} aus nach oben, aber nicht über die Null.`,
+      finish(`${-left} − ${amount}, dann überlege dir das Vorzeichen`),
+    ];
+  return [...steps, finish(`${left} ${plus ? "+" : "−"} ${amount}`)];
+}
+
 /**
  * Lösungsweg der Arten, die einen eigenen Weg brauchen (Runden, Größen,
- * Zehnereinmaleins); sonst `null`. Er zeigt nie das Endergebnis.
+ * Zehnereinmaleins, Komma mal und geteilt, negative Zahlen); sonst `null`. Er zeigt nie das Endergebnis.
  */
 export function mathKindSolutionSteps(
   task: MentalMathTask,
@@ -414,6 +683,13 @@ export function mathKindSolutionSteps(
       ),
     ];
   }
+  if (task.kind === "decimalTimes" || task.kind === "negative") {
+    const parts = parseMentalMathExpression(task.source);
+    if (!parts) return null;
+    return task.kind === "negative"
+      ? negativeSteps(parts, finish)
+      : decimalTimesSteps(parts, task.prompt.includes("€"), finish);
+  }
   if (task.kind === "tens") {
     const parts = parseMentalMathExpression(task.source);
     if (!parts) return null;
@@ -441,7 +717,7 @@ export function mathKindSolutionSteps(
   return null;
 }
 
-/** Kurzer Tipp nach einem Fehler bei Aufgaben ohne Rechenzeichen-Term; sonst `null`. */
+/** Kurzer Tipp nach einem Fehler bei Arten mit eigenem Tipp; sonst `null`. */
 export function mathKindHint(task: MentalMathTask): string | null {
   if (task.kind === "round")
     return "Schau auf die Ziffer rechts von der Stelle, auf die du rundest: Ab 5 rundest du auf.";
@@ -451,5 +727,9 @@ export function mathKindHint(task: MentalMathTask): string | null {
       ? `Überlege zuerst: Wie viele ${parsed.conversion.to} sind 1 ${parsed.conversion.from}, oder umgekehrt?`
       : "Überlege zuerst, wie viele der kleinen Einheit in eine große passen.";
   }
+  if (task.kind === "negative")
+    return task.operation === "multiply" || task.operation === "divide"
+      ? "Schau auf die Vorzeichen: Zwei gleiche ergeben Plus, zwei verschiedene ergeben Minus."
+      : "Stell dir ein Thermometer vor: Bei Plus geht es nach oben, bei Minus nach unten.";
   return null;
 }

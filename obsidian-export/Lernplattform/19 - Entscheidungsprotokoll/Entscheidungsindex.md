@@ -141,6 +141,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 106 | Startpunkt wird je Bereich gemerkt und steigt beim Üben mit (9 von 10, zwei Probeaufgaben) | gültig; nimmt den einmaligen Vorschlag aus 94 zurück | Implementiert | Zahlen sind Vorschlag; keine Lehrersicht |
 | 107 | Tintenwesen statt Tierbilder und Figuren, Level aus den Lernereignissen | gültig; nimmt die Tierbilder aus 47 und die Figuren aus 89 zurück | Implementiert | Dungeon, Münzen und Schlappwerden fehlen; Zahlen nicht erprobt |
 | 109 | Merkstufe 4 ohne Längenstriche (Rest von R20-10) | gültig; nimmt die Längenstriche aus 29 zurück | Implementiert | Stufe 4 wird schwerer; keine abschaltbare Längenhilfe |
+| 110 | Kopfrechnen: Rechenregeln, Komma mal und geteilt, negative Zahlen als Schritte über den Kommazahlen | gültig; Einstieg im Kopfrechnen abweichend von 94 | Implementiert | erweitert 106; Brüche und Prozent fehlen weiter |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
