@@ -11,9 +11,9 @@ type LibraryEntry = TextboxText & { review: TextboxReview };
 
 /**
  * Welle 1 (TXT-001 bis TXT-015) und Welle 2 (TXT-016 bis TXT-050). Die Texte
- * sind Entwürfe eines KI-Agenten und fachlich **nicht** geprüft (siehe
- * docs/inhalte/textbox.md). Die bekannten Fehler (TXT-002, 011, 024, 034, 046)
- * sind am 14.11.2026 korrigiert; geprüft ist damit noch kein Text.
+ * sind Entwürfe eines KI-Agenten. 38 davon sind am 26.12.2026 fachlich
+ * freigegeben; 12 sind für die Mittelschule zu kindlich und zurückgestellt,
+ * sie bleiben „ungeprüft“ (Liste in docs/inhalte/textbox.md).
  */
 const DRAFT_TEXTS: readonly LibraryEntry[] = [
   // ── Leicht ────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Wir spielen am Bach. Das Wasser ist kalt und klar. Unser Drachen fliegt hoch über die Wiese. Ich sehe eine Biene und ein kleines Tier im Gras. Es ist ein schöner Tag und wir haben viel Spaß.",
     targetWords: ["spielen", "fliegt", "Wiese", "Biene", "Tier", "viel"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-004",
@@ -59,7 +59,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Heute gehe ich zum Bäcker. Ich muss Brot und süße Brötchen kaufen. Die Straße ist heiß und der Laden ist voll. Die Bäckerin lässt mich ein Stück probieren. Es schmeckt sehr gut. Ich esse es auf und trage die Tüte nach Hause. Dort essen wir alle zusammen.",
     targetWords: ["muss", "süße", "Straße", "heiß", "lässt", "esse", "essen"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-005",
@@ -70,7 +70,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Im Wald lebt ein Hase. Er hat ein weiches Fell und lange Ohren. Am Tag versteckt er sich im Gras. Abends geht er auf Futtersuche. Er läuft über den Weg bis zum Feld am Berg. Ein Hund kann ihn nur schwer finden. Das Kind sieht ihn manchmal von weitem.",
     targetWords: ["Wald", "Tag", "Weg", "Feld", "Berg", "Hund", "Kind"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   // ── Mittel ────────────────────────────────────────────────────────────
   {
@@ -95,7 +95,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "gewinnen",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-007",
@@ -115,7 +115,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "wieder",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-008",
@@ -161,7 +161,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Blütenstaub",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-010",
@@ -169,7 +169,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "mittel",
     phenomena: ["dehnungs-h", "vokallaenge"],
     genre: "alltag",
-    text: "Heute regnet es den ganzen Tag. Ich sehe aus dem Fenster und zähle die Tropfen. Meine Mutter nimmt den Schirm und geht zur Arbeit. Mein Bruder fehlt in der Schule, weil er krank ist. Er bleibt im Bett und wärmt sich mit einer Decke. Ich bringe ihm einen Tee. Danach lesen wir zusammen ein Buch über Piraten. Am Nachmittag hört der Regen auf und ein Vogel singt im Baum.",
+    text: "Heute regnet es schon seit dem Morgen. Ich sehe aus dem Fenster und zähle die Tropfen. Meine Mutter nimmt den Schirm und geht zur Arbeit. Mein Bruder fehlt in der Schule, weil er krank ist. Er bleibt im Bett und wärmt sich mit einer Decke. Ich bringe ihm einen Tee. Danach lesen wir zusammen ein Buch über Piraten. Am Nachmittag hört der Regen auf und ein Vogel singt im Baum.",
     targetWords: [
       "zähle",
       "Mutter",
@@ -182,7 +182,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Nachmittag",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   // ── Schwer ────────────────────────────────────────────────────────────
   {
@@ -207,7 +207,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Bett",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-012",
@@ -230,7 +230,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Futter",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-013",
@@ -238,7 +238,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "schwer",
     phenomena: ["zusammensetzungen"],
     genre: "sachtext",
-    text: "Wasser ist die Grundlage allen Lebens. Es bedeckt mehr als zwei Drittel unserer Erde. Den größten Teil davon bilden die Meere. Ihr Meerwasser ist sehr salzig. Trinkwasser findet man dagegen in Flüssen, Seen und im Grundwasser. Die Sonne lässt Wasser verdunsten und es steigt als Wasserdampf nach oben. In der Höhe bilden sich Regenwolken. Wenn die Tropfen zu schwer werden, fällt Regen oder Schnee zurück zur Erde. Mit Schneeflocken und Regentropfen schließt sich der Wasserkreislauf. An manchen Orten stürzt das Wasser als Wasserfall in die Tiefe. Auch Pflanzen und Tiere sind auf Wasser angewiesen. Ohne Regen würden die Felder vertrocknen. Nach starkem Regen kann dagegen Hochwasser entstehen. Viele Familien sammeln Regenwasser in einer Regentonne und gießen damit ihren Gemüsegarten. Deshalb sollten wir sparsam damit umgehen und die Gewässer sauber halten.",
+    text: "Wasser ist die Grundlage allen Lebens. Es bedeckt mehr als zwei Drittel der Erdoberfläche. Den größten Teil davon bilden die Meere. Ihr Meerwasser ist sehr salzig. Trinkwasser gewinnen wir dagegen aus Flüssen, Seen und dem Grundwasser. Die Sonne lässt Wasser verdunsten und es steigt als Wasserdampf nach oben. In der Höhe bilden sich Regenwolken. Wenn die Tropfen zu schwer werden, fällt Regen oder Schnee zurück zur Erde. Mit Schneeflocken und Regentropfen schließt sich der Wasserkreislauf. An manchen Orten stürzt das Wasser als Wasserfall in die Tiefe. Auch Pflanzen und Tiere sind auf Wasser angewiesen. Ohne Regen würden die Felder vertrocknen. Nach starkem Regen kann dagegen Hochwasser entstehen. Viele Familien sammeln Regenwasser in einer Regentonne und gießen damit ihren Gemüsegarten. Wir alle sollten sparsam mit Wasser umgehen und die Gewässer sauber halten.",
     targetWords: [
       "Grundlage",
       "Meerwasser",
@@ -256,7 +256,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Gemüsegarten",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-014",
@@ -264,7 +264,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "schwer",
     phenomena: ["wortbausteine"],
     genre: "schule",
-    text: "Im Frühling fuhr unsere Klasse für drei Tage ins Schullandheim. Die Vorbereitung hatte schon Wochen vorher begonnen. Wir packten Schlafsäcke, Taschenlampen und warme Kleidung ein. Am Abfahrtstag verabschiedeten wir uns von unseren Eltern. Im Bus sangen wir fröhliche Lieder. Im Schullandheim bezogen wir unsere Zimmer und erkundeten das Gelände. Am zweiten Tag unternahmen wir eine Wanderung durch den Wald. Unterwegs entdeckten wir Spuren von Rehen und Wildschweinen. Abends versammelten wir uns am Lagerfeuer. Unsere Lehrerin erzählte eine spannende Geschichte. Am letzten Abend veranstalteten wir eine Abschlussfeier mit Spielen und Musik. Danach verpackten wir unsere Koffer und erholten uns bei einem Becher Kakao. Die Erinnerung an diese Fahrt wird uns lange begleiten.",
+    text: "Im Frühling fuhr unsere Klasse für drei Tage ins Schullandheim. Die Vorbereitung hatte schon Wochen vorher begonnen. Wir packten Schlafsäcke, Taschenlampen und warme Kleidung ein. Am Abfahrtstag verabschiedeten wir uns von unseren Eltern. Im Bus sangen wir fröhliche Lieder. Im Schullandheim bezogen wir unsere Zimmer und erkundeten das Gelände. Am zweiten Tag unternahmen wir eine Wanderung durch den Wald. Unterwegs entdeckten wir Spuren von Rehen und Wildschweinen. Abends versammelten wir uns am Lagerfeuer. Unsere Lehrerin erzählte eine spannende Geschichte. Am letzten Abend veranstalteten wir eine Abschlussfeier mit Spielen und Musik. Danach verstauten wir alles in unseren Koffern und erholten uns bei einem Becher Kakao. Die Erinnerung an diese Fahrt wird uns lange begleiten.",
     targetWords: [
       "Vorbereitung",
       "begonnen",
@@ -277,13 +277,13 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "versammelten",
       "veranstalteten",
       "Abschlussfeier",
-      "verpackten",
+      "verstauten",
       "erholten",
       "Erinnerung",
       "begleiten",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-015",
@@ -316,7 +316,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Verkäufer",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-016",
@@ -368,7 +368,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Im Sommer ist es heiß. Wir gehen ins Schwimmbad und springen ins Wasser. Das Wasser ist nass und kalt. Auf der Wiese essen wir ein großes Eis. Papa isst eine Brezel. Ich muss mein Handtuch auswringen, weil es ganz nass ist. Am Abend gehen wir müde nach Hause.",
     targetWords: ["heiß", "Wasser", "nass", "essen", "großes", "isst", "muss"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-019",
@@ -397,7 +397,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Die Biene ist ein kleines Tier. Sie fliegt von Blume zu Blume und sammelt süßen Nektar. Viele Bienen leben in einem Stock. Im Frühling und im Sommer sind sie sehr fleißig. Ohne die Bienen gäbe es nicht so viel Obst.",
     targetWords: ["Biene", "Tier", "fliegt", "Viele", "Bienen", "viel"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-021",
@@ -416,7 +416,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Kasse",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-022",
@@ -446,7 +446,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Auf dem Weg zur Schule gehe ich am Wald vorbei. Mein Freund Jan wartet an der Ecke. Er hat ein neues Rad. Wir gehen zusammen, bis wir am Hof ankommen. Im Unterricht malt er ein Bild von einem Berg. Seine Hand ist schnell und sicher.",
     targetWords: ["Weg", "Wald", "Freund", "Rad", "Bild", "Berg", "Hand"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-024",
@@ -457,7 +457,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Am Sonntag fahren wir mit dem Fahrrad zum See. Papa nimmt eine Karte mit, damit wir den Weg nicht verlieren. Unterwegs sehen wir ein Reh. Am See ist das Wasser schon kühl. Mama holt aus der Tasche eine Banane. Ich esse sie schnell auf, weil ich sehr hungrig bin. Um fünf Uhr fahren wir wieder nach Hause.",
     targetWords: ["fahren", "Fahrrad", "kühl", "sehr", "Uhr"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-025",
@@ -475,7 +475,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Sandkasten",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-026",
@@ -486,7 +486,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     text: "Im Herbst fallen die Blätter von den Bäumen. Wir ziehen warme Jacken an und gehen in den Wald. Dort sammeln wir Kastanien und Eicheln. Unser Drachen fliegt hoch über das Feld. Danach trinken wir zu Hause heißen Tee und essen Kuchen. Am Abend zünden wir eine Kerze an.",
     targetWords: ["fallen", "Blätter", "ziehen", "sammeln", "fliegt", "essen"],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-027",
@@ -494,14 +494,14 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "mittel",
     phenomena: ["vokallaenge"],
     genre: "erlebnis",
-    text: "Im Winter hat es viel geschneit. Am Samstag nehmen wir unsere Schlitten und gehen zum Hügel. Der Schnee liegt ganz weiß auf der Wiese. Mein Bruder baut einen Mann aus Schnee, und ich suche zwei Kohlen für die Augen. Papa zeigt uns, wie man den Schlitten lenkt. Wir fahren den Hang hinunter und jubeln laut. Leider bleibt Mia im Schnee stecken, und wir müssen sie herausziehen. Zum Aufwärmen gibt es heißen Tee und warme Suppe. Dann gehen wir müde heim.",
+    text: "Im Winter hat es viel geschneit. Am Samstag nehmen wir unsere Schlitten und gehen zum Hügel. Der Schnee liegt ganz weiß auf der Wiese. Mein Bruder baut einen Schneemann, und ich suche zwei Kohlen für die Augen. Papa zeigt uns, wie man den Schlitten lenkt. Wir fahren den Hang hinunter und jubeln laut. Leider bleibt Mia im Schnee stecken, und wir müssen sie herausziehen. Zum Aufwärmen gibt es heißen Tee und warme Suppe. Dann gehen wir müde heim.",
     targetWords: [
       "viel",
       "nehmen",
       "Schlitten",
       "Schnee",
       "Wiese",
-      "Mann",
+      "Schneemann",
       "Kohlen",
       "fahren",
       "müssen",
@@ -510,7 +510,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "liegt",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-028",
@@ -518,7 +518,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "mittel",
     phenomena: ["s-ss-sz"],
     genre: "alltag",
-    text: "Nach der Schule muss ich noch meine Hausaufgaben machen. Mein Fuß tut vom Fußballspielen noch weh, deshalb sitze ich lieber still. Mir ist heiß, weil ich so konzentriert arbeite. Ich weiß nicht, was das letzte Wort bedeutet, und frage Mama. Ich freue mich, dass ich so schnell fertig bin. Danach esse ich ein Stück Kuchen und trinke Saft. Draußen ist das Wetter nass und grau, deshalb bleibe ich lieber drinnen.",
+    text: "Nach der Schule muss ich noch meine Hausaufgaben machen. Mein Fuß tut vom Fußballspielen noch weh, deshalb sitze ich lieber still. Mir ist heiß, weil die Heizung voll aufgedreht ist. Ich weiß nicht, was das letzte Wort bedeutet, und frage Mama. Ich freue mich, dass ich so schnell fertig bin. Danach esse ich ein Stück Kuchen und trinke Saft. Draußen ist das Wetter nass und grau, deshalb bleibe ich lieber drinnen.",
     targetWords: [
       "muss",
       "Fuß",
@@ -531,7 +531,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "nass",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-029",
@@ -556,7 +556,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Erfahrung",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-030",
@@ -645,7 +645,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Abend",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-034",
@@ -667,7 +667,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "fühle",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-035",
@@ -687,13 +687,13 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Waldspielplatz",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-036",
     title: "Das verschwundene Fahrrad",
     difficulty: "mittel",
-    phenomena: ["gemischt", "dehnungs-h", "doppelkonsonanten", "ie"],
+    phenomena: ["gemischt", "dehnungs-h", "doppelkonsonanten"],
     genre: "geschichte",
     text: "Tim wollte nach der Schule mit seinem Fahrrad zum Fußballplatz fahren. Doch als er zum Schuppen kam, war das Rad verschwunden. Er suchte hinter dem Haus, im Garten und in der Garage. Dann fragte er seine Schwester, die gerade ihre Tasche holte. Sie lachte und zeigte auf den Gartenzaun. Dort stand das Fahrrad, denn Papa hatte es gewaschen und zum Trocknen in die Sonne gestellt. Tim war erleichtert und fuhr los.",
     targetWords: [
@@ -708,7 +708,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "denn",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-037",
@@ -729,7 +729,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Futter",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-038",
@@ -752,7 +752,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Wohnung",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-039",
@@ -760,7 +760,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "schwer",
     phenomena: ["vokallaenge"],
     genre: "sachtext",
-    text: "Das Meer bedeckt den größten Teil unserer Erde. Wer am Strand steht, sieht nur das Wasser und die Wellen, doch unter der Oberfläche leben unzählige Tiere. Seesterne kriechen über den Boden, Seepferdchen halten sich an Algen fest, und ein Hai gleitet durch die Tiefe. Zweimal am Tag kommen Ebbe und Flut. Bei Ebbe zieht sich das Wasser zurück, und man kann im Watt nach Muscheln suchen. Bei Flut steigt es wieder an und füllt die Priele. Segler und Fischer nutzen das Meer seit vielen hundert Jahren. Sie fahren mit Booten hinaus und fangen Fische, die sie später auf dem Markt verkaufen. Leider gelangt auch viel Müll ins Meer, den Tiere mit Nahrung verwechseln. Deshalb sollten wir alle darauf achten, nichts in die Natur zu werfen.",
+    text: "Das Meer bedeckt den größten Teil unserer Erde. Wer am Strand steht, sieht nur das Wasser und die Wellen, doch unter der Oberfläche leben unzählige Tiere. Seesterne kriechen über den Boden, Seepferdchen halten sich an Algen fest, und ein Hai gleitet durch die Tiefe. Zweimal am Tag kommen Ebbe und Flut. Bei Ebbe zieht sich das Wasser zurück, und man kann im Watt nach Muscheln suchen. Bei Flut steigt es wieder an und füllt die Priele. Segler und Fischer nutzen das Meer seit vielen hundert Jahren. Sie fahren mit Booten hinaus und fangen Fische, die sie später auf dem Markt verkaufen. Leider gelangt auch viel Müll ins Meer, den Tiere mit Nahrung verwechseln. Deshalb sollten wir alle darauf achten, keinen Müll in die Natur zu werfen.",
     targetWords: [
       "Meer",
       "Seesterne",
@@ -777,7 +777,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "viel",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-040",
@@ -803,7 +803,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "vergaß",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-041",
@@ -887,7 +887,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "alle",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-044",
@@ -895,7 +895,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "schwer",
     phenomena: ["gross-klein"],
     genre: "sachtext",
-    text: "Im Frühling erwacht der Wald zu neuem Leben. An den Zweigen der Bäume treiben die ersten Blätter aus, und am Boden blühen Anemonen und Veilchen. Die Vögel bauen ihre Nester und füttern ihre Jungen. Im Sommer spendet das Laub kühlen Schatten, und Pilze wachsen im feuchten Moos. Rehe und Füchse suchen Nahrung für ihre Familien. Im Herbst färben sich die Blätter gelb und rot. Eichhörnchen sammeln Nüsse und Eicheln als Vorrat für die kalte Zeit. Im Winter ruht der Wald unter einer Decke aus Schnee. Viele Tiere halten dann Winterschlaf, und nur wenige bleiben aktiv. Wer im Winter durch den Wald geht, entdeckt Spuren im Schnee und hört den Wind in den kahlen Ästen.",
+    text: "Im Frühling erwacht der Wald zu neuem Leben. An den Zweigen der Bäume treiben die ersten Blätter aus, und am Boden blühen Anemonen und Veilchen. Die Vögel bauen ihre Nester und füttern ihre Jungen. Im Sommer spendet das Laub kühlen Schatten, und Pilze wachsen im feuchten Moos. Rehe suchen Nahrung auf den Lichtungen, und Füchse jagen Mäuse für ihre Familien. Im Herbst färben sich die Blätter gelb und rot. Eichhörnchen sammeln Nüsse und Eicheln als Vorrat für die kalte Zeit. Im Winter ruht der Wald unter einer Decke aus Schnee. Igel und Siebenschläfer halten dann Winterschlaf, doch Rehe und Füchse bleiben aktiv. Wer im Winter durch den Wald geht, entdeckt Spuren im Schnee und hört den Wind in den kahlen Ästen.",
     targetWords: [
       "Zweigen",
       "Bäume",
@@ -921,7 +921,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Ästen",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-045",
@@ -943,7 +943,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Bild",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-046",
@@ -951,7 +951,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
     difficulty: "schwer",
     phenomena: ["dehnungs-h"],
     genre: "alltag",
-    text: "Am Samstagmorgen wollen wir Kuchen backen. Mama holt Mehl, Zucker und Sahne aus dem Schrank. Ich zähle die Eier und rühre den Teig. Dabei schaue ich auf die Uhr, denn der Ofen braucht zehn Minuten zum Heizen. Mein Bruder nimmt die Form und fettet sie ein. Er ist sehr stolz, weil er das Rezept ohne Hilfe liest. Als der Kuchen fertig ist, duftet das ganze Haus. Wir lassen ihn abkühlen, holen die Stühle und decken den Tisch. Mein Bruder zählt die Teller noch einmal nach, damit nichts fehlt. Papa kommt hungrig aus dem Garten und fragt, ob er mehr als ein Stück bekommt. Zum Glück ist der Kuchen groß genug, und wir können einen Teil verschenken.",
+    text: "Am Samstagmorgen wollen wir Kuchen backen. Mama stellt Mehl, Zucker und Sahne auf den Tisch. Ich zähle die Eier und rühre den Teig. Dabei schaue ich auf die Uhr, denn der Ofen braucht zehn Minuten zum Vorheizen. Mein Bruder nimmt die Form und fettet sie ein. Er ist sehr stolz, weil er das Rezept ohne Hilfe liest. Als der Kuchen fertig ist, duftet das ganze Haus. Wir lassen ihn abkühlen, holen die Stühle und decken den Tisch. Mein Bruder zählt die Teller noch einmal nach, damit nichts fehlt. Papa kommt hungrig aus dem Garten und fragt, ob er mehr als ein Stück bekommt. Zum Glück ist der Kuchen groß genug, und wir können einen Teil verschenken.",
     targetWords: [
       "Mehl",
       "Sahne",
@@ -968,7 +968,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "fehlt",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-047",
@@ -997,7 +997,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "Waldkauz",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-048",
@@ -1022,7 +1022,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "sehr",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-049",
@@ -1056,7 +1056,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "verabschiedet",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
   {
     id: "TXT-050",
@@ -1081,7 +1081,7 @@ const DRAFT_TEXTS: readonly LibraryEntry[] = [
       "dass",
     ],
     usage: ["frei", "wortspeicher"],
-    review: "ungeprüft",
+    review: "geprüft",
   },
 ];
 
