@@ -1,6 +1,11 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import {
+  levelAfterProbe,
+  levelAfterStartPoint,
+  type PracticeLevel,
+} from "../../../src/domain/practice-level";
 import { StartPointApp } from "./start-point-app";
 
 function repository() {
@@ -8,6 +13,47 @@ function repository() {
     recordSpelling: vi.fn().mockResolvedValue(false),
     recordMath: vi.fn().mockResolvedValue(false),
   };
+}
+
+/** Gemerkter Startpunkt im Arbeitsspeicher, mit den Regeln der Domäne. */
+function levelRepository(initial?: PracticeLevel, ready = false) {
+  let level = initial;
+  const now = "2026-12-23T12:00:00.000Z";
+  return {
+    current: () => level,
+    load: vi.fn(async (subject: string) =>
+      level?.id === subject
+        ? {
+            level,
+            progress: { counted: 10, clean: ready ? 9 : 6, ready },
+          }
+        : undefined,
+    ),
+    saveStartPoint: vi.fn(
+      async (found: Pick<PracticeLevel, "id" | "levelId" | "stage">) =>
+        (level = levelAfterStartPoint(level, found, now)),
+    ),
+    saveProbe: vi.fn(
+      async (input: { passed: boolean }) =>
+        (level = levelAfterProbe(level!, input.passed, now)),
+    ),
+  };
+}
+
+const MATH_LEVEL: PracticeLevel = {
+  id: "math",
+  levelId: "bis-20",
+  since: "2026-12-23T08:00:00.000Z",
+};
+
+/** Rechnet die gezeigte Aufgabe („47 + 8 = _“) aus. */
+function solveShown() {
+  const [, left, sign, right] = document
+    .querySelector(".ui-big-num")!
+    .textContent!.match(/(\d+)\s*([+−-])\s*(\d+)/)!;
+  return String(
+    sign === "+" ? Number(left) + Number(right) : Number(left) - Number(right),
+  );
 }
 
 const FORBIDDEN = [
@@ -228,5 +274,108 @@ describe("Startpunkt: Container", () => {
       screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
     );
     expect(screen.getByRole("button", { name: "Weiter" })).toBeDisabled();
+  });
+});
+
+describe("Startpunkt steigt beim Üben mit", () => {
+  it("merkt den gefundenen Startpunkt und zeigt ihn in der Auswahl", async () => {
+    const user = userEvent.setup();
+    const levels = levelRepository();
+    render(
+      <StartPointApp repository={repository()} levelRepository={levels} />,
+    );
+    await user.click(
+      screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
+    );
+    for (let index = 0; index < 6; index += 1) await answer(user, "9999");
+    await user.click(
+      await screen.findByRole("button", { name: "Noch einmal suchen" }),
+    );
+    expect(levels.current()).toMatchObject({ id: "math", levelId: "bis-10" });
+    expect(
+      await screen.findByText("„Plus und Minus bis 10“"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Bisher auf Anhieb richtig: 6 von 10/),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Weiter üben: Plus und Minus bis 10" }),
+    ).toHaveAttribute(
+      "href",
+      "/frei/mathematics?rechnen=plus,minus&bis=10&von=startpunkt",
+    );
+    expect(
+      screen.queryByRole("button", { name: /Nächsten Schritt/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("stuft bei einem schwächeren neuen Startpunkt nicht zurück", async () => {
+    const user = userEvent.setup();
+    const levels = levelRepository(MATH_LEVEL);
+    render(
+      <StartPointApp repository={repository()} levelRepository={levels} />,
+    );
+    await user.click(
+      screen.getAllByRole("button", { name: "Startpunkt suchen" })[1]!,
+    );
+    for (let index = 0; index < 6; index += 1) await answer(user, "9999");
+    expect(
+      await screen.findByText(/Gemerkt bleibt „Plus und Minus bis 20“/),
+    ).toBeInTheDocument();
+    expect(levels.current()).toEqual(MATH_LEVEL);
+  });
+
+  it("rückt nach zwei richtigen Probeaufgaben auf", async () => {
+    const user = userEvent.setup();
+    const store = repository();
+    const levels = levelRepository(MATH_LEVEL, true);
+    render(<StartPointApp repository={store} levelRepository={levels} />);
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Nächsten Schritt probieren: Plus und Minus bis 100",
+      }),
+    );
+    await answer(user, solveShown());
+    expect(levels.saveProbe).not.toHaveBeenCalled();
+    await answer(user, solveShown());
+    expect(
+      await screen.findByRole("heading", { name: "Plus und Minus bis 100" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Los geht's" })).toHaveAttribute(
+      "href",
+      "/frei/mathematics?rechnen=plus,minus&bis=100&von=startpunkt",
+    );
+    expect(levels.current()?.levelId).toBe("bis-100");
+    expect(store.recordMath).toHaveBeenCalledTimes(2);
+  });
+
+  it("endet beim ersten Fehler der Probe ohne Tadel und bleibt beim Schritt", async () => {
+    const user = userEvent.setup();
+    const levels = levelRepository(
+      {
+        id: "spelling",
+        levelId: "kern-ck",
+        stage: 2,
+        since: "2026-12-23T08:00:00.000Z",
+      },
+      true,
+    );
+    render(
+      <StartPointApp repository={repository()} levelRepository={levels} />,
+    );
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Nächsten Schritt probieren: tz oder z",
+      }),
+    );
+    await coverAndAnswer(user, "falsch");
+    expect(
+      await screen.findByRole("heading", { name: "ck oder k" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/„tz oder z“ kommt später/)).toBeInTheDocument();
+    expect(levels.current()?.levelId).toBe("kern-ck");
+    for (const word of FORBIDDEN) {
+      expect(document.body).not.toHaveTextContent(word);
+    }
   });
 });
