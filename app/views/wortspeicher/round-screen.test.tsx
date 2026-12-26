@@ -34,6 +34,7 @@ function renderRound(
   stage: LearningWordStage,
   phase: "memorize" | "recall",
   block: readonly string[] = [WORD],
+  onSubmit: (answer: string) => void = () => {},
 ) {
   return render(
     <RoundScreen
@@ -47,7 +48,7 @@ function renderRound(
       onBack={() => {}}
       onFinishMemorize={() => {}}
       onHelp={() => {}}
-      onSubmit={() => {}}
+      onSubmit={onSubmit}
       onRetry={() => {}}
     />,
   );
@@ -102,5 +103,29 @@ describe("Wortspeicher: Vorlesen verrät das Wort nie", () => {
       screen.queryByRole("button", { name: "Aufgabe vorlesen" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText(RECALL_INSTRUCTIONS[2])).toBeVisible();
+  });
+});
+
+describe("Wortspeicher: Stufe 4 verrät die Wortlänge nicht (R20-10)", () => {
+  it("sieht beim Schreiben für kurze und lange Wörter gleich aus", () => {
+    const short = renderRound(4, "recall", ["Eis"]);
+    const shortCard = short.container.querySelector("article")!.innerHTML;
+    short.unmount();
+    const long = renderRound(4, "recall", ["Fahrradschloss"]);
+    expect(long.container.querySelector("article")!.innerHTML).toBe(shortCard);
+  });
+
+  it.each([
+    ["Straße", "Strassse"],
+    ["Schiff", "Schif"],
+    ["Biene", "Bihene"],
+  ])("nimmt statt „%s“ auch „%s“ ungekürzt an", async (word, typed) => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn<(answer: string) => void>();
+    renderRound(4, "recall", [word], onSubmit);
+    const field = screen.getByLabelText("Deine Lösung");
+    expect(field).toHaveFocus();
+    await user.type(field, `${typed}{Enter}`);
+    expect(onSubmit).toHaveBeenCalledWith(typed);
   });
 });

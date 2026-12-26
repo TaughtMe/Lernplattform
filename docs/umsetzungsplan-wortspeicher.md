@@ -170,7 +170,7 @@ Die Merkstufe wird **weiterhin von Hand gewählt**. Neu ist die Stufe 6.
 | 1     | Abschreiben         | vollständiges Wort sichtbar                                         | fehlerfrei abschreiben                    |
 | 2     | Wenige Lücken       | Wort ansehen, dann fehlen die schwierigen Buchstaben (E 99)         | Lücken ergänzen                           |
 | 3     | Viele Lücken        | Wort ansehen, dann fehlen fast alle Buchstaben (E 99)               | Wort weitgehend rekonstruieren            |
-| 4     | Ansehen & verdecken | Wort ansehen, dann verdecken, Striche zeigen die Länge              | Wort aus dem Gedächtnis auf den Strichen  |
+| 4     | Ansehen & verdecken | Wort ansehen, dann verdecken, ohne Hinweis auf die Länge (E 109)    | Wort aus dem Gedächtnis                   |
 | 5     | Wörter merken       | mehrere Wörter ansehen (Blockgröße 1, 2, 3 oder 5)                  | ohne feste Reihenfolge aus dem Gedächtnis |
 | 6     | Hören und schreiben | **nur** das gesprochene Wort, kein Schriftbild, keine Längenstriche | gehörtes Wort schreiben                   |
 
@@ -728,7 +728,7 @@ weiterbenutzt werden; neue Gestaltung kommt in `app/views/wortspeicher/wortspeic
 - `round-screen.tsx`: Kopfzeile mit Zurück, Titel, „Merkstufe n · Titel · Wort x / y“ und
   Fortschrittsbalken wie heute; darin je nach Stufe:
   - `stage-prompt.tsx` für Stufe 1–3 (Muster wie `getPrompt`),
-  - `cover-answer.tsx` für Stufe 4 (heutiges `UnderlineAnswer`),
+  - `cover-answer.tsx` für Stufe 4 (heutiges `UnderlineAnswer`; entfallen mit E 109),
   - `memory-block.tsx` für Stufe 5 (Merkanzeige und Textfeld, Enter prüft, Umschalt + Enter neue
     Zeile),
   - `listen-answer.tsx` für Stufe 6 (2.4, Zustände „wird vorbereitet“, „spricht“, „bereit“).
