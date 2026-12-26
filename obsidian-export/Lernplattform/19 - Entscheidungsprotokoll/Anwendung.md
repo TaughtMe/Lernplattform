@@ -1297,9 +1297,9 @@ Die Lehrkraft sieht ein tolerant angenommenes Wort in der Live-Übersicht als ri
 
 **Bekannte Grenzen:** Stufe 4 wird dadurch schwerer; Bestwerte von früher sind nicht ganz vergleichbar. Als Hilfe bleibt „Wort zeigen“ (hemmt den Aufstieg), darunter liegt Stufe 3 mit Lücken. Die Längenstriche als abschaltbare Hilfe (Bericht 31) sind nicht gebaut.
 
-## 110. Der Schritt steht in „Meinen Stand zeigen“ – 26. Dezember 2026 (Vorschlag)
+## 110. Der Schritt steht in „Meinen Stand zeigen“ – 26. Dezember 2026
 
-**Vorschlag, noch nicht entschieden:** Der gemerkte Schritt aus Entscheidung 106 steht in „Meinen Stand zeigen“ (L25-7). Der Schüler zeigt der Lehrkraft auf dem eigenen Gerät je Bereich den Schritt, seinen Platz in der Stufenfolge und das Ergebnis der letzten bis zu zehn Aufgaben. Anlass ist der Hinweis des Entwicklers vom 26.12.2026, den Stand eher anhand der Übungen zu beurteilen.
+**Beschlossen:** Der Entwickler hat der Übernahme am 26.12.2026 zugestimmt, einschließlich der Ergebniszahlen und des Absatzes in der Kurzanleitung. Der gemerkte Schritt aus Entscheidung 106 steht in „Meinen Stand zeigen“ (L25-7). Der Schüler zeigt der Lehrkraft auf dem eigenen Gerät je Bereich den Schritt, seinen Platz in der Stufenfolge und das Ergebnis der letzten bis zu zehn Aufgaben. Anlass ist der Hinweis des Entwicklers vom 26.12.2026, den Stand eher anhand der Übungen zu beurteilen.
 
 1. **Datenfluss:** Es wird nichts übertragen und nichts zusätzlich gespeichert. Server, Live-Raum und Lehrergerät erhalten den Schritt nicht.
 2. **Ergebnis:** Es zählen dieselben Aufgaben wie für das Aufrücken (Entscheidung 106). Abschreiben, Lückenwörter und Auswahl zählen nicht.
