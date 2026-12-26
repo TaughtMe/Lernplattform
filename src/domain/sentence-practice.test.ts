@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import dasDass from "../../content/pakete/de-satz-das-dass.json";
 import grossNomen from "../../content/pakete/de-satz-gross-nomen.json";
+import kommaReihe from "../../content/pakete/de-satz-komma-aufzaehlung.json";
+import kommaNeben from "../../content/pakete/de-satz-komma-nebensatz.json";
 import grossNominal from "../../content/pakete/de-satz-gross-nominalisierung.json";
 import {
   contentPackageSchema,
@@ -10,6 +12,10 @@ import {
 import { areaForPath, RELEASE_AREAS } from "./release";
 import {
   advanceSentenceQueue,
+  checkCommas,
+  formatsForPackage,
+  splitAtCommaPlace,
+  wordsWithoutCommas,
   checkDictation,
   checkWord,
   choiceOptions,
@@ -308,5 +314,63 @@ describe("Freigabe", () => {
   it("die Seite gehört zum Bereich saetze, der für alle frei ist (Entscheidung 104)", () => {
     expect(areaForPath(SENTENCES_PATH)).toBe("saetze");
     expect(RELEASE_AREAS.saetze.stage).toBe("frei");
+  });
+});
+
+describe("Komma", () => {
+  const packages = [kommaReihe, kommaNeben].map(
+    (source) => contentPackageSchema.parse(source) as SentencesPackage,
+  );
+
+  it("prüft die Kommastelle am Satz", () => {
+    const text = "Wir warten, bis alle da sind.";
+    expect(errors([entry(text, 2, "KO-4")])).toEqual([]);
+    expect(errors([entry(text, 2, "KO-5")])).toEqual([
+      "KO-5 steht nur an Stellen ohne Komma.",
+    ]);
+    expect(errors([entry(text, 3, "KO-5")])).toEqual([
+      "Jedes Komma im Satz braucht eine Stelle.",
+    ]);
+    expect(errors([entry(text, 0, "KO-5")])).toContain(
+      "KO-5 steht nicht vor dem ersten Wort.",
+    );
+  });
+
+  it("hat in beiden Paketen mindestens ein Drittel Stellen ohne Komma", () => {
+    for (const item of packages) {
+      expect(item.entries).toHaveLength(36);
+      expect(formatsForPackage(item)).toEqual(["choose", "commas"]);
+      const without = item.entries.filter(
+        (e) => choiceOptions(e).correct === "kein Komma",
+      );
+      expect(without.length / item.entries.length).toBeGreaterThanOrEqual(
+        1 / 3,
+      );
+    }
+  });
+
+  it("verrät das Komma nicht und wertet jede Stelle", () => {
+    const [item, list] = parsed([
+      entry("Wir warten, bis alle da sind.", 2, "KO-4", "a"),
+      entry("Ich packe Stifte, Hefte und Bücher ein.", 3, "KO-1", "b"),
+    ]).entries as [SentenceEntry, SentenceEntry];
+    expect(splitAtCommaPlace(item)).toEqual([
+      "Wir warten",
+      "bis alle da sind.",
+    ]);
+    expect(wordsWithoutCommas(item.text).join(" ")).toBe(
+      "Wir warten bis alle da sind.",
+    );
+    expect(checkCommas(item, new Set([2])).correct).toBe(true);
+    expect(checkCommas(item, new Set())).toEqual({
+      correct: false,
+      hint: SENTENCE_PROBES["KO-4"],
+    });
+    expect(checkCommas(item, new Set([2, 4])).hint).toBe(
+      "Zwischen „alle“ und „da“ steht kein Komma.",
+    );
+    expect(checkCommas(list, new Set([3, 4])).hint).toBe(
+      SENTENCE_PROBES["KO-2"],
+    );
   });
 });

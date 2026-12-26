@@ -30,7 +30,7 @@ Wortpaare haben `promptLocale`, `answerLocale` und `entries` mit `id`, `prompt`,
 `spots`: ein bis vier schwierige Stellen mit `index` (Buchstabe ab 0), `letters`, `phenomenon`, `strategy`,
 `proof` (Beweiswort, Pflicht bei Verlängern und Ableiten) und `confusion` (erwartete Falschschreibung, leer =
 Buchstabe fehlt). Sätze haben `locale` und `entries` mit `id`, `text` (höchstens 12 Wörter) und
-`focus`: ein bis drei Stellen mit `index` (Wortnummer ab 0) und `skill` (`GS-1` bis `GS-6`, `DD-1`, `DD-2`;
+`focus`: ein bis drei Stellen mit `index` (Wortnummer ab 0) und `skill` (`GS-1` bis `GS-6`, `DD-1`, `DD-2`, `KO-1` bis `KO-6`: Kommastelle vor diesem Wort;
 siehe `docs/umsetzungsplan-grossschreibung-das-dass.md`, Abschnitt 4 und 6).
 
 Die `id` eines Eintrags bleibt über alle Revisionen gleich, denn an ihr hängt später der Lernstand. Ein
@@ -62,6 +62,7 @@ solange ihre Lizenzversion nicht am Original geprüft ist.
 Sätze „das oder dass“ (Entscheidung 91): selbst erstellt, Themen aus Schule und Freizeit von Jugendlichen,
 je Satz nur ein „das“ oder „dass“. Sätze zur Großschreibung ebenso selbst erstellt; im Lückensatz steht das
 fehlende Wort als Hinweis in Großbuchstaben, darum ohne ß an der Stelle.
+Komma-Sätze (Entscheidung 112) ebenso selbst erstellt.
 
 Kernwörter „Auslaut“ (R20-3, erstes Paket): Zielwörter aus der vorhandenen Sammlung Auslautverhärtung, Kontrastwörter
 mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
@@ -85,6 +86,8 @@ mit t oder k am Ende selbst gewählt, Sätze selbst erstellt.
 | `de-satz-das-dass`               | 2        | das oder dass                        | Sätze      | das/dass                             | Sekundarstufe | 64       | 2026-12-22, Entwickler |
 | `de-satz-gross-nomen`            | 2        | Nomen schreibt man groß              | Sätze      | Großschreibung: Satzanfang und Nomen | Sekundarstufe | 60       | 2026-12-22, Entwickler |
 | `de-satz-gross-nominalisierung`  | 2        | Verben und Adjektive als Nomen       | Sätze      | Großschreibung: Nominalisierung      | Sekundarstufe | 50       | 2026-12-22, Entwickler |
+| `de-satz-komma-aufzaehlung`      | 1        | Komma in Aufzählungen                | Sätze      | Komma: Aufzählung, aber, sondern     | Sekundarstufe | 36       | 2026-12-26, Entwickler |
+| `de-satz-komma-nebensatz`        | 1        | Komma beim Nebensatz                 | Sätze      | Komma: Haupt- und Nebensatz          | Sekundarstufe | 36       | 2026-12-26, Entwickler |
 | `en-grundlagen-essen`            | 1        | Essen und Trinken                    | Wortpaare  | Essen und Trinken                    | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-familie-freunde`  | 1        | Familie und Freunde                  | Wortpaare  | Familie und Freunde                  | Grundlagen    | 25       | 2026-12-09, Entwickler |
 | `en-grundlagen-freizeit`         | 1        | Freizeit                             | Wortpaare  | Freizeit                             | Grundlagen    | 25       | 2026-12-09, Entwickler |

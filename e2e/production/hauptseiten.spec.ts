@@ -219,6 +219,14 @@ test.describe("Vorschau-Bereiche im Schulbetrieb", () => {
       ).toHaveCount(0);
     });
   }
+
+  test("Sätze üben zeigt ohne Vorschau keine Kommapakete", async ({ page }) => {
+    await page.goto("/frei/german/saetze");
+    await expect(
+      page.getByRole("heading", { name: "das oder dass" }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Komma/ })).toHaveCount(0);
+  });
 });
 
 test.describe("Freigegebene Bereiche im Schulbetrieb", () => {

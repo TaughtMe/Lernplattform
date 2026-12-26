@@ -143,6 +143,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 109 | Merkstufe 4 ohne Längenstriche (Rest von R20-10) | gültig; nimmt die Längenstriche aus 29 zurück | Implementiert | Stufe 4 wird schwerer; keine abschaltbare Längenhilfe |
 | 110 | Kopfrechnen: Rechenregeln, Komma mal und geteilt, negative Zahlen als Schritte über den Kommazahlen | gültig; Einstieg im Kopfrechnen abweichend von 94 | Implementiert | erweitert 106; Brüche und Prozent fehlen weiter |
 | 111 | Gemerkter Schritt mit Ergebnis der letzten Übungen in „Meinen Stand zeigen“, ohne Übertragung | gültig; L25-7 zeigte bisher keine Zahlen | Implementiert | Keine Klassenübersicht; QR-Kurzbericht erst nach S1 |
+| 112 | Komma-Übungen mit zwei Satzpaketen als Vorschau (`kommas`) | gültig; ergänzt 91 und 104 | Implementiert | Wörtliche Rede und eingeschobene Nebensätze offen |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen
 
