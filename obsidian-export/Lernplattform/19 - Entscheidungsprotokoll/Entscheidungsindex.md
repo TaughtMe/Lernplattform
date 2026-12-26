@@ -61,7 +61,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 26  | LernBox und Laufdiktat als native Bestandteile      | gültig                                             | Implementiert              | –                                                                            |
 | 27  | Laufdiktat als persönlicher Vertikalschnitt         | historisch abgeschlossen                           | Implementiert              | Textrunden allein erzeugen kein Lernsignal (D-011)                           |
 | 28  | Fachfunktionen vor Rollen- und Plattformbetrieb     | historisch abgeschlossen                           | –                          | –                                                                            |
-| 29  | Tastaturfluss und direkte Lernworteingabe           | gültig                                             | Implementiert              | Längenstriche verraten die Entscheidung (D-002)                              |
+| 29  | Tastaturfluss und direkte Lernworteingabe           | gültig; Längenstriche zurückgenommen durch 109     | Implementiert              | –                                                                            |
 | 30  | Große Wortbanken, kleine Runden, Merkwörter | gültig (ergänzt durch 68) | Implementiert | Zuordnungsfehler (D-006; Bericht 20, F1, F2, F4, F5) am 14.11.2026 korrigiert; F3 offen |
 | 31  | Adaptiver Lernkreislauf als Produktkern             | gültig                                             | Teilweise                  | kein geschlossener Kreislauf, keine Diagnostik (D-003, D-011)                |
 | 32  | Direkter Fachzugang, separater Laufdiktat-Raum      | gültig (Navigation durch 48 neu)                   | Implementiert              | –                                                                            |
@@ -131,7 +131,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 96  | Kein Knacklaut, Anfangsgeräusch abschneiden, mit Zustimmung nie die Gerätestimme | gültig; nimmt Knacklaut aus 93 und „Gerätestimme beim ersten Vorlesen“ aus 95 zurück | Implementiert | Erstes Vorlesen ohne fertigen Download wartet |
 | 97  | Grundlagen-Wortbox „lautgetreu und Silbe“ als unterste Stufe | gültig; beantwortet O4; ergänzt 68 | Implementiert | Keine Anlautbilder, kein Lehrgang |
 | 98  | Deutsch mit Piper Thorsten statt KittenTTS 2 Mini, „!“ an Einzelwörtern | gültig; nimmt 93 zurück, Anfangsschnitt aus 96 nur noch Englisch | Implementiert | Eine deutsche Stimme; etwa 80 MB |
-| 99  | Stufe 2 und 3: Wort erst ansehen, Lücke an der schwierigen Stelle; Startpunkt ohne Großschreibung; „Merken“ bei Käfer, Säge … | gültig | Implementiert | Längenstriche in Stufe 4 bleiben offen (Rest von R20-10) |
+| 99  | Stufe 2 und 3: Wort erst ansehen, Lücke an der schwierigen Stelle; Startpunkt ohne Großschreibung; „Merken“ bei Käfer, Säge … | gültig | Implementiert | Stufe 4 siehe 109 |
 | 100 | Kernwörter: Tipp nennt bei ck, tz und Doppelkonsonant den Vokal davor | gültig; Durchsicht 21.12., Punkt 4 | Implementiert | Nicht bei s/ss/ß, nicht im Wortspeicher |
 | 101 | Satzübungen mit Gegenbeispielen (klein richtig, „das“ nach Komma), Begleiterprobe neu | gültig; Durchsicht 21.12., Punkte 5 und 6; nimmt die Begleiterprobe aus 91 zurück | Implementiert | Freigabe siehe 104 |
 | 102 | Kernwörter sind die Mitte der Rechtschreibung: eigene Wortboxen, Startpunkt, „Mein Stand“, Speichern; `kernwoerter` frei | gültig; ändert 94 und 97 (Stufen des Startpunkts) | Implementiert | Große Wortboxen bleiben zum Weiterüben |
@@ -140,6 +140,7 @@ mit ihrer heutigen Gültigkeit und ihrem Umsetzungsstand. Angelegt im
 | 105 | Kernwörter: nur hören, dann schreiben; ohne Ton Lücke mit Auswahl | gültig | Implementiert | Ohne Ton weiter Auswahl aus zwei |
 | 106 | Startpunkt wird je Bereich gemerkt und steigt beim Üben mit (9 von 10, zwei Probeaufgaben) | gültig; nimmt den einmaligen Vorschlag aus 94 zurück | Implementiert | Zahlen sind Vorschlag; keine Lehrersicht |
 | 107 | Tintenwesen statt Tierbilder und Figuren, Level aus den Lernereignissen | gültig; nimmt die Tierbilder aus 47 und die Figuren aus 89 zurück | Implementiert | Dungeon, Münzen und Schlappwerden fehlen; Zahlen nicht erprobt |
+| 109 | Merkstufe 4 ohne Längenstriche (Rest von R20-10) | gültig; nimmt die Längenstriche aus 29 zurück | Implementiert | Stufe 4 wird schwerer; keine abschaltbare Längenhilfe |
 | 110 | Kopfrechnen: Rechenregeln, Komma mal und geteilt, negative Zahlen als Schritte über den Kommazahlen | gültig; Einstieg im Kopfrechnen abweichend von 94 | Implementiert | erweitert 106; Brüche und Prozent fehlen weiter |
 
 ## Grundsatzentscheidungen mit Audit-Erkenntnissen

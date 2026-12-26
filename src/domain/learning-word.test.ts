@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildLearningWordLengthPattern,
   buildLearningWordPattern,
   chunkLearningWords,
   evaluateLearningWordBlock,
@@ -28,7 +27,6 @@ describe("learning-word domain", () => {
     expect(stageThree.split("_").length).toBeGreaterThanOrEqual(
       stageTwo.split("_").length,
     );
-    expect(buildLearningWordLengthPattern("Eis-bär")).toBe("_ _ _ - _ _ _");
   });
 
   it("setzt die Lücke an die schwierige Stelle (R20-10)", () => {
@@ -250,9 +248,6 @@ describe("evaluateLearningWordBlock", () => {
   it("lässt bei „das Essen“ den ersten Buchstaben jedes Wortes stehen", () => {
     expect(buildLearningWordPattern("das Essen", 2)).toBe("das E__en");
     expect(buildLearningWordPattern("das Essen", 3)).toBe("d_s E___n");
-    expect(buildLearningWordLengthPattern("das Essen")).toBe(
-      "_ _ _   _ _ _ _ _",
-    );
   });
 
   it("requests boundaries before grading an ambiguous phrase block", () => {
